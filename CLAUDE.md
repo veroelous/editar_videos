@@ -38,6 +38,13 @@
     - entregar também título de Shorts e descrição única (Reels e Shorts).
 - Paletas: `PAL_EBO` (creme/preto/azul #2B6BFB) para o EBO; `PAL_TECH` (azul-marinho, laranja, creme) para conteúdo de tecnologia.
 
+## Instruções faladas na gravação ("editor … pronto")
+- O usuário pode gravar com erros e dar instruções no meio da fala: começa com **"editor"** e termina com **"pronto"**, com pausa antes e depois.
+- Na transcrição, localizar cada "editor … pronto", **executar** o pedido e **remover** a instrução (e as pausas em volta) do vídeo final.
+- "corta a parte anterior" = cortar a última frase antes da instrução; "corta desde 'X'" = cortar a partir da palavra X até a instrução. Sem instrução, tomadas repetidas: ficar com a última.
+- Pedidos comuns: texto/título na tela, zoom, plim, imagem (Unsplash ou arquivo enviado), "bom corte para Reels" (marcar trecho), "essa é a capa" (usar esse quadro na capa).
+- Se uma instrução for ambígua ou a transcrição não estiver clara, perguntar antes de renderizar.
+
 ## Onde ficam as coisas
 - `referencias/reels_claude/ANALISE.md`: estilo de edição de referência (reels).
 - `referencias/nelmoricalde_meet/ANALISE.md`: estilo "tech premium" (vidro, desfoque, template Exemplo N, badges, CTA de comentário).
