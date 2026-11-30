@@ -21,9 +21,9 @@ for n, c in enumerate(cues, 1):
     end = c[-1][1] + 0.25
     if n < len(cues): end = min(end, cues[n][0][0] - 0.02)
     out.append(f"{n}\n{ts(c[0][0])} --> {ts(end)}\n{text}\n")
-open(f"{D}/entrega/aula_legendas.srt", "w").write("\n".join(out))
+open(f"{D}/entrega/{os.environ.get("SLUG", "aula")}_legendas.srt", "w").write("\n".join(out))
 J = json.load(open(f"{E}/events.json"))
-chs = [("0:00", "Você trabalha muito e não vê resultado?")]
+chs = [("0:00", os.environ.get("INTRO", "Introdução"))]
 for e in J["events"]:
     if e["kind"] == "chapter":
         t = int(e["t0"] + 0.2); chs.append((f"{t // 60}:{t % 60:02d}", e["title"]))
