@@ -15,7 +15,7 @@ END_TXT = ("Existe uma", "vida só.")
 # abertura
 ev("lower", 0.4, 5.6, name="Manoel Gonçalves", role="Desenvolve Mais · desenvolvimento de pessoas")
 t = a1("vida", 121, 134)
-ev("kinetic", t - 0.6, We(S1(141)) + 1.0, kicker="a gente tem", title="UMA VIDA SÓ", exit=We(S1(141)) + 0.4, y=880, size=120)
+ev("kinetic", t - 0.6, Wt(S1(144)) - 0.2, kicker="a gente tem", title="UMA VIDA SÓ", exit=Wt(S1(144)) - 0.8, y=880, size=120)
 ev("subscribe", Wt(S1(316)), Wt(S1(316)) + 5.5, small=True)
 
 CH = [("Uma vida, várias áreas", S1(144)), ("Saber não é fazer", S1(341)), ("Linha da vida e diário de bordo", S1(786)),
@@ -41,14 +41,14 @@ P(c, Wt(S1(511)) - 0.1, "As contradições", "pensa comigo", [
     row(a1("saúde", 388, 410), "anatomical_heart", "Precisa cuidar da saúde…", "mas não sobra tempo"),
     row(a1("agenda", 434, 470), "calendar", "Diz que é importante…", "mas não tem espaço na agenda"),
     row(a1("tranquilidade", 470, 480), "money_bag", "Quer tranquilidade financeira…", "e decide contra ela")])
-stmt(Wt(S1(574)) - 0.3, Wt(S1(599)) - 0.3, [("saber o que é importante", "ink"), ("≠ viver como se fosse", "gold")])
+stmt(Wt(S1(574)) - 0.3, Wt(S1(574)) + 6.0, [("saber o que é importante", "ink"), ("≠ viver como se fosse", "gold")])
 t = a1("carreira", 724, 754)
 stmt(t, t + 5.2, [("uma carreira bem-sucedida", "ink"), ("e insatisfeito com a própria vida", "gold")])
 
 # 3 · ferramentas
 c = Wt(S1(786)) + 2.3
 P(c, Wt(S1(931)) + 1.0, "Duas ferramentas", "para enxergar a sua vida", [
-    row(a1("linha", 786, 807), "footprints", "Linha da vida", "acontecimentos importantes e rupturas"),
+    row(a1("linha", 786, 807), "round_pushpin", "Linha da vida", "acontecimentos importantes e rupturas"),
     row(a1("diário", 830, 857), "memo", "Diário de bordo", "pensamentos · decisões · comportamentos"),
     row(a1("constatar", 861, 931), "check_mark_button", "Você mesmo constata", "“falei que ia fazer… e não fiz”")])
 stmt(Wt(S1(944)) - 0.3, Wt(S1(963)) - 0.3, [("a pergunta desconfortável", "small"), ("Eu estou vivendo a vida que eu quero viver?", "gold")])

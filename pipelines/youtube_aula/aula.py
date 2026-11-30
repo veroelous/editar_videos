@@ -225,7 +225,8 @@ def render_paper(t, e):
         spr, pad = text_sprite(" ".join(e["kicker"].upper()), F("Inter-Bold", 24), BLUE + (255,), shadow=False)
         im.alpha_composite(blur_reveal(spr, eo(pr(t, e["t0"] + 0.15, 0.35))), (140 - pad, 40 - pad))
     tp = write_on(im, e["title"], HF(78), INKP, 140, 70, pr(t, e["t0"] + 0.3, 0.035 * len(e["title"]) + 0.3)); tip = tip or tp
-    y = 196 - 70
+    y = 206 - 76
+    y += 86
     for it in e["items"]:
         if t < it["t"]: y += 86; continue
         sz = 64
