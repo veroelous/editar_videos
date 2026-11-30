@@ -79,7 +79,8 @@ for src in order:
             fr = dec.stdout.read(FS)
             if len(fr) < FS: fr = last or bytes(FS)
             else: n += 1
-            enc.stdin.write(fr); last = fr
+            try: enc.stdin.write(fr); last = fr
+            except BrokenPipeError: break
     dec.stdout.close(); dec.wait()
 enc.stdin.close(); enc.wait(); os.remove(f"{E}/master.f32")
 print("ok", f"{D}/bruto.mp4")
