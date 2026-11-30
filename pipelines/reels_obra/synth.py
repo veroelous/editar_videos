@@ -59,3 +59,19 @@ def shimmer(d=0.7):
     t = T(d); x = sum(np.sin(2 * np.pi * f * t + rng.uniform(0, 6)) for f in (2093, 2637, 3136, 4186)) * 0.05
     return x * np.minimum(1, t / 0.05) * np.exp(-t / 0.25)
 
+
+
+# ---------------------------------------------------------------- trilha de arquivo (biblioteca em assets/musicas/)
+def load_music(path, start, dur, fade_in=0.4, fade_out=1.8):
+    """Trecho estéreo [start, start+dur) de uma música, a SR, com fades. Devolve array (n, 2)."""
+    import subprocess
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{start:.3f}", "-t", f"{dur + 0.1:.3f}", "-i", path,
+                          "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    m = np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
+    n = int(dur * SR)
+    if len(m) < n: m = np.concatenate([m, np.zeros((n - len(m), 2), np.float32)])
+    m = m[:n]
+    fi, fo = int(fade_in * SR), int(fade_out * SR)
+    if fi: m[:fi] *= np.linspace(0, 1, fi)[:, None]
+    if fo: m[-fo:] *= (np.linspace(1, 0, fo) ** 1.5)[:, None]
+    return m / (np.abs(m).max() + 1e-9)

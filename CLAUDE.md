@@ -9,6 +9,18 @@
 - Masters intermediários podem ser maiores, mas ficam só em `brutos/` (fora do git) e nunca são o arquivo entregue.
 - Confira o tamanho (`ls -l`) antes de enviar. Se passar de 380 MiB, recodifique; não tente enviar.
 
+## Trilhas sonoras (regra do usuário, vale para os próximos vídeos)
+- Use **somente** as músicas de `assets/musicas/` (MokkaMusic, "No Copyright"); **alterne** entre elas de um vídeo para o outro e registre qual foi usada na tabela abaixo.
+- No roteiro do trabalho/episódio: `MUSIC = "assets/musicas/<arquivo>.mp3"` e `MUSIC_START = <s>` (escolha o início para o refrão/entrada forte cair no fim da capa, ~1,2 s). SFX continuam por cima.
+- Créditos: a MokkaMusic pede crédito na descrição ("Music by MokkaMusic"); sugira isso na legenda do post.
+
+| Arquivo | Clima | Entrada forte | Usada em |
+|---|---|---|---|
+| `mokka_inspiring_corporate_stares_to_the_sky.mp3` | inspirador, corporativo | 16,85 s | Repost instalação de vidro (2026-11-30) |
+| `mokka_corporate_official.mp3` | corporativo animado, constante | desde ~2 s | — |
+| `mokka_future_technologies_pray_for_u.mp3` | tecnológico, forte | desde ~2 s | — |
+| `mokka_ambient_cinematic_soft_light.mp3` | ambiente/cinemático, calmo | ~14 s | — |
+
 ## Padrões de edição (usar por padrão nas próximas edições)
 - **Antes de editar, leia `referencias/ACERVO.md`**: é o guia de decisão (qual efeito para cada momento da fala), com regras de bom gosto e paletas. Escolha os efeitos pelo que a fala pede, não por variedade.
 - Biblioteca de efeitos: `pipelines/efeitos/fx.py` (ver o README da pasta). Reúne todas as referências.

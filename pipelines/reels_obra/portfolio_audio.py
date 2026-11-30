@@ -66,5 +66,14 @@ C = np.zeros(int(COVER * SR))
 add(C, impact(0.7), 0.0); add(C, shimmer(0.9), 0.05, 1.2); add(C, riser(COVER - 0.1), 0.0, 0.7); add(C, whoosh(0.35), COVER - 0.3, 0.8)
 C = np.tanh(C * 1.1) / np.tanh(1.1); C = C / (np.abs(C).max() + 1e-9) * 0.7
 mix = np.concatenate([C, mix])
-sf.write(f"{PROJ}/audio_mix.wav", np.stack([mix, mix], 1), SR)
-print("ok", len(mix) / SR)
+music = getattr(P, "MUSIC", None) or os.environ.get("MUSIC")
+if music:  # trilha da biblioteca no lugar da sintetizada: SFX + ambiente por cima, música no fundo
+    sfx = np.concatenate([C * 0.7, (S * 0.8 + amb)])
+    sfx = np.tanh(sfx * 1.1) / np.tanh(1.1)
+    mus = load_music(music, getattr(P, "MUSIC_START", 0.0), len(sfx) / SR + 0.01, fade_out=1.6)[:len(sfx)]
+    st = mus * 0.62 + sfx[:, None] * 0.55
+    st = st / (np.abs(st).max() + 1e-9) * 0.89
+else:
+    st = np.stack([mix, mix], 1)
+sf.write(f"{PROJ}/audio_mix.wav", st, SR)
+print("ok", len(st) / SR, "música:", music or "sintetizada")

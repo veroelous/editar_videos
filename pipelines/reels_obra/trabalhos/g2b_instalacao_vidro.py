@@ -38,3 +38,6 @@ COVER_SRC, END_BG_SRC = 40.0, 70.0
 COVER_KICKER, COVER_PILL = "bastidores da instalação", "G2B ESQUADRIAS E VIDROS"
 COVER_TITLE = ["VIDRO DE", "GRANDE PORTE"]
 COVER_SUB = "Do guindaste ao encaixe."
+# trilha: refrão da faixa (16,85 s) cai no flash que abre o gancho (capa de 1,2 s)
+MUSIC = "assets/musicas/mokka_inspiring_corporate_stares_to_the_sky.mp3"
+MUSIC_START = 15.65
