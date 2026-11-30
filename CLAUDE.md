@@ -38,6 +38,12 @@
     - entregar também título de Shorts e descrição única (Reels e Shorts).
 - Paletas: `PAL_EBO` (creme/preto/azul #2B6BFB) para o EBO; `PAL_TECH` (azul-marinho, laranja, creme) para conteúdo de tecnologia.
 
+## Arquivo de publicação (PUBLICACAO.md) — sempre pronto para colar
+- **Nunca deixar placeholders** (`[link]`, "coloque aqui"…): o usuário não completa nada. Cada título, descrição e tags em bloco de código pronto para copiar.
+- **WhatsApp da Desenvolve Mais:** `https://wa.me/5512991337474?text=PALAVRA` (palavra-chave do vídeo; acentos codificados, ex. `DECIS%C3%83O`). Linha: "💬 Me chama no WhatsApp e escreve PALAVRA:".
+- **Link do vídeo longo nos Shorts:** não existe ainda; usar "▶ Vídeo completo no @CanalDesenvolveMais" e orientar a marcar o vídeo completo como **"Vídeo relacionado"**.
+- Shorts: título + descrição própria por Short (não uma descrição genérica), ordem sugerida de postagem.
+
 ## Instruções faladas na gravação ("editor … pronto")
 - O usuário pode gravar com erros e dar instruções no meio da fala: começa com **"editor"** e termina com **"pronto"**, com pausa antes e depois.
 - Na transcrição, localizar cada "editor … pronto", **executar** o pedido e **remover** a instrução (e as pausas em volta) do vídeo final.
