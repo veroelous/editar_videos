@@ -57,30 +57,22 @@ for src, fa, fb in segs:
     aud.append(x)
 A = np.concatenate(aud); A.astype(np.float32).tofile(f"{E}/master.f32")
 
-# vídeo: decodifica cada fonte a 30 fps e escreve só os quadros mantidos
-enc = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                        "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", f"{E}/master.f32",
-                        "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-shortest", f"{D}/bruto.mp4"],
-                       stdin=subprocess.PIPE)
-FS = W * H * 3
+# vídeo: por fonte, o próprio ffmpeg escolhe os quadros mantidos (select por índice a 30 fps) → parte; depois concat + áudio
+json.dump([[s_, a_, b_] for s_, a_, b_ in segs], open(f"{E}/segs.json", "w"))
 by_src = {}
-for k, (src, fa, fb) in enumerate(segs): by_src.setdefault(src, []).append(k)
-order = list(dict.fromkeys(s for s, _, _ in segs))
-for src in order:
-    ks = by_src[src]; dec = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-i", f"{D}/{src}", "-vf", f"fps={FPS},scale={W}:{H}:flags=lanczos,setsar=1",
-                                              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
-    n = 0; last = None
-    for k in ks:
-        _, fa, fb = segs[k]
-        while n < fa:
-            if len(dec.stdout.read(FS)) < FS: break
-            n += 1
-        while n < fb:
-            fr = dec.stdout.read(FS)
-            if len(fr) < FS: fr = last or bytes(FS)
-            else: n += 1
-            try: enc.stdin.write(fr); last = fr
-            except BrokenPipeError: break
-    dec.stdout.close(); dec.wait()
-enc.stdin.close(); enc.wait(); os.remove(f"{E}/master.f32")
+for src, fa, fb in segs: by_src.setdefault(src, []).append((fa, fb))
+parts = []
+for j, (src, rr) in enumerate(by_src.items()):
+    expr = "+".join(f"between(n,{fa},{fb - 1})" for fa, fb in rr)
+    open(f"{E}/sel_{j}.txt", "w").write(f"fps={FPS},scale={W}:{H}:flags=lanczos,setsar=1,select='{expr}',setpts=N/{FPS}/TB")
+    out = f"{E}/vpart_{j}.mp4"; parts.append(out)
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f"{D}/{src}", "-filter_script:v", f"{E}/sel_{j}.txt", "-an",
+                    "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p", "-r", str(FPS), out], check=True)
+    want = sum(fb - fa for fa, fb in rr)
+    got = int(subprocess.check_output(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", out]).decode())
+    print(src, "quadros", got, "esperados", want, flush=True)
+open(f"{E}/vparts.txt", "w").write("".join(f"file '{p_}'\n" for p_ in parts))
+subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{E}/vparts.txt", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", f"{E}/master.f32",
+                "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", f"{D}/bruto.mp4"], check=True)
+os.remove(f"{E}/master.f32")
 print("ok", f"{D}/bruto.mp4")
