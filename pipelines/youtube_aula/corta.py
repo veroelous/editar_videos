@@ -97,6 +97,9 @@ for j, (src, rr) in enumerate(by_src.items()):
     want = sum(fb - fa for fa, fb in rr)
     got = int(subprocess.check_output(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", out]).decode())
     print(src, "quadros", got, "esperados", want, flush=True)
+    if got < want:   # fonte terminou antes do fim do último trecho: repete o último quadro para não dessincronizar o áudio
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", out, "-vf", f"tpad=stop_mode=clone:stop={want - got}", "-c:v", "libx264", "-preset", "fast",
+                        "-crf", "16", "-pix_fmt", "yuv420p", "-r", str(FPS), out + ".pad.mp4"], check=True); os.replace(out + ".pad.mp4", out)
 open(f"{E}/vparts.txt", "w").write("".join(f"file '{p_}'\n" for p_ in parts))
 subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{E}/vparts.txt", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", f"{E}/master.f32",
                 "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", f"{D}/bruto.mp4"], check=True)
