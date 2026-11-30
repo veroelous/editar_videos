@@ -10,9 +10,35 @@ import numpy as np
 D = os.environ["PROJ"]; E = f"{D}/edit"; FPS = 30; SR = 48000; W, H = 1920, 1080
 C = json.load(open(f"{E}/cortes.json")); GAP = C.get("gap", 0.45); PRE, POST = 0.08, 0.25
 
+# Silêncios medidos no ÁUDIO (o ASR costuma esticar a última palavra antes de uma pausa de leitura por 10–30 s).
+SIL_DB, MINSIL = C.get("sil_db", -55), C.get("minsil", 0.6)
+def silences(src):
+    b = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", f"{D}/{src}", "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout
+    x = np.frombuffer(b, np.float32); n = 320; m = len(x) // n
+    db = 20 * np.log10(np.sqrt((x[:m * n].reshape(m, n) ** 2).mean(1)) + 1e-9); q = db < SIL_DB
+    runs, k = [], 0
+    while k < m:
+        if q[k]:
+            j = k
+            while j < m and q[j]: j += 1
+            if (j - k) * 0.02 >= MINSIL: runs.append((k * 0.02, j * 0.02))
+            k = j
+        else: k += 1
+    return runs
+TRS = {}
+for f in C["fontes"]:
+    WS = json.load(open(f"{E}/transcripts/{f['tr']}.json"))["words"]; R = silences(f["src"]); nfix = 0
+    for w in WS:
+        for s0, s1 in R:
+            if s0 > w["end"]: break
+            if s1 < w["start"]: continue
+            if s0 >= w["start"] + 0.08 and s0 < w["end"]: w["end"] = round(s0 + 0.05, 3); nfix += 1; break
+            if s0 <= w["start"] < s1 - 0.05 and s1 < w["end"]: w["start"] = round(s1 - 0.05, 3); w.pop("onset", None); nfix += 1
+    TRS[f["tr"]] = WS; print(f["src"], len(R), "silêncios ≥", MINSIL, "s;", nfix, "palavras ajustadas", flush=True)
+
 pieces, words = [], []   # pieces: (fonte, t0, t1)
 for f in C["fontes"]:
-    WS = json.load(open(f"{E}/transcripts/{f['tr']}.json"))["words"]
+    WS = TRS[f["tr"]]
     idx = sorted({i for a, b in f["keep"] for i in range(a, b + 1)})
     run = []
     for i in idx:
@@ -23,7 +49,7 @@ for f in C["fontes"]:
 
 segs, out_t, cuts = [], 0.0, []
 for f, run in pieces:
-    WS = json.load(open(f"{E}/transcripts/{f['tr']}.json"))["words"]
+    WS = TRS[f["tr"]]
     a = max(0.0, WS[run[0]].get("onset", WS[run[0]]["start"]) - PRE); b = WS[run[-1]]["end"] + POST
     if run[0] > 0: a = max(a, WS[run[0] - 1]["end"] + 0.02)
     if run[-1] + 1 < len(WS): b = min(b, WS[run[-1] + 1].get("onset", WS[run[-1] + 1]["start"]) - 0.02)
