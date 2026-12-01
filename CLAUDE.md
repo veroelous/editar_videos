@@ -38,6 +38,13 @@
     - entregar também título de Shorts e descrição única (Reels e Shorts).
 - Paletas: `PAL_EBO` (creme/preto/azul #2B6BFB) para o EBO; `PAL_TECH` (azul-marinho, laranja, creme) para conteúdo de tecnologia.
 
+## Gancho matador em TODO vídeo (meta do canal: DHO no lugar da música)
+- Guia completo: **`referencias/ROTEIRO_DHO.md`** (fórmulas de gancho, estrutura, folha de gravação, banco de temas). Ler antes de editar qualquer vídeo da Desenvolve Mais.
+- **Vídeo longo:** abrir com **cold open** de 5–15 s com a frase mais forte da gravação (entrada `"hook": true` no início de `cortes.json`), depois título cinético + promessa. Nunca abrir com apresentação, "olá, pessoal" ou contexto lento.
+- **Shorts:** os 3 primeiros segundos funcionam sozinhos (frase de impacto + título já na capa); reordenar trechos se a melhor frase estiver no meio.
+- Gancho, título e thumb contam a mesma história com palavras diferentes; CTA de comentário cedo (~1–2 min), não só no fim.
+- Ao entregar, dizer qual é o gancho escolhido (frase e tempo) e, se a gravação não tiver um gancho forte, sugerir a frase para ele regravar.
+
 ## Arquivo de publicação (PUBLICACAO.md) — sempre pronto para colar
 - **Nunca deixar placeholders** (`[link]`, "coloque aqui"…): o usuário não completa nada. Cada título, descrição e tags em bloco de código pronto para copiar.
 - **WhatsApp da Desenvolve Mais:** `https://wa.me/5512991337474?text=PALAVRA` (palavra-chave do vídeo; acentos codificados, ex. `DECIS%C3%83O`). Linha: "💬 Me chama no WhatsApp e escreve PALAVRA:".

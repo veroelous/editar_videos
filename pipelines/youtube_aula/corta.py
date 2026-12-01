@@ -2,6 +2,8 @@
 Uso: PROJ=<pasta> corta.py   — lê edit/cortes.json:
   {"fontes": [{"src": "p1.mp4", "tr": "seg1", "keep": [[a, b], ...]}, ...], "gap": 0.45}
   keep = faixas de índices de palavras (inclusive) da transcrição edit/transcripts/<tr>.json.
+  Cada entrada vira uma parte, na ordem da lista: para um GANCHO/cold open, ponha antes uma entrada com a frase mais forte
+  (ex.: {"src": "p1.mp4", "tr": "seg1", "keep": [[724, 753]], "hook": true}) e depois o vídeo normal.
 Gera bruto.mp4 (1920x1080, 30 fps), edit/transcripts/bruto.json (tempos no master) e edit/cuts.json (instantes de corte).
 Pausas entre palavras mantidas > gap viram gap (corta leitura/silêncio). Junções com crossfade de 8 ms no áudio."""
 import json, os, subprocess, sys
@@ -61,7 +63,7 @@ for f, run in pieces:
         for k in ("start", "end", "onset"):
             if k in w: w[k] = round(w[k] + off, 3)
         w["src"] = f["tr"]; w["i_src"] = i; words.append(w)
-    segs.append((f["src"], fa, fb)); out_t += (fb - fa) / FPS
+    segs.append((f["src"], fa, fb, id(f))); out_t += (fb - fa) / FPS
 for i, w in enumerate(words): w["i"] = i
 os.makedirs(f"{E}/transcripts", exist_ok=True)
 json.dump({"words": words}, open(f"{E}/transcripts/bruto.json", "w"), ensure_ascii=False, indent=0)
@@ -77,18 +79,19 @@ def audio(src):
         cache[src] = np.frombuffer(b, np.float32).reshape(-1, 2)
     return cache[src]
 XF = int(0.008 * SR); ramp = np.linspace(0, 1, XF)[:, None]
-for src, fa, fb in segs:
+for src, fa, fb, _ in segs:
     x = audio(src)[int(fa / FPS * SR):int(fb / FPS * SR)].copy()
     x[:XF] *= ramp[:len(x[:XF])]; x[-XF:] *= ramp[::-1][-len(x[-XF:]):]
     aud.append(x)
 A = np.concatenate(aud); A.astype(np.float32).tofile(f"{E}/master.f32")
 
 # vídeo: por fonte, o próprio ffmpeg escolhe os quadros mantidos (select por índice a 30 fps) → parte; depois concat + áudio
-json.dump([[s_, a_, b_] for s_, a_, b_ in segs], open(f"{E}/segs.json", "w"))
+json.dump([[s_, a_, b_] for s_, a_, b_, _ in segs], open(f"{E}/segs.json", "w"))
 by_src = {}
-for src, fa, fb in segs: by_src.setdefault(src, []).append((fa, fb))
+# uma parte por entrada de "fontes", na ordem (permite abertura/cold open com trecho de outra parte do vídeo)
+for src, fa, fb, fid in segs: by_src.setdefault((fid, src), []).append((fa, fb))
 parts = []
-for j, (src, rr) in enumerate(by_src.items()):
+for j, ((_, src), rr) in enumerate(by_src.items()):
     expr = "+".join(f"between(n,{fa},{fb - 1})" for fa, fb in rr)
     open(f"{E}/sel_{j}.txt", "w").write(f"fps={FPS},scale={W}:{H}:flags=lanczos,setsar=1,select='{expr}',setpts=N/{FPS}/TB")
     out = f"{E}/vpart_{j}.mp4"; parts.append(out)
