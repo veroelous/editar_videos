@@ -1,0 +1,1639 @@
+{
+ "id": "culto2112",
+ "proj": "/home/user/editar_videos/brutos/culto_2112",
+ "src": "/home/user/editar_videos/brutos/culto_2112/dl/culto_hd.mp4",
+ "audio_only": false,
+ "segs": {
+  "1": 0.0
+ },
+ "layout": "stage",
+ "max_dur": {
+  "c_": 13.0,
+  "c_flow": 26.0,
+  "c_list": 22.0,
+  "c_versus": 16.0,
+  "c_verse": 16.0,
+  "f_": 6.5,
+  "f_verse": 9.0
+ },
+ "fps": 26.08695652173913,
+ "speed": 1.15,
+ "gap": 999.0,
+ "fade_in": 1.0,
+ "fade_out": 2.5,
+ "part_crf": 21,
+ "tfile": {
+  "1": "culto.json"
+ },
+ "tag": "Pregação · João 15",
+ "cold_title": "Abertura",
+ "fix": {
+  "Manuel,": "Manoel,",
+  "Manuel?": "Manoel?",
+  "Manuel.": "Manoel.",
+  "Manuel": "Manoel",
+  "Manu,": "Manoel,",
+  "Oar": "Orai",
+  "presencia": "presença",
+  "pediris": "pedireis",
+  "permaneceris": "permanecereis",
+  "permaneceris.": "permanecereis.",
+  "caracteries,": "características,",
+  "jáis": "já estais",
+  "Fluto.": "Fruto.",
+  "Galata": "Gálatas",
+  "Gálátas": "Gálatas",
+  "Tessalonicensse,": "Tessalonicenses,",
+  "abstrado.": "abstrato.",
+  "forseiva,": "for seiva,",
+  "imagen": "imagem",
+  "Pudo": "Pulo",
+  "Ving": "Vinte",
+  "arrepi,": "arrepio,",
+  "dep": "depende",
+  "Esther.": "Esther."
+ },
+ "punch": [],
+ "spans": [
+  [
+   1,
+   4425,
+   4446,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   4464,
+   4485,
+   "hook",
+   "stage"
+  ],
+  [
+   "card",
+   4.2,
+   "intro"
+  ],
+  [
+   1,
+   1195,
+   1244,
+   "c1",
+   "stage"
+  ],
+  [
+   1,
+   1269,
+   1297,
+   "c1",
+   "stage"
+  ],
+  [
+   1,
+   1298,
+   1344,
+   "jo15",
+   "stage"
+  ],
+  [
+   1,
+   1345,
+   1380,
+   "jo154",
+   "stage"
+  ],
+  [
+   1,
+   1381,
+   1582,
+   "jo155",
+   "stage"
+  ],
+  [
+   1,
+   1627,
+   1683,
+   "c2",
+   "stage"
+  ],
+  [
+   1,
+   1684,
+   1762,
+   "cortarpodar",
+   "stage"
+  ],
+  [
+   1,
+   1827,
+   1867,
+   "cortarpodar",
+   "stage"
+  ],
+  [
+   1,
+   1868,
+   1990,
+   "frutoigreja",
+   "stage"
+  ],
+  [
+   1,
+   2002,
+   2009,
+   "pergunta",
+   "stage"
+  ],
+  [
+   1,
+   2010,
+   2040,
+   "naoapenas",
+   "stage"
+  ],
+  [
+   1,
+   2041,
+   2191,
+   "c3",
+   "stage"
+  ],
+  [
+   1,
+   2192,
+   2218,
+   "permaneca",
+   "stage"
+  ],
+  [
+   1,
+   2219,
+   2257,
+   "c4",
+   "stage"
+  ],
+  [
+   1,
+   2258,
+   2397,
+   "jr2913",
+   "stage"
+  ],
+  [
+   1,
+   2398,
+   2414,
+   "esforco",
+   "stage"
+  ],
+  [
+   1,
+   2415,
+   2532,
+   "merito",
+   "stage"
+  ],
+  [
+   1,
+   2533,
+   2608,
+   "arrepio",
+   "stage"
+  ],
+  [
+   1,
+   2609,
+   2694,
+   "segredo",
+   "stage"
+  ],
+  [
+   1,
+   2695,
+   2723,
+   "sustenta",
+   "stage"
+  ],
+  [
+   1,
+   2724,
+   2907,
+   "jo1516",
+   "stage"
+  ],
+  [
+   1,
+   2908,
+   2966,
+   "atrair",
+   "stage"
+  ],
+  [
+   1,
+   2967,
+   3202,
+   "c5",
+   "stage"
+  ],
+  [
+   1,
+   3203,
+   3229,
+   "pilares",
+   "stage"
+  ],
+  [
+   1,
+   3230,
+   3240,
+   "cta",
+   "stage"
+  ],
+  [
+   1,
+   3241,
+   3361,
+   "ordem",
+   "stage"
+  ],
+  [
+   1,
+   3378,
+   3383,
+   "ordem",
+   "stage"
+  ],
+  [
+   1,
+   3384,
+   3391,
+   "c6",
+   "stage"
+  ],
+  [
+   1,
+   3392,
+   3507,
+   "seiva",
+   "stage"
+  ],
+  [
+   1,
+   3508,
+   3551,
+   "wifi",
+   "stage"
+  ],
+  [
+   1,
+   3552,
+   3614,
+   "videira2",
+   "stage"
+  ],
+  [
+   1,
+   3615,
+   3690,
+   "seivapalavra",
+   "stage"
+  ],
+  [
+   1,
+   3691,
+   3776,
+   "500",
+   "stage"
+  ],
+  [
+   1,
+   3777,
+   4017,
+   "c7",
+   "stage"
+  ],
+  [
+   1,
+   4018,
+   4029,
+   "gl522",
+   "stage"
+  ],
+  [
+   1,
+   4030,
+   4215,
+   "nove",
+   "stage"
+  ],
+  [
+   1,
+   4216,
+   4430,
+   "marido",
+   "stage"
+  ],
+  [
+   1,
+   4431,
+   4463,
+   "naovou",
+   "stage"
+  ],
+  [
+   1,
+   4464,
+   4505,
+   "perfeito",
+   "stage"
+  ],
+  [
+   1,
+   4516,
+   4530,
+   "perfeito",
+   "stage"
+  ],
+  [
+   1,
+   4531,
+   4613,
+   "informacao",
+   "stage"
+  ],
+  [
+   1,
+   4614,
+   4640,
+   "c8",
+   "stage"
+  ],
+  [
+   1,
+   4641,
+   4687,
+   "respiracao",
+   "stage"
+  ],
+  [
+   1,
+   4688,
+   4815,
+   "teste",
+   "stage"
+  ],
+  [
+   1,
+   4905,
+   4940,
+   "teste",
+   "stage"
+  ],
+  [
+   1,
+   4941,
+   5094,
+   "semorar",
+   "stage"
+  ],
+  [
+   1,
+   5095,
+   5203,
+   "ramoseco",
+   "stage"
+  ],
+  [
+   1,
+   5204,
+   5251,
+   "ts517",
+   "stage"
+  ],
+  [
+   1,
+   5252,
+   5338,
+   "arnatural",
+   "stage"
+  ],
+  [
+   1,
+   5339,
+   5375,
+   "louca",
+   "stage"
+  ],
+  [
+   1,
+   5376,
+   5476,
+   "pededeus",
+   "stage"
+  ],
+  [
+   1,
+   5577,
+   5595,
+   "pededeus",
+   "stage"
+  ],
+  [
+   1,
+   5596,
+   5601,
+   "c9",
+   "stage"
+  ],
+  [
+   1,
+   5602,
+   5778,
+   "podatoque",
+   "stage"
+  ],
+  [
+   1,
+   5779,
+   5837,
+   "jo156",
+   "stage"
+  ],
+  [
+   1,
+   5838,
+   5995,
+   "tresramos",
+   "stage"
+  ],
+  [
+   1,
+   5996,
+   6074,
+   "levanta",
+   "stage"
+  ],
+  [
+   1,
+   6075,
+   6730,
+   "agricultor",
+   "stage"
+  ],
+  [
+   1,
+   6731,
+   6908,
+   "emprego",
+   "stage"
+  ],
+  [
+   1,
+   6909,
+   6949,
+   "podadoi",
+   "stage"
+  ],
+  [
+   1,
+   6950,
+   7104,
+   "pertinho",
+   "stage"
+  ],
+  [
+   1,
+   7176,
+   7190,
+   "c10",
+   "stage"
+  ],
+  [
+   1,
+   7191,
+   7209,
+   "obediencia",
+   "stage"
+  ],
+  [
+   1,
+   7210,
+   7343,
+   "jo1510",
+   "stage"
+  ],
+  [
+   1,
+   7344,
+   7597,
+   "esther",
+   "stage"
+  ],
+  [
+   1,
+   7598,
+   7635,
+   "c11",
+   "stage"
+  ],
+  [
+   1,
+   7636,
+   7677,
+   "transborda",
+   "stage"
+  ],
+  [
+   1,
+   7678,
+   7813,
+   "cristovisto",
+   "stage"
+  ],
+  [
+   1,
+   7814,
+   7821,
+   "nervoso",
+   "stage"
+  ],
+  [
+   1,
+   8101,
+   8114,
+   "nervoso",
+   "stage"
+  ],
+  [
+   1,
+   8115,
+   8131,
+   "ef612",
+   "stage"
+  ],
+  [
+   1,
+   8132,
+   8186,
+   "casa",
+   "stage"
+  ],
+  [
+   1,
+   8220,
+   8242,
+   "casa",
+   "stage"
+  ],
+  [
+   1,
+   8243,
+   8308,
+   "passarinho",
+   "stage"
+  ],
+  [
+   1,
+   8338,
+   8340,
+   "passarinho",
+   "stage"
+  ],
+  [
+   1,
+   8341,
+   8343,
+   "c12",
+   "stage"
+  ],
+  [
+   1,
+   8344,
+   8364,
+   "jo155b",
+   "stage"
+  ],
+  [
+   1,
+   8365,
+   8477,
+   "dependencia",
+   "stage"
+  ],
+  [
+   1,
+   8478,
+   8607,
+   "terapia",
+   "stage"
+  ],
+  [
+   1,
+   8608,
+   8708,
+   "sl375",
+   "stage"
+  ],
+  [
+   1,
+   8709,
+   8871,
+   "habitacao",
+   "stage"
+  ],
+  [
+   1,
+   8872,
+   9071,
+   "ruminar",
+   "stage"
+  ],
+  [
+   1,
+   9072,
+   9079,
+   "c13",
+   "stage"
+  ],
+  [
+   1,
+   9080,
+   9135,
+   "emocionar",
+   "stage"
+  ],
+  [
+   1,
+   9136,
+   9199,
+   "chamado",
+   "stage"
+  ],
+  [
+   1,
+   9200,
+   9299,
+   "oracao",
+   "stage"
+  ],
+  [
+   "card",
+   18.0,
+   "fim"
+  ]
+ ],
+ "events": [
+  {
+   "k": "intro",
+   "t0": "b:intro",
+   "t1": "B:intro",
+   "kicker": "Manoel Gonçalves · pregação",
+   "title": "A videira *e o fruto*",
+   "sub": "João 15"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c1+0.6",
+   "t1": "b:c1+3.4",
+   "n": 1,
+   "title": "Habitar *na presença*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c2+0.3",
+   "t1": "b:c2+3.4",
+   "n": 2,
+   "title": "Cortar *ou podar?*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c3+0.3",
+   "t1": "b:c3+3.4",
+   "n": 3,
+   "title": "O que é *permanecer?*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c4+0.3",
+   "t1": "b:c4+3.4",
+   "n": 4,
+   "title": "Não é esforço, *é união*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c5+0.3",
+   "t1": "b:c5+3.4",
+   "n": 5,
+   "title": "Os cinco pilares *da videira*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c6+0.3",
+   "t1": "b:c6+3.4",
+   "n": 6,
+   "title": "A palavra *é a seiva*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c7+0.3",
+   "t1": "b:c7+3.4",
+   "n": 7,
+   "title": "Quem define *o fruto?*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c8+0.3",
+   "t1": "b:c8+3.4",
+   "n": 8,
+   "title": "A oração *é respiração*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c9+0.3",
+   "t1": "b:c9+3.4",
+   "n": 9,
+   "title": "A poda: *cortar ou levantar?*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c10+0.3",
+   "t1": "b:c10+3.4",
+   "n": 10,
+   "title": "Obediência, *a linguagem do amor*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c11+0.3",
+   "t1": "b:c11+3.4",
+   "n": 11,
+   "title": "Cristo visto *através de você*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c12+0.3",
+   "t1": "b:c12+3.4",
+   "n": 12,
+   "title": "Sem mim *nada podeis fazer*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c13+0.3",
+   "t1": "b:c13+3.4",
+   "n": 13,
+   "title": "Volte *e permaneça*"
+  },
+  {
+   "k": "lower3",
+   "t0": "b:c1+4.0",
+   "t1": "b:c1+10",
+   "name": "Manoel Gonçalves",
+   "role": "pregação · culto de domingo",
+   "x": 1430,
+   "y": 860
+  },
+  {
+   "t0": "b:jo15-0.1",
+   "t1": "B:jo15+0.2",
+   "k": "c_verse",
+   "ref": "João 15:1-2",
+   "text": "Eu sou a videira verdadeira, e meu Pai é o agricultor. Todo ramo que, estando em mim, não der fruto, ele o corta; e todo o que dá fruto limpa, para que produza mais fruto ainda."
+  },
+  {
+   "t0": "b:jo154-0.1",
+   "t1": "B:jo154+0.2",
+   "k": "c_verse",
+   "ref": "João 15:4",
+   "text": "Permanecei em mim, e eu permanecerei em vós. Como não pode o ramo produzir fruto de si mesmo, se não permanecer na videira, assim, nem vós o podeis dar, se não permanecerdes em mim."
+  },
+  {
+   "t0": "b:jo155-0.1",
+   "t1": "B:jo155+0.2",
+   "k": "f_verse",
+   "ref": "João 15:5",
+   "text": "Eu sou a videira, vós, os ramos. Quem permanece em mim, e eu, nele, esse dá muito fruto; porque sem mim nada podeis fazer.",
+   "size": 72
+  },
+  {
+   "t0": "b:cortarpodar-0.1",
+   "t1": "B:cortarpodar+0.2",
+   "k": "c_versus",
+   "left": [
+    "o galho sem fruto",
+    "ele|corta",
+    "b:cortarpodar"
+   ],
+   "right": [
+    "o galho com fruto",
+    "ele|poda",
+    "f:poda@cortarpodar"
+   ]
+  },
+  {
+   "t0": "b:frutoigreja-0.1",
+   "t1": "B:frutoigreja+0.2",
+   "k": "c_title",
+   "kicker": "o que muitos ensinam",
+   "lines": [
+    "Dar fruto é",
+    "*trazer gente para a igreja?*"
+   ],
+   "size": 80
+  },
+  {
+   "t0": "b:pergunta-0.1",
+   "t1": "B:pergunta+0.2",
+   "k": "f_word",
+   "kicker": "a pergunta que define a fé",
+   "lines": [
+    "Como viver todos os dias",
+    "*na presença de Deus?*"
+   ],
+   "size": 100
+  },
+  {
+   "t0": "b:naoapenas-0.1",
+   "t1": "B:naoapenas+0.2",
+   "k": "c_list",
+   "title": "não apenas…",
+   "numbered": false,
+   "items": [
+    [
+     "f:visitá@naoapenas",
+     "visitá-lo na necessidade"
+    ],
+    [
+     "f:buscá@naoapenas",
+     "buscá-lo na aflição"
+    ],
+    [
+     "f:lembrá@naoapenas",
+     "lembrar dele aos domingos"
+    ],
+    [
+     "f:habitar@naoapenas",
+     "*mas habitar nele*"
+    ]
+   ]
+  },
+  {
+   "k": "c_list",
+   "t0": "f:casada@c3-0.2",
+   "t1": "f:permaneço@c3+0.5",
+   "title": "permanecer…",
+   "numbered": false,
+   "items": [
+    [
+     "f:casada@c3",
+     "casado"
+    ],
+    [
+     "f:emprego@c3",
+     "no emprego"
+    ],
+    [
+     "f:exercício@c3",
+     "*fazendo exercício…*"
+    ]
+   ]
+  },
+  {
+   "t0": "b:permaneca-0.1",
+   "t1": "B:permaneca+0.2",
+   "k": "f_word",
+   "lines": [
+    "Permaneça",
+    "*em mim.*"
+   ],
+   "size": 150
+  },
+  {
+   "t0": "b:jr2913-0.1",
+   "t1": "B:jr2913+0.2",
+   "k": "c_verse",
+   "ref": "Jeremias 29:13",
+   "text": "Buscar-me-eis e me achareis quando me buscardes de todo o vosso coração."
+  },
+  {
+   "t0": "b:esforco-0.1",
+   "t1": "B:esforco+0.2",
+   "k": "c_versus",
+   "left": [
+    "buscar",
+    "exige|esforço",
+    "b:esforco"
+   ],
+   "right": [
+    "permanecer",
+    "exige|união",
+    "f:união@esforco"
+   ]
+  },
+  {
+   "t0": "b:merito-0.1",
+   "t1": "B:merito+0.2",
+   "k": "c_list",
+   "title": "o paradigma do esforço",
+   "numbered": false,
+   "items": [
+    [
+     "f:salário@merito",
+     "trabalhei → mereço salário"
+    ],
+    [
+     "f:nota@merito",
+     "fiz a prova → mereço nota"
+    ],
+    [
+     "f:bonzinho@merito",
+     "*fui bonzinho → mereço bênção*"
+    ]
+   ]
+  },
+  {
+   "t0": "b:arrepio-0.1",
+   "t1": "B:arrepio+0.2",
+   "k": "f_word",
+   "kicker": "não é um arrepio, nem uma atmosfera",
+   "lines": [
+    "A presença de Deus",
+    "*é uma pessoa: Jesus.*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:segredo-0.1",
+   "t1": "B:segredo+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "O segredo não é fazer mais.",
+     "b:segredo"
+    ],
+    [
+     "*É permanecer.*",
+     "f:permanecer@segredo"
+    ]
+   ]
+  },
+  {
+   "t0": "b:sustenta-0.1",
+   "t1": "B:sustenta+0.2",
+   "k": "f_word",
+   "lines": [
+    "Não é você quem sustenta a presença.",
+    "*É a presença que sustenta você.*"
+   ],
+   "size": 84
+  },
+  {
+   "t0": "b:jo1516-0.1",
+   "t1": "B:jo1516+0.2",
+   "k": "c_verse",
+   "ref": "João 15:16",
+   "text": "Não fostes vós que me escolhestes a mim; pelo contrário, eu vos escolhi a vós outros e vos designei para que vades e deis fruto, e o vosso fruto permaneça."
+  },
+  {
+   "t0": "b:atrair-0.1",
+   "t1": "B:atrair+0.2",
+   "k": "c_list",
+   "title": "atrair pessoas com…",
+   "numbered": false,
+   "items": [
+    [
+     "f:marketing@atrair",
+     "marketing?"
+    ],
+    [
+     "f:estratégia@atrair",
+     "estratégia?"
+    ],
+    [
+     "f:amizade@atrair",
+     "amizade?"
+    ],
+    [
+     "f:esforço@atrair",
+     "*o meu esforço?*"
+    ]
+   ]
+  },
+  {
+   "t0": "b:pilares-0.1",
+   "t1": "B:pilares+0.2",
+   "k": "c_list",
+   "title": "os pilares da vida na videira",
+   "numbered": true,
+   "items": [
+    [
+     "f:palavra@pilares",
+     "palavra"
+    ],
+    [
+     "f:oração@pilares",
+     "oração"
+    ],
+    [
+     "f:poda@pilares",
+     "poda"
+    ],
+    [
+     "f:obediência@pilares",
+     "obediência"
+    ],
+    [
+     "f:fruto@pilares",
+     "*o fruto vem depois*"
+    ]
+   ]
+  },
+  {
+   "t0": "b:cta-0.1",
+   "t1": "B:cta+0.2",
+   "k": "c_title",
+   "kicker": "comenta aqui embaixo",
+   "lines": [
+    "Qual destes pilares",
+    "*está mais fraco na sua vida?*"
+   ],
+   "size": 80
+  },
+  {
+   "t0": "b:ordem-0.1",
+   "t1": "B:ordem+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "Quer dar fruto,",
+     "b:ordem"
+    ],
+    [
+     "*mas não obedece, não ora, não deixa podar?*",
+     "f:obedece@ordem"
+    ]
+   ]
+  },
+  {
+   "t0": "b:seiva-0.1",
+   "t1": "B:seiva+0.2",
+   "k": "f_word",
+   "lines": [
+    "A palavra",
+    "*é a seiva da videira.*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:wifi-0.1",
+   "t1": "B:wifi+0.2",
+   "k": "c_title",
+   "kicker": "o galho pega Wi-Fi?",
+   "lines": [
+    "A seiva vem da terra",
+    "*e passa pelo caule até o galho.*"
+   ],
+   "size": 76
+  },
+  {
+   "t0": "b:videira2-0.1",
+   "t1": "B:videira2+0.2",
+   "k": "c_versus",
+   "left": [
+    "Jesus",
+    "a|videira",
+    "b:videira2"
+   ],
+   "right": [
+    "você",
+    "o|galho",
+    "f:galho@videira2"
+   ]
+  },
+  {
+   "t0": "b:seivapalavra-0.1",
+   "t1": "B:seivapalavra+0.2",
+   "k": "f_word",
+   "lines": [
+    "Seiva",
+    "*é palavra.*"
+   ],
+   "size": 150
+  },
+  {
+   "t0": "b:500-0.1",
+   "t1": "B:500+0.2",
+   "k": "c_title",
+   "kicker": "500 orações depois…",
+   "lines": [
+    "O mesmo problema",
+    "*de antes.*"
+   ]
+  },
+  {
+   "t0": "b:gl522-0.1",
+   "t1": "B:gl522+0.2",
+   "k": "f_verse",
+   "ref": "Gálatas 5:22-23",
+   "text": "Mas o fruto do Espírito é: amor, alegria, paz, longanimidade, benignidade, bondade, fidelidade, mansidão, domínio próprio.",
+   "size": 72
+  },
+  {
+   "t0": "b:nove-0.1",
+   "t1": "B:nove+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "Nove características.",
+     "b:nove"
+    ],
+    [
+     "*Um só fruto.*",
+     "f:frutos@nove"
+    ]
+   ]
+  },
+  {
+   "t0": "b:marido-0.1",
+   "t1": "B:marido+0.2",
+   "k": "c_title",
+   "kicker": "o marido que se converteu",
+   "lines": [
+    "Vai à igreja…",
+    "*mas não muda.*"
+   ]
+  },
+  {
+   "t0": "b:naovou-0.1",
+   "t1": "B:naovou+0.2",
+   "k": "f_word",
+   "lines": [
+    "“Você vai à igreja e não muda?",
+    "*Eu não vou.*”"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:perfeito-0.1",
+   "t1": "B:perfeito+0.2",
+   "k": "c_title",
+   "kicker": "“já tá perfeito, Manoel?”",
+   "lines": [
+    "Não estou perfeito.",
+    "*Às vezes o galho fica pendurado.*"
+   ],
+   "size": 76
+  },
+  {
+   "t0": "b:informacao-0.1",
+   "t1": "B:informacao+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "A Escritura não é informação.",
+     "b:informacao"
+    ],
+    [
+     "*É transformação.*",
+     "f:transformação@informacao"
+    ]
+   ]
+  },
+  {
+   "t0": "b:respiracao-0.1",
+   "t1": "B:respiracao+0.2",
+   "k": "f_word",
+   "lines": [
+    "A oração",
+    "*é a respiração da alma.*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:teste-0.1",
+   "t1": "B:teste+0.2",
+   "k": "c_title",
+   "kicker": "o teste",
+   "lines": [
+    "Quanto tempo você fica",
+    "*sem respirar?*"
+   ]
+  },
+  {
+   "t0": "b:semorar-0.1",
+   "t1": "B:semorar+0.2",
+   "k": "f_word",
+   "lines": [
+    "E quanto tempo",
+    "*você fica sem orar?*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:ts517-0.1",
+   "t1": "B:ts517+0.2",
+   "k": "f_verse",
+   "ref": "1 Tessalonicenses 5:17",
+   "text": "Orai sem cessar.",
+   "size": 130
+  },
+  {
+   "t0": "b:ramoseco-0.1",
+   "t1": "B:ramoseco+0.2",
+   "k": "c_versus",
+   "left": [
+    "o ramo seco",
+    "precisa|forçar a oração",
+    "b:ramoseco"
+   ],
+   "right": [
+    "o ramo vivo",
+    "ora|naturalmente",
+    "f:vivo@ramoseco"
+   ]
+  },
+  {
+   "t0": "b:arnatural-0.1",
+   "t1": "B:arnatural+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "A oração é o ar natural",
+     "b:arnatural"
+    ],
+    [
+     "*da alma que vive na presença de Deus.*",
+     "f:presença@arnatural"
+    ]
+   ]
+  },
+  {
+   "t0": "b:louca-0.1",
+   "t1": "B:louca+0.2",
+   "k": "c_title",
+   "kicker": "na pia da cozinha",
+   "lines": [
+    "“Senhor, eu queria",
+    "*uma lava-louças…*”"
+   ]
+  },
+  {
+   "t0": "b:pededeus-0.1",
+   "t1": "B:pededeus+0.2",
+   "k": "f_word",
+   "lines": [
+    "Pede pra Deus,",
+    "*filho.*"
+   ],
+   "size": 150
+  },
+  {
+   "t0": "b:podatoque-0.1",
+   "t1": "B:podatoque+0.2",
+   "k": "f_word",
+   "lines": [
+    "A poda",
+    "*é um toque íntimo do jardineiro.*"
+   ],
+   "size": 100
+  },
+  {
+   "t0": "b:jo156-0.1",
+   "t1": "B:jo156+0.2",
+   "k": "c_verse",
+   "ref": "João 15:6",
+   "text": "Se alguém não permanecer em mim, será lançado fora, à semelhança do ramo, e secará; e o apanham, lançam no fogo e o queimam."
+  },
+  {
+   "t0": "b:tresramos-0.1",
+   "t1": "B:tresramos+0.2",
+   "k": "c_list",
+   "title": "três tipos de ramo",
+   "numbered": true,
+   "items": [
+    [
+     "b:tresramos+1.5",
+     "o que dá fruto"
+    ],
+    [
+     "f:conectado@tresramos",
+     "conectado, mas sem fruto (v. 2)"
+    ],
+    [
+     "f:desconectou@tresramos",
+     "*o que se desconectou (v. 6)*"
+    ]
+   ]
+  },
+  {
+   "t0": "b:levanta-0.1",
+   "t1": "B:levanta+0.2",
+   "k": "f_word",
+   "kicker": "no original",
+   "lines": [
+    "Ele não corta.",
+    "*Ele levanta.*"
+   ],
+   "size": 140
+  },
+  {
+   "t0": "b:agricultor-0.1",
+   "t1": "B:agricultor+0.2",
+   "k": "c_flow",
+   "title": "o agricultor e o galho caído",
+   "steps": [
+    [
+     "b:agricultor",
+     "o galho ainda está conectado"
+    ],
+    [
+     "f:apoiando@agricultor",
+     "ele levanta e apoia o galho"
+    ],
+    [
+     "f:seiva@agricultor",
+     "*para a seiva voltar a passar*"
+    ]
+   ]
+  },
+  {
+   "t0": "b:emprego-0.1",
+   "t1": "B:emprego+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "Entrar no emprego é fácil.",
+     "b:emprego"
+    ],
+    [
+     "*O problema é permanecer.*",
+     "f:problema@emprego"
+    ]
+   ]
+  },
+  {
+   "t0": "b:podadoi-0.1",
+   "t1": "B:podadoi+0.2",
+   "k": "f_word",
+   "lines": [
+    "A poda dói.",
+    "*Mas é cuidado.*"
+   ],
+   "size": 140
+  },
+  {
+   "t0": "b:pertinho-0.1",
+   "t1": "B:pertinho+0.2",
+   "k": "c_title",
+   "kicker": "fique feliz na poda",
+   "lines": [
+    "Para podar,",
+    "*Deus chega pertinho.*"
+   ]
+  },
+  {
+   "t0": "b:obediencia-0.1",
+   "t1": "B:obediencia+0.2",
+   "k": "f_word",
+   "lines": [
+    "A obediência",
+    "*é a linguagem do amor.*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:jo1510-0.1",
+   "t1": "B:jo1510+0.2",
+   "k": "c_verse",
+   "ref": "João 15:10",
+   "text": "Se guardardes os meus mandamentos, permanecereis no meu amor; assim como também eu tenho guardado os mandamentos de meu Pai e no seu amor permaneço."
+  },
+  {
+   "t0": "b:esther-0.1",
+   "t1": "B:esther+0.2",
+   "k": "c_title",
+   "kicker": "em casa também é assim",
+   "lines": [
+    "Não obedeço para ser amado.",
+    "*Obedeço porque já sou amado.*"
+   ],
+   "size": 72
+  },
+  {
+   "t0": "b:transborda-0.1",
+   "t1": "B:transborda+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "Deus não enche vasos para ficarem fechados.",
+     "b:transborda"
+    ],
+    [
+     "*Enche para transbordarem.*",
+     "f:transbordem@transborda"
+    ]
+   ]
+  },
+  {
+   "t0": "b:cristovisto-0.1",
+   "t1": "B:cristovisto+0.2",
+   "k": "f_word",
+   "lines": [
+    "Fruto é Cristo",
+    "*sendo visto através de você.*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:nervoso-0.1",
+   "t1": "B:nervoso+0.2",
+   "k": "c_title",
+   "kicker": "“o que tem você?”",
+   "lines": [
+    "Todo mundo fica nervoso…",
+    "*e você não.*"
+   ]
+  },
+  {
+   "t0": "b:ef612-0.1",
+   "t1": "B:ef612+0.2",
+   "k": "c_verse",
+   "ref": "Efésios 6:12",
+   "text": "Porque a nossa luta não é contra o sangue e a carne, e sim contra os principados e potestades, contra os dominadores deste mundo tenebroso, contra as forças espirituais do mal, nas regiões celestes."
+  },
+  {
+   "t0": "b:casa-0.1",
+   "t1": "B:casa+0.2",
+   "k": "c_list",
+   "title": "a sua luta",
+   "numbered": false,
+   "items": [
+    [
+     "f:casa@casa",
+     "a casa em ordem"
+    ],
+    [
+     "f:filhos@casa",
+     "os filhos unidos"
+    ],
+    [
+     "f:contas@casa",
+     "as contas pagas"
+    ],
+    [
+     "f:saúde@casa",
+     "a saúde em dia"
+    ],
+    [
+     "f:conexão@casa",
+     "*a conexão com a videira*"
+    ]
+   ]
+  },
+  {
+   "t0": "b:passarinho-0.1",
+   "t1": "B:passarinho+0.2",
+   "k": "c_verse",
+   "ref": "Mateus 6:26",
+   "text": "Observai as aves do céu: não semeiam, não colhem, nem ajuntam em celeiros; contudo, vosso Pai celeste as sustenta. Porventura, não valeis vós muito mais do que as aves?"
+  },
+  {
+   "t0": "b:jo155b-0.1",
+   "t1": "B:jo155b+0.2",
+   "k": "f_verse",
+   "ref": "João 15:5",
+   "text": "Porque sem mim nada podeis fazer.",
+   "size": 110
+  },
+  {
+   "t0": "b:dependencia-0.1",
+   "t1": "B:dependencia+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "A vida cristã não é sobre força.",
+     "b:dependencia"
+    ],
+    [
+     "*É sobre dependência.*",
+     "f:dependência@dependencia"
+    ]
+   ]
+  },
+  {
+   "t0": "b:terapia-0.1",
+   "t1": "B:terapia+0.2",
+   "k": "c_list",
+   "title": "“por que não deu certo?”",
+   "numbered": false,
+   "items": [
+    [
+     "f:sofrendo@terapia",
+     "por que eu tô sofrendo?"
+    ],
+    [
+     "f:crise@terapia",
+     "por que eu tô em crise?"
+    ],
+    [
+     "f:pânico@terapia",
+     "por que eu tô em pânico?"
+    ],
+    [
+     "f:desconectado@terapia",
+     "*porque você está desconectado*"
+    ]
+   ]
+  },
+  {
+   "t0": "b:sl375-0.1",
+   "t1": "B:sl375+0.2",
+   "k": "c_verse",
+   "ref": "Salmo 37:5",
+   "text": "Entrega o teu caminho ao Senhor, confia nele, e o mais ele fará."
+  },
+  {
+   "t0": "b:habitacao-0.1",
+   "t1": "B:habitacao+0.2",
+   "k": "c_versus",
+   "left": [
+    "visitação",
+    "Ele vem|e vai embora",
+    "b:habitacao"
+   ],
+   "right": [
+    "habitação",
+    "Ele mora|em você",
+    "f:habitar@habitacao"
+   ]
+  },
+  {
+   "t0": "b:ruminar-0.1",
+   "t1": "B:ruminar+0.2",
+   "k": "c_title",
+   "kicker": "no PG",
+   "lines": [
+    "Ruminar a palavra:",
+    "*um versículo de cada vez.*"
+   ],
+   "size": 76
+  },
+  {
+   "t0": "b:emocionar-0.1",
+   "t1": "B:emocionar+0.2",
+   "k": "f_word",
+   "lines": [
+    "A palavra não veio para te emocionar.",
+    "*Veio para te transformar.*"
+   ],
+   "size": 86
+  },
+  {
+   "t0": "b:chamado-0.1",
+   "t1": "B:chamado+0.2",
+   "k": "c_list",
+   "title": "hoje",
+   "numbered": false,
+   "items": [
+    [
+     "b:chamado",
+     "te chamou? *volte e permaneça*"
+    ],
+    [
+     "f:confrontou@chamado",
+     "te confrontou? *renda-se*"
+    ],
+    [
+     "f:expôs@chamado",
+     "expôs algo? *entregue*"
+    ],
+    [
+     "f:tocou@chamado",
+     "tocou na sua alma? *responda*"
+    ]
+   ]
+  },
+  {
+   "k": "c_title",
+   "t0": "f:poda@oracao-0.2",
+   "t1": "B:oracao+0.2",
+   "kicker": "oração",
+   "lines": [
+    "Poda o que precisa ser podado.",
+    "*Fortalece o que está fraco.*"
+   ],
+   "size": 72
+  },
+  {
+   "k": "endcard",
+   "t0": "b:fim",
+   "t1": "B:fim",
+   "lines": [
+    "A videira",
+    "*e o fruto.*"
+   ],
+   "sub": "Comenta: qual pilar está mais fraco na sua vida? E inscreva-se no canal."
+  }
+ ],
+ "music": {
+  "off": true
+ }
+}
