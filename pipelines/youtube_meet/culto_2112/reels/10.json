@@ -1,0 +1,20 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2112/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Por que você",
+  "*está em crise?*"
+ ],
+ "cover_at": 1.0,
+ "cta": [
+  "Você está conectado ou desconectado?",
+  "Comenta *VIDEIRA*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2112/entrega/reels/10_por_que_voce_esta_em_crise.mp4",
+ "blks": [
+  "dependencia",
+  "terapia"
+ ],
+ "from": "O que você for tentar fazer na sua vida, sem ele,",
+ "to": "eles vão se dissipando."
+}

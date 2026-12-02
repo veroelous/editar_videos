@@ -1,0 +1,27 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2112/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Vai à igreja,",
+  "*mas não muda?*"
+ ],
+ "cover_at": 1.0,
+ "cta": [
+  "Quem precisa ouvir isso?",
+  "Comenta *MUDANÇA*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2112/entrega/reels/04_vai_a_igreja_mas_nao_muda.mp4",
+ "blks": [
+  "marido",
+  "naovou",
+  "perfeito"
+ ],
+ "from": "E aí agora ele quer que a esposa também venha",
+ "to": "meu galho fica meio pendurado, sabe?",
+ "skip": [
+  [
+   "Falta um slide, por favor.",
+   "Falta um slide, por favor."
+  ]
+ ]
+}

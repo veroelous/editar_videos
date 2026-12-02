@@ -1,0 +1,31 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2112/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Quanto tempo você",
+  "*fica sem orar?*"
+ ],
+ "cover_at": 1.0,
+ "cta": [
+  "E você, quanto tempo fica sem orar?",
+  "Comenta *ORAÇÃO*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2112/entrega/reels/05_quanto_tempo_sem_orar.mp4",
+ "blks": [
+  "respiracao",
+  "teste",
+  "semorar"
+ ],
+ "from": "Você parou de respirar quanto tempo?",
+ "to": "quando a coisa está boa e quando a coisa está ruim.",
+ "skip": [
+  [
+   "Eu não vou poder fazer porque eu vou contar.",
+   "Espera um pouquinho. Tá bom?"
+  ],
+  [
+   "Isso quer dizer porque a analogia",
+   "claro, né?"
+  ]
+ ]
+}

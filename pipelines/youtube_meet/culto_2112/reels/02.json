@@ -1,0 +1,32 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2112/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "O galho",
+  "*pega Wi-Fi?*"
+ ],
+ "cover_at": 1.0,
+ "cta": [
+  "De onde vem a sua seiva?",
+  "Comenta *PALAVRA*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2112/entrega/reels/02_o_galho_pega_wifi.mp4",
+ "blks": [
+  "seiva",
+  "wifi",
+  "videira2",
+  "seivapalavra"
+ ],
+ "from": "Como é que o galho fica vivo?",
+ "to": "Seiva é palavra.",
+ "skip": [
+  [
+   "Vamos fazer aula agora de.",
+   "E do caule saem os galhos."
+  ],
+  [
+   "Pulo gato.",
+   "não é seiva."
+  ]
+ ]
+}

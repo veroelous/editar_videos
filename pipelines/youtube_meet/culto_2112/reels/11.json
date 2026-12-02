@@ -1,0 +1,20 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2112/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "A palavra não veio",
+  "*para te emocionar.*"
+ ],
+ "cover_at": 1.0,
+ "cta": [
+  "O que essa palavra mudou em você?",
+  "Comenta *PERMANEÇO*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2112/entrega/reels/11_a_palavra_nao_veio_para_te_emocionar.mp4",
+ "blks": [
+  "emocionar",
+  "chamado"
+ ],
+ "from": "A palavra não foi enviada para te emocionar.",
+ "to": "Se ele tocou na sua alma, responda."
+}

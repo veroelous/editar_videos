@@ -288,7 +288,7 @@ def intro(L, t, e):
 
 def endcard(L, t, e):
     a = eo(pr(t, e["t0"], 0.8))
-    kicker(L, "estudo bíblico", 160, 330, a, col=MUTED)
+    kicker(L, e.get("kicker", "estudo bíblico"), 160, 330, a, col=MUTED)
     y = 380
     for j, ln in enumerate(e["lines"]):
         line_rich(L, ln, 160, y, 140, eo(pr(t, e["t0"] + 0.3 * j, 0.8)), maxw=900); y += 150

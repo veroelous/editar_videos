@@ -1,0 +1,27 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2112/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "A presença de Deus",
+  "*não é um arrepio.*"
+ ],
+ "cover_at": 1.0,
+ "cta": [
+  "Já confundiu emoção com presença?",
+  "Comenta *PRESENÇA*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2112/entrega/reels/01_a_presenca_nao_e_um_arrepio.mp4",
+ "blks": [
+  "arrepio",
+  "segredo",
+  "sustenta"
+ ],
+ "from": "A presença de Deus não é um arrepio.",
+ "to": "É a presença que sustenta você.",
+ "skip": [
+  [
+   "A gente não está acostumado com isso.",
+   "não sei se vocês conhecem."
+  ]
+ ]
+}

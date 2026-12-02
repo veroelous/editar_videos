@@ -163,7 +163,7 @@ B("ruminar", k="c_title", kicker="no PG", lines=["Ruminar a palavra:", "*um vers
 B("emocionar", k="f_word", lines=["A palavra não veio para te emocionar.", "*Veio para te transformar.*"], size=86)
 B("chamado", k="c_list", title="hoje", numbered=False, items=[["b:chamado", "te chamou? *volte e permaneça*"], ["f:confrontou@chamado", "te confrontou? *renda-se*"], ["f:expôs@chamado", "expôs algo? *entregue*"], ["f:tocou@chamado", "tocou na sua alma? *responda*"]])
 E(k="c_title", t0="f:poda@oracao-0.2", t1="B:oracao+0.2", kicker="oração", lines=["Poda o que precisa ser podado.", "*Fortalece o que está fraco.*"], size=72)
-E(k="endcard", t0="b:fim", t1="B:fim", lines=["A videira", "*e o fruto.*"], sub="Comenta: qual pilar está mais fraco na sua vida? E inscreva-se no canal.")
+E(k="endcard", t0="b:fim", t1="B:fim", kicker="pregação", lines=["A videira", "*e o fruto.*"], sub="Comenta: qual pilar está mais fraco na sua vida? E inscreva-se no canal.")
 plan = dict(id="culto2112", proj=PROJ, src=f"{PROJ}/dl/culto_hd.mp4",
             audio_only=False, segs={"1": 0.0}, layout="stage", max_dur={"c_": 13.0, "c_flow": 26.0, "c_list": 22.0, "c_versus": 16.0, "c_verse": 16.0, "f_": 6.5, "f_verse": 9.0},
             fps=600 / 23, speed=1.15, gap=999.0, fade_in=1.0, fade_out=2.5, part_crf=21, tfile={"1": "culto.json"}, tag="Pregação · João 15", cold_title="Abertura",

@@ -1,0 +1,20 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2112/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "A poda dói.",
+  "*Mas é cuidado.*"
+ ],
+ "cover_at": 1.0,
+ "cta": [
+  "O que Deus está podando em você?",
+  "Comenta *PODA*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2112/entrega/reels/08_a_poda_doi.mp4",
+ "blks": [
+  "podadoi",
+  "pertinho"
+ ],
+ "from": "A poda dói. Dói, mas é cuidado.",
+ "to": "mas Deus está pertinho de você."
+}

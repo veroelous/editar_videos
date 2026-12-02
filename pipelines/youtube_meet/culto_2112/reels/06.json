@@ -1,0 +1,21 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2112/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Pede pra Deus,",
+  "*filho.*"
+ ],
+ "cover_at": 1.0,
+ "cta": [
+  "O que você pede pra todo mundo, menos pra Deus?",
+  "Comenta *PEDE*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2112/entrega/reels/06_pede_pra_deus_filho.mp4",
+ "blks": [
+  "arnatural",
+  "louca",
+  "pededeus"
+ ],
+ "from": "É uma conversa com Deus 24 horas.",
+ "to": "ele já tinha dado."
+}

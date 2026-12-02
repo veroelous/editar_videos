@@ -1,0 +1,20 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2112/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Eu não obedeço",
+  "*para ser amado.*"
+ ],
+ "cover_at": 1.0,
+ "cta": [
+  "Você obedece por medo ou por amor?",
+  "Comenta *AMOR*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2112/entrega/reels/09_nao_obedeco_para_ser_amado.mp4",
+ "blks": [
+  "jo1510",
+  "esther"
+ ],
+ "from": "Eu não obedeço pra ele me amar.",
+ "to": "Então você obedece."
+}

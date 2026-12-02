@@ -1,0 +1,31 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2112/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Quem define",
+  "*o que é fruto?*"
+ ],
+ "cover_at": 1.0,
+ "cta": [
+  "Qual desses falta em você?",
+  "Comenta *FRUTO*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2112/entrega/reels/03_quem_define_o_fruto.mp4",
+ "blks": [
+  "c7",
+  "gl522",
+  "nove"
+ ],
+ "from": "Quem é que determina o que é o fruto?",
+ "to": "Nove características, não são nove frutos.",
+ "skip": [
+  [
+   "Não sou eu que tenho que.",
+   "Eu acho que o fruto é meu filho."
+  ],
+  [
+   "Vamos ver o que está escrito aí.",
+   "até aí."
+  ]
+ ]
+}

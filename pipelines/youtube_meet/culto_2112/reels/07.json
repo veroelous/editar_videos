@@ -1,0 +1,26 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2112/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Ele não corta.",
+  "*Ele levanta.*"
+ ],
+ "cover_at": 1.0,
+ "cta": [
+  "Quem você precisa levantar?",
+  "Comenta *LEVANTA*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2112/entrega/reels/07_ele_nao_corta_ele_levanta.mp4",
+ "blks": [
+  "levanta",
+  "agricultor"
+ ],
+ "from": "Todo ramo que estando em mim não der fruto, ele levanta.",
+ "to": "Então existe uma esperança ainda de passar seiva por ele.",
+ "skip": [
+  [
+   "Vai que é?",
+   "Na tradução..."
+  ]
+ ]
+}
