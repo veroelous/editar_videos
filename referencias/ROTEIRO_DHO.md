@@ -1,3 +1,5 @@
+> **Consolidado no `DOCUMENTO_MESTRE_EDITORIAL_Dmais_V2.md` (01/12/2026), que prevalece em caso de conflito.**
+
 # Roteiro e gancho — vídeos de DHO (Desenvolve Mais)
 
 **Por que isso importa:** o canal precisa de ~1.000 h/ano para manter a monetização, e hoje ~779 h/ano vêm dos vídeos de música.

@@ -39,7 +39,12 @@
 - Paletas: `PAL_EBO` (creme/preto/azul #2B6BFB) para o EBO; `PAL_TECH` (azul-marinho, laranja, creme) para conteúdo de tecnologia.
 
 ## Gancho matador em TODO vídeo (meta do canal: DHO no lugar da música)
-- Guia completo: **`referencias/ROTEIRO_DHO.md`** (fórmulas de gancho, estrutura, folha de gravação, banco de temas). Ler antes de editar qualquer vídeo da Desenvolve Mais.
+- **Referência mestre: `referencias/DOCUMENTO_MESTRE_EDITORIAL_Dmais_V2.md`** (prevalece sobre o `ROTEIRO_DHO.md`). Ler antes de editar. O método vale para todo vídeo editado, inclusive pregações do Seu Missias (adaptando a identidade):
+  - para material já gravado: propor **3 hooks reais da gravação** (com IN/OUT), pontuar 0–2 em relevância, especificidade, tensão, naturalidade e alinhamento (aprovar ≥ 8/10), e escolher um;
+  - **3 combinações título + thumb**, uma principal; promessa em uma frase; o hook cumpre a promessa nos primeiros segundos;
+  - mapa de edição com IN/OUT reais; um CTA principal; não inventar fatos, falas, links ou minutagens; citações (ex.: autores) só na tela se verificadas;
+  - preencher a **ficha editorial** (seção 14) e o **gate de aprovação** (seção 15) antes do render final; registrar hipótese e revisão D+7/D+28.
+- Guia anterior (resumo): `referencias/ROTEIRO_DHO.md`.
 - **Vídeo longo:** abrir com **cold open** de 5–15 s com a frase mais forte da gravação (entrada `"hook": true` no início de `cortes.json`), depois título cinético + promessa. Nunca abrir com apresentação, "olá, pessoal" ou contexto lento.
 - **Shorts:** os 3 primeiros segundos funcionam sozinhos (frase de impacto + título já na capa); reordenar trechos se a melhor frase estiver no meio.
 - Gancho, título e thumb contam a mesma história com palavras diferentes; CTA de comentário cedo (~1–2 min), não só no fim.
