@@ -9,6 +9,11 @@
 - Masters intermediários podem ser maiores, mas ficam só em `brutos/` (fora do git) e nunca são o arquivo entregue.
 - Confira o tamanho (`ls -l`) antes de enviar. Se passar de 380 MiB, recodifique; não tente enviar.
 
+## Qualidade do áudio: checar e AVISAR antes de editar (regra do usuário, 02/12/2026)
+- Logo depois de baixar qualquer vídeo-fonte, rodar `python3 pipelines/efeitos/audio_check.py <fonte> [ini fim] amostra.mp4` no trecho que será usado.
+- **Se o laudo não for BOM** (áudio abafado, saturado/clipado, voz distante, eco, ruído), **parar e avisar o usuário antes de qualquer edição**, com o laudo em linguagem simples e a amostra de 20 s do pior trecho, e perguntar se ele quer usar esse material. Ele não assiste a pregação inteira para conferir.
+- Também avisar quando o vídeo vier em baixa resolução (ex.: 640×360 do vidIQ).
+
 ## Padrões de edição (usar por padrão nas próximas edições)
 - **Antes de editar, leia `referencias/ACERVO.md`**: é o guia de decisão (qual efeito para cada momento da fala), com regras de bom gosto e paletas. Escolha os efeitos pelo que a fala pede, não por variedade.
 - Biblioteca de efeitos: `pipelines/efeitos/fx.py` (ver o README da pasta). Reúne todas as referências.
