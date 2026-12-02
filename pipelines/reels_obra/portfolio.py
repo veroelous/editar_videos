@@ -87,6 +87,54 @@ def feature_chips(L, t):
         x = 60 - 500 * (1 - eo(pr(t, ta, 0.35))) - 700 * ko
         L.alpha_composite(with_alpha(im, cl(k) * (1 - ko)), (int(x), int(560 + j * 150)))
 
+def cotas(L, t):
+    """Cotas de projeto (estilo CAD) desenhadas sobre o vídeo: linha com setas/ticks que cresce do centro,
+    texto da cota no meio. COTAS = [(t0, t1, (x0, y0), (x1, y1), "TEXTO")] em px de saída."""
+    for (t0, t1, p0, p1, txt) in globals().get("COTAS", []):
+        if not (t0 <= t < t1 + 0.3): continue
+        k = eio(pr(t, t0, 0.55)); ko = pr(t, t1, 0.3); a = int(255 * (1 - ko))
+        (x0, y0), (x1, y1) = p0, p1; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        ax, ay = cx + (x0 - cx) * k, cy + (y0 - cy) * k; bx, by = cx + (x1 - cx) * k, cy + (y1 - cy) * k
+        d = ImageDraw.Draw(L); col = SKY + (a,)
+        d.line([(ax, ay), (bx, by)], fill=(0, 0, 0, a // 2), width=8)
+        d.line([(ax, ay), (bx, by)], fill=col, width=4)
+        vert = abs(x1 - x0) < abs(y1 - y0)
+        for (px, py) in ((ax, ay), (bx, by)):  # ticks de cota a 45°
+            d.line([(px - 16, py + 16), (px + 16, py - 16)], fill=col, width=4)
+            if vert: d.line([(px - 26, py), (px + 26, py)], fill=col, width=3)
+            else: d.line([(px, py - 26), (px, py + 26)], fill=col, width=3)
+        if k > 0.6:
+            kt = eo(pr(t, t0 + 0.35, 0.3)); f = F("InterDisplay-ExtraBold", 30); w = tw(txt, f) + 32
+            im = Image.new("RGBA", (w, 52), (0, 0, 0, 0)); di = ImageDraw.Draw(im)
+            di.rounded_rectangle([0, 0, w - 1, 51], radius=10, fill=NAVY + (235,), outline=SKY + (255,), width=2)
+            di.text((16, 9), txt, font=f, fill=(255, 255, 255, 255))
+            if vert: im = im.rotate(90, expand=True, resample=Image.BICUBIC)
+            L.alpha_composite(with_alpha(im, kt * (1 - ko)), (int(cx - im.width / 2), int(cy - im.height / 2)))
+
+def spec_card(L, t):
+    """Ficha técnica em prancha azul-marinho com grade de desenho técnico. SPEC = (t0, t1, [(rótulo, valor)])."""
+    spec = globals().get("SPEC")
+    if not spec: return
+    t0, t1, rows = spec
+    if not (t0 <= t < t1 + 0.35): return
+    k = eo(pr(t, t0, 0.45)); ko = eio(pr(t, t1, 0.35))
+    w, h = 900, 150 + 92 * len(rows); im = Image.new("RGBA", (w + 40, h + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([20, 30, w + 20, h + 30], radius=26, fill=(0, 0, 0, 130)); im = im.filter(ImageFilter.GaussianBlur(14)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([20, 20, w + 20, h + 20], radius=26, fill=(18, 32, 58, 236), outline=SKY + (170,), width=2)
+    for gx in range(20 + 30, w + 20, 30): d.line([(gx, 22), (gx, h + 18)], fill=(125, 184, 255, 22), width=1)   # grade
+    for gy in range(20 + 30, h + 20, 30): d.line([(22, gy), (w + 18, gy)], fill=(125, 184, 255, 22), width=1)
+    d.text((56, 50), "FICHA TÉCNICA", font=F("InterDisplay-Black", 46), fill=(255, 255, 255, 255))
+    d.text((56 + tw("FICHA TÉCNICA", F("InterDisplay-Black", 46)) + 20, 66), "OBRA ENTREGUE", font=F("Inter-Bold", 22), fill=SKY + (255,))
+    d.line([(56, 122), (w - 16, 122)], fill=SKY + (200,), width=3)
+    for j, (lab, val) in enumerate(rows):
+        kj = eo(pr(t, t0 + 0.35 + 0.22 * j, 0.3)); y = 146 + j * 92
+        if kj <= 0: continue
+        d.text((56, y + 4), lab, font=F("Inter-Bold", 24), fill=SKY + (int(255 * kj),))
+        d.text((300, y - 2), val, font=F("InterDisplay-Bold", 38), fill=(255, 255, 255, int(255 * kj)))
+        if j < len(rows) - 1: d.line([(56, y + 70), (w - 16, y + 70)], fill=(255, 255, 255, int(40 * kj)), width=1)
+    x = W / 2 - (w + 40) / 2; y = 470 + 60 * (1 - k)
+    L.alpha_composite(with_alpha(im, k * (1 - ko)), (int(x - 900 * ko), int(y)))
+
 # ---------------------------------------------------------------- cartão final (CTA)
 def cta_comment(L, t, te):
     """CTA "comenta PALAVRA": título + comentário simulado sendo digitado."""
@@ -205,6 +253,8 @@ def render_main(t):
         kl = eo(pr(t, 0.25, 0.4)) * (1 - pr(t, END0 - 0.4, 0.3)); L.alpha_composite(blur_reveal(logo_sz(170), kl, 10), (44, 52))
     section_tag(L, TAG_TXT, t, HOOK_EXIT + 0.1, END0 - 0.2, 236, 104, PAL, size=28)
     feature_chips(L, t)
+    cotas(L, t)
+    spec_card(L, t)
     fr.alpha_composite(L); fr.alpha_composite(cap_layer(t))
     return fr.convert("RGB")
 

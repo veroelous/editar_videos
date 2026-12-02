@@ -18,7 +18,7 @@
 |---|---|---|---|
 | `mokka_inspiring_corporate_stares_to_the_sky.mp3` | inspirador, corporativo | 16,85 s | Repost instalação de vidro (2026-11-30) |
 | `mokka_corporate_official.mp3` | corporativo animado, constante | desde ~2 s | — |
-| `mokka_future_technologies_pray_for_u.mp3` | tecnológico, forte | desde ~2 s | — |
+| `mokka_future_technologies_pray_for_u.mp3` | tecnológico, forte | 1,70 s | Divisórias em vidro corporativo (2026-12-02) |
 | `mokka_ambient_cinematic_soft_light.mp3` | ambiente/cinemático, calmo | ~14 s | — |
 
 ## Padrões de edição (usar por padrão nas próximas edições)
