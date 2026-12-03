@@ -148,10 +148,34 @@ def two_lines(ws):
     return ws[:best], ws[best:]
 
 
+FONT_REG, FONT_BOLD, FONT_CAP = "Archivo EsterReg", "Archivo EsterBold", "SourceSerif4 EsterLeg"
+
+
+def plain(txt):
+    return txt.replace("*", "")
+
+
+def rich(txt, pop=True):
+    """Converte 'texto *destaque* texto' em tags ASS: palavras marcadas em Archivo Bold (com um 'pulinho')."""
+    out, bold = [], False
+    for i, seg in enumerate(txt.split("*")):
+        if i:
+            bold = not bold
+        if not seg:
+            continue
+        if bold:
+            tag = "{\\fn" + FONT_BOLD + (("\\t(220,380,\\fscx108\\fscy108)\\t(380,600,\\fscx100\\fscy100)") if pop else "") + "}"
+        else:
+            tag = "{\\fn" + FONT_REG + "}"
+        out.append(tag + seg.replace("\n", "\\N"))
+    return "".join(out)
+
+
 def make_ass(path, out_words, total, headline, cta, phrases=None):
+    """Retorna (eventos_sfx) = lista de (tempo_s, nome_do_efeito)."""
     cap_main, cap_hi = bgr(PAL["CREME"]), bgr(DESTAQUE_CLARO)
     outline = bgr(PAL["CAFE"])
-    ev = []
+    ev, sfx = [], []
     blocks = build_blocks(out_words)
     for bi, blk in enumerate(blocks):
         nxt_start = blocks[bi + 1][0][1] if bi + 1 < len(blocks) else total
@@ -170,26 +194,32 @@ def make_ass(path, out_words, total, headline, cta, phrases=None):
                 text = " ".join(parts[:n1]) + "\\N" + " ".join(parts[n1:])
             else:
                 text = " ".join(parts)
-            ev.append(f"Dialogue: 2,{ts(s)},{ts(e)},Cap,,0,0,0,,{text}")
+            # motion: cada bloco de legenda "entra" (escala 90->100 + fade curto) no 1º evento do bloco
+            anim = "{\\fscx90\\fscy90\\fad(70,0)\\t(0,130,\\fscx100\\fscy100)}" if j == 0 else ""
+            ev.append(f"Dialogue: 2,{ts(s)},{ts(e)},Cap,,0,0,0,,{anim}{text}")
     # ---- FAIXA SUPERIOR (útil o vídeo todo): título -> frases de impacto -> pergunta final
     CY = 150                       # centro vertical da faixa (0..300 px)
     hold = 4.2                     # tempo do título (capa = 1º quadro)
 
-    def fit(lines, cap=132):
-        n = max(len(l) for l in lines)
-        return int(min(cap, 250 / (len(lines) * 1.05), 820 / (0.40 * n)))
+    def fit(lines, cap=118):
+        n = max(len(plain(l)) for l in lines)
+        return int(min(cap, 250 / (len(lines) * 1.08), 900 / (0.68 * n)))
 
-    def bar(t0, t1, fade):
-        return (f"Dialogue: 3,{ts(t0)},{ts(t1)},Bar,,0,0,0,,{{\\an7\\pos(440,{CY - 140})\\p1{fade}}}"
-                "m 0 0 l 120 0 120 8 0 8")
-
-    def top_text(t0, t1, txt, fade):
+    def top_text(t0, t1, txt, first=False):
         lines = txt.split("\n")
         fs = fit(lines)
-        ev.append(f"Dialogue: 3,{ts(t0)},{ts(t1)},Head,,0,0,0,,{{\\an5\\pos(500,{CY})\\fs{fs}{fade}}}{'\\N'.join(lines)}")
-        ev.append(bar(t0, t1, fade))
+        # capa: o 1º quadro já mostra o título completo (sem animação de entrada no quadro 0)
+        if first:
+            motion = f"\\pos(500,{CY})\\fad(0,300)"
+        else:
+            motion = f"\\move(500,{CY + 38},500,{CY},0,300)\\fscx94\\fscy94\\t(0,300,\\fscx100\\fscy100)\\fad(120,250)"
+        body = rich("\n".join(lines), pop=not first)
+        ev.append(f"Dialogue: 3,{ts(t0)},{ts(t1)},Head,,0,0,0,,{{\\an5\\fs{fs}{motion}}}{body}")
+        bar_motion = "\\fscx100\\fad(0,300)" if first else "\\fscx0\\t(0,350,\\fscx100)\\fad(60,250)"
+        ev.append(f"Dialogue: 3,{ts(t0)},{ts(t1)},Bar,,0,0,0,,{{\\an7\\pos(440,{CY - 140})\\p1{bar_motion}}}m 0 0 l 120 0 120 8 0 8")
 
-    top_text(0, hold, headline, "\\fad(0,350)")
+    top_text(0, hold, headline, first=True)
+    sfx.append((0.05, "whoosh"))
     cta_t0 = max(total - 3.0, hold + 0.3) if cta else total
     pts = sorted(phrases or [], key=lambda x: x[0])
     for i, (t, txt) in enumerate(pts):
@@ -197,17 +227,19 @@ def make_ass(path, out_words, total, headline, cta, phrases=None):
         nxt = (pts[i + 1][0] - 0.25) if i + 1 < len(pts) else 1e9
         en = min(st + 6.0, nxt, cta_t0 - 0.2)
         if en - st >= 1.4:
-            top_text(st, en, txt, "\\fad(250,250)")
+            top_text(st, en, txt)
+            sfx.append((st, "pop"))
     if cta:
-        words_ = cta.split()
-        k = min(range(1, len(words_)), key=lambda i: abs(len(" ".join(words_[:i])) - len(" ".join(words_[i:])))) if len(cta) > 24 else len(words_)
-        cl = [" ".join(words_[:k])] + ([" ".join(words_[k:])] if k < len(words_) else [])
-        cl = [c.upper() for c in cl]
-        cfs = int(min(84, 840 / (0.40 * max(len(c) for c in cl)), 250 / (len(cl) * 1.05) ))
-        ch = int(len(cl) * cfs * 1.05 + 50)
+        words_ = plain(cta).split()
+        raw = cta.split(" ")
+        k = min(range(1, len(raw)), key=lambda i: abs(len(plain(" ".join(raw[:i]))) - len(plain(" ".join(raw[i:]))))) if len(plain(cta)) > 24 else len(raw)
+        cl = [" ".join(raw[:k])] + ([" ".join(raw[k:])] if k < len(raw) else [])
+        cfs = int(min(70, 840 / (0.56 * max(len(plain(c)) for c in cl)), 250 / (len(cl) * 1.1)))
+        ch = int(len(cl) * cfs * 1.1 + 56)
         top = CY - ch // 2
-        ev.append(f"Dialogue: 3,{ts(cta_t0)},{ts(total)},Card,,0,0,0,,{{\\an7\\pos(80,{top})\\p1\\fad(300,200)}}m 0 0 l 840 0 840 {ch} 0 {ch}")
-        ev.append(f"Dialogue: 4,{ts(cta_t0)},{ts(total)},Cta,,0,0,0,,{{\\an5\\pos(500,{CY})\\fs{cfs}\\fad(300,200)}}{'\\N'.join(cl)}")
+        ev.append(f"Dialogue: 3,{ts(cta_t0)},{ts(total)},Card,,0,0,0,,{{\\an7\\pos(80,{top})\\p1\\fscy40\\t(0,260,\\fscy100)\\fad(150,200)}}m 0 0 l 840 0 840 {ch} 0 {ch}")
+        ev.append(f"Dialogue: 4,{ts(cta_t0)},{ts(total)},Cta,,0,0,0,,{{\\an5\\pos(500,{CY})\\fs{cfs}\\fad(250,200)}}{rich('\\N'.join(cl), pop=False)}")
+        sfx.append((cta_t0, "ding"))
     hdr = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -217,16 +249,38 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Inter SemiBold,64,{cap_main},{cap_main},{outline},&H70000000&,0,0,0,0,100,100,0,0,1,6,2,2,80,170,275,1
-Style: Head,Bebas Neue,100,{bgr(PAL['CREME'])},{bgr(PAL['CREME'])},{outline},&H70000000&,0,0,0,0,100,100,1.5,0,1,5,3,5,60,170,0,1
-Style: Bar,Inter SemiBold,40,{bgr(PAL['TERRACOTA'])},{bgr(PAL['TERRACOTA'])},{bgr(PAL['TERRACOTA'])},&H00000000&,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
-Style: Card,Inter SemiBold,40,{bgr(PAL['CREME'])},{bgr(PAL['CREME'])},{bgr(PAL['CREME'])},&H00000000&,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
-Style: Cta,Bebas Neue,60,{bgr(PAL['CAFE'])},{bgr(PAL['CAFE'])},{bgr(PAL['CAFE'])},&H00000000&,0,0,0,0,100,100,1,0,1,0,0,5,0,0,0,1
+Style: Cap,{FONT_CAP},70,{cap_main},{cap_main},{outline},&H70000000&,0,0,0,0,100,100,0,0,1,6,2,2,80,170,275,1
+Style: Head,{FONT_REG},100,{bgr(PAL['CREME'])},{bgr(PAL['CREME'])},{outline},&H70000000&,0,0,0,0,100,100,0,0,1,5,3,5,60,170,0,1
+Style: Bar,{FONT_REG},40,{bgr(PAL['TERRACOTA'])},{bgr(PAL['TERRACOTA'])},{bgr(PAL['TERRACOTA'])},&H00000000&,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+Style: Card,{FONT_REG},40,{bgr(PAL['CREME'])},{bgr(PAL['CREME'])},{bgr(PAL['CREME'])},&H00000000&,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+Style: Cta,{FONT_REG},60,{bgr(PAL['CAFE'])},{bgr(PAL['CAFE'])},{bgr(PAL['CAFE'])},&H00000000&,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     open(path, "w", encoding="utf-8").write(hdr + "\n".join(ev) + "\n")
+    return sfx
+
+
+# ---------------------------------------------------------------- efeitos sonoros
+SFX_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "sfx")
+SFX_OFFSET_DB = dict(whoosh=-12, pop=-11, ding=-15)    # pico do efeito em relação ao pico da voz
+
+
+def build_sfx_track(events, total, voice_peak_db, out_wav):
+    sr = 48000
+    track = np.zeros(int((total + 1.5) * sr), dtype=np.float32)
+    cache = {}
+    for t, name in events:
+        if name not in cache:
+            w = wave.open(os.path.join(SFX_DIR, name + ".wav"))
+            cache[name] = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+        x = cache[name] * 10 ** ((voice_peak_db + SFX_OFFSET_DB[name]) / 20)
+        i = int(max(t, 0) * sr)
+        track[i:i + len(x)] += x[: len(track) - i]
+    pcm = (np.clip(track, -1, 1) * 32767).astype(np.int16)
+    with wave.open(out_wav, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm.tobytes())
 
 
 # ---------------------------------------------------------------- render
@@ -284,18 +338,32 @@ def render_cut(cut, cfg, args, words, audio):
         to = raw2out(fr["at"])
         if to is not None:
             phr.append((to, fr["texto"]))
-    make_ass(ass, out_words, total, cut["headline"], cut.get("cta"), phr)
-    # áudio: compressor leve + loudnorm 2 passes (-14 LUFS, TP -1.5)
+    sfx = make_ass(ass, out_words, total, cut["headline"], cut.get("cta"), phr)
     comp = "acompressor=threshold=-20dB:ratio=2.5:attack=15:release=200:makeup=1.5"
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", base, "-vn", "-af",
-                        f"{comp},loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True)
+    # 1) pico da voz (já comprimida) -> volume dos efeitos sonoros relativo à voz
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", base, "-vn", "-af", f"{comp},volumedetect",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    mv = re.search(r"max_volume:\s*(-?[\d.]+) dB", r.stderr)
+    voice_peak = float(mv.group(1)) if mv else -3.0
+    sfx_wav, mix_wav = os.path.join(tmp, "sfx.wav"), os.path.join(tmp, "mix.wav")
+    if args.no_sfx:
+        sfx = []
+    build_sfx_track(sfx, total, voice_peak, sfx_wav)
+    # 2) voz tratada + efeitos -> mix (antes do loudnorm, p/ a medição já incluí-los)
+    sh(["ffmpeg", "-v", "error", "-y", "-i", base, "-i", sfx_wav, "-filter_complex",
+        f"[0:a]{comp}[v];[1:a]aformat=sample_rates=48000:channel_layouts=stereo[s];"
+        "[v][s]amix=inputs=2:duration=first:normalize=0[m]", "-map", "[m]", "-c:a", "pcm_s16le", "-ar", "48000", mix_wav])
+    # 3) loudnorm em 2 passes (-14 LUFS, TP -1.5) sobre o mix
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", mix_wav, "-af",
+                        "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True)
     m = json.loads(r.stderr[r.stderr.rfind("{"):r.stderr.rfind("}") + 1])
     ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
           f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
     final = os.path.join(args.out, f"{cid} - {cut['slug']}{' (previa 720p)' if args.preview else ''}.mp4")
-    sh(["ffmpeg", "-v", "error", "-y", "-i", base, "-vf", f"ass={ass}:fontsdir={FONTS_DIR}", "-af", f"{comp},{ln}",
+    sh(["ffmpeg", "-v", "error", "-y", "-i", base, "-i", mix_wav, "-map", "0:v:0", "-map", "1:a:0",
+        "-vf", f"ass={ass}:fontsdir={FONTS_DIR}", "-af", ln,
         "-c:v", "libx264", "-preset", "medium", "-crf", "21" if args.preview else "17", "-pix_fmt", "yuv420p",
-        "-r", "30", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", final])
+        "-r", "30", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", "-shortest", final])
     print(f"  [{cid}] pronto: {final}  ({total:.1f}s)", flush=True)
     return final, total, out_words
 
@@ -304,7 +372,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True); ap.add_argument("--work", required=True)
     ap.add_argument("--cuts", required=True); ap.add_argument("--out", required=True)
-    ap.add_argument("--preview", action="store_true"); ap.add_argument("--reuse", action="store_true"); ap.add_argument("--only", nargs="*")
+    ap.add_argument("--preview", action="store_true"); ap.add_argument("--reuse", action="store_true"); ap.add_argument("--no-sfx", action="store_true"); ap.add_argument("--only", nargs="*")
     args = ap.parse_args()
     cfg = json.load(open(args.cuts))
     words = json.load(open(os.path.join(args.work, "transcript.json")))["words"]

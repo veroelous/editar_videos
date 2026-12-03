@@ -30,8 +30,8 @@
     {
       "id": "01",
       "slug": "A parteira ficou em silencio",
-      "headline": "A PARTEIRA FICOU\nEM SILÊNCIO",
-      "cta": "Quer acompanhar a minha história? Inscreva-se.",
+      "headline": "A *PARTEIRA* FICOU\nEM *SILÊNCIO*",
+      "cta": "Quer acompanhar a minha *história*? *Inscreva-se*.",
       "ranges": [
         {
           "a": 3.3,
@@ -92,51 +92,51 @@
       "frases": [
         {
           "at": 12.0,
-          "texto": "OI, O MEU NOME\nÉ ESTER"
+          "texto": "OI, O MEU NOME\nÉ *ESTER*"
         },
         {
           "at": 19.3,
-          "texto": "UM POUCO DA\nMINHA HISTÓRIA"
+          "texto": "UM POUCO DA\nMINHA *HISTÓRIA*"
         },
         {
           "at": 25.8,
-          "texto": "EU NASCI EM CASA"
+          "texto": "EU NASCI EM *CASA*"
         },
         {
           "at": 50.0,
-          "texto": "ME EMBRULHOU\nNUM PANO"
+          "texto": "ME EMBRULHOU\nNUM *PANO*"
         },
         {
           "at": 62.2,
-          "texto": "AQUELE SILÊNCIO\nNO QUARTO"
+          "texto": "AQUELE *SILÊNCIO*\nNO QUARTO"
         },
         {
           "at": 84.7,
-          "texto": "EU COLOQUEI OS\nBRAÇOS PARA FORA"
+          "texto": "EU COLOQUEI OS\n*BRAÇOS* PARA FORA"
         },
         {
           "at": 96.1,
-          "texto": "ELA CHOROU"
+          "texto": "ELA *CHOROU*"
         },
         {
           "at": 107.9,
-          "texto": "FOI AQUELE\nIMPACTO"
+          "texto": "FOI AQUELE\n*IMPACTO*"
         },
         {
           "at": 118.7,
-          "texto": "MAS ELA\nME ACOLHEU"
+          "texto": "MAS ELA\nME *ACOLHEU*"
         },
         {
           "at": 129.1,
-          "texto": "E AÍ COMEÇA\nA MINHA HISTÓRIA"
+          "texto": "E AÍ COMEÇA\nA MINHA *HISTÓRIA*"
         }
       ]
     },
     {
       "id": "02",
       "slug": "Minha mae nao passava a mao na minha cabeca",
-      "headline": "MINHA MÃE NÃO\nPASSAVA A MÃO\nNA MINHA CABEÇA",
-      "cta": "Você teve alguém que te ensinou a se virar?",
+      "headline": "MINHA MÃE NÃO\n*PASSAVA A MÃO*\nNA MINHA CABEÇA",
+      "cta": "Você teve *alguém* que te ensinou a se virar?",
       "ranges": [
         {
           "a": 322.49,
@@ -170,55 +170,55 @@
       "frases": [
         {
           "at": 328.8,
-          "texto": "MINHA AVÓ ME\nPROTEGIA DEMAIS"
+          "texto": "MINHA AVÓ ME\n*PROTEGIA* DEMAIS"
         },
         {
           "at": 338.5,
-          "texto": "VOCÊ PRECISA\nAPRENDER A SE VIRAR"
+          "texto": "VOCÊ PRECISA\nAPRENDER A *SE VIRAR*"
         },
         {
           "at": 345.5,
-          "texto": "NO BOM SENTIDO,\nELA NÃO FACILITAVA"
+          "texto": "NO BOM SENTIDO,\nELA NÃO *FACILITAVA*"
         },
         {
           "at": 356.0,
-          "texto": "MAS ELA ME COLOCAVA\nPARA FAZER AS COISAS"
+          "texto": "MAS ELA ME COLOCAVA\nPARA *FAZER* AS COISAS"
         },
         {
           "at": 367.5,
-          "texto": "APRENDER A\nCORTAR UM PÃO"
+          "texto": "APRENDER A\nCORTAR UM *PÃO*"
         },
         {
           "at": 375.5,
-          "texto": "O PÃO MOLHADO\nNO CAFÉ"
+          "texto": "O PÃO MOLHADO\nNO *CAFÉ*"
         },
         {
           "at": 389.0,
-          "texto": "ELA PRECISA\nCOMER SOZINHA"
+          "texto": "ELA PRECISA\nCOMER *SOZINHA*"
         },
         {
           "at": 396.5,
-          "texto": "LEMBRANÇAS\nMUITO BOAS"
+          "texto": "LEMBRANÇAS\nMUITO *BOAS*"
         },
         {
           "at": 400.6,
-          "texto": "É MUITO GOSTOSO\nLEMBRAR"
+          "texto": "É MUITO *GOSTOSO*\nLEMBRAR"
         },
         {
           "at": 411.4,
-          "texto": "NÃO FOI UMA\nINFÂNCIA FÁCIL"
+          "texto": "NÃO FOI UMA\nINFÂNCIA *FÁCIL*"
         },
         {
           "at": 416.0,
-          "texto": "MINHA MÃE ME\nEMPURRAVA PARA A VIDA"
+          "texto": "MINHA MÃE ME\n*EMPURRAVA* PARA A VIDA"
         }
       ]
     },
     {
       "id": "03",
       "slug": "Eu era o xodo dos meus avos",
-      "headline": "EU ERA O XODÓ\nDOS MEUS AVÓS",
-      "cta": "Quem era o seu xodó?",
+      "headline": "EU ERA O *XODÓ*\nDOS MEUS AVÓS",
+      "cta": "Quem era o seu *xodó*?",
       "ranges": [
         {
           "a": 236.6,
@@ -244,47 +244,47 @@
       "frases": [
         {
           "at": 247.0,
-          "texto": "VIAJANDO DE TREM\nCOM ELES"
+          "texto": "VIAJANDO DE *TREM*\nCOM ELES"
         },
         {
           "at": 255.0,
-          "texto": "MÃE, É ISSO\nMESMO?"
+          "texto": "MÃE, É ISSO\n*MESMO*?"
         },
         {
           "at": 262.0,
-          "texto": "VOCÊ VIAJAVA\nBASTANTE COM ELES"
+          "texto": "VOCÊ *VIAJAVA*\nBASTANTE COM ELES"
         },
         {
           "at": 267.5,
-          "texto": "RIO GRANDE\nDO SUL"
+          "texto": "RIO GRANDE\nDO *SUL*"
         },
         {
           "at": 296.0,
-          "texto": "EU QUERIA\nMUITO UM SUTIÃ"
+          "texto": "EU QUERIA\nMUITO UM *SUTIÃ*"
         },
         {
           "at": 301.7,
-          "texto": "MEU AVÔ COMPROU\nUM SUTIÃ PARA MIM"
+          "texto": "MEU AVÔ COMPROU\nUM *SUTIÃ* PARA MIM"
         },
         {
           "at": 304.9,
-          "texto": "ELE FAZIA\nAS MINHAS VONTADES"
+          "texto": "ELE FAZIA\nAS MINHAS *VONTADES*"
         },
         {
           "at": 310.5,
-          "texto": "MÃE, ACONTECEU\nISSO MESMO?"
+          "texto": "MÃE, ACONTECEU\nISSO *MESMO*?"
         },
         {
           "at": 316.0,
-          "texto": "VOCÊ ERA\nO XODÓ DELES"
+          "texto": "VOCÊ ERA\nO *XODÓ* DELES"
         }
       ]
     },
     {
       "id": "04",
       "slug": "Todo dia eu tinha que matar um leao",
-      "headline": "TODO DIA EU TINHA\nQUE MATAR UM LEÃO",
-      "cta": "Você também precisou ser forte cedo demais?",
+      "headline": "TODO DIA EU TINHA\nQUE MATAR UM *LEÃO*",
+      "cta": "Você também precisou ser *forte* cedo demais?",
       "ranges": [
         {
           "a": 448.4,
@@ -310,31 +310,31 @@
       "frases": [
         {
           "at": 456.5,
-          "texto": "TIVE QUE APRENDER\nA SER FORTE"
+          "texto": "TIVE QUE APRENDER\nA SER *FORTE*"
         },
         {
           "at": 462.8,
-          "texto": "A SER UMA\nPESSOA GUERREIRA"
+          "texto": "A SER UMA\nPESSOA *GUERREIRA*"
         },
         {
           "at": 467.6,
-          "texto": "SEM SABER\nDE MUITA COISA"
+          "texto": "SEM SABER\nDE *MUITA COISA*"
         },
         {
           "at": 474.2,
-          "texto": "PARA PODER\nSOBREVIVER"
+          "texto": "PARA PODER\n*SOBREVIVER*"
         },
         {
           "at": 489.5,
-          "texto": "AS CRIANÇAS\nNA ESCOLA"
+          "texto": "AS CRIANÇAS\nNA *ESCOLA*"
         }
       ]
     },
     {
       "id": "05",
       "slug": "Tinham medo de encostar em mim",
-      "headline": "TINHAM MEDO DE\nENCOSTAR EM MIM",
-      "cta": "Já te deixaram de lado?",
+      "headline": "TINHAM *MEDO* DE\nENCOSTAR EM MIM",
+      "cta": "Já te deixaram de *lado*?",
       "ranges": [
         {
           "a": 496.6,
@@ -379,43 +379,43 @@
       "frases": [
         {
           "at": 501.1,
-          "texto": "O TRATO DAS\nPESSOAS COMIGO"
+          "texto": "O TRATO DAS\n*PESSOAS* COMIGO"
         },
         {
           "at": 511.2,
-          "texto": "EU ERA DEIXADA\nDE LADO"
+          "texto": "EU ERA *DEIXADA*\nDE LADO"
         },
         {
           "at": 514.6,
-          "texto": "NÃO QUERIAM\nBRINCAR COMIGO"
+          "texto": "NÃO QUERIAM\n*BRINCAR* COMIGO"
         },
         {
           "at": 519.4,
-          "texto": "ALGUMAS NÃO\nQUERIAM BRINCAR"
+          "texto": "ALGUMAS NÃO\nQUERIAM *BRINCAR*"
         },
         {
           "at": 527.9,
-          "texto": "NAQUELE TEMPO NÃO\nTINHA BULLYING"
+          "texto": "NAQUELE TEMPO NÃO\nTINHA *BULLYING*"
         },
         {
           "at": 533.4,
-          "texto": "AS PESSOAS\nSE XINGAVAM"
+          "texto": "AS PESSOAS\nSE *XINGAVAM*"
         },
         {
           "at": 543.0,
-          "texto": "ATÉ ADULTOS\nOLHAVAM PARA MIM"
+          "texto": "ATÉ *ADULTOS*\nOLHAVAM PARA MIM"
         },
         {
           "at": 548.6,
-          "texto": "COMO SE EU FOSSE\nDE OUTRO MUNDO"
+          "texto": "COMO SE EU FOSSE\nDE *OUTRO MUNDO*"
         }
       ]
     },
     {
       "id": "06",
       "slug": "Eu me defendia batendo",
-      "headline": "EU ME DEFENDIA\nBATENDO",
-      "cta": "Você já se defendeu do mundo de um jeito que te machucava?",
+      "headline": "EU ME DEFENDIA\n*BATENDO*",
+      "cta": "Você já se defendeu do mundo de um jeito que te *machucava*?",
       "ranges": [
         {
           "a": 567.9,
@@ -448,43 +448,43 @@
       "frases": [
         {
           "at": 571.4,
-          "texto": "TIVE QUE APRENDER\nA ME DEFENDER"
+          "texto": "TIVE QUE APRENDER\nA ME *DEFENDER*"
         },
         {
           "at": 576.5,
-          "texto": "COMO EU\nME DEFENDIA?"
+          "texto": "COMO EU\nME *DEFENDIA*?"
         },
         {
           "at": 579.9,
-          "texto": "MUITAS VEZES\nBATENDO NAS CRIANÇAS"
+          "texto": "MUITAS VEZES\n*BATENDO* NAS CRIANÇAS"
         },
         {
           "at": 593.6,
-          "texto": "SEMPRE\nBATENDO"
+          "texto": "SEMPRE\n*BATENDO*"
         },
         {
           "at": 600.2,
-          "texto": "O QUE VOCÊ\nESTÁ OLHANDO?"
+          "texto": "O QUE VOCÊ\nESTÁ *OLHANDO*?"
         },
         {
           "at": 609.5,
-          "texto": "ME FAZIA\nMUITO MAL"
+          "texto": "ME FAZIA\nMUITO *MAL*"
         },
         {
           "at": 623.2,
-          "texto": "PARA A MINHA ALMA,\nPARA O MEU INTERIOR"
+          "texto": "PARA A MINHA *ALMA*,\nPARA O MEU *INTERIOR*"
         },
         {
           "at": 631.5,
-          "texto": "SEMPRE DE CARA FEIA,\nEMBURRADA"
+          "texto": "SEMPRE DE CARA FEIA,\n*EMBURRADA*"
         },
         {
           "at": 643.6,
-          "texto": "ESTAR RINDO,\nESTAR BRINCANDO"
+          "texto": "ESTAR *RINDO*,\nESTAR *BRINCANDO*"
         },
         {
           "at": 651.2,
-          "texto": "JÁ QUERIA\nPARTIR PARA CIMA"
+          "texto": "JÁ QUERIA\nPARTIR PARA *CIMA*"
         }
       ]
     }
