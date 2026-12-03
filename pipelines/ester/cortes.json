@@ -1,0 +1,97 @@
+{
+  "canal": "Ester Nunes | Simples Assim",
+  "fonte": "VIDEO 1 — 20251017_130427.mp4",
+  "speed": 1.10,
+  "max_gap_s": 0.6,
+  "drop_words": ["Yeah", "Yeah.", "Mm", "Mm.", "Um", "You", "May", "S", "We", "can", "Uh", "І"],
+  "fix_words": {"Esté.": "Ester.", "Esté": "Ester", "coeiro,": "cueiro,", "Ne?": "né?", "Ne,": "né,", "no,": "não,", "É,": "é,"},
+  "cortes": [
+    {
+      "id": "01", "slug": "A parteira ficou em silencio",
+      "headline": "A PARTEIRA FICOU\nEM SILÊNCIO",
+      "cta": "Quer acompanhar a minha história? Inscreva-se.",
+      "ranges": [
+        {"a": 3.30, "b": 9.19, "s": 3.00, "keep": true, "prepend": "A"},
+        {"a": 11.97, "b": 20.52},
+        {"a": 21.38, "b": 27.10},
+        {"a": 44.50, "b": 49.20},
+        {"a": 50.00, "b": 59.30},
+        {"a": 62.20, "b": 67.60},
+        {"a": 78.20, "b": 82.50},
+        {"a": 84.70, "b": 89.50},
+        {"a": 90.20, "b": 99.30},
+        {"a": 107.90, "b": 122.70},
+        {"a": 129.10, "b": 131.80},
+        {"a": 133.10, "b": 139.60},
+        {"a": 143.60, "b": 145.10}
+      ]
+    },
+    {
+      "id": "02", "slug": "Minha mae nao passava a mao na minha cabeca",
+      "headline": "MINHA MÃE NÃO\nPASSAVA A MÃO\nNA MINHA CABEÇA",
+      "cta": "Você teve alguém que te ensinou a se virar?",
+      "ranges": [
+        {"a": 322.49, "b": 344.30},
+        {"a": 350.90, "b": 361.20},
+        {"a": 363.80, "b": 369.60},
+        {"a": 375.50, "b": 392.70},
+        {"a": 396.00, "b": 406.00},
+        {"a": 407.30, "b": 413.30},
+        {"a": 413.90, "b": 420.40}
+      ]
+    },
+    {
+      "id": "03", "slug": "Eu era o xodo dos meus avos",
+      "headline": "EU ERA O XODÓ\nDOS MEUS AVÓS",
+      "cta": "Quem era o seu xodó?",
+      "ranges": [
+        {"a": 236.60, "b": 244.80},
+        {"a": 245.60, "b": 260.80},
+        {"a": 261.60, "b": 271.60},
+        {"a": 295.30, "b": 313.70},
+        {"a": 314.40, "b": 319.70}
+      ]
+    },
+    {
+      "id": "04", "slug": "Todo dia eu tinha que matar um leao",
+      "headline": "TODO DIA EU TINHA\nQUE MATAR UM LEÃO",
+      "cta": "Você também precisou ser forte cedo demais?",
+      "ranges": [
+        {"a": 448.40, "b": 454.20},
+        {"a": 456.00, "b": 465.20},
+        {"a": 467.60, "b": 475.20},
+        {"a": 476.20, "b": 482.60},
+        {"a": 489.50, "b": 494.10}
+      ]
+    },
+    {
+      "id": "05", "slug": "Tinham medo de encostar em mim",
+      "headline": "TINHAM MEDO DE\nENCOSTAR EM MIM",
+      "cta": "Já te deixaram de lado?",
+      "ranges": [
+        {"a": 496.60, "b": 504.80},
+        {"a": 505.40, "b": 512.90, "drop": [507.3]},
+        {"a": 514.60, "b": 522.00},
+        {"a": 527.90, "b": 530.90},
+        {"a": 533.40, "b": 536.50},
+        {"a": 538.30, "b": 547.60},
+        {"a": 548.60, "b": 551.90},
+        {"a": 555.59, "b": 562.00},
+        {"a": 564.85, "b": 566.00}
+      ]
+    },
+    {
+      "id": "06", "slug": "Eu me defendia batendo",
+      "headline": "EU ME DEFENDIA\nBATENDO",
+      "cta": "Você já se defendeu do mundo de um jeito que te machucava?",
+      "ranges": [
+        {"a": 567.90, "b": 575.50},
+        {"a": 576.50, "b": 584.80},
+        {"a": 591.70, "b": 611.40},
+        {"a": 611.90, "b": 620.20},
+        {"a": 623.20, "b": 652.90, "drop": [650.4]},
+        {"a": 656.70, "b": 658.50}
+      ]
+    }
+  ]
+}

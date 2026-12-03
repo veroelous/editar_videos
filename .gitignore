@@ -12,3 +12,7 @@ node_modules/
 
 # Video editing session outputs (see .claude/skills/video-use/SKILL.md)
 edit/
+
+# Brutos e renders pesados (Manual Mestre Ester: fora do Git)
+*.wav
+*.onnx
