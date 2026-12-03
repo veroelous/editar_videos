@@ -1,35 +1,46 @@
 # Regras dos vídeos curtos — Ester Nunes | Simples Assim
 
-Ajustadas por decisão do cliente em 03/12/2026. Onde houver conflito com o Manual Mestre v1.0
-(fontes, motions, efeitos sonoros), **vale este arquivo para os shorts**. O resto do manual segue valendo.
+Ajustadas por decisão do cliente em 03/12/2026 (3ª versão do layout). Onde houver conflito com o Manual
+Mestre v1.0 (fontes, layout, motions, efeitos sonoros), **vale este arquivo para os shorts**.
+O resto do manual segue valendo.
+
+## Princípio
+O olho tem **um só lugar para ler**: a legenda, embaixo. O topo é fixo, básico e calmo. Nada de frases
+entrando em cima enquanto a legenda passa embaixo.
 
 ## Formato
 - 9:16, 1080×1920 (prévia 720×1280). Fala a **1,10x** no geral.
 - Shorts ≤ 59 s; Reels ≤ 90 s. Gancho nos primeiros 3 s.
-- Layout: vídeo no meio (recorte 972 px de largura, rosto seguido), faixa **superior** e **inferior** com fundo desfocado em café/terracota.
+- Vídeo da Ester no meio, com **margem lateral (33 px), cantos arredondados (30 px) e sombra suave**;
+  recorte 972×1080 do bruto, seguindo o rosto. Proporção fixa (vídeo ≈ 1014×1127 px, topo em y=353).
 - Nunca espelhar, reconstruir nem aplicar filtro de beleza na Ester. Nada cobre rosto, mão ou utensílio.
+  Sem zoom/punch-in no vídeo (corta braços e mãos).
 
-## Faixa superior (útil o vídeo inteiro)
-1. **Título** (capa): aparece já no 1º quadro, ~4,2 s, depois sai.
-2. **Frases de impacto**: entram logo após o título, uma após a outra, citando a fala (ficam até a próxima entrar, máx. 6 s).
-3. **Pergunta final** (CTA): cartão creme nos últimos 3 s. Uma só pergunta ou convite, sem WhatsApp/@.
-- Fonte: **Archivo normal** (Regular) em CAIXA-ALTA; **Archivo Bold** nas palavras em destaque (marcar com `*palavra*` no `cortes.json`).
-- Cor: creme `#F5EBDD` com contorno café `#57392F`; linha fina terracota `#B96E50` acima do texto.
+## Fundo: véu translúcido sobre o próprio vídeo desfocado (dá profundidade sem distrair)
+Alternar os dois temas de corte em corte: **01 A · 02 B · 03 A · 04 B · 05 A · 06 B…**
+(campo opcional `"tema"` no `cortes.json` força um tema).
+- **A — papel creme translúcido:** véu creme `#F5EBDD` 80 % · título e legenda em café `#57392F` · palavra falada em terracota `#B96E50`.
+- **B — café profundo:** véu café `#57392F` 72 % · título e legenda em creme `#F5EBDD` · palavra falada em terracota-claro `#E8A383`.
 
-## Faixa inferior
-- Legenda palavra a palavra em **Source Serif 4** (Semibold), creme; palavra falada em terracota-claro `#E8A383`.
-- Até 2 linhas, ~30 caracteres, sem caixa-alta permanente.
+## Topo (fixo)
+- Rótulo pequeno "SIMPLES ASSIM" (Archivo, espaçado) + **título do corte** o vídeo inteiro + linha curta terracota `#B96E50`.
+- É também a **capa**: o 1º quadro já mostra o título completo.
+- Fonte: **Archivo normal** (Regular) em CAIXA-ALTA; **Archivo Bold** nas palavras em destaque (marcar `*palavra*` em `cortes.json`).
+- **Sem frases de impacto** entrando durante o vídeo.
+- Nos **últimos 3 s**, a **pergunta final** (CTA) entra no lugar do título, por fade (mesma fonte e posição). Uma só pergunta ou convite; sem WhatsApp/@.
 
-## Motions (animação de texto)
-- Título: sai com fade; palavras em Bold dão um pequeno "pulo" (escala 100→108→100).
-- Frases: sobem ~38 px com leve zoom (94→100%) e fade; a linha terracota "cresce" da esquerda para a direita.
-- Legenda: cada bloco entra com zoom curto (90→100%) e fade rápido.
-- Cartão final: cresce na vertical (40→100%).
-- Não aplicar zoom/punch-in no vídeo da Ester (corta braços e mãos).
+## Legenda (embaixo)
+- **Source Serif 4** (Semibold), palavra a palavra; palavra falada na cor de destaque do tema.
+- Até 2 linhas, ~30 caracteres, sem caixa-alta permanente. Não cobre rosto nem mãos.
+
+## Motions
+- Cada bloco de legenda entra com zoom curto (92→100 %) e fade rápido.
+- Pergunta final entra por fade com leve subida (26 px); palavras em Bold dão um pequeno pulo.
+- O topo não se mexe durante o vídeo.
 
 ## Efeitos sonoros (síntese própria em `assets/sfx/`, gerados por `pipelines/ester/gen_sfx.py`)
-- `whoosh`: entrada do título. `pop`: entrada de cada frase. `ding`: pergunta final.
-- Sempre **discretos**: ~12 dB abaixo da voz; a voz tem prioridade e o assunto é emocional (nada de impacto/boom).
+- `whoosh` suave na abertura do título e `ding` suave na pergunta final. Sem efeito por legenda.
+- Sempre **discretos** (~12 dB abaixo da voz): a voz tem prioridade e o assunto é emocional.
 - Mixados antes do loudnorm, para a medição já incluí-los.
 
 ## Áudio
@@ -37,7 +48,7 @@ Ajustadas por decisão do cliente em 03/12/2026. Onde houver conflito com o Manu
 - Trilha musical (`assets/musica/`) **só** quando o cliente disser onde usar.
 
 ## Fluxo e aprovação
-1. `transcribe.py` (Parakeet) → `cortes.json` (trechos, título, frases, pergunta) → `build.py --preview`.
+1. `transcribe.py` (Parakeet) → `cortes.json` (trechos, título, pergunta) → `build.py --preview`.
 2. Prévia 720p aprovada pelo cliente **antes** do render final 1080p.
 3. Nada é publicado automaticamente. Brutos e renders ficam fora do Git (`previas/` e `edit/` ignorados).
 
