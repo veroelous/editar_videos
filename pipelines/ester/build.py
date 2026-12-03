@@ -19,6 +19,7 @@ DESTAQUE_CLARO = "E8A383"      # terracota clareada p/ destaque sobre fundo escu
 SRC_W, SRC_H = 1920, 1080
 FG_H_1080 = 1200               # altura do vídeo dentro do canvas 1080x1920
 FG_Y_1080 = 300
+FONTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'fontes')
 CROP_W = round(1080 * 1080 / FG_H_1080)   # 972 px de largura útil no bruto
 
 
@@ -147,7 +148,7 @@ def two_lines(ws):
     return ws[:best], ws[best:]
 
 
-def make_ass(path, out_words, total, headline, cta):
+def make_ass(path, out_words, total, headline, cta, phrases=None):
     cap_main, cap_hi = bgr(PAL["CREME"]), bgr(DESTAQUE_CLARO)
     outline = bgr(PAL["CAFE"])
     ev = []
@@ -170,24 +171,43 @@ def make_ass(path, out_words, total, headline, cta):
             else:
                 text = " ".join(parts)
             ev.append(f"Dialogue: 2,{ts(s)},{ts(e)},Cap,,0,0,0,,{text}")
-    # headline: visível desde o 1º quadro (capa); sai suavemente
-    lines = headline.split("\n")
-    n = max(len(l) for l in lines)
-    fs = int(min(76, 880 / (0.76 * n)))
-    hy = 125
-    hold = 4.2
-    ev.append(f"Dialogue: 3,{ts(0)},{ts(hold)},Head,,0,0,0,,{{\\an8\\pos(500,{hy})\\fs{fs}\\fad(0,350)}}{'\\N'.join(lines)}")
-    bar_y = hy - 38
-    ev.append(f"Dialogue: 3,{ts(0)},{ts(hold)},Bar,,0,0,0,,{{\\an7\\pos(430,{bar_y})\\p1\\fad(0,350)}}m 0 0 l 140 0 140 12 0 12")
-    # CTA (pergunta p/ comentário) nos últimos 3 s, na faixa superior
+    # ---- FAIXA SUPERIOR (útil o vídeo todo): título -> frases de impacto -> pergunta final
+    CY = 150                       # centro vertical da faixa (0..300 px)
+    hold = 4.2                     # tempo do título (capa = 1º quadro)
+
+    def fit(lines, cap=132):
+        n = max(len(l) for l in lines)
+        return int(min(cap, 250 / (len(lines) * 1.05), 820 / (0.40 * n)))
+
+    def bar(t0, t1, fade):
+        return (f"Dialogue: 3,{ts(t0)},{ts(t1)},Bar,,0,0,0,,{{\\an7\\pos(440,{CY - 140})\\p1{fade}}}"
+                "m 0 0 l 120 0 120 8 0 8")
+
+    def top_text(t0, t1, txt, fade):
+        lines = txt.split("\n")
+        fs = fit(lines)
+        ev.append(f"Dialogue: 3,{ts(t0)},{ts(t1)},Head,,0,0,0,,{{\\an5\\pos(500,{CY})\\fs{fs}{fade}}}{'\\N'.join(lines)}")
+        ev.append(bar(t0, t1, fade))
+
+    top_text(0, hold, headline, "\\fad(0,350)")
+    cta_t0 = max(total - 3.0, hold + 0.3) if cta else total
+    pts = sorted(phrases or [], key=lambda x: x[0])
+    for i, (t, txt) in enumerate(pts):
+        st = max(t - 0.15, hold + 0.15)
+        nxt = (pts[i + 1][0] - 0.25) if i + 1 < len(pts) else 1e9
+        en = min(st + 6.0, nxt, cta_t0 - 0.2)
+        if en - st >= 1.4:
+            top_text(st, en, txt, "\\fad(250,250)")
     if cta:
         words_ = cta.split()
-        k = min(range(1, len(words_)), key=lambda i: abs(len(" ".join(words_[:i])) - len(" ".join(words_[i:])))) if len(cta) > 26 else len(words_)
+        k = min(range(1, len(words_)), key=lambda i: abs(len(" ".join(words_[:i])) - len(" ".join(words_[i:])))) if len(cta) > 24 else len(words_)
         cl = [" ".join(words_[:k])] + ([" ".join(words_[k:])] if k < len(words_) else [])
-        ch = 70 * len(cl) + 56
-        t0 = max(total - 3.0, hold + 0.3)
-        ev.append(f"Dialogue: 3,{ts(t0)},{ts(total)},Card,,0,0,0,,{{\\an7\\pos(80,{hy - 20})\\p1\\fad(300,200)}}m 0 0 l 840 0 840 {ch} 0 {ch}")
-        ev.append(f"Dialogue: 4,{ts(t0)},{ts(total)},Cta,,0,0,0,,{{\\an5\\pos(500,{hy - 20 + ch // 2})\\fad(300,200)}}{'\\N'.join(cl)}")
+        cl = [c.upper() for c in cl]
+        cfs = int(min(84, 840 / (0.40 * max(len(c) for c in cl)), 250 / (len(cl) * 1.05) ))
+        ch = int(len(cl) * cfs * 1.05 + 50)
+        top = CY - ch // 2
+        ev.append(f"Dialogue: 3,{ts(cta_t0)},{ts(total)},Card,,0,0,0,,{{\\an7\\pos(80,{top})\\p1\\fad(300,200)}}m 0 0 l 840 0 840 {ch} 0 {ch}")
+        ev.append(f"Dialogue: 4,{ts(cta_t0)},{ts(total)},Cta,,0,0,0,,{{\\an5\\pos(500,{CY})\\fs{cfs}\\fad(300,200)}}{'\\N'.join(cl)}")
     hdr = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -198,10 +218,10 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,Inter SemiBold,64,{cap_main},{cap_main},{outline},&H70000000&,0,0,0,0,100,100,0,0,1,6,2,2,80,170,275,1
-Style: Head,Montserrat ExtraBold,72,{bgr(PAL['CREME'])},{bgr(PAL['CREME'])},{outline},&H70000000&,0,0,0,0,100,100,1,0,1,5,3,8,60,170,150,1
+Style: Head,Bebas Neue,100,{bgr(PAL['CREME'])},{bgr(PAL['CREME'])},{outline},&H70000000&,0,0,0,0,100,100,1.5,0,1,5,3,5,60,170,0,1
 Style: Bar,Inter SemiBold,40,{bgr(PAL['TERRACOTA'])},{bgr(PAL['TERRACOTA'])},{bgr(PAL['TERRACOTA'])},&H00000000&,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
 Style: Card,Inter SemiBold,40,{bgr(PAL['CREME'])},{bgr(PAL['CREME'])},{bgr(PAL['CREME'])},&H00000000&,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
-Style: Cta,Inter SemiBold,52,{bgr(PAL['CAFE'])},{bgr(PAL['CAFE'])},{bgr(PAL['CAFE'])},&H00000000&,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: Cta,Bebas Neue,60,{bgr(PAL['CAFE'])},{bgr(PAL['CAFE'])},{bgr(PAL['CAFE'])},&H00000000&,0,0,0,0,100,100,1,0,1,0,0,5,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -219,26 +239,30 @@ def render_cut(cut, cfg, args, words, audio):
     tmp = os.path.join(args.out, "_tmp", cid)
     os.makedirs(tmp, exist_ok=True)
     segs = resolve(cut, words, audio, cfg)
-    lst, off, out_words = [], 0.0, []
+    lst, off, out_words, smap = [], 0.0, [], []
     for n, sg in enumerate(segs):
         dur_in = sg["end"] - sg["start"]
         dur_out = dur_in / speed
-        fx = face_x(args.src, sg["start"], sg["end"])
-        x0 = int(min(max(fx - CROP_W / 2, 0), SRC_W - CROP_W))
-        x0b = int(min(max(fx - 304, 0), SRC_W - 607))
-        fc = (
-            f"[0:v]split=2[v1][v2];"
-            f"[v1]crop={CROP_W}:{SRC_H}:{x0}:0,scale={W}:{fgh}:flags=lanczos,eq=contrast=1.03:saturation=1.05,unsharp=5:5:0.25[fg];"
-            f"[v2]crop=607:{SRC_H}:{x0b}:0,scale={W}:{H}:flags=bicubic,gblur=sigma={25 * k:.1f},"
-            f"eq=brightness=-0.12:saturation=0.9,drawbox=x=0:y=0:w=iw:h=ih:color=0x{PAL['CAFE']}@0.5:t=fill[bg];"
-            f"[bg][fg]overlay=0:{fgy},setpts=PTS/{speed},fps=30,format=yuv420p[v];"
-            f"[0:a]highpass=f=80,atempo={speed},afade=t=in:st=0:d=0.03,afade=t=out:st={dur_out - 0.03:.3f}:d=0.03[a]"
-        )
         f = os.path.join(tmp, f"seg{n:02d}.mp4")
-        sh(["ffmpeg", "-v", "error", "-y", "-ss", f"{sg['start']:.3f}", "-t", f"{dur_in:.3f}", "-i", args.src,
-            "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
-            "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", f])
+        reuse = args.reuse and os.path.exists(f)
+        fx = float('nan')
+        if not reuse:
+            fx = face_x(args.src, sg["start"], sg["end"])
+            x0 = int(min(max(fx - CROP_W / 2, 0), SRC_W - CROP_W))
+            x0b = int(min(max(fx - 304, 0), SRC_W - 607))
+            fc = (
+                f"[0:v]split=2[v1][v2];"
+                f"[v1]crop={CROP_W}:{SRC_H}:{x0}:0,scale={W}:{fgh}:flags=lanczos,eq=contrast=1.03:saturation=1.05,unsharp=5:5:0.25[fg];"
+                f"[v2]crop=607:{SRC_H}:{x0b}:0,scale={W}:{H}:flags=bicubic,gblur=sigma={25 * k:.1f},"
+                f"eq=brightness=-0.12:saturation=0.9,drawbox=x=0:y=0:w=iw:h=ih:color=0x{PAL['CAFE']}@0.5:t=fill[bg];"
+                f"[bg][fg]overlay=0:{fgy},setpts=PTS/{speed},fps=30,format=yuv420p[v];"
+                f"[0:a]highpass=f=80,atempo={speed},afade=t=in:st=0:d=0.03,afade=t=out:st={dur_out - 0.03:.3f}:d=0.03[a]"
+            )
+            sh(["ffmpeg", "-v", "error", "-y", "-ss", f"{sg['start']:.3f}", "-t", f"{dur_in:.3f}", "-i", args.src,
+                "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
+                "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", f])
         lst.append(f"file '{f}'")
+        smap.append((sg['start'], sg['end'], off))
         for (t, s, e) in sg["words"]:
             out_words.append((t, (s - sg["start"]) / speed + off, (e - sg["start"]) / speed + off))
         off += dur_out
@@ -249,7 +273,18 @@ def render_cut(cut, cfg, args, words, audio):
     base = os.path.join(tmp, "base.mp4")
     sh(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", os.path.join(tmp, "list.txt"), "-c", "copy", base])
     ass = os.path.join(tmp, "legendas.ass")
-    make_ass(ass, out_words, total, cut["headline"], cut.get("cta"))
+    def raw2out(t):
+        for (a_, b_, o_) in smap:
+            if a_ - 0.25 <= t <= b_:
+                return o_ + max(t - a_, 0) / speed
+        nxt = [x for x in smap if x[0] > t]
+        return nxt[0][2] if nxt else None
+    phr = []
+    for fr in cut.get("frases", []):
+        to = raw2out(fr["at"])
+        if to is not None:
+            phr.append((to, fr["texto"]))
+    make_ass(ass, out_words, total, cut["headline"], cut.get("cta"), phr)
     # áudio: compressor leve + loudnorm 2 passes (-14 LUFS, TP -1.5)
     comp = "acompressor=threshold=-20dB:ratio=2.5:attack=15:release=200:makeup=1.5"
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", base, "-vn", "-af",
@@ -258,7 +293,7 @@ def render_cut(cut, cfg, args, words, audio):
     ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
           f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
     final = os.path.join(args.out, f"{cid} - {cut['slug']}{' (previa 720p)' if args.preview else ''}.mp4")
-    sh(["ffmpeg", "-v", "error", "-y", "-i", base, "-vf", f"ass={ass}", "-af", f"{comp},{ln}",
+    sh(["ffmpeg", "-v", "error", "-y", "-i", base, "-vf", f"ass={ass}:fontsdir={FONTS_DIR}", "-af", f"{comp},{ln}",
         "-c:v", "libx264", "-preset", "medium", "-crf", "21" if args.preview else "17", "-pix_fmt", "yuv420p",
         "-r", "30", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", final])
     print(f"  [{cid}] pronto: {final}  ({total:.1f}s)", flush=True)
@@ -269,7 +304,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True); ap.add_argument("--work", required=True)
     ap.add_argument("--cuts", required=True); ap.add_argument("--out", required=True)
-    ap.add_argument("--preview", action="store_true"); ap.add_argument("--only", nargs="*")
+    ap.add_argument("--preview", action="store_true"); ap.add_argument("--reuse", action="store_true"); ap.add_argument("--only", nargs="*")
     args = ap.parse_args()
     cfg = json.load(open(args.cuts))
     words = json.load(open(os.path.join(args.work, "transcript.json")))["words"]

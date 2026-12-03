@@ -1,96 +1,491 @@
 {
   "canal": "Ester Nunes | Simples Assim",
   "fonte": "VIDEO 1 — 20251017_130427.mp4",
-  "speed": 1.10,
+  "speed": 1.1,
   "max_gap_s": 0.6,
-  "drop_words": ["Yeah", "Yeah.", "Mm", "Mm.", "Um", "You", "May", "S", "We", "can", "Uh", "І"],
-  "fix_words": {"Esté.": "Ester.", "Esté": "Ester", "coeiro,": "cueiro,", "Ne?": "né?", "Ne,": "né,", "no,": "não,", "É,": "é,"},
+  "drop_words": [
+    "Yeah",
+    "Yeah.",
+    "Mm",
+    "Mm.",
+    "Um",
+    "You",
+    "May",
+    "S",
+    "We",
+    "can",
+    "Uh",
+    "І"
+  ],
+  "fix_words": {
+    "Esté.": "Ester.",
+    "Esté": "Ester",
+    "coeiro,": "cueiro,",
+    "Ne?": "né?",
+    "Ne,": "né,",
+    "no,": "não,",
+    "É,": "é,"
+  },
   "cortes": [
     {
-      "id": "01", "slug": "A parteira ficou em silencio",
+      "id": "01",
+      "slug": "A parteira ficou em silencio",
       "headline": "A PARTEIRA FICOU\nEM SILÊNCIO",
       "cta": "Quer acompanhar a minha história? Inscreva-se.",
       "ranges": [
-        {"a": 3.30, "b": 9.19, "s": 3.00, "keep": true, "prepend": "A"},
-        {"a": 11.97, "b": 20.52},
-        {"a": 21.38, "b": 27.10},
-        {"a": 44.50, "b": 49.20},
-        {"a": 50.00, "b": 59.30},
-        {"a": 62.20, "b": 67.60},
-        {"a": 78.20, "b": 82.50},
-        {"a": 84.70, "b": 89.50},
-        {"a": 90.20, "b": 99.30},
-        {"a": 107.90, "b": 122.70},
-        {"a": 129.10, "b": 131.80},
-        {"a": 133.10, "b": 139.60},
-        {"a": 143.60, "b": 145.10}
+        {
+          "a": 3.3,
+          "b": 9.19,
+          "s": 3.0,
+          "keep": true,
+          "prepend": "A"
+        },
+        {
+          "a": 11.97,
+          "b": 20.52
+        },
+        {
+          "a": 21.38,
+          "b": 27.1
+        },
+        {
+          "a": 44.5,
+          "b": 49.2
+        },
+        {
+          "a": 50.0,
+          "b": 59.3
+        },
+        {
+          "a": 62.2,
+          "b": 67.6
+        },
+        {
+          "a": 78.2,
+          "b": 82.5
+        },
+        {
+          "a": 84.7,
+          "b": 89.5
+        },
+        {
+          "a": 90.2,
+          "b": 99.3
+        },
+        {
+          "a": 107.9,
+          "b": 122.7
+        },
+        {
+          "a": 129.1,
+          "b": 131.8
+        },
+        {
+          "a": 133.1,
+          "b": 139.6
+        },
+        {
+          "a": 143.6,
+          "b": 145.1
+        }
+      ],
+      "frases": [
+        {
+          "at": 12.0,
+          "texto": "OI, O MEU NOME\nÉ ESTER"
+        },
+        {
+          "at": 19.3,
+          "texto": "UM POUCO DA\nMINHA HISTÓRIA"
+        },
+        {
+          "at": 25.8,
+          "texto": "EU NASCI EM CASA"
+        },
+        {
+          "at": 50.0,
+          "texto": "ME EMBRULHOU\nNUM PANO"
+        },
+        {
+          "at": 62.2,
+          "texto": "AQUELE SILÊNCIO\nNO QUARTO"
+        },
+        {
+          "at": 84.7,
+          "texto": "EU COLOQUEI OS\nBRAÇOS PARA FORA"
+        },
+        {
+          "at": 96.1,
+          "texto": "ELA CHOROU"
+        },
+        {
+          "at": 107.9,
+          "texto": "FOI AQUELE\nIMPACTO"
+        },
+        {
+          "at": 118.7,
+          "texto": "MAS ELA\nME ACOLHEU"
+        },
+        {
+          "at": 129.1,
+          "texto": "E AÍ COMEÇA\nA MINHA HISTÓRIA"
+        }
       ]
     },
     {
-      "id": "02", "slug": "Minha mae nao passava a mao na minha cabeca",
+      "id": "02",
+      "slug": "Minha mae nao passava a mao na minha cabeca",
       "headline": "MINHA MÃE NÃO\nPASSAVA A MÃO\nNA MINHA CABEÇA",
       "cta": "Você teve alguém que te ensinou a se virar?",
       "ranges": [
-        {"a": 322.49, "b": 344.30},
-        {"a": 350.90, "b": 361.20},
-        {"a": 363.80, "b": 369.60},
-        {"a": 375.50, "b": 392.70},
-        {"a": 396.00, "b": 406.00},
-        {"a": 407.30, "b": 413.30},
-        {"a": 413.90, "b": 420.40}
+        {
+          "a": 322.49,
+          "b": 344.3
+        },
+        {
+          "a": 350.9,
+          "b": 361.2
+        },
+        {
+          "a": 363.8,
+          "b": 369.6
+        },
+        {
+          "a": 375.5,
+          "b": 392.7
+        },
+        {
+          "a": 396.0,
+          "b": 406.0
+        },
+        {
+          "a": 407.3,
+          "b": 413.3
+        },
+        {
+          "a": 413.9,
+          "b": 420.4
+        }
+      ],
+      "frases": [
+        {
+          "at": 328.8,
+          "texto": "MINHA AVÓ ME\nPROTEGIA DEMAIS"
+        },
+        {
+          "at": 338.5,
+          "texto": "VOCÊ PRECISA\nAPRENDER A SE VIRAR"
+        },
+        {
+          "at": 345.5,
+          "texto": "NO BOM SENTIDO,\nELA NÃO FACILITAVA"
+        },
+        {
+          "at": 356.0,
+          "texto": "MAS ELA ME COLOCAVA\nPARA FAZER AS COISAS"
+        },
+        {
+          "at": 367.5,
+          "texto": "APRENDER A\nCORTAR UM PÃO"
+        },
+        {
+          "at": 375.5,
+          "texto": "O PÃO MOLHADO\nNO CAFÉ"
+        },
+        {
+          "at": 389.0,
+          "texto": "ELA PRECISA\nCOMER SOZINHA"
+        },
+        {
+          "at": 396.5,
+          "texto": "LEMBRANÇAS\nMUITO BOAS"
+        },
+        {
+          "at": 400.6,
+          "texto": "É MUITO GOSTOSO\nLEMBRAR"
+        },
+        {
+          "at": 411.4,
+          "texto": "NÃO FOI UMA\nINFÂNCIA FÁCIL"
+        },
+        {
+          "at": 416.0,
+          "texto": "MINHA MÃE ME\nEMPURRAVA PARA A VIDA"
+        }
       ]
     },
     {
-      "id": "03", "slug": "Eu era o xodo dos meus avos",
+      "id": "03",
+      "slug": "Eu era o xodo dos meus avos",
       "headline": "EU ERA O XODÓ\nDOS MEUS AVÓS",
       "cta": "Quem era o seu xodó?",
       "ranges": [
-        {"a": 236.60, "b": 244.80},
-        {"a": 245.60, "b": 260.80},
-        {"a": 261.60, "b": 271.60},
-        {"a": 295.30, "b": 313.70},
-        {"a": 314.40, "b": 319.70}
+        {
+          "a": 236.6,
+          "b": 244.8
+        },
+        {
+          "a": 245.6,
+          "b": 260.8
+        },
+        {
+          "a": 261.6,
+          "b": 271.6
+        },
+        {
+          "a": 295.3,
+          "b": 313.7
+        },
+        {
+          "a": 314.4,
+          "b": 319.7
+        }
+      ],
+      "frases": [
+        {
+          "at": 247.0,
+          "texto": "VIAJANDO DE TREM\nCOM ELES"
+        },
+        {
+          "at": 255.0,
+          "texto": "MÃE, É ISSO\nMESMO?"
+        },
+        {
+          "at": 262.0,
+          "texto": "VOCÊ VIAJAVA\nBASTANTE COM ELES"
+        },
+        {
+          "at": 267.5,
+          "texto": "RIO GRANDE\nDO SUL"
+        },
+        {
+          "at": 296.0,
+          "texto": "EU QUERIA\nMUITO UM SUTIÃ"
+        },
+        {
+          "at": 301.7,
+          "texto": "MEU AVÔ COMPROU\nUM SUTIÃ PARA MIM"
+        },
+        {
+          "at": 304.9,
+          "texto": "ELE FAZIA\nAS MINHAS VONTADES"
+        },
+        {
+          "at": 310.5,
+          "texto": "MÃE, ACONTECEU\nISSO MESMO?"
+        },
+        {
+          "at": 316.0,
+          "texto": "VOCÊ ERA\nO XODÓ DELES"
+        }
       ]
     },
     {
-      "id": "04", "slug": "Todo dia eu tinha que matar um leao",
+      "id": "04",
+      "slug": "Todo dia eu tinha que matar um leao",
       "headline": "TODO DIA EU TINHA\nQUE MATAR UM LEÃO",
       "cta": "Você também precisou ser forte cedo demais?",
       "ranges": [
-        {"a": 448.40, "b": 454.20},
-        {"a": 456.00, "b": 465.20},
-        {"a": 467.60, "b": 475.20},
-        {"a": 476.20, "b": 482.60},
-        {"a": 489.50, "b": 494.10}
+        {
+          "a": 448.4,
+          "b": 454.2
+        },
+        {
+          "a": 456.0,
+          "b": 465.2
+        },
+        {
+          "a": 467.6,
+          "b": 475.2
+        },
+        {
+          "a": 476.2,
+          "b": 482.6
+        },
+        {
+          "a": 489.5,
+          "b": 494.1
+        }
+      ],
+      "frases": [
+        {
+          "at": 456.5,
+          "texto": "TIVE QUE APRENDER\nA SER FORTE"
+        },
+        {
+          "at": 462.8,
+          "texto": "A SER UMA\nPESSOA GUERREIRA"
+        },
+        {
+          "at": 467.6,
+          "texto": "SEM SABER\nDE MUITA COISA"
+        },
+        {
+          "at": 474.2,
+          "texto": "PARA PODER\nSOBREVIVER"
+        },
+        {
+          "at": 489.5,
+          "texto": "AS CRIANÇAS\nNA ESCOLA"
+        }
       ]
     },
     {
-      "id": "05", "slug": "Tinham medo de encostar em mim",
+      "id": "05",
+      "slug": "Tinham medo de encostar em mim",
       "headline": "TINHAM MEDO DE\nENCOSTAR EM MIM",
       "cta": "Já te deixaram de lado?",
       "ranges": [
-        {"a": 496.60, "b": 504.80},
-        {"a": 505.40, "b": 512.90, "drop": [507.3]},
-        {"a": 514.60, "b": 522.00},
-        {"a": 527.90, "b": 530.90},
-        {"a": 533.40, "b": 536.50},
-        {"a": 538.30, "b": 547.60},
-        {"a": 548.60, "b": 551.90},
-        {"a": 555.59, "b": 562.00},
-        {"a": 564.85, "b": 566.00}
+        {
+          "a": 496.6,
+          "b": 504.8
+        },
+        {
+          "a": 505.4,
+          "b": 512.9,
+          "drop": [
+            507.3
+          ]
+        },
+        {
+          "a": 514.6,
+          "b": 522.0
+        },
+        {
+          "a": 527.9,
+          "b": 530.9
+        },
+        {
+          "a": 533.4,
+          "b": 536.5
+        },
+        {
+          "a": 538.3,
+          "b": 547.6
+        },
+        {
+          "a": 548.6,
+          "b": 551.9
+        },
+        {
+          "a": 555.59,
+          "b": 562.0
+        },
+        {
+          "a": 564.85,
+          "b": 566.0
+        }
+      ],
+      "frases": [
+        {
+          "at": 501.1,
+          "texto": "O TRATO DAS\nPESSOAS COMIGO"
+        },
+        {
+          "at": 511.2,
+          "texto": "EU ERA DEIXADA\nDE LADO"
+        },
+        {
+          "at": 514.6,
+          "texto": "NÃO QUERIAM\nBRINCAR COMIGO"
+        },
+        {
+          "at": 519.4,
+          "texto": "ALGUMAS NÃO\nQUERIAM BRINCAR"
+        },
+        {
+          "at": 527.9,
+          "texto": "NAQUELE TEMPO NÃO\nTINHA BULLYING"
+        },
+        {
+          "at": 533.4,
+          "texto": "AS PESSOAS\nSE XINGAVAM"
+        },
+        {
+          "at": 543.0,
+          "texto": "ATÉ ADULTOS\nOLHAVAM PARA MIM"
+        },
+        {
+          "at": 548.6,
+          "texto": "COMO SE EU FOSSE\nDE OUTRO MUNDO"
+        }
       ]
     },
     {
-      "id": "06", "slug": "Eu me defendia batendo",
+      "id": "06",
+      "slug": "Eu me defendia batendo",
       "headline": "EU ME DEFENDIA\nBATENDO",
       "cta": "Você já se defendeu do mundo de um jeito que te machucava?",
       "ranges": [
-        {"a": 567.90, "b": 575.50},
-        {"a": 576.50, "b": 584.80},
-        {"a": 591.70, "b": 611.40},
-        {"a": 611.90, "b": 620.20},
-        {"a": 623.20, "b": 652.90, "drop": [650.4]},
-        {"a": 656.70, "b": 658.50}
+        {
+          "a": 567.9,
+          "b": 575.5
+        },
+        {
+          "a": 576.5,
+          "b": 584.8
+        },
+        {
+          "a": 591.7,
+          "b": 611.4
+        },
+        {
+          "a": 611.9,
+          "b": 620.2
+        },
+        {
+          "a": 623.2,
+          "b": 652.9,
+          "drop": [
+            650.4
+          ]
+        },
+        {
+          "a": 656.7,
+          "b": 658.5
+        }
+      ],
+      "frases": [
+        {
+          "at": 571.4,
+          "texto": "TIVE QUE APRENDER\nA ME DEFENDER"
+        },
+        {
+          "at": 576.5,
+          "texto": "COMO EU\nME DEFENDIA?"
+        },
+        {
+          "at": 579.9,
+          "texto": "MUITAS VEZES\nBATENDO NAS CRIANÇAS"
+        },
+        {
+          "at": 593.6,
+          "texto": "SEMPRE\nBATENDO"
+        },
+        {
+          "at": 600.2,
+          "texto": "O QUE VOCÊ\nESTÁ OLHANDO?"
+        },
+        {
+          "at": 609.5,
+          "texto": "ME FAZIA\nMUITO MAL"
+        },
+        {
+          "at": 623.2,
+          "texto": "PARA A MINHA ALMA,\nPARA O MEU INTERIOR"
+        },
+        {
+          "at": 631.5,
+          "texto": "SEMPRE DE CARA FEIA,\nEMBURRADA"
+        },
+        {
+          "at": 643.6,
+          "texto": "ESTAR RINDO,\nESTAR BRINCANDO"
+        },
+        {
+          "at": 651.2,
+          "texto": "JÁ QUERIA\nPARTIR PARA CIMA"
+        }
       ]
     }
   ]
