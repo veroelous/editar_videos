@@ -16,3 +16,6 @@ edit/
 # Brutos e renders pesados (Manual Mestre Ester: fora do Git)
 *.wav
 *.onnx
+
+# Prévias/renders
+previas/
