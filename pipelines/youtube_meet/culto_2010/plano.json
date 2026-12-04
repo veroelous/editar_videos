@@ -1,0 +1,1253 @@
+{
+ "id": "culto2010",
+ "proj": "/home/user/editar_videos/brutos/culto_2010",
+ "src": "/home/user/editar_videos/brutos/culto_2010/dl/culto.mp4",
+ "audio_only": false,
+ "segs": {
+  "1": 0.0
+ },
+ "layout": "stage",
+ "max_dur": {
+  "c_": 13.0,
+  "c_flow": 26.0,
+  "c_list": 22.0,
+  "c_versus": 16.0,
+  "c_verse": 16.0,
+  "f_": 6.5,
+  "f_verse": 9.0
+ },
+ "fps": 26.08695652173913,
+ "speed": 1.15,
+ "gap": 999.0,
+ "fade_in": 1.0,
+ "fade_out": 2.5,
+ "part_crf": 21,
+ "tfile": {
+  "1": "culto.json"
+ },
+ "tag": "Pregação · Jesus e o dinheiro",
+ "cold_title": "Abertura",
+ "fix": {
+  "Manuel,": "Manoel,",
+  "Manuel?": "Manoel?",
+  "Manuel.": "Manoel.",
+  "Manuel": "Manoel",
+  "Manu,": "Manoel,",
+  "betes": "bets",
+  "senso.": "censo.",
+  "senso": "censo",
+  "Galiléia,": "Galileia,",
+  "tesourei.": "tesoureiro.",
+  "Macfish,": "McFish,",
+  "Macfish": "McFish",
+  "Vivale,": "Vivale,",
+  "Pérez": "Perez",
+  "arômatos": "aromas",
+  "esterna": "Esther",
+  "Vinte": "Vinde",
+  "Transmitu": "Transmitiu",
+  "construitor.": "construtor."
+ },
+ "punch": [],
+ "spans": [
+  [
+   1,
+   3632,
+   3673,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   4238,
+   4261,
+   "hook",
+   "stage"
+  ],
+  [
+   "card",
+   4.2,
+   "intro"
+  ],
+  [
+   1,
+   3360,
+   3377,
+   "c1",
+   "stage"
+  ],
+  [
+   1,
+   3468,
+   3547,
+   "c1",
+   "stage"
+  ],
+  [
+   1,
+   3548,
+   3555,
+   "jesushumilde",
+   "stage"
+  ],
+  [
+   1,
+   3556,
+   3658,
+   "c2",
+   "stage"
+  ],
+  [
+   1,
+   3659,
+   3721,
+   "humildade",
+   "stage"
+  ],
+  [
+   1,
+   3722,
+   3820,
+   "aprendi2",
+   "stage"
+  ],
+  [
+   1,
+   3821,
+   3910,
+   "c3",
+   "stage"
+  ],
+  [
+   1,
+   3911,
+   4005,
+   "davi",
+   "stage"
+  ],
+  [
+   1,
+   4006,
+   4200,
+   "mt1",
+   "stage"
+  ],
+  [
+   1,
+   4201,
+   4237,
+   "mt116",
+   "stage"
+  ],
+  [
+   1,
+   4238,
+   4475,
+   "carpinteiro",
+   "stage"
+  ],
+  [
+   1,
+   4476,
+   4489,
+   "c4",
+   "stage"
+  ],
+  [
+   1,
+   4667,
+   4680,
+   "c4",
+   "stage"
+  ],
+  [
+   1,
+   4703,
+   4890,
+   "ex1235",
+   "stage"
+  ],
+  [
+   1,
+   4891,
+   4923,
+   "c5",
+   "stage"
+  ],
+  [
+   1,
+   4924,
+   5014,
+   "ex3521",
+   "stage"
+  ],
+  [
+   1,
+   5015,
+   5295,
+   "dispostos",
+   "stage"
+  ],
+  [
+   1,
+   5296,
+   5314,
+   "c6",
+   "stage"
+  ],
+  [
+   1,
+   5315,
+   5540,
+   "satisfaz",
+   "stage"
+  ],
+  [
+   1,
+   5541,
+   5590,
+   "calma",
+   "stage"
+  ],
+  [
+   1,
+   5591,
+   5665,
+   "ex365",
+   "stage"
+  ],
+  [
+   1,
+   5666,
+   5737,
+   "tabernaculo",
+   "stage"
+  ],
+  [
+   1,
+   5738,
+   5875,
+   "bets",
+   "stage"
+  ],
+  [
+   1,
+   5876,
+   5986,
+   "c7",
+   "stage"
+  ],
+  [
+   1,
+   5987,
+   6174,
+   "belem",
+   "stage"
+  ],
+  [
+   1,
+   6196,
+   6286,
+   "belem",
+   "stage"
+  ],
+  [
+   1,
+   6323,
+   6345,
+   "belem",
+   "stage"
+  ],
+  [
+   1,
+   6346,
+   6560,
+   "quempode",
+   "stage"
+  ],
+  [
+   1,
+   6561,
+   6607,
+   "c8",
+   "stage"
+  ],
+  [
+   1,
+   6608,
+   6715,
+   "lc27",
+   "stage"
+  ],
+  [
+   1,
+   6716,
+   6838,
+   "detalhe",
+   "stage"
+  ],
+  [
+   1,
+   6839,
+   6873,
+   "c9",
+   "stage"
+  ],
+  [
+   1,
+   7032,
+   7037,
+   "c9",
+   "stage"
+  ],
+  [
+   1,
+   7038,
+   7069,
+   "mt211",
+   "stage"
+  ],
+  [
+   1,
+   7163,
+   7304,
+   "mt211",
+   "stage"
+  ],
+  [
+   1,
+   7305,
+   7373,
+   "enxoval",
+   "stage"
+  ],
+  [
+   1,
+   7374,
+   7402,
+   "pobreza",
+   "stage"
+  ],
+  [
+   1,
+   7403,
+   7419,
+   "c10",
+   "stage"
+  ],
+  [
+   1,
+   7420,
+   7444,
+   "mc63",
+   "stage"
+  ],
+  [
+   1,
+   7445,
+   7779,
+   "empreendedor",
+   "stage"
+  ],
+  [
+   1,
+   7780,
+   7856,
+   "pedreiro",
+   "stage"
+  ],
+  [
+   1,
+   7857,
+   7974,
+   "c11",
+   "stage"
+  ],
+  [
+   1,
+   7975,
+   8068,
+   "tesoureiro",
+   "stage"
+  ],
+  [
+   1,
+   8069,
+   8113,
+   "c12",
+   "stage"
+  ],
+  [
+   1,
+   8114,
+   8315,
+   "jo210",
+   "stage"
+  ],
+  [
+   1,
+   8316,
+   8423,
+   "vinho",
+   "stage"
+  ],
+  [
+   1,
+   8424,
+   8569,
+   "constrangedor",
+   "stage"
+  ],
+  [
+   1,
+   8570,
+   8722,
+   "jo6",
+   "stage"
+  ],
+  [
+   1,
+   8723,
+   8773,
+   "macfish",
+   "stage"
+  ],
+  [
+   1,
+   8774,
+   8865,
+   "c13",
+   "stage"
+  ],
+  [
+   1,
+   8866,
+   8875,
+   "malhafina",
+   "stage"
+  ],
+  [
+   1,
+   8876,
+   9026,
+   "mt1727",
+   "stage"
+  ],
+  [
+   1,
+   9027,
+   9116,
+   "mt2221",
+   "stage"
+  ],
+  [
+   1,
+   9117,
+   9130,
+   "naofalar",
+   "stage"
+  ],
+  [
+   1,
+   9338,
+   9431,
+   "naofalar",
+   "stage"
+  ],
+  [
+   1,
+   9432,
+   9548,
+   "c14",
+   "stage"
+  ],
+  [
+   1,
+   9549,
+   9665,
+   "c15",
+   "stage"
+  ],
+  [
+   1,
+   9666,
+   10170,
+   "mt419",
+   "stage"
+  ],
+  [
+   1,
+   10171,
+   10229,
+   "lc55",
+   "stage"
+  ],
+  [
+   1,
+   10230,
+   10355,
+   "pedroempresario",
+   "stage"
+  ],
+  [
+   1,
+   10356,
+   10433,
+   "fachada",
+   "stage"
+  ],
+  [
+   1,
+   10556,
+   10578,
+   "fachada",
+   "stage"
+  ],
+  [
+   1,
+   10590,
+   10638,
+   "fachada",
+   "stage"
+  ],
+  [
+   1,
+   10639,
+   10926,
+   "lc58",
+   "stage"
+  ],
+  [
+   1,
+   10927,
+   11017,
+   "dinheiroproblema",
+   "stage"
+  ],
+  [
+   1,
+   11018,
+   11190,
+   "frente",
+   "stage"
+  ],
+  [
+   1,
+   11191,
+   11250,
+   "processo",
+   "stage"
+  ],
+  [
+   1,
+   11251,
+   11488,
+   "c16",
+   "stage"
+  ],
+  [
+   1,
+   11489,
+   11649,
+   "escolher",
+   "stage"
+  ],
+  [
+   1,
+   11650,
+   11673,
+   "jo832",
+   "stage"
+  ],
+  [
+   1,
+   11674,
+   11690,
+   "jo1633",
+   "stage"
+  ],
+  [
+   1,
+   11691,
+   11822,
+   "oracao",
+   "stage"
+  ],
+  [
+   "card",
+   18.0,
+   "fim"
+  ]
+ ],
+ "events": [
+  {
+   "k": "intro",
+   "t0": "b:intro",
+   "t1": "B:intro",
+   "kicker": "Manoel Gonçalves · pregação",
+   "title": "O Milionário *de Nazaré*",
+   "sub": "Jesus e o dinheiro na Bíblia"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c1+0.6",
+   "t1": "b:c1+3.4",
+   "n": 1,
+   "title": "O Milionário *de Nazaré*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c2+0.3",
+   "t1": "b:c2+3.4",
+   "n": 2,
+   "title": "Humilde *não é pobre*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c3+0.3",
+   "t1": "b:c3+3.4",
+   "n": 3,
+   "title": "A herança *de Davi*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c4+0.3",
+   "t1": "b:c4+3.4",
+   "n": 4,
+   "title": "O ouro *do Egito*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c5+0.3",
+   "t1": "b:c5+3.4",
+   "n": 5,
+   "title": "Ofertas *de coração*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c6+0.3",
+   "t1": "b:c6+3.4",
+   "n": 6,
+   "title": "Nada mais *satisfaz?*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c7+0.3",
+   "t1": "b:c7+3.4",
+   "n": 7,
+   "title": "A viagem *a Belém*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c8+0.3",
+   "t1": "b:c8+3.4",
+   "n": 8,
+   "title": "Por que *a manjedoura?*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c9+0.3",
+   "t1": "b:c9+3.4",
+   "n": 9,
+   "title": "O enxoval *de Jesus*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c10+0.3",
+   "t1": "b:c10+3.4",
+   "n": 10,
+   "title": "Jesus, *o construtor*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c11+0.3",
+   "t1": "b:c11+3.4",
+   "n": 11,
+   "title": "Um ministério *com tesoureiro*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c12+0.3",
+   "t1": "b:c12+3.4",
+   "n": 12,
+   "title": "Milagres *que custam caro*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c13+0.3",
+   "t1": "b:c13+3.4",
+   "n": 13,
+   "title": "A moeda *na boca do peixe*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c14+0.3",
+   "t1": "b:c14+3.4",
+   "n": 14,
+   "title": "Jesus se importa *com a sua vergonha*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c15+0.3",
+   "t1": "b:c15+3.4",
+   "n": 15,
+   "title": "A pesca *milagrosa*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c16+0.3",
+   "t1": "b:c16+3.4",
+   "n": 16,
+   "title": "A personificação *da abundância*"
+  },
+  {
+   "k": "lower3",
+   "t0": "b:c1+4.0",
+   "t1": "b:c1+10",
+   "name": "Manoel Gonçalves",
+   "role": "pregação · culto de domingo",
+   "x": 1430,
+   "y": 860
+  },
+  {
+   "k": "c_title",
+   "t0": "B:c1-8",
+   "t1": "B:c1-0.2",
+   "kicker": "comenta aqui embaixo",
+   "lines": [
+    "Na sua igreja, falar de dinheiro",
+    "*era tabu?*"
+   ],
+   "size": 76
+  },
+  {
+   "t0": "b:jesushumilde-0.1",
+   "t1": "B:jesushumilde+0.2",
+   "k": "c_title",
+   "kicker": "o que eu aprendi",
+   "lines": [
+    "Um Jesus humilde.",
+    "*Ou um Jesus pobre?*"
+   ]
+  },
+  {
+   "t0": "b:humildade-0.1",
+   "t1": "B:humildade+0.2",
+   "k": "f_word",
+   "lines": [
+    "Humildade é uma coisa.",
+    "*Pobreza é outra.*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:aprendi2-0.1",
+   "t1": "B:aprendi2+0.2",
+   "k": "c_list",
+   "title": "“origem humilde”",
+   "numbered": false,
+   "items": [
+    [
+     "f:carpinteiro@aprendi2",
+     "o pai era carpinteiro"
+    ],
+    [
+     "f:manjedoura@aprendi2",
+     "nasceu numa manjedoura"
+    ],
+    [
+     "f:coitadinho@aprendi2",
+     "*“coitadinho”*"
+    ]
+   ]
+  },
+  {
+   "t0": "b:davi-0.1",
+   "t1": "B:davi+0.2",
+   "k": "c_title",
+   "kicker": "e os tataranetos do rei Davi?",
+   "lines": [
+    "Será que acabou",
+    "*o dinheiro de Salomão?*"
+   ]
+  },
+  {
+   "t0": "b:mt1-0.1",
+   "t1": "B:mt1+0.2",
+   "k": "c_verse",
+   "ref": "Mateus 1:1",
+   "text": "Livro da genealogia de Jesus Cristo, filho de Davi, filho de Abraão."
+  },
+  {
+   "t0": "b:mt116-0.1",
+   "t1": "B:mt116+0.2",
+   "k": "c_verse",
+   "ref": "Mateus 1:16",
+   "text": "E Jacó gerou a José, marido de Maria, da qual nasceu Jesus, que se chama o Cristo."
+  },
+  {
+   "t0": "b:carpinteiro-0.1",
+   "t1": "B:carpinteiro+0.2",
+   "k": "c_versus",
+   "left": [
+    "pobre carpinteiro?",
+    "a Bíblia|não diz",
+    "b:carpinteiro"
+   ],
+   "right": [
+    "empresário da madeira?",
+    "a Bíblia|também não diz",
+    "f:empresário@carpinteiro"
+   ]
+  },
+  {
+   "t0": "b:ex1235-0.1",
+   "t1": "B:ex1235+0.2",
+   "k": "c_verse",
+   "ref": "Êxodo 12:35-36",
+   "text": "Fizeram, pois, os filhos de Israel conforme a palavra de Moisés e pediram aos egípcios objetos de prata, e objetos de ouro, e roupas. E o Senhor fez que o seu povo encontrasse favor da parte dos egípcios, de maneira que estes lhes davam o que pediam."
+  },
+  {
+   "t0": "b:ex3521-0.1",
+   "t1": "B:ex3521+0.2",
+   "k": "c_verse",
+   "ref": "Êxodo 35:21",
+   "text": "Veio todo homem cujo coração o moveu e cujo espírito o impeliu e trouxe a oferta ao Senhor para a obra da tenda da congregação, e para todo o seu serviço, e para as vestes sagradas."
+  },
+  {
+   "t0": "b:dispostos-0.1",
+   "t1": "B:dispostos+0.2",
+   "k": "c_title",
+   "kicker": "Êxodo 35:22",
+   "lines": [
+    "Ninguém foi obrigado:",
+    "*dispostos de coração.*"
+   ]
+  },
+  {
+   "t0": "b:ex365-0.1",
+   "t1": "B:ex365+0.2",
+   "k": "c_verse",
+   "ref": "Êxodo 36:5",
+   "text": "O povo traz muito mais do que é necessário para o serviço da obra que o Senhor ordenou se fizesse."
+  },
+  {
+   "t0": "b:tabernaculo-0.1",
+   "t1": "B:tabernaculo+0.2",
+   "k": "f_word",
+   "lines": [
+    "O tabernáculo não foi feito",
+    "*só com boa vontade.*"
+   ],
+   "size": 100
+  },
+  {
+   "t0": "b:bets-0.1",
+   "t1": "B:bets+0.2",
+   "k": "c_title",
+   "kicker": "cuidado com as bets",
+   "lines": [
+    "Dinheiro fácil",
+    "*vicia.*"
+   ]
+  },
+  {
+   "t0": "b:satisfaz-0.1",
+   "t1": "B:satisfaz+0.2",
+   "k": "c_title",
+   "kicker": "“nada mais satisfaz minha alma”",
+   "lines": [
+    "Será que",
+    "*é só Jesus mesmo?*"
+   ]
+  },
+  {
+   "t0": "b:calma-0.1",
+   "t1": "B:calma+0.2",
+   "k": "f_word",
+   "lines": [
+    "“Calma, Manoel.",
+    "*Eu sei que você está num processo.”*"
+   ],
+   "size": 86
+  },
+  {
+   "t0": "b:belem-0.1",
+   "t1": "B:belem+0.2",
+   "k": "c_title",
+   "kicker": "de Nazaré a Belém",
+   "lines": [
+    "Mais de 100 km",
+    "*com a esposa grávida.*"
+   ]
+  },
+  {
+   "t0": "b:quempode-0.1",
+   "t1": "B:quempode+0.2",
+   "k": "f_word",
+   "lines": [
+    "Só viajou",
+    "*quem podia pagar.*"
+   ],
+   "size": 130
+  },
+  {
+   "t0": "b:lc27-0.1",
+   "t1": "B:lc27+0.2",
+   "k": "c_verse",
+   "ref": "Lucas 2:7",
+   "text": "E ela deu à luz o seu filho primogênito, enfaixou-o e o deitou numa manjedoura, porque não havia lugar para eles na hospedaria."
+  },
+  {
+   "t0": "b:detalhe-0.1",
+   "t1": "B:detalhe+0.2",
+   "k": "f_word",
+   "lines": [
+    "Todos os hotéis lotados.",
+    "*Deus cuidou de cada detalhe.*"
+   ],
+   "size": 96
+  },
+  {
+   "t0": "b:mt211-0.1",
+   "t1": "B:mt211+0.2",
+   "k": "c_verse",
+   "ref": "Mateus 2:11",
+   "text": "Entrando na casa, viram o menino com Maria, sua mãe. Prostrando-se, o adoraram; e, abrindo os seus tesouros, entregaram-lhe suas ofertas: ouro, incenso e mirra."
+  },
+  {
+   "t0": "b:enxoval-0.1",
+   "t1": "B:enxoval+0.2",
+   "k": "c_list",
+   "title": "o enxoval de Jesus",
+   "numbered": false,
+   "items": [
+    [
+     "f:ouro@enxoval",
+     "ouro"
+    ],
+    [
+     "f:incenso@enxoval",
+     "incenso"
+    ],
+    [
+     "f:mirra@enxoval",
+     "*mirra*"
+    ]
+   ]
+  },
+  {
+   "t0": "b:pobreza-0.1",
+   "t1": "B:pobreza+0.2",
+   "k": "f_word",
+   "lines": [
+    "Por que a gente",
+    "*enfatiza a pobreza?*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:mc63-0.1",
+   "t1": "B:mc63+0.2",
+   "k": "c_verse",
+   "ref": "Marcos 6:3",
+   "text": "Não é este o carpinteiro, filho de Maria?"
+  },
+  {
+   "t0": "b:empreendedor-0.1",
+   "t1": "B:empreendedor+0.2",
+   "k": "c_title",
+   "kicker": "José",
+   "lines": [
+    "Não um carpinteiro empregado:",
+    "*um empreendedor.*"
+   ],
+   "size": 76
+  },
+  {
+   "t0": "b:pedreiro-0.1",
+   "t1": "B:pedreiro+0.2",
+   "k": "f_word",
+   "lines": [
+    "“Achei que o pedreiro era pobre…",
+    "*o pobre era eu.”*"
+   ],
+   "size": 96
+  },
+  {
+   "t0": "b:tesoureiro-0.1",
+   "t1": "B:tesoureiro+0.2",
+   "k": "c_title",
+   "kicker": "os discípulos",
+   "lines": [
+    "Um ministério “pobrezinho”…",
+    "*com tesoureiro?*"
+   ]
+  },
+  {
+   "t0": "b:jo210-0.1",
+   "t1": "B:jo210+0.2",
+   "k": "c_verse",
+   "ref": "João 2:10",
+   "text": "Todos costumam pôr primeiro o bom vinho e, quando já beberam fartamente, servem o inferior; tu, porém, guardaste o bom vinho até agora."
+  },
+  {
+   "t0": "b:vinho-0.1",
+   "t1": "B:vinho+0.2",
+   "k": "c_title",
+   "kicker": "João 2",
+   "lines": [
+    "As talhas cheias",
+    "*do melhor vinho.*"
+   ]
+  },
+  {
+   "t0": "b:constrangedor-0.1",
+   "t1": "B:constrangedor+0.2",
+   "k": "f_word",
+   "lines": [
+    "Jesus evitou",
+    "*a vergonha da família.*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:jo6-0.1",
+   "t1": "B:jo6+0.2",
+   "k": "c_title",
+   "kicker": "João 6:1-14",
+   "lines": [
+    "5 mil homens alimentados",
+    "*com cinco pães e dois peixes.*"
+   ],
+   "size": 76
+  },
+  {
+   "t0": "b:macfish-0.1",
+   "t1": "B:macfish+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "10 mil pessoas × R$ 10",
+     "b:macfish"
+    ],
+    [
+     "*= R$ 100 mil numa refeição.*",
+     "f:reais@macfish"
+    ]
+   ]
+  },
+  {
+   "t0": "b:malhafina-0.1",
+   "t1": "B:malhafina+0.2",
+   "k": "f_word",
+   "lines": [
+    "Jesus",
+    "*caiu na malha fina.*"
+   ],
+   "size": 130
+  },
+  {
+   "t0": "b:mt1727-0.1",
+   "t1": "B:mt1727+0.2",
+   "k": "c_verse",
+   "ref": "Mateus 17:27",
+   "text": "Vai ao mar, lança o anzol, e o primeiro peixe que fisgar, tira-o; e, abrindo-lhe a boca, acharás um estáter. Toma-o e entrega-lhes por mim e por ti."
+  },
+  {
+   "t0": "b:mt2221-0.1",
+   "t1": "B:mt2221+0.2",
+   "k": "f_verse",
+   "ref": "Mateus 22:21",
+   "text": "Dai, pois, a César o que é de César e a Deus o que é de Deus.",
+   "size": 90
+  },
+  {
+   "t0": "b:naofalar-0.1",
+   "t1": "B:naofalar+0.2",
+   "k": "f_word",
+   "lines": [
+    "Se a igreja não falar de dinheiro,",
+    "*alguém vai falar com você.*"
+   ],
+   "size": 86
+  },
+  {
+   "k": "c_title",
+   "t0": "b:c14-0.1",
+   "t1": "B:c14+0.2",
+   "kicker": "Jesus se importa",
+   "lines": [
+    "com a vergonha",
+    "*que você passa.*"
+   ]
+  },
+  {
+   "t0": "b:mt419-0.1",
+   "t1": "B:mt419+0.2",
+   "k": "c_verse",
+   "ref": "Mateus 4:19",
+   "text": "E disse-lhes: Vinde após mim, e eu vos farei pescadores de homens."
+  },
+  {
+   "t0": "b:lc55-0.1",
+   "t1": "B:lc55+0.2",
+   "k": "f_verse",
+   "ref": "Lucas 5:5",
+   "text": "Mestre, havendo trabalhado toda a noite, nada apanhamos, mas sob a tua palavra lançarei as redes.",
+   "size": 80
+  },
+  {
+   "t0": "b:pedroempresario-0.1",
+   "t1": "B:pedroempresario+0.2",
+   "k": "c_title",
+   "kicker": "Lucas 5",
+   "lines": [
+    "Pedro, o empresário",
+    "*e os impostos a pagar.*"
+   ]
+  },
+  {
+   "t0": "b:fachada-0.1",
+   "t1": "B:fachada+0.2",
+   "k": "c_list",
+   "title": "por trás da fachada",
+   "numbered": false,
+   "items": [
+    [
+     "f:saúde@fachada",
+     "saúde ou enfermidade?"
+    ],
+    [
+     "f:dinheiro@fachada",
+     "dinheiro ou dívida?"
+    ],
+    [
+     "f:família@fachada",
+     "a família está bem?"
+    ],
+    [
+     "f:Espírito@fachada",
+     "*quem vê além é o Espírito Santo*"
+    ]
+   ]
+  },
+  {
+   "t0": "b:lc58-0.1",
+   "t1": "B:lc58+0.2",
+   "k": "c_verse",
+   "ref": "Lucas 5:8",
+   "text": "Vendo isto, Simão Pedro prostrou-se aos pés de Jesus, dizendo: Senhor, retira-te de mim, porque sou pecador."
+  },
+  {
+   "t0": "b:dinheiroproblema-0.1",
+   "t1": "B:dinheiroproblema+0.2",
+   "k": "f_word",
+   "lines": [
+    "“Dinheiro não é problema para mim.",
+    "*Agora vem comigo.”*"
+   ],
+   "size": 86
+  },
+  {
+   "t0": "b:frente-0.1",
+   "t1": "B:frente+0.2",
+   "k": "c_list",
+   "title": "o que está na frente",
+   "numbered": false,
+   "items": [
+    [
+     "f:conta@frente",
+     "conta para pagar"
+    ],
+    [
+     "f:doente@frente",
+     "filho doente"
+    ],
+    [
+     "f:comida@frente",
+     "comida em casa"
+    ],
+    [
+     "f:falindo@frente",
+     "*a empresa falindo*"
+    ]
+   ]
+  },
+  {
+   "t0": "b:processo-0.1",
+   "t1": "B:processo+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "É por isso que a igreja existe:",
+     "b:processo"
+    ],
+    [
+     "*para você entrar num processo.*",
+     "f:processo@processo"
+    ]
+   ]
+  },
+  {
+   "k": "f_word",
+   "t0": "f:personificação@c16-0.2",
+   "t1": "f:personificação@c16+6",
+   "lines": [
+    "Jesus é",
+    "*a personificação da abundância.*"
+   ],
+   "size": 100
+  },
+  {
+   "t0": "b:escolher-0.1",
+   "t1": "B:escolher+0.2",
+   "k": "c_title",
+   "kicker": "a pergunta",
+   "lines": [
+    "Coisas ou pessoas?",
+    "*Por que não os dois?*"
+   ]
+  },
+  {
+   "t0": "b:jo832-0.1",
+   "t1": "B:jo832+0.2",
+   "k": "f_verse",
+   "ref": "João 8:32",
+   "text": "E conhecereis a verdade, e a verdade vos libertará.",
+   "size": 100
+  },
+  {
+   "t0": "b:jo1633-0.1",
+   "t1": "B:jo1633+0.2",
+   "k": "f_verse",
+   "ref": "João 16:33",
+   "text": "No mundo, passais por aflições; mas tende bom ânimo; eu venci o mundo.",
+   "size": 90
+  },
+  {
+   "k": "c_title",
+   "t0": "f:limitações@oracao-0.2",
+   "t1": "B:oracao+0.2",
+   "kicker": "oração",
+   "lines": [
+    "As limitações",
+    "*somos nós que criamos.*"
+   ]
+  },
+  {
+   "k": "endcard",
+   "t0": "b:fim",
+   "t1": "B:fim",
+   "kicker": "pregação",
+   "lines": [
+    "O Milionário",
+    "*de Nazaré.*"
+   ],
+   "sub": "Comenta: na sua igreja, falar de dinheiro era tabu? E inscreva-se no canal."
+  }
+ ],
+ "music": {
+  "off": true
+ }
+}
