@@ -1,7 +1,7 @@
-# Agenda dos curtos — "O Milionário de Nazaré" (anotado em 04/12/2026, AINDA NÃO AGENDAR)
+# Agenda dos curtos — "O Milionário de Nazaré" (AGENDADO na mLabs em 04/12/2026)
 
 Pedido do Manoel: agendar na mLabs (perfil Planejamento) **a partir de domingo, 06/12/2026, ao meio-dia (12:00)**, um por dia, todo dia, até acabar.
-Só agendar quando ele mandar. Textos de cada um: `PUBLICACAO.md`.
+Vídeo longo: https://youtu.be/YuhdXL7NMeY. Canais: YouTube Shorts (título "… | O Milionário de Nazaré" e link do longo na descrição) + Instagram Reels; Stories (só vídeo, sem texto) para os < 60 s: 08, 10 e 09. TikTok da conta está inativo na mLabs. Textos de cada um: `PUBLICACAO.md`.
 
 | Data | Hora | Reel | CTA |
 |---|---|---|---|
