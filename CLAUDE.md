@@ -41,6 +41,7 @@
     - escolher **só os trechos com mais potencial de engajamento**: gancho forte nos 3 primeiros segundos, ideia completa sozinha, frase de efeito, contraste, ilustração ou humor;
     - descartar trechos explicativos ou históricos sem aplicação, mesmo que sobrem poucos reels;
     - entregar também título de Shorts e descrição única (Reels e Shorts).
+- **Thumb do Seu Missias (padrão do canal, print de 04/12/2026):** `pipelines/thumbnails/thumb_palco.py` — foto real do palco com fundo desfocado e escuro, pregador grande à direita com gesto (braço erguido, celular na mão, apontando), kicker pequeno espaçado (ex.: "JOÃO 15"), linha 1 branca + linha 2 em itálico dourado, fio dourado curto. Nada de recorte flutuando com contorno brilhante nem enfeites. Escolher o quadro varrendo a pregação (rosto de frente, olhos abertos, gesto) e entregar 3 versões para o "Testar e comparar" do YouTube.
 - Paletas: `PAL_EBO` (creme/preto/azul #2B6BFB) para o EBO; `PAL_TECH` (azul-marinho, laranja, creme) para conteúdo de tecnologia.
 
 ## Gancho matador em TODO vídeo (meta do canal: DHO no lugar da música)
