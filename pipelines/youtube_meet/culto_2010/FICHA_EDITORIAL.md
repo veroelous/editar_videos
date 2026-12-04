@@ -58,7 +58,7 @@ Método: `referencias/DOCUMENTO_MESTRE_EDITORIAL_Dmais_V2.md` (fluxo 8.2, materi
 ## Gate de aprovação
 - [x] Dor/pergunta específica · [x] demanda como hipótese · [x] título, thumb e hook com a mesma promessa · [x] 3 hooks considerados
 - [x] falas reais, nenhum fato inventado · [x] mapa com IN/OUT reais · [x] conclusão entrega a promessa (personificação da abundância)
-- [ ] Aprovação do Manoel (hook C, embalagem A, cortes A/B/C)
+- [x] Aprovação do Manoel (hook C, embalagem A, cortes A/B/C) — 04/12/2026
 
 ## Hipótese e revisão
 - **Hipótese:** a pergunta "Jesus era pobre?" + a quebra "humilde ≠ pobre" nos primeiros 15 s aumentam o CTR e a retenção aos 30 s em relação às pregações com título temático.
