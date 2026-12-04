@@ -60,12 +60,19 @@ def resolve(cut, words, audio, cfg):
     drop_global = set(cfg["drop_words"])
     segs = []
     for r in cut["ranges"]:
+        if r.get("nowords"):                       # trecho só de imagem (manuseio), sem palavras
+            segs.append(dict(start=r["s"], end=r["e"], words=[], speed=r.get("speed"),
+                             edge_db=(audio.db(r["s"]), audio.db(r["e"]))))
+            continue
+        fix_at = cut.get("fix_at", {})
         i0 = min(range(len(words)), key=lambda i: abs(words[i]["s"] - r["a"]))
         i1 = min(range(len(words)), key=lambda i: abs(words[i]["e"] - r["b"]))
         idx = []
         for i in range(i0, i1 + 1):
             w = words[i]
             if w["w"] in drop_global or any(abs(w["s"] - d) < 0.06 for d in r.get("drop", [])):
+                continue
+            if fix_at.get(f"{w['s']:.1f}") == "":
                 continue
             idx.append(i)
         # divide em grupos nas pausas longas (a menos que "keep")
@@ -85,16 +92,18 @@ def resolve(cut, words, audio, cfg):
             else:
                 st = audio.valley(a["s"] - 0.13, a["s"] - 0.03, "late")
             en = audio.valley(b["e"] + 0.03, min(b["e"] + 0.16, next_s), "early")
+            if "e" in r and gi == len(groups) - 1:
+                en = r["e"]
             st = max(st, prev_e if not (gi == 0 and "s" in r) else st)
             en = min(en, next_s)
             ws = []
             for k, i in enumerate(g):
                 t = words[i]["w"]
-                t = cfg["fix_words"].get(t, t)
+                t = fix_at.get(f"{words[i]['s']:.1f}", cfg["fix_words"].get(t, t))
                 if k == 0 and r.get("prepend"):
                     t = r["prepend"] + " " + t.lower()
                 ws.append((t, words[i]["s"], words[i]["e"]))
-            segs.append(dict(start=st, end=en, words=ws, edge_db=(audio.db(st), audio.db(en))))
+            segs.append(dict(start=st, end=en, words=ws, speed=r.get("speed"), edge_db=(audio.db(st), audio.db(en))))
     return segs
 
 
@@ -109,14 +118,15 @@ def face_x(src, t0, t1):
         cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000)
         ok, fr = cap.read()
         if ok:
-            g = cv2.cvtColor(cv2.resize(fr, None, fx=0.5, fy=0.5), cv2.COLOR_BGR2GRAY)
-            f = cas.detectMultiScale(g, 1.1, 6, minSize=(50, 50))
+            sc = 0.5 if SRC_W >= 1400 else 1.0
+            g = cv2.cvtColor(cv2.resize(fr, None, fx=sc, fy=sc), cv2.COLOR_BGR2GRAY)
+            f = cas.detectMultiScale(g, 1.1, 6, minSize=(50, 50) if sc < 1 else (28, 28))
             if len(f):
                 x, y, w, h = max(f, key=lambda r: r[2] * r[3])
-                xs.append((x + w / 2) * 2)
+                xs.append((x + w / 2) / sc)
         t += 0.5
     cap.release()
-    return float(np.median(xs)) if xs else SRC_W * 0.5
+    return float(np.median(xs)) if xs else None
 
 
 # ---------------------------------------------------------------- legendas / headline (ASS)
@@ -179,7 +189,7 @@ THEMES = {
 }
 
 
-def make_ass(path, out_words, total, headline, cta, theme="A"):
+def make_ass(path, out_words, total, headline, cta, theme="A", cap_mv=250):
     """Topo FIXO (título o vídeo todo; na reta final troca por fade pela pergunta) + legenda embaixo.
     Retorna a lista de efeitos sonoros [(tempo_s, nome)]."""
     th = THEMES[theme]
@@ -252,7 +262,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{FONT_CAP},72,{cap_main},{cap_main},{outline},&H00000000&,0,0,0,0,100,100,0,0,1,{th['cap_ow']},0,2,90,90,250,1
+Style: Cap,{FONT_CAP},72,{cap_main},{cap_main},{outline},&H00000000&,0,0,0,0,100,100,0,0,1,{th['cap_ow']},0,2,90,90,{cap_mv},1
 Style: Head,{FONT_REG},76,{bgr(th['title'])},{bgr(th['title'])},{bgr(th['title'])},&H00000000&,0,0,0,0,100,100,0,0,1,0,0,5,60,60,0,1
 Style: Label,{FONT_REG},28,{bgr(th['label'])},{bgr(th['label'])},{bgr(th['label'])},&H00000000&,0,0,0,0,100,100,6,0,1,0,0,8,0,0,0,1
 Style: Bar,{FONT_REG},40,{bgr(PAL['TERRACOTA'])},{bgr(PAL['TERRACOTA'])},{bgr(PAL['TERRACOTA'])},&H00000000&,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
@@ -292,8 +302,11 @@ def render_cut(cut, cfg, args, words, audio):
     k = W / 1080
     inset = round(INSET_1080 * k)
     fgw = W - 2 * inset
-    fgh = round(fgw * SRC_H / CROP_W / 2) * 2
-    fgy, rad = round(FG_Y_1080 * k / 2) * 2, round(RAD_1080 * k)
+    crop_w, crop_h, crop_y = cfg.get("crop_w", CROP_W), cfg.get("crop_h", SRC_H), cfg.get("crop_y", 0)
+    bgw = int(SRC_H * 9 / 16) // 2 * 2
+    fgh = round(fgw * crop_h / crop_w / 2) * 2
+    fgy, rad = round(cfg.get("fg_y", FG_Y_1080) * k / 2) * 2, round(RAD_1080 * k)
+    last_fx = cfg.get("fx_default", SRC_W * 0.5)
     th = THEMES[cut.get("tema", "A")]
     mask = os.path.join(args.out, "_tmp", f"mask_{fgw}x{fgh}.png")
     os.makedirs(os.path.dirname(mask), exist_ok=True)
@@ -309,23 +322,27 @@ def render_cut(cut, cfg, args, words, audio):
     lst, off, out_words, smap = [], 0.0, [], []
     for n, sg in enumerate(segs):
         dur_in = sg["end"] - sg["start"]
-        dur_out = dur_in / speed
+        sp = sg.get("speed") or speed
+        dur_out = dur_in / sp
         f = os.path.join(tmp, f"seg{n:02d}.mp4")
         reuse = args.reuse and os.path.exists(f)
         fx = float('nan')
         if not reuse:
             fx = face_x(args.src, sg["start"], sg["end"])
-            x0 = int(min(max(fx - CROP_W / 2, 0), SRC_W - CROP_W))
-            x0b = int(min(max(fx - 304, 0), SRC_W - 607))
+            if fx is None:
+                fx = last_fx
+            last_fx = fx
+            x0 = int(min(max(fx - crop_w / 2, 0), SRC_W - crop_w))
+            x0b = int(min(max(fx - bgw / 2, 0), SRC_W - bgw))
             fc = (
                 f"[0:v]split=2[v1][v2];"
-                f"[v1]crop={CROP_W}:{SRC_H}:{x0}:0,scale={fgw}:{fgh}:flags=lanczos,eq=contrast=1.03:saturation=1.05,unsharp=5:5:0.25,format=yuva420p[fg0];"
+                f"[v1]crop={crop_w}:{crop_h}:{x0}:{crop_y},scale={fgw}:{fgh}:flags=lanczos,eq=contrast=1.03:saturation=1.05,unsharp=5:5:0.25,format=yuva420p[fg0];"
                 f"[1:v]format=gray[m];[fg0][m]alphamerge[fg];"
-                f"[v2]crop=607:{SRC_H}:{x0b}:0,scale={W}:{H}:flags=bicubic,gblur=sigma={th['blur'] * k:.1f},"
+                f"[v2]crop={bgw}:{SRC_H}:{x0b}:0,scale={W}:{H}:flags=bicubic,gblur=sigma={th['blur'] * k:.1f},"
                 f"drawbox=x=0:y=0:w=iw:h=ih:color=0x{th['veil']}@{th['alpha']}:t=fill,"
                 f"drawbox=x={inset}:y={fgy + round(10 * k)}:w={fgw}:h={fgh}:color=0x201510@0.30:t=fill,gblur=sigma={9 * k:.1f}[bg];"
-                f"[bg][fg]overlay={inset}:{fgy},setpts=PTS/{speed},fps=30,format=yuv420p[v];"
-                f"[0:a]highpass=f=80,atempo={speed},afade=t=in:st=0:d=0.03,afade=t=out:st={dur_out - 0.03:.3f}:d=0.03[a]"
+                f"[bg][fg]overlay={inset}:{fgy},setpts=PTS/{sp},fps=30,format=yuv420p[v];"
+                f"[0:a]highpass=f=80,atempo={sp},afade=t=in:st=0:d=0.03,afade=t=out:st={dur_out - 0.03:.3f}:d=0.03[a]"
             )
             sh(["ffmpeg", "-v", "error", "-y", "-ss", f"{sg['start']:.3f}", "-t", f"{dur_in:.3f}", "-i", args.src,
                 "-loop", "1", "-framerate", "30", "-t", f"{dur_in:.3f}", "-i", mask,
@@ -334,9 +351,9 @@ def render_cut(cut, cfg, args, words, audio):
         lst.append(f"file '{f}'")
         smap.append((sg['start'], sg['end'], off))
         for (t, s, e) in sg["words"]:
-            out_words.append((t, (s - sg["start"]) / speed + off, (e - sg["start"]) / speed + off))
+            out_words.append((t, (s - sg["start"]) / sp + off, (e - sg["start"]) / sp + off))
         off += dur_out
-        print(f"  [{cid}] seg {n + 1}/{len(segs)} {sg['start']:.2f}-{sg['end']:.2f} ({dur_out:.1f}s) rosto x={fx:.0f} "
+        print(f"  [{cid}] seg {n + 1}/{len(segs)} {sg['start']:.2f}-{sg['end']:.2f} ({dur_out:.1f}s) rosto x={fx if fx == fx else -1:.0f} "
               f"bordas {sg['edge_db'][0]:.0f}/{sg['edge_db'][1]:.0f} dB", flush=True)
     total = off
     open(os.path.join(tmp, "list.txt"), "w").write("\n".join(lst))
@@ -349,7 +366,7 @@ def render_cut(cut, cfg, args, words, audio):
                 return o_ + max(t - a_, 0) / speed
         nxt = [x for x in smap if x[0] > t]
         return nxt[0][2] if nxt else None
-    sfx = make_ass(ass, out_words, total, cut["headline"], cut.get("cta"), cut.get("tema", "A"))
+    sfx = make_ass(ass, out_words, total, cut["headline"], cut.get("cta"), cut.get("tema", "A"), cfg.get("cap_marginv", 250))
     comp = "acompressor=threshold=-20dB:ratio=2.5:attack=15:release=200:makeup=1.5"
     # 1) pico da voz (já comprimida) -> volume dos efeitos sonoros relativo à voz
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", base, "-vn", "-af", f"{comp},volumedetect",
@@ -385,6 +402,9 @@ def main():
     ap.add_argument("--cuts", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--preview", action="store_true"); ap.add_argument("--reuse", action="store_true"); ap.add_argument("--no-sfx", action="store_true"); ap.add_argument("--only", nargs="*")
     args = ap.parse_args()
+    global SRC_W, SRC_H
+    r = sh(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", args.src])
+    SRC_W, SRC_H = [int(x) for x in r.stdout.strip().split(",")]
     cfg = json.load(open(args.cuts))
     words = json.load(open(os.path.join(args.work, "transcript.json")))["words"]
     audio = Audio(os.path.join(args.work, "audio16k.wav"))

@@ -35,7 +35,7 @@ Capítulos:
 3:04 Sal e o potinho
 3:31 Como ficou o tempero
 4:12 Guardando o alho descascado
-5:33 Pergunta pra você
+5:41 Pergunta pra você
 
 Como você faz o seu tempero? Deixa pronto para a semana, prepara na hora ou usa o pronto de mercado? Conta aqui nos comentários.
 

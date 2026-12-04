@@ -1,0 +1,248 @@
+{
+ "canal": "Ester Nunes | Simples Assim",
+ "fonte": "previa_longo_tempero.mp4 (Drive 1msf1JmTC8j4NuYt4xqTQSN0AR7nc8Ke9) 960x540",
+ "speed": 1.1,
+ "max_gap_s": 0.6,
+ "crop_w": 720,
+ "crop_h": 470,
+ "crop_y": 0,
+ "fg_y": 470,
+ "fx_default": 380,
+ "drop_words": [
+  "Yeah",
+  "Yeah.",
+  "Mm",
+  "Mm.",
+  "Thing.",
+  "Tinho.",
+  "Beautiful.",
+  "King",
+  "amazing.",
+  "What?"
+ ],
+ "fix_words": {
+  "corregou,": "escorregou,"
+ },
+ "cortes": [
+  {
+   "id": "01",
+   "slug": "alho-de-molho",
+   "headline": "ALHO DE *MOLHO*\nNA ÁGUA *MORNA*",
+   "cta": "Você deixa o alho de *molho*?",
+   "fix_at": {
+    "112.0": "Descascado,",
+    "113.4": "bonitinho,",
+    "37.9": "Eu"
+   },
+   "ranges": [
+    {
+     "a": 37.9,
+     "b": 50.4,
+     "s": 38.0
+    },
+    {
+     "nowords": true,
+     "s": 66.2,
+     "e": 74.0,
+     "speed": 1.7
+    },
+    {
+     "nowords": true,
+     "s": 78.0,
+     "e": 90.0,
+     "speed": 2.0
+    },
+    {
+     "a": 112.0,
+     "b": 114.4
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "slug": "quatro-cabecas-uma-cebola",
+   "headline": "*4* CABEÇAS DE ALHO\nPARA *1* CEBOLA",
+   "cta": "Quantas cabeças de alho você *usa*?",
+   "ranges": [
+    {
+     "a": 115.1,
+     "b": 126.9,
+     "drop": [
+      117.1
+     ]
+    },
+    {
+     "a": 128.5,
+     "b": 131.9
+    },
+    {
+     "a": 136.0,
+     "b": 138.3
+    },
+    {
+     "nowords": true,
+     "s": 142.6,
+     "e": 145.0
+    },
+    {
+     "a": 148.5,
+     "b": 156.7
+    },
+    {
+     "a": 158.1,
+     "b": 162.1
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "slug": "tampa-bem-segura-bem",
+   "headline": "*TAMPA* BEM,\n*SEGURA* BEM",
+   "cta": "Já levou um *susto* assim na cozinha?",
+   "ranges": [
+    {
+     "a": 3.9,
+     "b": 10.9
+    },
+    {
+     "a": 163.0,
+     "b": 163.8
+    },
+    {
+     "a": 166.3,
+     "b": 167.8
+    },
+    {
+     "nowords": true,
+     "s": 171.8,
+     "e": 176.0
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "slug": "filho-sem-pedacinhos",
+   "headline": "FILHO QUE NÃO GOSTA\nDE *PEDACINHOS*?",
+   "cta": "Seu filho também implica com *cebola*?",
+   "fix_at": {
+    "222.5": "e"
+   },
+   "ranges": [
+    {
+     "a": 207.3,
+     "b": 208.5
+    },
+    {
+     "nowords": true,
+     "s": 208.7,
+     "e": 211.5
+    },
+    {
+     "a": 211.8,
+     "b": 216.1
+    },
+    {
+     "a": 217.1,
+     "b": 226.1
+    },
+    {
+     "a": 227.2,
+     "b": 229.8
+    }
+   ]
+  },
+  {
+   "id": "05",
+   "slug": "alho-cebola-sal-azeite",
+   "headline": "ALHO, CEBOLA, *SAL*\nE UM FIO DE *AZEITE*",
+   "cta": "Qual é o *segredo* do seu tempero?",
+   "fix_at": {
+    "246.8": "Alho,"
+   },
+   "ranges": [
+    {
+     "a": 184.2,
+     "b": 188.2
+    },
+    {
+     "a": 191.8,
+     "b": 198.0
+    },
+    {
+     "a": 199.6,
+     "b": 202.7
+    },
+    {
+     "a": 237.6,
+     "b": 238.8
+    },
+    {
+     "nowords": true,
+     "s": 238.9,
+     "e": 244.4,
+     "speed": 1.5
+    },
+    {
+     "a": 245.8,
+     "b": 254.2
+    }
+   ]
+  },
+  {
+   "id": "06",
+   "slug": "alho-descascado-sem-mofar",
+   "headline": "ALHO DESCASCADO\nSEM *MOFAR*",
+   "cta": "Como você *guarda* o seu alho?",
+   "fix_at": {
+    "308.0": "Um",
+    "308.2": "guardanapo,",
+    "308.5": ""
+   },
+   "ranges": [
+    {
+     "a": 256.7,
+     "b": 267.1
+    },
+    {
+     "a": 298.8,
+     "b": 304.3
+    },
+    {
+     "a": 305.1,
+     "b": 310.7
+    },
+    {
+     "a": 312.2,
+     "b": 315.3
+    },
+    {
+     "a": 328.4,
+     "b": 339.4
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "slug": "como-voce-faz-seu-tempero",
+   "headline": "COMO VOCÊ FAZ\nO SEU *TEMPERO*?",
+   "cta": "Quer mais receitas? *Inscreva-se*.",
+   "fix_at": {
+    "359.5": "descascar",
+    "359.7": "",
+    "360.1": "",
+    "360.3": "alho,"
+   },
+   "ranges": [
+    {
+     "a": 344.9,
+     "b": 372.3
+    },
+    {
+     "a": 373.3,
+     "b": 377.5
+    }
+   ]
+  }
+ ],
+ "cap_marginv": 470
+}
