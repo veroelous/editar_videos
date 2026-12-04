@@ -3,7 +3,7 @@
 **Status: NÃO PUBLICADO.** Textos prontos para colar. Nada foi agendado nem postado.
 
 Vídeo completo (YouTube): https://youtu.be/Af5Y76238lg
-(Assumi que esse link é o vídeo longo do tempero de alho e cebola. Se for outro, me avise.)
+(Link do vídeo longo do tempero de alho e cebola, confirmado pelo cliente em 04/12/2026.)
 
 ## Antes de postar
 - [ ] @ do Instagram/YouTube da Ester não confirmado, não coloquei nenhum.
