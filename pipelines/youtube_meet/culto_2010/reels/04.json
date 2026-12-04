@@ -1,0 +1,32 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2010/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "O enxoval",
+  "*de Jesus.*"
+ ],
+ "cover_at": 1.0,
+ "cta": [
+  "Por que a gente enfatiza a pobreza?",
+  "Comenta *OURO*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2010/entrega/reels/04_o_enxoval_de_jesus.mp4",
+ "blks": [
+  "c9",
+  "mt211",
+  "enxoval",
+  "pobreza"
+ ],
+ "from": "Quem que chegou lá depois que Jesus",
+ "to": "Você já está com a faculdade resolvida aqui, Jesus.",
+ "skip": [
+  [
+   "Todo mundo sabe o que é,",
+   "fim de ano."
+  ],
+  [
+   "Inclusive, antes de levar alguma coisa,",
+   "levar presentes para a criança."
+  ]
+ ]
+}

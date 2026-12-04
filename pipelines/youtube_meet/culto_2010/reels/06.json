@@ -1,0 +1,21 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2010/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Jesus evitou",
+  "*a vergonha.*"
+ ],
+ "cover_at": 1.0,
+ "cta": [
+  "Jesus já te livrou de uma vergonha?",
+  "Comenta *VINHO*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2010/entrega/reels/06_agua_em_vinho.mp4",
+ "blks": [
+  "jo210",
+  "vinho",
+  "constrangedor"
+ ],
+ "from": "Imagina você está numa festa.",
+ "to": "Eu vou cuidar de você no detalhe."
+}

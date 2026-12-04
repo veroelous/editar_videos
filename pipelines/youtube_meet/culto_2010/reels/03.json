@@ -1,0 +1,21 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2010/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Por que Jesus nasceu",
+  "*numa manjedoura?*"
+ ],
+ "cover_at": 1.0,
+ "cta": [
+  "Você também aprendeu assim?",
+  "Comenta *MANJEDOURA*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2010/entrega/reels/03_por_que_a_manjedoura.mp4",
+ "blks": [
+  "c8",
+  "lc27",
+  "detalhe"
+ ],
+ "from": "O que aconteceu durante essa procura",
+ "to": "Olha o nível de detalhe de Deus na história, gente."
+}

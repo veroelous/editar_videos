@@ -1,0 +1,19 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2010/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Coisas ou pessoas?",
+  "*Por que não os dois?*"
+ ],
+ "cover_at": 1.0,
+ "cta": [
+  "Você limita o que Deus pode fazer?",
+  "Comenta *ABUNDÂNCIA*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2010/entrega/reels/10_coisas_ou_pessoas.mp4",
+ "blks": [
+  "escolher"
+ ],
+ "from": "Por que a gente tem que escolher entre",
+ "to": "Eu posso fazer os dois."
+}

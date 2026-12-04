@@ -1,0 +1,20 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2010/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Dinheiro não é",
+  "*problema para Ele.*"
+ ],
+ "cover_at": 1.0,
+ "cta": [
+  "O que está na frente do seu coração?",
+  "Comenta *SEGUE*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2010/entrega/reels/09_dinheiro_nao_e_problema.mp4",
+ "blks": [
+  "lc58",
+  "dinheiroproblema"
+ ],
+ "from": "Pessoal, se não fosse Lucas vir explicar isso,",
+ "to": "Ele está me mostrando aqui que eu posso confiar nele."
+}

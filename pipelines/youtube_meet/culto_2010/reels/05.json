@@ -1,0 +1,38 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2010/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Nada mais",
+  "*satisfaz?*"
+ ],
+ "cover_at": 1.0,
+ "cta": [
+  "O que ainda satisfaz a sua alma?",
+  "Comenta *PROCESSO*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2010/entrega/reels/05_calma_manoel.mp4",
+ "blks": [
+  "satisfaz",
+  "calma"
+ ],
+ "from": "Eu fiquei pensando, minha alma anseia por tanta coisa.",
+ "to": "mas eu sei que você está num processo.",
+ "skip": [
+  [
+   "Ver a minha família inteira na igreja,",
+   "para me sentir feliz."
+  ],
+  [
+   "Quando eu canto nada,",
+   "nada satisfaz minha alma."
+  ],
+  [
+   "As coisas daqui. Você entende?",
+   "Com as coisas daqui da terra."
+  ],
+  [
+   "E ele sabe que quando você está falando,",
+   "ele está falando que nada mais satisfaz."
+  ]
+ ]
+}

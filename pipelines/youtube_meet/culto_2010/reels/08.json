@@ -1,0 +1,20 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2010/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Cuidado",
+  "*com as bets.*"
+ ],
+ "cover_at": 1.0,
+ "cta": [
+  "Conhece alguém nessa luta?",
+  "Comenta *CUIDADO*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2010/entrega/reels/08_cuidado_com_as_bets.mp4",
+ "blks": [
+  "tabernaculo",
+  "bets"
+ ],
+ "from": "Esse negócio de dinheiro é tão sério",
+ "to": "nada é de graça. Cuidado."
+}

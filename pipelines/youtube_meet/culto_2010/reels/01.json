@@ -1,0 +1,21 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2010/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Humilde",
+  "*não é pobre.*"
+ ],
+ "cover_at": 1.0,
+ "cta": [
+  "Você aprendeu que Jesus era pobre?",
+  "Comenta *HUMILDE*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2010/entrega/reels/01_humilde_nao_e_pobre.mp4",
+ "blks": [
+  "c2",
+  "humildade",
+  "aprendi2"
+ ],
+ "from": "Porque na língua portuguesa a gente quando olha",
+ "to": "Foi mais ou menos assim que eu aprendi."
+}

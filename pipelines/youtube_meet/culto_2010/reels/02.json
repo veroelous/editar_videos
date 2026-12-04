@@ -1,0 +1,20 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2010/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Jesus,",
+  "*o construtor.*"
+ ],
+ "cover_at": 1.0,
+ "cta": [
+  "Já levou susto com orçamento?",
+  "Comenta *PEDREIRO*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2010/entrega/reels/02_o_pobre_era_eu.mp4",
+ "blks": [
+  "empreendedor",
+  "pedreiro"
+ ],
+ "from": "Alguém que sabe fazer casa hoje,",
+ "to": "mexe aí nessa mentalidade sua."
+}
