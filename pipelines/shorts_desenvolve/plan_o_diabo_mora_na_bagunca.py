@@ -14,7 +14,7 @@ plan = {
             spans=sp((1083, 1170)), cards=[card(1162, 3.2, "eu sei que você merece", "mas o diabo mora na bagunça")]),
  "s2": dict(slug="o_diabo_mora_na_bagunca", kicker="o diabo mora", hero="NA BAGUNÇA", tag="organização",
             spans=sp((1162, 1170), (1188, 1208), (1217, 1244), (1282, 1329)), cards=[card(1217, 4, "Deus mora", "na organização")]),
- "s3": dict(slug="quarto_da_bagunca", kicker="você tem um", hero="QUARTO DA BAGUNÇA?", tag="oração",
+ "s3": dict(slug="quarto_da_bagunca", kicker="você tem um quarto da", hero="BAGUNÇA?", tag="oração",
             spans=sp((1422, 1489), (1502, 1533), (1627, 1643)), cards=[card(1518, 4.5, "quarto da bagunça", "e nenhum quarto de oração?")]),
  "s4": dict(slug="o_feito_e_melhor_que_o_perfeito", kicker="o feito é melhor que", hero="O PERFEITO", tag="fazer",
             spans=sp((217, 271), (305, 339), (385, 408)), cards=[card(244, 5, "o perfeito no papel", "não sai da gaveta")]),
