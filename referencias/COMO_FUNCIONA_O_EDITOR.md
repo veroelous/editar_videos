@@ -18,7 +18,7 @@ Os vídeos brutos e as saídas ficam em `brutos/` (fora do Git, porque são gran
 é salvo no Git, para a próxima sessão continuar de onde parou.
 
 **Entrada:** um link (Google Drive, YouTube via vidIQ) ou arquivo, mais um pedido ("vídeo longo + shorts", "cortes de até 90 s…").
-**Saída:** vídeo longo (MP4 ≤ 380 MiB), cortes verticais 9:16, legendas `.srt`, capítulos e um `PUBLICACAO.md` pronto para colar.
+**Saída:** vídeo longo (MP4 ≤ 380 MiB), cortes verticais 9:16, legendas `.srt`, capítulos e um `Informações para publicar.md` pronto para colar.
 
 ---
 
@@ -38,7 +38,7 @@ Os vídeos brutos e as saídas ficam em `brutos/` (fora do Git, porque são gran
 | 10 | **Áudio** | Voz limpa (filtro passa-alta, redução de ruído, compressor) nivelada (−14 LUFS reels; −16 longo) + efeitos sonoros discretos nos eventos. | ffmpeg `loudnorm` |
 | 11 | **Empacotar** | Junta as partes + áudio e codifica em 2 passes com taxa calculada para ficar ≤ 380 MiB. Confere tamanho, duração, movimento (sem trecho congelado) e silêncios. | x264 2-pass, `mpdecimate`, `silencedetect` |
 | 12 | **Cortes curtos** | Escolhe trechos de maior potencial, monta reels/shorts 9:16 com capa no 1º quadro, legenda sincronizada e CTA. | `reel_palco.py`, `shorts.py`, `capa.py` |
-| 13 | **Publicação** | `PUBLICACAO.md` sem nenhum campo para completar: títulos, thumb, descrição com capítulos, tags, comentário fixado, título e descrição de cada corte, ordem de postagem. | — |
+| 13 | **Publicação** | `Informações para publicar.md` sem nenhum campo para completar: títulos, thumb, descrição com capítulos, tags, comentário fixado, título e descrição de cada corte, ordem de postagem. | — |
 | 14 | **Entrega** | Envia os arquivos, faz commit e push de planos e scripts. | Git |
 
 ---
@@ -119,7 +119,7 @@ Legendas: `caption2` = frase inteira visível, cada palavra acende quando é fal
 - Mostrar ao usuário cortes, capítulos e gancho **antes** do render final.
 
 **Publicação**
-- `PUBLICACAO.md` **pronto para colar**, sem placeholders; cada título/descrição/tags em bloco de código.
+- `Informações para publicar.md` **pronto para colar**, sem placeholders; cada título/descrição/tags em bloco de código.
 - Cada corte curto com título e descrição próprios; ordem sugerida de postagem; instrução de "Vídeo relacionado".
 
 ---

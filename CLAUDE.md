@@ -66,12 +66,13 @@
 - Gancho, título e thumb contam a mesma história com palavras diferentes; CTA de comentário cedo (~1–2 min), não só no fim.
 - Ao entregar, dizer qual é o gancho escolhido (frase e tempo) e, se a gravação não tiver um gancho forte, sugerir a frase para ele regravar.
 
-## Arquivo de publicação (PUBLICACAO.md) — sempre pronto para colar
+## Arquivo "Informações para publicar.md" (antes PUBLICACAO.md) — sempre pronto para colar
+- **Nome do arquivo, a partir de 06/12/2026:** `Informações para publicar.md` (pedido do Manoel). Não usar mais `PUBLICACAO.md`.
 - **Nunca deixar placeholders** (`[link]`, "coloque aqui"…): o usuário não completa nada. Cada título, descrição e tags em bloco de código pronto para copiar.
 - **WhatsApp da Desenvolve Mais:** `https://wa.me/5512991337474?text=PALAVRA` (palavra-chave do vídeo; acentos codificados, ex. `DECIS%C3%83O`). Linha: "💬 Me chama no WhatsApp e escreve PALAVRA:".
 - **Link do vídeo longo nos Shorts:** não existe ainda; usar "▶ Vídeo completo no @CanalDesenvolveMais" e orientar a marcar o vídeo completo como **"Vídeo relacionado"**.
 - Shorts: título + descrição própria por Short (não uma descrição genérica), ordem sugerida de postagem.
-- **Escrito para quem vai publicar (a irmã do Manoel):** passo a passo explicado (arquivos, teste A/B com tabela título × thumb, descrição, tags, comentário fixado, legendas, checklist, Shorts). Modelo: `pipelines/youtube_aula/dmais_1206/PUBLICACAO.md`.
+- **Escrito para quem vai publicar (a irmã do Manoel):** passo a passo explicado (arquivos, teste A/B com tabela título × thumb, descrição, tags, comentário fixado, legendas, checklist, Shorts). Modelo: `pipelines/youtube_aula/dmais_1206/Informações para publicar.md`.
 
 ## Instruções faladas na gravação ("editor … pronto")
 - O usuário pode gravar com erros e dar instruções no meio da fala: começa com **"editor"** e termina com **"pronto"**, com pausa antes e depois.
