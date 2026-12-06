@@ -1,6 +1,6 @@
 """Master cortado a partir de gravações brutas com erros/instruções ("editor … pronto", pausas de leitura).
 Uso: PROJ=<pasta> corta.py   — lê edit/cortes.json:
-  {"fontes": [{"src": "p1.mp4", "tr": "seg1", "keep": [[a, b], ...]}, ...], "gap": 0.45}
+  {"fontes": [{"src": "p1.mp4", "tr": "seg1", "keep": [[a, b], ...], "aud": "p1_fix.wav" (opcional)}, ...], "gap": 0.45}
   keep = faixas de índices de palavras (inclusive) da transcrição edit/transcripts/<tr>.json.
   Cada entrada vira uma parte, na ordem da lista: para um GANCHO/cold open, ponha antes uma entrada com a frase mais forte
   (ex.: {"src": "p1.mp4", "tr": "seg1", "keep": [[724, 753]], "hook": true}) e depois o vídeo normal.
@@ -11,11 +11,12 @@ import numpy as np
 
 D = os.environ["PROJ"]; E = f"{D}/edit"; FPS = 30; SR = 48000; W, H = 1920, 1080
 C = json.load(open(f"{E}/cortes.json")); GAP = C.get("gap", 0.45); PRE, POST = 0.08, 0.25
+AUD = {f["src"]: f.get("aud", f["src"]) for f in C["fontes"]}   # "aud": áudio corrigido em arquivo separado (evita copiar o vídeo)
 
 # Silêncios medidos no ÁUDIO (o ASR costuma esticar a última palavra antes de uma pausa de leitura por 10–30 s).
 SIL_DB, MINSIL = C.get("sil_db", -55), C.get("minsil", 0.6)
 def silences(src):
-    b = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", f"{D}/{src}", "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout
+    b = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", f"{D}/{AUD[src]}", "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout
     x = np.frombuffer(b, np.float32); n = 320; m = len(x) // n
     db = 20 * np.log10(np.sqrt((x[:m * n].reshape(m, n) ** 2).mean(1)) + 1e-9); q = db < SIL_DB
     runs, k = [], 0
@@ -75,7 +76,7 @@ if "--dry" in sys.argv: sys.exit()
 aud, cache = [], {}
 def audio(src):
     if src not in cache:
-        b = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", f"{D}/{src}", "-vn", "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
+        b = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", f"{D}/{AUD[src]}", "-vn", "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
         cache[src] = np.frombuffer(b, np.float32).reshape(-1, 2)
     return cache[src]
 XF = int(0.008 * SR); ramp = np.linspace(0, 1, XF)[:, None]
