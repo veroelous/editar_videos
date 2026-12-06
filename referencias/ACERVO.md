@@ -69,3 +69,14 @@ Status: ✅ implementado em `pipelines/efeitos/fx.py` · 🟡 parcial · ⬜ cat
 | Vídeo-aula já cortada pelo autor (16:9) | Não cortar; acelerar a fala (1,15x com `atempo`); títulos cinéticos embaixo sobre degradê (no topo cobrem o rosto quando há zoom); painéis seguidos se emendam sem voltar à tela cheia | `pipelines/youtube_aula/` |
 | Meet com slide (câmera em miniatura) → Reel | Rosto ampliado x4 com super-resolução numa moldura limpa; **estilo elegante** (grafite + grão, Inter + Instrument Serif itálico dourado, 1 acento, sem emojis/neon/carimbos); blocos editoriais sincronizados à fala; **quadro 0 = capa**; trilha piano/pad com ducking | `pipelines/reels_meet/` |
 | Pedido de "elegante, não brega" | Evitar: fundo com estrelas/partículas, neon, emojis 3D, carimbos vermelhos, raios/explosões, muitas cores. Usar: fundo liso com grão, serifa + sans, um acento, traços finos, entradas suaves com desfoque | `pipelines/reels_meet/estilo.py` |
+
+## 5. Efeitos "pro" de destaque do palestrante (`pipelines/efeitos/pro.py`, 06/12/2026, status: **em teste**, prévia em `dmais_1206`)
+| Técnica | Quando usar | Função |
+|---|---|---|
+| Subject pop | Sempre em vídeo de câmera única: fundo levemente desfocado, mais escuro e menos saturado, pessoa nítida com luz de recorte quente | `pro.Segmenter` + `pro.Look` |
+| Texto atrás do palestrante | Título do gancho, número forte ("5 ANOS"), abertura de capítulo. Enquadrar com o rosto de um lado (zoom ≥ 1,14) e empilhar o texto do outro, passando só um pouco por trás da cabeça | `pro.depth_text` |
+| Gradação de cinema + vinheta + grão | Acabamento geral (sutil) | `pro.Look.finish` |
+| Card de vidro com Border Beam (estilo 21st.dev/Magic UI) | Frases-chave, lower third; o card fica do lado oposto ao rosto | `pro.beam_card` |
+| Text Shimmer | Linha dourada dos cards e títulos de profundidade | `pro.shimmer` |
+| Legenda karaokê | Palavra falada em amarelo; esconder quando houver card com o mesmo texto | `pro.karaoke` + `pro.phrases` |
+| Light leak | Transição de capítulo e virada gancho → título | `pro.light_leak` |

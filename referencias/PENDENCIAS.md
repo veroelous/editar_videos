@@ -1,6 +1,7 @@
 # Pendências anotadas
 
-## Pesquisa: edição mais profissional (pedido do Manoel, 06/12/2026) — A FAZER
+## Pesquisa: edição mais profissional (pedido do Manoel, 06/12/2026) — EM ANDAMENTO
+Feito: primeira leva em `pipelines/efeitos/pro.py` (ver ACERVO seção 5), prévia de 60 s em `dmais_1206`. Falta: varredura de repositórios do GitHub e do 21st.dev pelo Chrome dele.
 Objetivo: ter o vídeo mais profissional possível, com efeitos que destaquem o palestrante, **sempre economizando tokens**.
 
 1. **Tecnologias e repositórios do GitHub** úteis para edição de vídeo:
