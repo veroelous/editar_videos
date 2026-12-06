@@ -74,7 +74,7 @@ Status: ✅ implementado em `pipelines/efeitos/fx.py` · 🟡 parcial · ⬜ cat
 | Técnica | Quando usar | Função |
 |---|---|---|
 | Subject pop | Sempre em vídeo de câmera única: fundo levemente desfocado, mais escuro e menos saturado, pessoa nítida com luz de recorte quente | `pro.Segmenter` + `pro.Look` |
-| Texto atrás do palestrante | Título do gancho, número forte ("5 ANOS"), abertura de capítulo. Enquadrar com o rosto de um lado (zoom ≥ 1,14) e empilhar o texto do outro, passando só um pouco por trás da cabeça | `pro.depth_text` |
+| Texto atrás do palestrante | **Só** no gancho e em frases de efeito (nunca em capítulo: capítulo é `pro.chapter_full`, tela inteira). Enquadrar com o rosto de um lado (zoom ≥ 1,14) e empilhar o texto do outro, passando só um pouco por trás da cabeça | `pro.depth_text` |
 | Gradação de cinema + vinheta + grão | Acabamento geral (sutil) | `pro.Look.finish` |
 | Card de vidro com Border Beam (estilo 21st.dev/Magic UI) | Frases-chave, lower third; o card fica do lado oposto ao rosto | `pro.beam_card` |
 | Text Shimmer | Linha dourada dos cards e títulos de profundidade | `pro.shimmer` |

@@ -25,6 +25,9 @@
   - CTA "Comenta PALAVRA" com `kinetic_title` + `comment_card`;
   - "plim" (`chime`) nas revelações.
 - **Capa = 1º quadro (todo vídeo curto, Reels/Shorts, qualquer canal):** o primeiro quadro precisa ser uma boa capa — ele olhando para a câmera, de preferência sério, olhos abertos (sem piscar), boca fechada e reta, imagem nítida, com o título já completo. Na Desenvolve Mais: `pipelines/shorts_desenvolve/capa.py` (`scan` → `sheet` para conferir a olho → `make <sid> <t>`).
+- **Efeitos "pro" (Desenvolve Mais, regra do Manoel 06/12/2026):** `pipelines/efeitos/pro.py` — palestrante destacado (fundo desfocado/escurecido, luz de recorte), gradação de cinema, cards de vidro com borda de luz, legenda karaokê.
+  - **texto atrás dele só no gancho e em frases de efeito**: ele de um lado da tela (zoom ≥ 1,14) e a frase empilhada do outro, passando só um pouco por trás da cabeça (`pro.depth_text`);
+  - **capítulos em tela inteira**, como no vídeo longo (`pro.chapter_full` / `chapter` do `aula.py`), não atrás dele.
 - **Desenvolve Mais ≠ Seu Missias:** Shorts da Desenvolve usam `pipelines/shorts_desenvolve/` (paleta azul #2B6BFB + amarelo, legenda `caption2` com mãos na frente, `kinetic_title`, card de vidro, CTA "assista o vídeo completo" + WhatsApp com palavra-chave). Pregações/Seu Missias usam o padrão grafite/Instrument Serif.
 - **YouTube longo:**
   - painéis laterais podem usar `glass_panel` (vidro) no lugar do painel creme opaco;

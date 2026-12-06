@@ -175,3 +175,29 @@ def light_leak(img, t, t0, dur=0.9, col=(255, 170, 90)):
     L = np.asarray(Image.fromarray((g * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)).astype(np.float32)[..., None] / 255
     a = np.asarray(img.convert("RGB")).astype(np.float32) / 255; c = np.array(col, np.float32) / 255 * L
     return Image.fromarray(((1 - (1 - a) * (1 - c)) * 255).astype(np.uint8)).convert("RGBA")
+
+
+def chapter_full(frame, t, t0, t1, n, title, pal):
+    """Capítulo em TELA INTEIRA (o padrão do vídeo longo D+): fundo desfocado e escurecido, número azul enorme,
+    'C A P Í T U L O', título em Blur Fade e fio dourado. Regra do Manoel: capítulo chama atenção na tela toda;
+    o texto atrás do palestrante fica só para ganchos e frases de efeito."""
+    W, H = frame.size; k = eio(pr(t, t0, 0.35)) * (1 - eio(pr(t, t1 - 0.4, 0.4)))
+    if k <= 0: return frame
+    blur = frame.resize((96, 54), Image.BILINEAR).filter(ImageFilter.GaussianBlur(2)).resize((W, H), Image.BICUBIC).convert("RGBA")
+    blur.alpha_composite(Image.new("RGBA", (W, H), pal["bg"] + (200,)))
+    frame = Image.blend(frame.convert("RGBA"), blur, k); kk = eo(pr(t, t0 + 0.1, 0.4))
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+    ld.text((200, 360 + 40 * (1 - kk)), f"{n:02d}", font=F("InterDisplay-Black", 260), fill=pal["accent"] + (int(255 * kk * k),))
+    ld.text((640, 430), " ".join("CAPÍTULO"), font=F("Inter-Bold", 30), fill=pal["muted"] + (int(255 * kk * k),))
+    ftt = F("InterDisplay-ExtraBold", 84); lines, cur = [], ""
+    for w in title.split():
+        c = (cur + " " + w).strip()
+        if ftt.getlength(c) > 1150 and cur: lines.append(cur); cur = w
+        else: cur = c
+    lines.append(cur)
+    for j, l in enumerate(lines):
+        kj = eo(pr(t, t0 + 0.2 + 0.1 * j, 0.4)); spr, pad = text_sprite(l, ftt, pal["ink"] + (255,))
+        lay.alpha_composite(with_alpha(blur_reveal(spr, kj), k), (640 - pad + int(40 * (1 - kj)), 480 + j * 100 - pad))
+    yl = 480 + len(lines) * 100 + 10
+    ld.rounded_rectangle([640, yl, 640 + 160 * kk, yl + 8], radius=4, fill=pal["cream"] + (int(255 * k),))
+    frame.alpha_composite(lay); return frame

@@ -20,20 +20,21 @@ fcx, fcy = sm(np.array([f[1] for f in FA])), sm(np.array([f[2] for f in FA]))
 # ---------------------------------------------------------------- roteiro da prévia (tempos de saída, s)
 # câmera: (t0, duração da transição, zoom, deslocamento horizontal do enquadramento em fração da largura)
 CAM = [(0.0, 6.9, 1.10, 0), (6.95, 0.25, 1.26, 0.15), (8.30, 0.0, 1.14, 0.14), (18.5, 0.8, 1.0, 0),
-       (27.75, 0.0, 1.14, 0.14), (37.8, 0.7, 1.0, 0), (42.8, 0.6, 1.14, 0.14), (49.0, 0.8, 1.0, 0), (52.0, 8.0, 1.10, 0)]
+       (32.0, 0.6, 1.14, 0.14), (37.8, 0.7, 1.0, 0), (42.8, 0.6, 1.14, 0.14), (49.0, 0.8, 1.0, 0), (52.0, 8.0, 1.10, 0)]
 CARDS = [  # (t0, t1, caixa, linhas, tamanho)
-    (12.55, 18.3, (90, 360, 830, 650), [("Deus só guia", "ink"), ("quem está em", "ink"), ("movimento", "gold")], 66),
     (32.1, 37.7, (90, 390, 830, 620), [("carro parado", "ink"), ("não vira", "gold")], 74),
     (42.9, 48.8, (90, 340, 830, 680), [("pedindo direção", "ink"), ("pra Deus sem nem", "ink"), ("ligar o carro", "gold")], 64)]
 LOWER = (18.0, 23.0, (80, 860, 820, 1000), [("Manoel Gonçalves", "ink"), ("Desenvolve Mais · desenvolvimento de pessoas", "small")], 46)
 DEPTH = [  # texto atrás do palestrante (empilhado à esquerda; o rosto fica à direita): (t0, t1, kicker, título, x, y, tamanho, cor)
     (6.95, 8.3, "", "5", 0.30, 0.30, 330, PAL["cream"]), (7.05, 8.3, "", "ANOS", 0.30, 0.58, 230, PAL["cream"]),
     (8.3, 12.6, "Deus guia", "QUEM", 0.28, 0.33, 225, PAL["ink"]), (8.45, 12.6, "", "ANDA", 0.28, 0.56, 225, PAL["cream"]),
-    (28.0, 31.2, "capítulo", "01", 0.33, 0.40, 400, PAL["ink"])]
-CHAPTER = (28.0, 31.2, "O carro parado não vira")
-LEAKS = [8.05, 27.75]
+    # frase de efeito atrás dele (ele à direita, frase à esquerda)
+    (12.55, 18.3, "", "Deus só guia", 0.235, 0.29, 104, PAL["ink"]), (12.75, 18.3, "", "quem está em", 0.235, 0.43, 104, PAL["ink"]),
+    (12.95, 18.3, "", "MOVIMENTO", 0.235, 0.59, 128, PAL["cream"])]
+CHAPTER = (28.0, 30.1, 1, "O carro parado não vira")  # tela inteira, como no vídeo longo
+LEAKS = [8.05]
 COMMENT = (52.6, 60.5, "Qual foi a última coisa que Deus mandou você fazer?")
-HIDE_CAP = [(c[0] - 0.2, c[1]) for c in CARDS] + [(LOWER[0], LOWER[1]), (8.3, 12.6), (28.0, 31.2), (COMMENT[0] - 0.2, 99)]
+HIDE_CAP = [(c[0] - 0.2, c[1]) for c in CARDS] + [(LOWER[0], LOWER[1]), (8.3, 18.3), (28.0, 30.1), (COMMENT[0] - 0.2, 99)]
 PH = pro.phrases(WS, SP, DUR + 1)
 
 
@@ -76,11 +77,7 @@ def main():
         layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         for t0, t1, box, lines, size in CARDS + [LOWER]:
             if t0 <= t <= t1: pro.beam_card(layer, out, box, t, t0, t1, lines, PAL, size=size)
-        c0, c1, ctit = CHAPTER
-        if c0 <= t <= c1:
-            k = eo(pr(t, c0 + 0.35, 0.5)) * (1 - eio(pr(t, c1 - 0.4, 0.4)))
-            s, p = text_sprite(ctit, F("InterDisplay-ExtraBold", 58), PAL["ink"] + (255,))
-            layer.alpha_composite(with_alpha(s, k), (int(W * 0.33 - s.width / 2), int(H * 0.66 - p)))
+        if CHAPTER[0] <= t <= CHAPTER[1]: out = pro.chapter_full(out, t, *CHAPTER, PAL)
         if COMMENT[0] <= t:
             tmp = Image.new("RGBA", (1000, 220), (0, 0, 0, 0))
             comment_card(tmp, "CanalDesenvolveMais", [(COMMENT[0] + 0.4, COMMENT[2], None)], t, COMMENT[0], 20, 20, PAL, w=930, avatar_col=PAL["accent"])
