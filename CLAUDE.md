@@ -50,7 +50,7 @@
   - varrer a gravação por **emoção forte** (sobrancelha erguida/"sério?", olhos arregalados, mão na cabeça, gesto). Rosto neutro não serve;
   - **cenário visível**, sem desfoque (o cenário conta a história, ex.: o carro), só um degradê escuro do lado do texto;
   - **título = o que a pessoa digita na busca** (pesquisar no vidIQ `keyword_research`, país BR, termos com nexo com a fala; citar volume e data). **Não usar frase do vídeo como título nem como texto da thumb**;
-  - **texto da thumb = o que quem pesquisa está sentindo** (a dúvida ou o medo dele, ex.: "DEUS, O QUE EU FAÇO?", "E SE DER ERRADO?"), até 5 palavras, enorme, sem repetir o título. Palavra-chave em caixa amarela;
+  - **texto da thumb = o que quem pesquisa está sentindo** (a dúvida ou o medo dele). Modelo aprovado pelo Manoel: "Como saber se devo esperar em Deus ou agir?" → "DEVO ESPERAR OU AGIR?"; "Como começar mesmo com medo?" → "VAI COM MEDO MESMO"; "Por que minha vida não sai do lugar?" → "MINHA VIDA NÃO ANDA", até 5 palavras, enorme, sem repetir o título. Palavra-chave em caixa amarela;
   - as 3 versões com conceitos diferentes (expressão e texto), não a mesma foto com outra frase.
 - Paletas: `PAL_EBO` (creme/preto/azul #2B6BFB) para o EBO; `PAL_TECH` (azul-marinho, laranja, creme) para conteúdo de tecnologia.
 

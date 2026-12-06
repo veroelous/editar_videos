@@ -10,26 +10,25 @@ Ordem sugerida dos Shorts (1 por dia): s1 → s6 → s2 → s4 → s3 → s5 →
 
 **Gancho (cold open, 0:00–0:08):** "Tem gente pedindo direção pra Deus, sem nem ter ligado o carro. […] Tá pedindo direção pra Deus há cinco anos."
 
-**Título e thumb** — o título leva o que a pessoa digita na busca; a thumb leva o que ela está sentindo (sem repetir o título).
-Buscas no YouTube Brasil (vidIQ, 06/12/2026, estimativa mensal): "vontade de Deus" 35 mil · "como ouvir a voz de Deus" 23 mil · "transição de carreira" 18 mil · "como saber a vontade de Deus" 7,7 mil · "como saber a vontade de Deus para minha vida" 5,4 mil · "como sair da zona de conforto" 4,8 mil.
+**Título e thumb** — o título é o que a pessoa digitaria na busca; a thumb é o que ela sente.
 
-**1 · Principal**: thumb `thumb_1_deus_o_que_eu_faco.jpg` ("DEUS, O QUE EU FAÇO?", mão na cabeça)
+**1 · Principal**: thumb `thumb_1_devo_esperar_ou_agir.jpg` ("DEVO ESPERAR OU AGIR?", mão na cabeça)
 ```
-Como saber a vontade de Deus para a sua vida
+Como saber se devo esperar em Deus ou agir?
 ```
-**2**: thumb `thumb_2_e_se_ele_ja_respondeu.jpg` ("E SE ELE JÁ RESPONDEU?", sobrancelha erguida)
+**2**: thumb `thumb_2_vai_com_medo_mesmo.jpg` ("VAI COM MEDO MESMO", olhos arregalados)
 ```
-Como ouvir a voz de Deus antes de tomar uma decisão
+Como começar mesmo com medo?
 ```
-**3**: thumb `thumb_3_e_se_der_errado.jpg` ("E SE DER ERRADO?", olhos arregalados)
+**3**: thumb `thumb_3_minha_vida_nao_anda.jpg` ("MINHA VIDA NÃO ANDA", sobrancelha erguida)
 ```
-Transição de carreira com fé: como sair da zona de conforto
+Por que minha vida não sai do lugar?
 ```
 Suba o título 1 e as três thumbs em "Testar e comparar". Se o seu Studio oferecer o teste de título junto, use as três combinações acima.
 
 **Descrição:**
 ```
-Como saber a vontade de Deus para a sua vida quando você está há anos pedindo direção e esperando um sinal? Com o carro parado, você vira o volante pra direita, pra esquerda, e ele não sai do lugar. Deus guia quem anda: a voz de Deus fica mais clara quando você dá o primeiro passo.
+Devo esperar em Deus ou agir? Tem gente pedindo direção pra Deus há cinco anos sem nem ter ligado o carro. Com o carro parado, você vira o volante pra direita, pra esquerda, e ele não sai do lugar. Se a sua vida não sai do lugar, talvez falte o primeiro passo, mesmo com medo. Deus guia quem anda.
 
 Neste vídeo eu conto quando troquei "o certo que era pouquinho" pelo novo, das três horas de condução que eu enfrentava pra chegar no trabalho e da trava que me segurava: gravar o primeiro vídeo. Pedro só andou nas águas depois de pisar fora do barco. Milagre não é o fim, milagre é começar.
 
@@ -56,7 +55,7 @@ Capítulos:
 
 **Tags:**
 ```
-como saber a vontade de Deus, vontade de Deus para minha vida, como ouvir a voz de Deus, Deus fala comigo, direção de Deus, propósito de Deus, transição de carreira, mudar de carreira, como sair da zona de conforto, medo de mudar, primeiro passo, fé e atitude, Deus guia quem anda, motivação cristã, Desenvolve Mais, Manoel Gonçalves
+esperar em Deus ou agir, como saber a vontade de Deus, vontade de Deus para minha vida, como começar mesmo com medo, medo de começar, minha vida não sai do lugar, como sair da zona de conforto, transição de carreira, primeiro passo, fé e atitude, direção de Deus, Deus guia quem anda, motivação cristã, Desenvolve Mais, Manoel Gonçalves
 ```
 
 **Comentário fixado:**
