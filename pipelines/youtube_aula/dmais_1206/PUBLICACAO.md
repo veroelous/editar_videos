@@ -10,26 +10,26 @@ Ordem sugerida dos Shorts (1 por dia): s1 → s6 → s2 → s4 → s3 → s5 →
 
 **Gancho (cold open, 0:00–0:08):** "Tem gente pedindo direção pra Deus, sem nem ter ligado o carro. […] Tá pedindo direção pra Deus há cinco anos."
 
-**Título (principal):**
-```
-Deus NÃO vai fazer a sua parte
-```
-Alternativas para o "Testar e comparar":
-```
-Pedindo direção pra Deus sem ligar o carro
-```
-```
-Milagre não é o fim. Milagre é começar
-```
+**Título e thumb** — o título leva o que a pessoa digita na busca; a thumb leva o que ela está sentindo (sem repetir o título).
+Buscas no YouTube Brasil (vidIQ, 06/12/2026, estimativa mensal): "vontade de Deus" 35 mil · "como ouvir a voz de Deus" 23 mil · "transição de carreira" 18 mil · "como saber a vontade de Deus" 7,7 mil · "como saber a vontade de Deus para minha vida" 5,4 mil · "como sair da zona de conforto" 4,8 mil.
 
-**Thumbnails** (suba as três em "Testar e comparar"; a principal é a 1):
-- `thumb_1_5_anos_parado.jpg`: "5 ANOS / PARADO?", cara de "sério?"
-- `thumb_2_liga_o_carro.jpg`: "LIGA O / CARRO!", olhos arregalados
-- `thumb_3_esperando_um_sinal.jpg`: "ESPERANDO / UM SINAL?", mão na cabeça
+**1 · Principal**: thumb `thumb_1_deus_o_que_eu_faco.jpg` ("DEUS, O QUE EU FAÇO?", mão na cabeça)
+```
+Como saber a vontade de Deus para a sua vida
+```
+**2**: thumb `thumb_2_e_se_ele_ja_respondeu.jpg` ("E SE ELE JÁ RESPONDEU?", sobrancelha erguida)
+```
+Como ouvir a voz de Deus antes de tomar uma decisão
+```
+**3**: thumb `thumb_3_e_se_der_errado.jpg` ("E SE DER ERRADO?", olhos arregalados)
+```
+Transição de carreira com fé: como sair da zona de conforto
+```
+Suba o título 1 e as três thumbs em "Testar e comparar". Se o seu Studio oferecer o teste de título junto, use as três combinações acima.
 
 **Descrição:**
 ```
-Tem gente pedindo direção pra Deus há cinco anos sem nem ter ligado o carro. Com o carro parado, você vira o volante pra direita, pra esquerda, e ele não sai do lugar. A vida é a mesma coisa: Deus guia quem anda.
+Como saber a vontade de Deus para a sua vida quando você está há anos pedindo direção e esperando um sinal? Com o carro parado, você vira o volante pra direita, pra esquerda, e ele não sai do lugar. Deus guia quem anda: a voz de Deus fica mais clara quando você dá o primeiro passo.
 
 Neste vídeo eu conto quando troquei "o certo que era pouquinho" pelo novo, das três horas de condução que eu enfrentava pra chegar no trabalho e da trava que me segurava: gravar o primeiro vídeo. Pedro só andou nas águas depois de pisar fora do barco. Milagre não é o fim, milagre é começar.
 
@@ -56,7 +56,7 @@ Capítulos:
 
 **Tags:**
 ```
-primeiro passo, como sair da zona de conforto, medo de mudar, transição de carreira, fé e atitude, Deus guia quem anda, esperar sinal de Deus, Pedro andou sobre as águas, Abraão, o feito é melhor que o perfeito, desenvolvimento pessoal, Desenvolve Mais, Manoel Gonçalves
+como saber a vontade de Deus, vontade de Deus para minha vida, como ouvir a voz de Deus, Deus fala comigo, direção de Deus, propósito de Deus, transição de carreira, mudar de carreira, como sair da zona de conforto, medo de mudar, primeiro passo, fé e atitude, Deus guia quem anda, motivação cristã, Desenvolve Mais, Manoel Gonçalves
 ```
 
 **Comentário fixado:**
