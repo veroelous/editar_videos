@@ -9,12 +9,15 @@ import fx
 from fx import F, eo, eio, back, pr, tw, with_alpha, text_sprite, blur_reveal
 
 D = os.environ.get("PROJ", "/home/user/editar_videos/brutos/aula"); E = f"{D}/edit"; ICONS = f"{E}/icons"
-W, H, FPS, SP = 1920, 1080, 30, 1.15
+W, H, FPS = 1920, 1080, 30
+SP = float(os.environ.get("SP", 1.15))          # 1.0 = sem acelerar (base = bruto.mp4)
+BASE = os.environ.get("BASE", f"{E}/base_fast.mov")
+PRO = os.environ.get("PRO", "") == "1"          # gradação de cinema (pro.py) + texto atrás da pessoa
 END_CARD = 20.0
 PAL = dict(bg=(14, 16, 26), ink=(255, 255, 255), accent=(43, 107, 251), cream=(255, 211, 77), glow=(43, 107, 251), muted=(170, 175, 190))
 GOLD, BLUE, INK, MUTED = PAL["cream"], PAL["accent"], PAL["ink"], PAL["muted"]
 WS = json.load(open(f"{E}/transcripts/bruto.json"))["words"]
-BASE_DUR = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{E}/base_fast.mov"]).decode())
+BASE_DUR = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", BASE]).decode())
 TOTAL = BASE_DUR + END_CARD
 
 def Wt(i): return WS[i]["start"] / SP
@@ -281,8 +284,7 @@ def compose_panel(src, t, e):
     return out
 
 def full_frame(src, t):
-    z = zoom_at(t)
-    return src.resize((W, H), Image.BICUBIC, box=crop_box(t, z)).convert("RGBA")
+    return src.resize((W, H), Image.BICUBIC, box=cam_box(t)).convert("RGBA")
 
 def draw_statement(frame, layer, t, e):
     lines = e["lines"]; fbig = F("InterDisplay-ExtraBold", 64); fsm = F("Inter-SemiBold", 36)
@@ -404,14 +406,132 @@ def section_at(t):
         if t >= tt + 2.1: cur = (tt, title)
     return cur
 
+# ------------------------------------------------------------------ pro: câmera lateral, gradação, texto atrás, B-roll
+# ev("cam", t0, t1, z=1.16, ox=0.14): enquadramento com o rosto deslocado (ox > 0 → rosto à direita), p/ texto atrás dele.
+# ev("depth", t0, t1, lines=[(dt, kicker, título, x, y, tamanho, cor), ...]): texto entre o fundo e a pessoa (segmentação).
+# ev("broll", t0, t1, items=[...], label="..."): imagens/vídeos em sequência (ver draw_broll).
+def cam_box(t):
+    base = crop_box(t, zoom_at(t))
+    c = next((e for e in EV if e["kind"] == "cam" and e["t0"] <= t < e["t1"]), None)
+    if not c: return base
+    k = eio(pr(t, c["t0"], 0.45)) * (1 - eio(pr(t, c["t1"] - 0.45, 0.45)))
+    z = c["z"]; cx, cy = face(t); w, h = W / z, H / z
+    x0 = min(max(cx * W - w / 2 - c["ox"] * w, 0), W - w); y0 = min(max(cy * H - h * 0.42, 0), H - h)
+    ob = (x0, y0, x0 + w, y0 + h)
+    return tuple(base[j] + (ob[j] - base[j]) * k for j in range(4))
+
+if PRO:
+    import pro
+    _V16 = (pro.Look(W, H).vig * 256).astype(np.uint16)
+    _LUT = pro.LUT
+def grade(img):
+    a = np.asarray(img); o = np.empty_like(a)
+    for c in range(3): o[..., c] = _LUT[:, c][a[..., c]]
+    return Image.fromarray(((o.astype(np.uint16) * _V16) >> 8).astype(np.uint8))
+
+_SEG = [None, -9.0]
+def depth_compose(frame, t, e):
+    if _SEG[0] is None: _SEG[0] = pro.Segmenter()
+    if t - _SEG[1] > 0.2: _SEG[0].prev = None
+    _SEG[1] = t
+    m = _SEG[0](frame.convert("RGB")); bg = frame.copy()
+    for dt, kk, title, x, y, size, col in e["lines"]:
+        pro.depth_text(bg, t, e["t0"] + dt, e["t1"], kk, title, W * x, H * y, PAL, size=size, color=col)
+    bg.paste(frame, (0, 0), Image.fromarray((m * 255).astype(np.uint8))); return bg
+
+_decs, _pics = {}, {}
+def vid_frame(key, src, ss, idx, vf, size):
+    d = _decs.get(key); n = size[0] * size[1] * 3
+    if d is None or idx < d["n"] - 1 or idx > d["n"] + 60:
+        if d: d["p"].kill()
+        p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{ss + idx / FPS:.3f}", "-i", src, "-vf", f"fps={FPS},{vf}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        d = _decs[key] = dict(p=p, n=idx, last=None)
+    while d["n"] <= idx:
+        b = d["p"].stdout.read(n)
+        if len(b) < n: break
+        d["last"] = b; d["n"] += 1
+    return Image.frombytes("RGB", size, d["last"]) if d["last"] else Image.new("RGB", size)
+def pic(path, size, cover=True):
+    k = (path, size, cover)
+    if k not in _pics:
+        from PIL import ImageOps
+        im = ImageOps.exif_transpose(Image.open(path)).convert("RGB"); sw, sh = size
+        s = max(sw / im.width, sh / im.height) if cover else min(sw / im.width, sh / im.height)
+        im = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.LANCZOS)
+        if cover: x = (im.width - sw) // 2; y = (im.height - sh) // 2; im = im.crop((x, y, x + sw, y + sh))
+        _pics[k] = im
+    return _pics[k]
+CW, CH_ = 528, 940   # card vertical (9:16)
+def kb(im, u, z0, z1, dx=0.0, dy=0.0):
+    z = z0 + (z1 - z0) * u; w, h = im.width / z, im.height / z
+    cx = im.width / 2 + dx * (im.width - w) / 2 * (2 * u - 1); cy = im.height / 2 + dy * (im.height - h) / 2 * (2 * u - 1)
+    return im.resize((W, H) if im.width >= W else (im.width, im.height), Image.BICUBIC, box=(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2))
+def card_on(bgsrc, card, x=None):
+    bg = bgsrc.resize((96, 54), Image.BILINEAR).filter(ImageFilter.GaussianBlur(3)).resize((W, H), Image.BICUBIC)
+    bg = Image.blend(bg, Image.new("RGB", (W, H), PAL["bg"]), 0.45).convert("RGBA")
+    cw, ch = card.size; x = int((W - cw) / 2 if x is None else x - cw / 2); y = (H - ch) // 2
+    bg.alpha_composite(shadow_box((cw, ch), 30, alpha=150), (x - 40, y - 40))
+    m = Image.new("L", (cw, ch), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, cw - 1, ch - 1], radius=30, fill=255)
+    bg.paste(card, (x, y), m); ImageDraw.Draw(bg).rounded_rectangle([x, y, x + cw, y + ch], radius=30, outline=(255, 255, 255, 70), width=2)
+    return bg
+_certc = {}
+def item_frame(e, j, it, u, lt, frame):
+    k = it["k"]
+    if k == "photo":
+        if it.get("card"):
+            c = pic(it["src"], (CW, CH_)); c = kb(c, u, 1.0, 1.06)
+            return card_on(pic(it["src"], (W // 4, H // 4)), c, it.get("x"))
+        return kb(pic(it["src"], (int(W * 1.12), int(H * 1.12))), u, it.get("z0", 1.0), it.get("z1", 1.08), it.get("dx", 0.0), it.get("dy", 0.0)).convert("RGBA")
+    if k == "video":
+        idx = int(lt * FPS)
+        if it.get("card"):
+            c = vid_frame((id(e), j), it["src"], it["ss"], idx, f"scale={CW}:{CH_}:force_original_aspect_ratio=increase,crop={CW}:{CH_}", (CW, CH_))
+            return card_on(c, c, it.get("x"))
+        return vid_frame((id(e), j), it["src"], it["ss"], idx, f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}", (W, H)).convert("RGBA")
+    if k == "certs":   # certificados em leque sobre o quadro desfocado: [(dt, caminho, ângulo, cx, cy, largura)]
+        out = bg_blur(frame.convert("RGB")).convert("RGBA")
+        for dt, path, ang, cx, cy, cw in it["cards"]:
+            kk = back(pr(lt, dt, 0.5), 1.4)
+            if kk <= 0: continue
+            key = (path, cw, ang)
+            if key not in _certc:
+                im = pic(path, (cw, cw), cover=False).convert("RGBA"); sh = shadow_box(im.size, 6, alpha=150, blur=16)
+                sh.alpha_composite(im, (40, 40)); _certc[key] = sh.rotate(ang, resample=Image.BICUBIC, expand=True)
+            sp = _certc[key]; s = 0.86 + 0.14 * min(1, kk) + 0.02 * u
+            sp = sp.resize((int(sp.width * s), int(sp.height * s)), Image.BICUBIC)
+            out.alpha_composite(with_alpha(sp, min(1, pr(lt, dt, 0.25))), (int(W * cx - sp.width / 2), int(H * cy - sp.height / 2 - 12 * u)))
+        return out
+def draw_broll(frame, t, e):
+    lt0 = t - e["t0"]; durs = [it.get("dur", 0) for it in e["items"]]; tot = e["t1"] - e["t0"]
+    if durs[-1] == 0: durs[-1] = max(0.5, tot - sum(durs[:-1]))
+    acc, j = 0.0, 0
+    while j < len(durs) - 1 and lt0 >= acc + durs[j]: acc += durs[j]; j += 1
+    lt = lt0 - acc; im = item_frame(e, j, e["items"][j], min(1, lt / durs[j]), lt, frame)
+    if j > 0 and lt < 0.3:   # fusão curta entre itens
+        pv = item_frame(e, j - 1, e["items"][j - 1], 1.0, durs[j - 1] - 0.01, frame); im = Image.blend(pv, im, eio(lt / 0.3))
+    k = eio(pr(t, e["t0"], 0.35)) * (1 - eio(pr(t, e["t1"] - 0.35, 0.35)))
+    out = Image.blend(frame.convert("RGBA"), im, k) if k < 1 else im
+    if e.get("label"):
+        kl = eo(pr(t, e["t0"] + 0.4, 0.4)) * (1 - eo(pr(t, e["t1"] - 0.45, 0.35)))
+        fl = F("InterDisplay-Bold", 34); lw = tw(e["label"], fl) + 56
+        pill = Image.new("RGBA", (lw, 64), (0, 0, 0, 0)); pd = ImageDraw.Draw(pill)
+        pd.rounded_rectangle([0, 0, lw - 1, 63], radius=32, fill=(12, 14, 24, 215)); pd.text((28, 10), e["label"], font=fl, fill=GOLD + (255,))
+        out.alpha_composite(with_alpha(pill, kl), (70, H - 64 - 70 + int(20 * (1 - kl))))
+    return out
+
 # ------------------------------------------------------------------ render
 def render(src, t):
     if t >= BASE_DUR: return end_card(t)
     act = [e for e in EV if e["t0"] <= t < e["t1"]]
+    if PRO: src = grade(src)
     pan = next((e for e in act if e["kind"] == "panel"), None)
     frame = compose_panel(src, t, pan) if pan else full_frame(src, t)
+    dep = next((e for e in act if e["kind"] == "depth"), None)
+    if dep and not pan: frame = depth_compose(frame, t, dep)
+    br = next((e for e in act if e["kind"] == "broll"), None)
+    if br: frame = draw_broll(frame, t, br)
     ui = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    busy = pan is not None or any(e["kind"] in ("chapter", "kinetic") for e in act)
+    busy = pan is not None or br is not None or dep is not None or any(e["kind"] in ("chapter", "kinetic") for e in act)
     sec = section_at(t)
     if sec and not busy: fx.section_tag(ui, sec[1].upper(), t, sec[0] + 2.4, 1e9, 50, 44, PAL, size=26)
     for e in act:
@@ -428,7 +548,7 @@ def render(src, t):
     return frame
 
 def grab(t):
-    b = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", f"{E}/base_fast.mov", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    b = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", BASE, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
     return Image.frombytes("RGB", (W, H), b) if len(b) == W * H * 3 else Image.new("RGB", (W, H))
 
 if __name__ == "__main__" and sys.argv[1] == "frames":   # aula.py frames outdir t1 t2 ...
@@ -444,7 +564,7 @@ if __name__ == "__main__" and sys.argv[1] == "events":
 chunk, nch, OUT = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
 NF = int(round(TOTAL * FPS)); per = math.ceil(NF / nch); f0, f1 = chunk * per, min(NF, (chunk + 1) * per)
 if len(sys.argv) > 5: f0, f1 = int(float(sys.argv[4]) * FPS), int(float(sys.argv[5]) * FPS)
-dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{f0 / FPS:.4f}", "-i", f"{E}/base_fast.mov", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{f0 / FPS:.4f}", "-i", BASE, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", OUT], stdin=subprocess.PIPE)
 last = bytes(W * H * 3)

@@ -28,3 +28,18 @@ Para brutos que o próprio autor já cortou: não corta nada, só dá ritmo e di
 - **Títulos cinéticos** (gancho, virada, fechamento) na parte de baixo sobre degradê, para não cobrir o rosto.
 - **Inscreva-se:** botão vermelho com cursor que clica → "Inscrito ✓" + sino balançando + joia. Pequeno no início, grande no pedido.
 - **Comentário** fixado simulado (CTA de pergunta) e **card final** de 20 s com o lado direito livre para a tela final do YouTube.
+
+## Modo "pro" e fala sem acelerar (desde o dmais_1207, 06/12/2026)
+Variáveis de ambiente do `aula.py`, do `audio_aula.py` e do `srt_aula.py`:
+- `SP=1.0 BASE=../bruto.mp4`: usa o master direto, sem a base acelerada. É o padrão quando a direção pede para não acelerar.
+- `PRO=1` (rodar com o python do `wenv`, que tem mediapipe) liga:
+  - a gradação de cinema (LUT + vinheta do `pro.py`), aplicada só ao vídeo, não aos gráficos;
+  - os eventos:
+    - `ev("cam", t0, t1, z=1.42, ox=0.3)`: ele de um lado. Com ele centrado na gravação, o zoom precisa ser de ~1,4 para o rosto ir a ~70% da largura;
+    - `ev("depth", t0, t1, lines=[(dt, kicker, título, x, y, tamanho, cor)])`: texto atrás dele, por segmentação. Só no gancho e em frases de efeito. Largura de cada linha ≤ ~780 px, x ≈ 0,235;
+    - `ev("broll", t0, t1, items=[...], label=...)`, com itens em sequência e fusão de 0,3 s:
+      - `photo`: Ken Burns, ou `card=True` para foto vertical num card sobre o fundo desfocado;
+      - `video` (`ss`, `card`): o decoder é lido em sequência;
+      - `certs`: cartões em leque. Cobrir dados pessoais (CPF) antes, na imagem.
+- Exemplo completo: `roteiros/tres_habitos_40.py` (+ `tres_habitos_40_cortes.json`).
+- `corta.py` aceita `"aud"` por fonte (áudio corrigido em arquivo separado) e `"crf"` (padrão 16).

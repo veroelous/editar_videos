@@ -66,7 +66,7 @@ Sem acelerar, o conteúdo que a direção pede ficou em:
 
 | Versão | Duração | O que muda |
 |---|---|---|
-| **Enxuta (recomendada)** | **12:31** + 20 s de tela final | Saem também: as perguntas extras dos "5 anos atrás"; a rotina pessoal do diário (tablet/papel); a repetição das 3 perguntas; o "beijão, Danilo / vida do consultor"; a história da Esther e da alimentação; a lista "amigos, família, filhos"; o pão com ovo; a lista "atender cliente, gravar vídeos…"; os exercícios no YouTube. |
+| **Enxuta (recomendada)** | **12:31** + 20 s de tela final | Saem também: as perguntas extras dos "5 anos atrás"; a rotina pessoal do diário (tablet/papel); a repetição das 3 perguntas; o "beijão, Danilo / vida do consultor"; a história da Ester e da alimentação; a lista "amigos, família, filhos"; o pão com ovo; a lista "atender cliente, gravar vídeos…"; os exercícios no YouTube. |
 | Completa | 13:30 | Mantém esses trechos. |
 
 **6–8 min só seria possível** acelerando (proibido pela direção) ou tirando partes que a própria direção pede: a trajetória vendas → faculdade → coaching → empreender, o desafio "o que aprendi e não coloquei em prática", o recap, o "não sou perfeito" e a pergunta final.
@@ -96,7 +96,7 @@ Com mais de 8 min, o vídeo também pode ter anúncios no meio (monetização).
 | 6:32–7:08 | Desafio: "Antes do próximo curso: o que eu aprendi e ainda não coloquei em prática?" | Pergunta num card de vidro |
 | 7:08 | **Capítulo 3 em tela inteira:** "CUIDAR DO CORPO MESMO SEM VONTADE" | — |
 | 7:21–8:27 | "Não sou atleta… nunca tenho vontade, mas me obrigo"; a praça e a academia; "não quero maratona nem tanquinho" | **Vídeo dele no remo** (mudo) + a foto dele no aparelho. Só imagens dele |
-| 8:27–9:40 | Projetos, família, viajar com a Esther, a Manuela na Europa → "**De que adianta** construir tantos projetos se eu não cuidar do corpo que vai me levar até lá?" | **Frase de efeito, texto atrás dele:** "CUIDAR DO CORPO / *é cuidar do futuro*" |
+| 8:27–9:40 | Projetos, família, viajar com a Ester, a Manuela na Europa → "**De que adianta** construir tantos projetos se eu não cuidar do corpo que vai me levar até lá?" | **Frase de efeito, texto atrás dele:** "CUIDAR DO CORPO / *é cuidar do futuro*" |
 | 9:40 | "Existe uma vida só" | **Texto atrás dele:** "EXISTE / *uma vida só*" |
 | 9:45–10:25 | "Comece com uma caminhada… a vontade não vem" | — |
 | 10:25 | Recap dos 3 hábitos | Lista 1-2-3 com `number_badge` |

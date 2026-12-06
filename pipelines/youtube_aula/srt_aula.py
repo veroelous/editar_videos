@@ -1,6 +1,6 @@
 """SRT da aula a partir das palavras (tempos / SP) + lista de capítulos para a descrição."""
 import json, os, re
-D = os.environ.get("PROJ", "/home/user/editar_videos/brutos/aula"); E = f"{D}/edit"; SP = 1.15
+D = os.environ.get("PROJ", "/home/user/editar_videos/brutos/aula"); E = f"{D}/edit"; SP = float(os.environ.get("SP", 1.15))
 WS = json.load(open(f"{E}/transcripts/bruto.json"))["words"]
 FIX = {"Traho": "Trabalho", "aon": "aonde", "desenvolve": "Desenvolve"}
 def ts(t):

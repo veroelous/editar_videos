@@ -97,7 +97,7 @@ for j, ((_, src), rr) in enumerate(by_src.items()):
     open(f"{E}/sel_{j}.txt", "w").write(f"fps={FPS},scale={W}:{H}:flags=lanczos,setsar=1,select='{expr}',setpts=N/{FPS}/TB")
     out = f"{E}/vpart_{j}.mp4"; parts.append(out)
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f"{D}/{src}", "-filter_script:v", f"{E}/sel_{j}.txt", "-an",
-                    "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p", "-r", str(FPS), out], check=True)
+                    "-c:v", "libx264", "-preset", "fast", "-crf", str(C.get("crf", 16)), "-pix_fmt", "yuv420p", "-r", str(FPS), out], check=True)
     want = sum(fb - fa for fa, fb in rr)
     got = int(subprocess.check_output(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", out]).decode())
     print(src, "quadros", got, "esperados", want, flush=True)

@@ -5,11 +5,11 @@ import json, os, subprocess, numpy as np, soundfile as sf
 D = os.environ.get("PROJ", "/home/user/editar_videos/brutos/aula"); E = f"{D}/edit"; SR = 48000
 J = json.load(open(f"{E}/events.json")); BASE, TOTAL, EV = J["base"], J["total"], J["events"]
 chain = "highpass=f=80,afftdn=nf=-30:nr=6,acompressor=threshold=-20dB:ratio=2.2:attack=8:release=120:makeup=1.3"
-m = subprocess.run(["ffmpeg", "-hide_banner", "-i", f"{E}/base_fast.mov", "-af", chain + ",loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+m = subprocess.run(["ffmpeg", "-hide_banner", "-i", os.environ.get("BASE", f"{E}/base_fast.mov"), "-af", chain + ",loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
 js = json.loads(m[m.rfind("{"):m.rfind("}") + 1])
 ln = (f"loudnorm=I=-14:TP=-1.5:LRA=9:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:"
       f"measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true")
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{E}/base_fast.mov", "-af", chain + "," + ln, "-ar", str(SR), "-ac", "2", f"{E}/voice_clean.wav"], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.environ.get("BASE", f"{E}/base_fast.mov"), "-af", chain + "," + ln, "-ar", str(SR), "-ac", "2", f"{E}/voice_clean.wav"], check=True)
 v, _ = sf.read(f"{E}/voice_clean.wav", dtype="float32")
 mix = np.zeros((int(round(TOTAL * SR)) + SR, 2), np.float32); mix[:len(v)] += v
 rng = np.random.default_rng(3)
@@ -53,6 +53,8 @@ for e in EV:
     elif k == "lower": put(whoosh(0.35), t0, -29)
     elif k == "subscribe": put(pop(500), t0, -26); put(click(), t0 + 1.4, -18); put(chime(1760, 0.5), t0 + 2.0, -31); put(pop(700), t0 + 2.6, -28)
     elif k == "comment": put(pop(560), t0, -27)
+    elif k == "depth": put(whoosh(0.45), t0 - 0.05, -28); put(chime(1175, 0.7), t0 + 0.25, -32)
+    elif k == "broll": put(whoosh(0.4), t0 - 0.05, -29)
 put(pad(TOTAL - BASE + 0.5), BASE - 0.5, -22)
 mix = mix[:int(round(TOTAL * SR))]
 peak = np.abs(mix).max()
