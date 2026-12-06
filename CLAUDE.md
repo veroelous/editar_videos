@@ -46,6 +46,11 @@
     - descartar trechos explicativos ou históricos sem aplicação, mesmo que sobrem poucos reels;
     - entregar também título de Shorts e descrição única (Reels e Shorts).
 - **Thumb do Seu Missias (padrão do canal, print de 04/12/2026):** `pipelines/thumbnails/thumb_palco.py` — foto real do palco com fundo desfocado e escuro, pregador grande à direita com gesto (braço erguido, celular na mão, apontando), kicker pequeno espaçado (ex.: "JOÃO 15"), linha 1 branca + linha 2 em itálico dourado, fio dourado curto. Nada de recorte flutuando com contorno brilhante nem enfeites. Escolher o quadro varrendo a pregação (rosto de frente, olhos abertos, gesto) e entregar 3 versões para o "Testar e comparar" do YouTube.
+- **Thumb da Desenvolve Mais (regra de 06/12/2026, depois do "não me fazem parar"):** `pipelines/thumbnails/thumb_dmais2.py`.
+  - varrer a gravação por **emoção forte** (sobrancelha erguida/"sério?", olhos arregalados, mão na cabeça, gesto). Rosto neutro não serve;
+  - **cenário visível**, sem desfoque (o cenário conta a história, ex.: o carro), só um degradê escuro do lado do texto;
+  - texto de **até 4 palavras, enorme**, que gera pergunta e **não repete o título**. Palavra-chave em caixa amarela ou atrás da cabeça;
+  - as 3 versões com conceitos diferentes (expressão e texto), não a mesma foto com outra frase.
 - Paletas: `PAL_EBO` (creme/preto/azul #2B6BFB) para o EBO; `PAL_TECH` (azul-marinho, laranja, creme) para conteúdo de tecnologia.
 
 ## Gancho matador em TODO vídeo (meta do canal: DHO no lugar da música)

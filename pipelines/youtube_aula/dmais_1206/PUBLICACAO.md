@@ -23,9 +23,9 @@ Milagre não é o fim. Milagre é começar
 ```
 
 **Thumbnails** (suba as três em "Testar e comparar"; a principal é a 1):
-- `thumb_1_deus_guia_quem_anda.jpg`: "Deus guia quem anda"
-- `thumb_2_sem_ligar_o_carro.jpg`: "Sem ligar o carro?"
-- `thumb_3_milagre_e_comecar.jpg`: "Milagre é começar"
+- `thumb_1_5_anos_parado.jpg`: "5 ANOS / PARADO?", cara de "sério?"
+- `thumb_2_liga_o_carro.jpg`: "LIGA O / CARRO!", olhos arregalados
+- `thumb_3_esperando_um_sinal.jpg`: "ESPERANDO / UM SINAL?", mão na cabeça
 
 **Descrição:**
 ```
