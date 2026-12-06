@@ -1,40 +1,68 @@
-# Deus NÃO vai fazer a sua parte — publicação (Desenvolve Mais)
+# Publicação no YouTube — "Deus NÃO vai fazer a sua parte" (canal Desenvolve Mais)
 
-WhatsApp: https://wa.me/5512991337474?text=PASSO
-Nos Shorts, marque o vídeo completo como **"Vídeo relacionado"**: é assim que o link do vídeo longo entra.
-Ordem sugerida dos Shorts (1 por dia): s1 → s6 → s2 → s4 → s3 → s5 → s7.
+Este arquivo tem tudo o que é preciso para publicar o vídeo longo e os Shorts. Cada texto que vai para o YouTube está dentro de uma **caixa cinza**: é só copiar e colar, sem mudar nada.
 
 ---
 
-## Vídeo longo (YouTube) — `deus_nao_vai_fazer_a_sua_parte_youtube.mp4` (8:28)
+## 1. Os arquivos
 
-**Gancho (cold open, 0:00–0:08):** "Tem gente pedindo direção pra Deus, sem nem ter ligado o carro. […] Tá pedindo direção pra Deus há cinco anos."
+| Arquivo | O que é |
+|---|---|
+| `deus_nao_vai_fazer_a_sua_parte_youtube.mp4` | O vídeo longo (8 min 28 s) |
+| `A-Devo-esperar-ou-agir.png` | Thumbnail (capa) A |
+| `B-Vai-com-medo-mesmo.png` | Thumbnail B |
+| `C-Minha-vida-nao-anda.png` | Thumbnail C |
+| `deus_nao_vai_fazer_a_sua_parte_legendas.srt` | Arquivo de legendas |
+| `s1_…mp4` até `s7_…mp4` | Os 7 Shorts (seção 8) |
 
-**Título e thumb** — o título é o que a pessoa digitaria na busca; a thumb é o que ela sente.
+---
 
-**1 · Principal**: thumb `thumb_1_devo_esperar_ou_agir.jpg` ("DEVO ESPERAR OU AGIR?", mão na cabeça)
+## 2. O teste A/B ("Testar e comparar")
+
+O YouTube consegue mostrar versões diferentes do vídeo para pessoas diferentes e, depois de alguns dias, fica com a que segurou mais gente assistindo. Vamos testar **3 combinações de título + thumbnail**:
+
+| Versão | Thumbnail | Título | Por que essa combinação |
+|---|---|---|---|
+| **A** | `A-Devo-esperar-ou-agir.png` ("DEVO ESPERAR OU AGIR?") | Como saber se devo esperar em Deus ou agir? | É a dúvida que a pessoa digita na busca |
+| **B** | `B-Vai-com-medo-mesmo.png` ("VAI COM MEDO MESMO") | Deus NÃO vai fazer a sua parte | Título forte e provocador; a thumb responde: a sua parte é ir, mesmo com medo |
+| **C** | `C-Minha-vida-nao-anda.png` ("MINHA VIDA NÃO ANDA") | Por que minha vida não sai do lugar? | Fala com quem sente que está parado |
+
+**Títulos para copiar:**
+
+Título A:
 ```
 Como saber se devo esperar em Deus ou agir?
 ```
-**2**: thumb `thumb_2_vai_com_medo_mesmo.jpg` ("VAI COM MEDO MESMO", olhos arregalados)
+Título B:
 ```
-Como começar mesmo com medo?
+Deus NÃO vai fazer a sua parte
 ```
-**3**: thumb `thumb_3_minha_vida_nao_anda.jpg` ("MINHA VIDA NÃO ANDA", sobrancelha erguida)
+Título C:
 ```
 Por que minha vida não sai do lugar?
 ```
-Suba o título 1 e as três thumbs em "Testar e comparar". Se o seu Studio oferecer o teste de título junto, use as três combinações acima.
 
-**Descrição:**
+**Como fazer no YouTube Studio:**
+1. Envie o vídeo e, no campo **Título**, cole o **Título A**.
+2. Na parte da **Miniatura (thumbnail)**, clique em **"Testar e comparar"**.
+3. Se aparecer a opção de testar **título e miniatura**, monte as 3 versões da tabela: A com A, B com B, C com C.
+4. Se aparecer só a opção de testar **miniaturas**, deixe o Título A e suba as 3 thumbnails (A, B e C).
+5. Deixe o teste rodar sozinho. O YouTube escolhe a vencedora automaticamente, normalmente em poucos dias até duas semanas. Não precisa mexer.
+
+---
+
+## 3. Descrição
+
+A descrição é uma só para as três versões. Copie tudo o que está dentro da caixa:
+
 ```
-Devo esperar em Deus ou agir? Tem gente pedindo direção pra Deus há cinco anos sem nem ter ligado o carro. Com o carro parado, você vira o volante pra direita, pra esquerda, e ele não sai do lugar. Se a sua vida não sai do lugar, talvez falte o primeiro passo, mesmo com medo. Deus guia quem anda.
+Devo esperar em Deus ou agir? Tem gente pedindo direção pra Deus há cinco anos sem nem ter ligado o carro. Com o carro parado, você vira o volante pra direita, pra esquerda, e ele não sai do lugar. Se a sua vida não sai do lugar, talvez falte o primeiro passo, mesmo com medo. Deus não vai fazer a sua parte: Deus guia quem anda.
 
 Neste vídeo eu conto quando troquei "o certo que era pouquinho" pelo novo, das três horas de condução que eu enfrentava pra chegar no trabalho e da trava que me segurava: gravar o primeiro vídeo. Pedro só andou nas águas depois de pisar fora do barco. Milagre não é o fim, milagre é começar.
 
 💬 Conta nos comentários: qual foi a última coisa que Deus mandou você fazer… e você ainda está esperando confirmação?
 
-📲 Me chama no WhatsApp e escreve PASSO:
+💬 Me chama no WhatsApp e escreve PASSO:
 https://wa.me/5512991337474?text=PASSO
 
 ▶ Conheça o canal da Ester: https://www.youtube.com/@EsterSimplesAssim
@@ -53,21 +81,52 @@ Capítulos:
 #desenvolvimentopessoal #fé #primeiropasso #DesenvolveMais
 ```
 
-**Tags:**
+Os "Capítulos" no fim da descrição viram marcadores na barra do vídeo. Não apague e não mude os horários.
+
+---
+
+## 4. Tags
+
+No Studio, clique em **"Mostrar mais"** e cole no campo **Tags**:
+
 ```
-esperar em Deus ou agir, como saber a vontade de Deus, vontade de Deus para minha vida, como começar mesmo com medo, medo de começar, minha vida não sai do lugar, como sair da zona de conforto, transição de carreira, primeiro passo, fé e atitude, direção de Deus, Deus guia quem anda, motivação cristã, Desenvolve Mais, Manoel Gonçalves
+Deus não vai fazer a sua parte, esperar em Deus ou agir, como saber a vontade de Deus, vontade de Deus para minha vida, como começar mesmo com medo, medo de começar, minha vida não sai do lugar, como sair da zona de conforto, transição de carreira, primeiro passo, fé e atitude, direção de Deus, Deus guia quem anda, motivação cristã, Desenvolve Mais, Manoel Gonçalves
 ```
 
-**Comentário fixado:**
+---
+
+## 5. Comentário fixado
+
+Depois de publicar, comente isto no próprio vídeo, com a conta do canal. Depois clique nos **três pontinhos** do comentário → **Fixar**:
+
 ```
 Qual foi a última coisa que Deus mandou você fazer… e você ainda está esperando confirmação? 👇
 ```
 
-Legendas: `deus_nao_vai_fazer_a_sua_parte_legendas.srt` (YouTube Studio → Legendas → Enviar arquivo).
+---
+
+## 6. Legendas
+
+No Studio, abra o vídeo → menu **Legendas** → **Adicionar idioma** (Português) → **Enviar arquivo** → **Com sincronização** → escolha `deus_nao_vai_fazer_a_sua_parte_legendas.srt`.
 
 ---
 
-## Shorts e Reels
+## 7. Checklist antes de clicar em "Publicar"
+
+- [ ] Título A colado e teste A/B montado com as 3 thumbnails (e os 3 títulos, se o Studio deixar)
+- [ ] Descrição colada inteira (com o WhatsApp e os capítulos)
+- [ ] Tags coladas
+- [ ] Legendas enviadas
+- [ ] Depois de publicar: comentário fixado
+
+---
+
+## 8. Shorts
+
+- Poste **1 Short por dia**, nesta ordem: s1 → s6 → s2 → s4 → s3 → s5 → s7.
+- Em cada Short, copie o **título** e a **descrição** do próprio Short (abaixo). Cada um tem o seu texto.
+- **Muito importante:** quando o vídeo longo já estiver publicado, em cada Short procure o campo **"Vídeo relacionado"** e escolha o vídeo longo. É assim que aparece o link para o vídeo completo.
+
 
 ### s1 · `s1_sem_ligar_o_carro.mp4`
 Título:
