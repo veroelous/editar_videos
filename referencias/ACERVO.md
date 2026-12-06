@@ -73,7 +73,7 @@ Status: ✅ implementado em `pipelines/efeitos/fx.py` · 🟡 parcial · ⬜ cat
 ## 5. Efeitos "pro" de destaque do palestrante (`pipelines/efeitos/pro.py`, 06/12/2026, status: **em teste**, prévia em `dmais_1206`)
 | Técnica | Quando usar | Função |
 |---|---|---|
-| Subject pop | Sempre em vídeo de câmera única: fundo levemente desfocado, mais escuro e menos saturado, pessoa nítida com luz de recorte quente | `pro.Segmenter` + `pro.Look` |
+| Subject pop | **Só se estritamente necessário** (regra do Manoel: ele prepara o fundo para ser gravável; por padrão não desfocar). Quando usar: fundo levemente desfocado, mais escuro e menos saturado, pessoa nítida com luz de recorte quente | `pro.Segmenter` + `pro.Look` |
 | Texto atrás do palestrante | **Só** no gancho e em frases de efeito (nunca em capítulo: capítulo é `pro.chapter_full`, tela inteira). Enquadrar com o rosto de um lado (zoom ≥ 1,14) e empilhar o texto do outro, passando só um pouco por trás da cabeça | `pro.depth_text` |
 | Gradação de cinema + vinheta + grão | Acabamento geral (sutil) | `pro.Look.finish` |
 | Card de vidro com Border Beam (estilo 21st.dev/Magic UI) | Frases-chave, lower third; o card fica do lado oposto ao rosto | `pro.beam_card` |
