@@ -1,6 +1,6 @@
 # Publicação no YouTube — "3 hábitos que mudaram minha vida depois dos 40" (canal Desenvolve Mais)
 
-Este arquivo tem tudo o que é preciso para publicar o vídeo. Cada texto que vai para o YouTube está dentro de uma **caixa cinza**: é só copiar e colar, sem mudar nada.
+Este arquivo tem tudo o que é preciso para publicar o vídeo longo e os Shorts. Cada texto que vai para o YouTube está dentro de uma **caixa cinza**: é só copiar e colar, sem mudar nada.
 
 ---
 
@@ -8,7 +8,8 @@ Este arquivo tem tudo o que é preciso para publicar o vídeo. Cada texto que va
 
 | Arquivo | O que é |
 |---|---|
-| `tres_habitos_depois_dos_40_youtube.mp4` | O vídeo (12 min 44 s, já com a tela final de 20 s) |
+| `tres_habitos_depois_dos_40_youtube.mp4` | O vídeo (12 min 39 s, já com a tela final de 20 s) |
+| `s1_…mp4` até `s7_…mp4` | Os 7 Shorts (seção 9) |
 | `tres_habitos_depois_dos_40_legendas.srt` | Arquivo de legendas |
 | As thumbnails | O Manoel está fazendo no ChatGPT. A principal é a "3 HÁBITOS DEPOIS DOS 40" |
 
@@ -139,3 +140,125 @@ No Studio, abra o vídeo → menu **Legendas** → **Adicionar idioma** (Portugu
 - [ ] Card em 3:02 e tela final apontando para o vídeo do diário de bordo
 - [ ] Legendas enviadas
 - [ ] Depois de publicar: comentário fixado
+- [ ] Shorts: um por dia, cada um com o vídeo longo como "Vídeo relacionado"
+
+---
+
+## 9. Shorts
+
+- Poste **1 Short por dia**, nesta ordem: s1 → s4 → s2 → s6 → s5 → s3 → s7.
+- Em cada Short, copie o **título** e a **descrição** do próprio Short (abaixo). Cada um tem o seu texto.
+- **Capa:** o primeiro quadro de cada Short já é a capa (ele olhando para a câmera, com o título). No celular, ao escolher a capa, deixe o primeiro quadro.
+- **Muito importante:** quando o vídeo longo já estiver publicado, em cada Short procure o campo **"Vídeo relacionado"** e escolha o vídeo longo ("3 hábitos que mudaram minha vida depois dos 40"). É assim que aparece o link para o vídeo completo.
+
+### s1 · `s1_nunca_e_tarde_depois_dos_40.mp4`
+Título (o que a pessoa pesquisa: "depois dos 40" (115 mil) · "como mudar de vida" (74 mil)):
+```
+Nunca é tarde: 3 hábitos que comecei depois dos 40
+```
+Descrição:
+```
+Você não está velho demais para mudar a sua vida. Mas pode estar velho demais para continuar adiando o que sabe que precisa fazer. Comecei estes três hábitos depois dos 40: registrar a própria história, aprender e aplicar, e cuidar do corpo mesmo sem vontade.
+
+▶ Vídeo completo no @CanalDesenvolveMais
+💬 Me chama no WhatsApp e escreve HÁBITO:
+https://wa.me/5512991337474?text=H%C3%81BITO
+
+#depoisdos40 #hábitos #mudança #shorts
+```
+
+### s2 · `s2_obesidade_intelectual.mp4`
+Título (o que a pessoa pesquisa: "como mudar de vida" (74 mil) · "desenvolvimento pessoal"):
+```
+Você sabe muito e não muda? Isso tem nome
+```
+Descrição:
+```
+Eu chamo de obesidade intelectual. A gente lê livro, compra curso, assiste vídeo, faz treinamento, escuta podcast… e vai acumulando conhecimento. Mas quanto disso a gente coloca em prática? Saber muito não significa evoluir muito.
+
+▶ Vídeo completo no @CanalDesenvolveMais
+💬 Me chama no WhatsApp e escreve HÁBITO:
+https://wa.me/5512991337474?text=H%C3%81BITO
+
+#desenvolvimentopessoal #conhecimento #prática #shorts
+```
+
+### s3 · `s3_antes_do_proximo_curso.mp4`
+Título (o que a pessoa pesquisa: "desenvolvimento pessoal" · "hábitos para mudar de vida" (13,5 mil)):
+```
+Antes de comprar o próximo curso, responda isto
+```
+Descrição:
+```
+Um desafio: antes de comprar o próximo curso ou começar o próximo livro, pergunte: o que eu aprendi e ainda não coloquei em prática? Talvez o que está faltando na sua vida não seja mais conhecimento, e sim aplicar o que você já sabe.
+
+▶ Vídeo completo no @CanalDesenvolveMais
+💬 Me chama no WhatsApp e escreve HÁBITO:
+https://wa.me/5512991337474?text=H%C3%81BITO
+
+#aprendizado #cursos #autodesenvolvimento #shorts
+```
+
+### s4 · `s4_sem_vontade_de_treinar.mp4`
+Título (o que a pessoa pesquisa: "dicas de saúde" (24 mil) · "motivação" (853 mil)):
+```
+Sem vontade de fazer exercício? Eu também
+```
+Descrição:
+```
+Vou falar a verdade: nunca tenho vontade de fazer exercício. Mas me obrigo a cuidar do corpo. Não quero correr maratona nem ter tanquinho. Quero condições físicas para viver a vida que eu quero. Não espere a vontade: ela não vem.
+
+▶ Vídeo completo no @CanalDesenvolveMais
+💬 Me chama no WhatsApp e escreve HÁBITO:
+https://wa.me/5512991337474?text=H%C3%81BITO
+
+#exercício #saúde #motivação #shorts
+```
+
+### s5 · `s5_o_corpo_que_vai_te_levar.mp4`
+Título (o que a pessoa pesquisa: "dicas de saúde" (24 mil) · "saúde"):
+```
+De que adianta tantos projetos se você não cuida da saúde?
+```
+Descrição:
+```
+De que adianta construir tantos projetos para o futuro se eu não cuidar do corpo que vai me levar até lá? A gente se preocupa com crescer, ganhar dinheiro, pagar o boleto… e esquece de se cuidar. O corpo interfere em tudo. Existe uma vida só.
+
+▶ Vídeo completo no @CanalDesenvolveMais
+💬 Me chama no WhatsApp e escreve HÁBITO:
+https://wa.me/5512991337474?text=H%C3%81BITO
+
+#saúde #autocuidado #qualidadedevida #shorts
+```
+
+### s6 · `s6_tiozinho_de_80_anos.mp4`
+Título (o que a pessoa pesquisa: "motivação" (853 mil) · "motivacional" (1,1 milhão)):
+```
+Ele tem quase 80 anos e me deu uma lição
+```
+Descrição:
+```
+Enquanto eu gravava, um senhor de uns 70 e poucos, quase 80, deu umas cinco voltas em mim na praça. Uma inspiração. Desenvolvimento pessoal não é chegar no pódio e parar de mudar. É sempre continuar evoluindo.
+
+▶ Vídeo completo no @CanalDesenvolveMais
+💬 Me chama no WhatsApp e escreve HÁBITO:
+https://wa.me/5512991337474?text=H%C3%81BITO
+
+#motivação #inspiração #evolução #shorts
+```
+
+### s7 · `s7_o_que_te_preocupava_ha_5_anos.mp4`
+Título (o que a pessoa pesquisa: "por que escrever um diário" · "diário"):
+```
+Por que escrever um diário? Você lembra o que te preocupava há 5 anos?
+```
+Descrição:
+```
+Você lembra quais eram as suas maiores preocupações há 5 anos? Eu não lembro. E é por isso que está registrado. São 10 diários de bordo, e às vezes descubro que o problema de hoje já foi resolvido anos atrás. A sua própria história também ensina.
+
+▶ Vídeo completo no @CanalDesenvolveMais
+💬 Me chama no WhatsApp e escreve HÁBITO:
+https://wa.me/5512991337474?text=H%C3%81BITO
+
+#diário #autoconhecimento #diáriodebordo #shorts
+```

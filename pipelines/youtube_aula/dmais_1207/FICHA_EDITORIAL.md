@@ -102,10 +102,10 @@ Com mais de 8 min, o vídeo também pode ter anúncios no meio (monetização).
 | 10:25 | Recap dos 3 hábitos | Lista 1-2-3 com `number_badge` |
 | 10:43 | O "tiozinho" de 70 e poucos dando voltas: "é uma inspiração" | Mantido: liga com o hook. Não aparece: ele não filmou o senhor |
 | 11:11 | "Não faço tudo isso de forma perfeita… continuo errando, aprendendo" | Card "eu não faço tudo perfeito". As duas paradas olhando para baixo (antes de "mas antes de terminar" e depois de "não consigo fazer tudo perfeitamente") foram cortadas a pedido do Manoel |
-| 11:33 | "Não é chegar num ponto em que você não precisa mais mudar. É não desistir de continuar evoluindo." | **Texto atrás dele:** "CONTINUAR / *evoluindo*" |
-| 11:47 | Pergunta: "Qual hábito você desenvolveu depois de adulto?" | `comment_card` |
-| 12:01–12:24 | Inscreva-se + "vou deixar o vídeo dos diários de bordo" + abraço | Inscreva-se animado |
-| 12:24–12:44 | **Tela final de 20 s** | Espaço para o elemento do YouTube apontando o vídeo do Diário de Bordo |
+| 11:30 | "Não é chegar num ponto em que você olha e fala: cheguei no pódio, não preciso mudar mais nada. Não, é sempre continuar evoluindo." (a 1ª versão da frase, que ele repetia logo antes, foi cortada a pedido do Manoel) | **Texto atrás dele (11:39):** "É SEMPRE / CONTINUAR / *evoluindo*" |
+| 11:42 | Pergunta: "Qual hábito você desenvolveu depois de adulto?" | `comment_card` |
+| 11:56–12:19 | Inscreva-se + "vou deixar o vídeo dos diários de bordo" + abraço | Inscreva-se animado |
+| 12:19–12:39 | **Tela final de 20 s** | Espaço para o elemento do YouTube apontando o vídeo do Diário de Bordo |
 
 **Instruções "editor…" removidas:**
 - bruto 1:
