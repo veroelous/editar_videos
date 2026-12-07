@@ -77,5 +77,5 @@ em `metodo_ester_capcut.md`.
 
 ## 7. Descrição do YouTube — versículos
 - Citar versículos sempre como **capítulo PONTO versículo**, **nunca com dois-pontos**:
-  `Lucas 1.1-4`, `João 6.35`, `Filipenses 4.13` (e não `Lucas 1:1-4`).
+  `Mateus 6.30-33`, `Lucas 1.1-4`, `João 6.35` (e não `Mateus 6:30-33`).
 - Intervalo com hífen (`Lucas 1.1-4`); versículos soltos com vírgula (`João 3.16, 18`).
