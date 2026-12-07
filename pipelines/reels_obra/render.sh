@@ -27,6 +27,6 @@ CH=$(( (NF + J - 1) / J ))
 for ((k=0; k<J; k++)); do python3 "$HERE/$MOD.py" $((k*CH)) $(((k+1)*CH)) "$PROJ/frames" & done; wait
 # 4) encode + mux (loudnorm -14 LUFS)
 ffmpeg -v error -y -framerate 30 -i "$PROJ/frames/%05d.png" -i "$PROJ/audio_mix.wav" \
-  -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart \
+  -c:v libx264 -preset slow -crf ${CRF:-20} -tune film -pix_fmt yuv420p -movflags +faststart \
   -af "loudnorm=I=-14:TP=-1.0:LRA=9" -c:a aac -b:a 192k -ar 48000 -shortest "$PROJ/final.mp4"
 ls -l "$PROJ/final.mp4"
