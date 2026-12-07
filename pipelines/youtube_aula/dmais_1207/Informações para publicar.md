@@ -8,7 +8,7 @@ Este arquivo tem tudo o que é preciso para publicar o vídeo. Cada texto que va
 
 | Arquivo | O que é |
 |---|---|
-| `tres_habitos_depois_dos_40_youtube.mp4` | O vídeo (12 min 51 s, já com a tela final de 20 s) |
+| `tres_habitos_depois_dos_40_youtube.mp4` | O vídeo (12 min 44 s, já com a tela final de 20 s) |
 | `tres_habitos_depois_dos_40_legendas.srt` | Arquivo de legendas |
 | As thumbnails | O Manoel está fazendo no ChatGPT. A principal é a "3 HÁBITOS DEPOIS DOS 40" |
 
