@@ -52,7 +52,7 @@ Vídeo bruto · `DESPEDIDA CD.mp4` · `INSCREVA-SE.mp4` (tela verde) · `INTRO F
   vídeo gravado a Ester pôs só 2 vezes, no começo e no meio).
 
 ## 6. Legenda (definida pelo usuário)
-- **O vídeo inteiro é legendado** (hook, avatar e pregação), no estilo do canal: amarelo,
+- **Legenda no avatar e na pregação; o hook NÃO é legendado** (confirmado pelo usuário), no estilo do canal: amarelo,
   fonte Montserrat, 1–2 linhas, embaixo e centralizada.
 
 ## 7. Encerramento e logo

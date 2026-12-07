@@ -28,7 +28,7 @@ em `metodo_ester_capcut.md`.
     (bem grande);
   - **centralizado, a ~65% da altura** (y = −0,30);
   - **animação em loop "Movimento da água"** (ondulação contínua).
-- **No hook não há legenda**, só o título.
+- **No hook NÃO há legenda** (confirmado pelo usuário): só o título.
 
 ## 2. Avatar (20,5 s)
 - Vídeo de IA (**"Mulher explicando olhando para a câmera"**) com o **filtro "Vívido"**.
