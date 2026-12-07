@@ -57,7 +57,7 @@ else:  # CTA "comenta PALAVRA"
     add(S, ding(), END0 + 3.1)
 
 amb = np.zeros(N)
-if os.path.exists(f"{PROJ}/amb.wav"):
+if os.path.exists(f"{PROJ}/amb.wav") and not getattr(P, "NO_AMBIENT", False):  # NO_AMBIENT: bruto com narração que não deve aparecer
     a, _ = sf.read(f"{PROJ}/amb.wav", dtype="float32"); a = a.mean(1) if a.ndim > 1 else a
     n = min(N, len(a)); amb[:n] = a[:n] * 0.15; amb[int(END0 * SR):] = 0
 mix = M * 0.75 + S * 0.8 + amb
