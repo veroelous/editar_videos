@@ -36,3 +36,9 @@ Roteiro em `trabalhos/<JOB>.py`. Rodar:
 `PROJ=brutos/g2b_pergolado JOB=g2b_pergolado MOD=portfolio AUD=portfolio_audio bash pipelines/reels_obra/render.sh`
 
 Módulos comuns: `visual.py` (paleta G2B, logo, enquadramento, transições, grade azul) e `synth.py` (instrumentos e SFX).
+
+## Modo alta qualidade (bruto ruim de WhatsApp) — `hq_upscale.py`
+1. `vidstabdetect=shakiness=8:accuracy=15` e `vidstabtransform=smoothing=14:optzoom=0:zoom=6:crop=keep,hqdn3d=2:2:4:4,fps=30` (o `optzoom=1` dá zoom demais e corta a cena).
+2. Quadros só dos trechos usados (`need.txt`) → `hq_upscale.py` (Real-ESRGAN x4, ~2,7 s/quadro em 4 núcleos; rodar 2 processos × 2 threads).
+3. Pasta de projeto com `src/` apontando para `src_hq/` e render com `CRF=16`.
+Ganho: remove blocos de compressão e define bordas de perfis/vidros; não recupera borrão de movimento da filmagem.
