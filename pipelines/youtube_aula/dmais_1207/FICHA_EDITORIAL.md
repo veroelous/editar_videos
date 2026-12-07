@@ -165,3 +165,19 @@ Pronto para o render assim que você responder:
 - textos;
 - uso das fotos (CPF coberto);
 - títulos com dados.
+
+## Shorts (07/12/2026)
+
+Plano: `pipelines/shorts_desenvolve/plan_tres_habitos_40.py`. Os 3 primeiros segundos de cada um funcionam sozinhos; capa no 1º quadro (ele sério, olhos abertos, boca fechada).
+
+| Short | Gancho (primeiros segundos) | Duração | Capa (t no master) |
+|---|---|---|---|
+| s1 nunca é tarde | "Você não está velho demais para mudar a sua vida" | 36 s | 7,0 |
+| s2 obesidade intelectual | "Eu chamo de obesidade intelectual" | 33 s | 302,7 |
+| s3 antes do próximo curso | "Antes de você comprar o próximo curso…" | 31 s | 411,7 |
+| s4 sem vontade de treinar | "Nem sempre eu estou com vontade de fazer exercício. Aliás, acho que nunca" | 43 s | 202,0 |
+| s5 o corpo que vai te levar | "De que adianta construir tantos projetos se eu não cuidar do corpo que vai me levar até lá?" | 44 s | 569,7 |
+| s6 tiozinho de 80 anos | "Enquanto eu tô gravando, tem um tiozinho… já deu umas cinco voltas em mim" | 32 s | 666,3 |
+| s7 o que te preocupava há 5 anos | "Você consegue lembrar o que mais te preocupava há 5 anos?" | 43 s | 53,7 |
+
+Sincronia labial conferida com `pipelines/efeitos/sync_compare.py` (vídeo longo: 0 ms em todas as janelas) e Shorts × base sincronizada (0 ms).
