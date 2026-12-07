@@ -74,3 +74,8 @@ em `metodo_ester_capcut.md`.
 - "Anime P&B" ≈ preto e branco com contraste alto e leve posterização.
 - "Moldura prismática" / "Zoom do losango" / "Prisma de gema" / "Contagem regressiva
   clássica 2" são efeitos próprios do CapCut: recriar como sobreposições animadas parecidas.
+
+## 7. Descrição do YouTube — versículos
+- Citar versículos sempre como **capítulo PONTO versículo**, **nunca com dois-pontos**:
+  `Lucas 1.1-4`, `João 6.35`, `Filipenses 4.13` (e não `Lucas 1:1-4`).
+- Intervalo com hífen (`Lucas 1.1-4`); versículos soltos com vírgula (`João 3.16, 18`).

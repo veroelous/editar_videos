@@ -16,7 +16,7 @@ O que mata a sua fome: Deus ou as coisas que você pede a Ele? Nesta pregação 
 
 A gente tenta matar essa fome com dinheiro, conquistas, aprovação, likes e até com religião. Mas a fome nunca passa. Pior: muitas vezes vamos até Deus não por causa dEle, e sim por causa do que Ele pode nos dar. A partir de Tiago 4, João 6 e Filipenses 4, esta mensagem confronta a nossa fé e aponta para Jesus, o Pão da Vida, o único que sacia de verdade.
 
-📖 Textos bíblicos: 2 Timóteo 3:1-9 · Tiago 4:1-4 · Mateus 6:24 · João 6:31-35 · João 4:34 · Filipenses 4:10-13
+📖 Textos bíblicos: 2 Timóteo 3.1-9 · Tiago 4.1-4 · Mateus 6.24 · João 6.31-35 · João 4.34 · Filipenses 4.10-13
 
 ⏱️ Capítulos
 {CHAPTERS}
