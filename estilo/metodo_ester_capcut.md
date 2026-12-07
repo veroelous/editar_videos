@@ -63,3 +63,56 @@ Vídeo bruto · `DESPEDIDA CD.mp4` · `INSCREVA-SE.mp4` (tela verde) · `INTRO F
 ## Pontos em aberto (perguntar)
 - **Efeitos exatos do CapCut** (nome do efeito P&B e da animação do texto): ler no
   `draft_content.json` do projeto 1204, se o usuário mandar.
+
+---
+
+# Parâmetros exatos lidos do projeto CapCut "ACORDA, IGREJA" (44:27, 1920×1080, 30 fps)
+
+Projeto do Zé Bruno, série "Meu Caro Amigo", episódio #45 ("Paulo em Trôade — O sono da
+igreja"). O logo usado nesse projeto é o do **Somente a Graça** (`01LOGO NOVO SOMENTE A GRAÇA.png`).
+
+## Linha do tempo
+| Tempo | Bloco | Detalhes |
+|---|---|---|
+| 0:00–1:16,5 | **Hook (76,5 s)** | 4 trechos de pontos diferentes da pregação (24:12, 25:35, 26:58, 35:17 do bruto). Trechos 1 e 4 em **velocidade 1,2×**. Voz com **volume 170–182%** (~+5 dB) |
+| 1:16,5–1:40,2 | **Avatar (23,7 s)** | `intro_atos20_trode_v2.mp4` com volume 79% |
+| 1:40,2–44:16,8 | **Pregação** | Começa em 0:50,8 do bruto. **Um corte interno** (pula 43,8 s em 12:43 do bruto) |
+| 44:16,8–44:27 | **Despedida** | `DESPEDIDA SOMENTE.mp4`, volume 52% |
+
+## Hook
+- **Filtro "Anime P&B"** (intensidade 100%) sobre o hook inteiro (76,5 s).
+- **Efeito "Auréola de diamante"** (3 s) **em cada corte** entre os trechos do hook (e na
+  entrada da despedida). Parâmetros: filtro 0,55 · alcance 0,25 · cor 0,23 · desfoque 0,65 ·
+  velocidade 0,45 · deslocamento vertical 0,75.
+- **Som de transição** ("光魔法", um brilho/"magia de luz", 1,7 s, **volume 45%**) em cada um desses cortes.
+- **Música `intro susp 1.MP3`** em volume normal (100%) durante os 76,5 s do hook. A voz fica
+  por cima porque foi aumentada para 170%.
+- **Título do tema**: texto **"ACORDA, IGREJA"**, amarelo `#F0FF00`, contorno preto
+  (espessura 0,08), sombra preta 90%, tamanho 11, **centralizado a 75% da altura** (abaixo
+  do meio). **Animação em loop "Piscar para baixo"** (ciclo de 5 s) **durante todo o hook**.
+
+## Avatar
+- **Efeito "Local super grande"** (3 s) na entrada: tamanho 1,0 · número 0,1 · intensidade 0,6 · velocidade 0,6.
+- **Música `intro fala`** com **volume 21%**, durando 25,4 s (passa 1,8 s para dentro da
+  pregação) e **fade-out de 5,3 s** no fim.
+
+## Entrada da pregação
+- **"Contagem regressiva 3"** (efeito do CapCut, 3 s) sobre o começo da pregação, junto com
+  **"Desfoque quadrado"** (3 s): desfoque 0,88 · intensidade 0,4 · luminosidade 0,45.
+- Ajustes leves de **brilho/sombra** nos clipes (o hook e a pregação usam valores diferentes).
+
+## Inscreva-se
+- `Inscreva se #11 Chroma Key Green Screen` (13,3 s) em **8:34, 17:37 e 29:41**
+  (a cada ~9 min), em tamanho 100%, **um pouco abaixo do centro** (y = −0,29 → ~64% da altura).
+- **Chroma key**: cor `#2AFF00`, intensidade **0,2**, sem sombra, borda ou spill.
+
+## Legenda
+- **1.020 legendas**, **só na pregação** (começam em 1:40). No hook não há legenda, só o título piscando.
+- Amarelo `#F0FF00`, contorno preto (0,08), sombra preta 90% (distância 5, suavidade 0,45),
+  **fonte padrão do sistema do CapCut**, tamanho 7, **1 linha só** (largura máx. 82%).
+- **Posição a ~86% da altura** (y = −0,73), centralizada.
+- **Mediana de 1,8 s e ~6 palavras por legenda**, quebrando por respiração, e não por pontuação.
+  Sem animação. Mantém maiúsculas em palavras de ênfase ("OU mais") e números ("1", "2ª", "2000").
+
+## Logo
+- Imagem do logo, escala **15,5%**, **canto superior esquerdo** (x = −0,91, y = 0,85), o vídeo inteiro.
