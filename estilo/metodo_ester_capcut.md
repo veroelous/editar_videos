@@ -66,7 +66,7 @@ Vídeo bruto · `DESPEDIDA CD.mp4` · `INSCREVA-SE.mp4` (tela verde) · `INTRO F
 
 ---
 
-# Parâmetros exatos lidos do projeto CapCut "ACORDA, IGREJA" (44:27, 1920×1080, 30 fps)
+# [Canal Somente a Graça, NÃO usar para Chamados por Deus] Parâmetros do projeto CapCut "ACORDA, IGREJA" (44:27, 1920×1080, 30 fps)
 
 Projeto do Zé Bruno, série "Meu Caro Amigo", episódio #45 ("Paulo em Trôade — O sono da
 igreja"). O logo usado nesse projeto é o do **Somente a Graça** (`01LOGO NOVO SOMENTE A GRAÇA.png`).
