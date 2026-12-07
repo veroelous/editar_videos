@@ -34,3 +34,4 @@ projetos/**/*.log
 projetos/**/*.jpg
 projetos/**/*.png
 projetos/**/*.txt
+projetos/aula_*/
