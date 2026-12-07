@@ -81,7 +81,10 @@ if cur: phrases.append(cur)
 CAPS = []
 for k, ph in enumerate(phrases):
     t_end = phrases[k + 1][0]["start"] - 0.02 if k + 1 < len(phrases) else min(ph[-1]["end"] + 0.5, TOTAL)
-    ws = [(w["start"], w["end"], w["text"].strip(".,"), w["text"].lower().strip(".,?!") in KEY or (i == len(ph) - 1 and len(ph) >= 3)) for i, w in enumerate(ph)]
+    fl = [w["text"].lower().strip(".,?!") in KEY or (i == len(ph) - 1 and len(ph) >= 3) for i, w in enumerate(ph)]
+    k = len(fl)   # destaque só no fim da frase (linha grande embaixo): a leitura de cima para baixo continua na ordem certa
+    while k > 0 and fl[k - 1]: k -= 1
+    ws = [(w["start"], w["end"], w["text"].strip(".,"), i >= k) for i, w in enumerate(ph)]
     CAPS.append((ph[0]["start"], t_end, ws))
 CARDS = [(S(c["at"]) - 0.1, min(T_SPEECH - 0.15, (S(c["ate"]) if "ate" in c else S(c["at"]) + c.get("dur", 4.0))), c["linhas"]) for c in P.get("cards", []) if c["at"] in WD]
 BADGES = [(S(b["at"]) - 0.05, min(T_SPEECH - 0.15, (S(b["ate"]) if "ate" in b else T_SPEECH)), b["n"]) for b in P.get("badges", []) if b["at"] in WD]
