@@ -33,3 +33,4 @@ projetos/**/thumb/
 projetos/**/*.log
 projetos/**/*.jpg
 projetos/**/*.png
+projetos/**/*.txt
