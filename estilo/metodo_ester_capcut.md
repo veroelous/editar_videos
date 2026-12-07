@@ -48,17 +48,18 @@ Vídeo bruto · `DESPEDIDA CD.mp4` · `INSCREVA-SE.mp4` (tela verde) · `INTRO F
 ## 5. Inscreva-se (tela verde)
 - Vídeo → **Remover plano de fundo → Chroma key**: escolhe a cor verde com o conta-gotas e
   ajusta a intensidade.
-- Colocado **2 vezes**: no comecinho do vídeo e no meio.
+- **Padrão definido pelo usuário:** entra **a cada ~8 minutos** ao longo do vídeo (no
+  vídeo gravado a Ester pôs só 2 vezes, no começo e no meio).
 
-## 6. Encerramento e logo
+## 6. Legenda (definida pelo usuário)
+- **O vídeo inteiro é legendado** (hook, avatar e pregação), no estilo do canal: amarelo,
+  fonte Montserrat, 1–2 linhas, embaixo e centralizada.
+
+## 7. Encerramento e logo
 - `DESPEDIDA CD.mp4` no final ("Obrigada por assistir mais uma transmissão do canal
   Chamados por Deus").
 - **Logo** do canal em cima de tudo, esticado para durar o vídeo inteiro.
 
 ## Pontos em aberto (perguntar)
-- **Legenda:** não aparece na gravação nenhuma legenda automática da pregação. Confirmar
-  se o canal usa ou não.
-- **Inscreva-se:** a Ester põe no início e no meio. Antes, o pedido foi no 1º minuto e de
-  4 a 5 min antes do fim. Confirmar o padrão.
 - **Efeitos exatos do CapCut** (nome do efeito P&B e da animação do texto): ler no
   `draft_content.json` do projeto 1204, se o usuário mandar.
