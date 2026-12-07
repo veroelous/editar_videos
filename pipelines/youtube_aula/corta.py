@@ -1,6 +1,6 @@
 """Master cortado a partir de gravações brutas com erros/instruções ("editor … pronto", pausas de leitura).
 Uso: PROJ=<pasta> corta.py   — lê edit/cortes.json:
-  {"fontes": [{"src": "p1.mp4", "tr": "seg1", "keep": [[a, b], ...], "aud": "p1_fix.wav" (opcional), "fim"/"ini": {"123": 45.6} (opcional: fim/início de palavra forçado)}, ...], "gap": 0.45}
+  {"fontes": [{"src": "p1.mp4", "tr": "seg1", "keep": [[a, b], ...], "aud": "p1_fix.wav" (opcional), "fim"/"ini": {"123": 45.6} (opcional: fim/início de palavra forçado), "aud_lag": [ms, ms/s] (opcional: atraso do "aud" em relação ao vídeo)}, ...], "gap": 0.45}
   keep = faixas de índices de palavras (inclusive) da transcrição edit/transcripts/<tr>.json.
   Cada entrada vira uma parte, na ordem da lista: para um GANCHO/cold open, ponha antes uma entrada com a frase mais forte
   (ex.: {"src": "p1.mp4", "tr": "seg1", "keep": [[724, 753]], "hook": true}) e depois o vídeo normal.
@@ -11,7 +11,8 @@ import numpy as np
 
 D = os.environ["PROJ"]; E = f"{D}/edit"; FPS = 30; SR = 48000; W, H = 1920, 1080
 C = json.load(open(f"{E}/cortes.json")); GAP = C.get("gap", 0.45); PRE, POST = 0.08, 0.25
-AUD = {f["src"]: f.get("aud", f["src"]) for f in C["fontes"]}   # "aud": áudio corrigido em arquivo separado (evita copiar o vídeo)
+AUD = {f["src"]: f.get("aud", f["src"]) for f in C["fontes"]}
+LAG = {f["src"]: f.get("aud_lag", [0, 0]) for f in C["fontes"]}   # "aud": áudio corrigido em arquivo separado (evita copiar o vídeo)
 
 # Silêncios medidos no ÁUDIO (o ASR costuma esticar a última palavra antes de uma pausa de leitura por 10–30 s).
 SIL_DB, MINSIL = C.get("sil_db", -55), C.get("minsil", 0.6)
@@ -83,10 +84,15 @@ def audio(src):
     return cache[src]
 XF = int(0.008 * SR); ramp = np.linspace(0, 1, XF)[:, None]
 for src, fa, fb, _ in segs:
-    x = audio(src)[int(fa / FPS * SR):int(fb / FPS * SR)].copy()
+    la, lb = LAG[src]; o = (la + lb * fa / FPS) / 1000   # "aud_lag": [ms, ms/s] atraso do áudio corrigido em relação ao vídeo
+    x = audio(src)[int((fa / FPS + o) * SR):int((fb / FPS + o) * SR)].copy()
     x[:XF] *= ramp[:len(x[:XF])]; x[-XF:] *= ramp[::-1][-len(x[-XF:]):]
     aud.append(x)
 A = np.concatenate(aud); A.astype(np.float32).tofile(f"{E}/master.f32")
+if "--audio" in sys.argv:   # só refaz o áudio do master (o vídeo de bruto.mp4 continua o mesmo)
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f"{D}/bruto.mp4", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", f"{E}/master.f32",
+                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", f"{D}/bruto.tmp.mp4"], check=True)
+    os.replace(f"{D}/bruto.tmp.mp4", f"{D}/bruto.mp4"); os.remove(f"{E}/master.f32"); print("ok (só áudio)", f"{D}/bruto.mp4"); sys.exit()
 
 # vídeo: por fonte, o próprio ffmpeg escolhe os quadros mantidos (select por índice a 30 fps) → parte; depois concat + áudio
 json.dump([[s_, a_, b_] for s_, a_, b_, _ in segs], open(f"{E}/segs.json", "w"))

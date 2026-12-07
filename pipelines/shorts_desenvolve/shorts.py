@@ -144,6 +144,8 @@ if TAIL_ONLY:   # emenda: quadros [0,F0) do vídeo anterior + cauda nova
                     "-map", "[v]", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", f"{WK}/video.mp4"], check=True)
 # áudio: voz + plim nos cards/badges
 v, sr = sf.read(f"{WK}/voice.wav", dtype="float32")
+LAT = int(0.025 * sr)   # o afftdn atrasa a voz 25 ms (medido): adianta para manter a sincronia labial
+v = np.concatenate([v[LAT:], np.zeros((LAT, v.shape[1]), np.float32)])
 def add(sig, at, db):
     i = int(at * sr)
     if i >= len(v): return

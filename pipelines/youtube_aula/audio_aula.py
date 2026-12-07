@@ -11,6 +11,8 @@ ln = (f"loudnorm=I=-14:TP=-1.5:LRA=9:measured_I={js['input_i']}:measured_TP={js[
       f"measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.environ.get("BASE", f"{E}/base_fast.mov"), "-af", chain + "," + ln, "-ar", str(SR), "-ac", "2", f"{E}/voice_clean.wav"], check=True)
 v, _ = sf.read(f"{E}/voice_clean.wav", dtype="float32")
+LAT = int(0.025 * SR)   # o afftdn atrasa a voz 25 ms (medido com sync_compare): adianta para manter a sincronia labial
+v = np.concatenate([v[LAT:], np.zeros((LAT, v.shape[1]), np.float32)])
 mix = np.zeros((int(round(TOTAL * SR)) + SR, 2), np.float32); mix[:len(v)] += v
 rng = np.random.default_rng(3)
 def bandnoise(n, f0, f1):
