@@ -1,6 +1,6 @@
 """Master cortado a partir de gravações brutas com erros/instruções ("editor … pronto", pausas de leitura).
 Uso: PROJ=<pasta> corta.py   — lê edit/cortes.json:
-  {"fontes": [{"src": "p1.mp4", "tr": "seg1", "keep": [[a, b], ...], "aud": "p1_fix.wav" (opcional)}, ...], "gap": 0.45}
+  {"fontes": [{"src": "p1.mp4", "tr": "seg1", "keep": [[a, b], ...], "aud": "p1_fix.wav" (opcional), "fim": {"123": 45.6} (opcional)}, ...], "gap": 0.45}
   keep = faixas de índices de palavras (inclusive) da transcrição edit/transcripts/<tr>.json.
   Cada entrada vira uma parte, na ordem da lista: para um GANCHO/cold open, ponha antes uma entrada com a frase mais forte
   (ex.: {"src": "p1.mp4", "tr": "seg1", "keep": [[724, 753]], "hook": true}) e depois o vídeo normal.
@@ -37,6 +37,7 @@ for f in C["fontes"]:
             if s1 < w["start"]: continue
             if s0 >= w["start"] + 0.08 and s0 < w["end"]: w["end"] = round(s0 + 0.05, 3); nfix += 1; break
             if s0 <= w["start"] < s1 - 0.05 and s1 < w["end"]: w["start"] = round(s1 - 0.05, 3); w.pop("onset", None); nfix += 1
+    for k, v in f.get("fim", {}).items(): WS[int(k)]["end"] = v; nfix += 1   # fim da fala forçado (silêncio com ruído de fundo)
     TRS[f["tr"]] = WS; print(f["src"], len(R), "silêncios ≥", MINSIL, "s;", nfix, "palavras ajustadas", flush=True)
 
 pieces, words = [], []   # pieces: (fonte, t0, t1)

@@ -109,6 +109,6 @@ P(c, We(S2(1708)) + 1.2, "Os 3 hábitos", "depois dos 40", [
     num(a2("E", 1702), 3, "flexed_biceps", "Cuidar do corpo", "mesmo sem vontade")])
 depth(a2("É", 1861, -0.1), We(S2(1866)) + 1.6, [(0.0, "", "NÃO DESISTIR DE", 0.235, 0.37, 84, INKc), (0.2, "", "CONTINUAR", 0.235, 0.5, 122, INKc), (0.4, "", "EVOLUINDO", 0.235, 0.65, 122, GOLDc)])
 pop(a2("cinco", 1740), a2("cinco", 1740) + 4.5, "person_walking", "umas 5 voltas, com 70 e poucos anos")
-stmt(a2("Eu", 1826, -0.1), a2("Eu", 1826) + 4.6, [("eu não faço tudo perfeito", "ink"), ("continuo errando e aprendendo", "gold")])
+stmt(a2("Eu", 1822, -0.1), a2("Eu", 1822) + 5.2, [("eu não faço tudo perfeito", "ink"), ("continuo errando e aprendendo", "gold")])
 ev("comment", a2("Qual", 1919, 0.2), We(S2(1948)) + 0.8, text="Qual hábito você desenvolveu depois de adulto que fez diferença?")
 ev("subscribe", a2("considera", 1958, 0.0), a2("considera", 1958) + 5.5, small=False)
