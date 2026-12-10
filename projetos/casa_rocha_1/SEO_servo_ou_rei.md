@@ -20,11 +20,11 @@ Lucas 4.1-13 · Deuteronômio 8.1-6 · Deuteronômio 6.16 · Salmo 91.11 · Fili
 
 ⏱️ Capítulos
 0:00 Servo ou rei?
-1:11 Para quem é esta mensagem
+1:10 Para quem é esta mensagem
 1:29 Lucas 4: Jesus no deserto
 3:35 A tentação e o deserto da vida
 5:57 O verdadeiro sentido da oração e do jejum
-7:32 Os dois significados de pecado
+7:31 Os dois significados de pecado
 9:25 A tentação de ser deus
 11:13 O que é ser servo
 12:22 Deuteronômio 8: o deserto que ensina
@@ -32,16 +32,16 @@ Lucas 4.1-13 · Deuteronômio 8.1-6 · Deuteronômio 6.16 · Salmo 91.11 · Fili
 16:45 O diabo quer que você faça a sua vontade
 18:44 2ª tentação: os reinos do mundo
 22:13 A tentação evangélica do poder político
-24:01 Prestar culto: a quem você serve?
+24:00 Prestar culto: a quem você serve?
 26:24 Nenhum político é o messias
 28:04 3ª tentação: o pináculo do templo e o Salmo 91
 29:19 A oração tem poder?
 30:15 Venha o teu reino
-31:14 O circo da fé
+31:13 O circo da fé
 34:09 Jesus abriu mão do poder
 35:42 Por que queremos poder?
-37:28 Se é deserto, é deserto
-38:51 Cabeça e não cauda?
+37:27 Se é deserto, é deserto
+38:50 Cabeça e não cauda?
 
 🔔 Inscreva-se no canal e ative o sininho para receber novas pregações.
 💬 Comente: você tem vivido como servo ou querendo ser rei?
@@ -54,4 +54,4 @@ Zé Bruno, Pr Zé Bruno, pregação Zé Bruno, Casa da Rocha, tentação de Jesu
 ## Roteiro do avatar (Google Flow, usado no vídeo)
 "Se você faz tudo do jeito certo esperando que Deus te dê o que você quer, esta mensagem é pra você. Você vai entender as três tentações de Jesus no deserto e descobrir que a maior delas é querer ser rei no lugar de Deus. Seja abençoado por esta mensagem e se inscreva no canal pra receber mais vídeos como este."
 
-Capítulos calculados com o avatar real (18.8 s).
+Capítulos calculados com o avatar real (18,8 s) e a transição de 0,5 s entre hook e avatar.
