@@ -20,28 +20,28 @@ Lucas 4.1-13 · Deuteronômio 8.1-6 · Deuteronômio 6.16 · Salmo 91.11 · Fili
 
 ⏱️ Capítulos
 0:00 Servo ou rei?
-0:59 Para quem é esta mensagem
-1:19 Lucas 4: Jesus no deserto
-3:25 A tentação e o deserto da vida
-5:47 O verdadeiro sentido da oração e do jejum
-7:22 Os dois significados de pecado
-9:16 A tentação de ser deus
-11:03 O que é ser servo
-12:12 Deuteronômio 8: o deserto que ensina
-15:25 1ª tentação: pedras em pães
-16:36 O diabo quer que você faça a sua vontade
-18:35 2ª tentação: os reinos do mundo
-22:04 A tentação evangélica do poder político
-23:51 Prestar culto: a quem você serve?
-26:14 Nenhum político é o messias
-27:54 3ª tentação: o pináculo do templo e o Salmo 91
-29:09 A oração tem poder?
-30:06 Venha o teu reino
-31:04 O circo da fé
-33:59 Jesus abriu mão do poder
-35:33 Por que queremos poder?
-37:18 Se é deserto, é deserto
-38:41 Cabeça e não cauda?
+1:11 Para quem é esta mensagem
+1:31 Lucas 4: Jesus no deserto
+3:37 A tentação e o deserto da vida
+5:59 O verdadeiro sentido da oração e do jejum
+7:34 Os dois significados de pecado
+9:27 A tentação de ser deus
+11:15 O que é ser servo
+12:24 Deuteronômio 8: o deserto que ensina
+15:37 1ª tentação: pedras em pães
+16:47 O diabo quer que você faça a sua vontade
+18:46 2ª tentação: os reinos do mundo
+22:15 A tentação evangélica do poder político
+24:03 Prestar culto: a quem você serve?
+26:26 Nenhum político é o messias
+28:06 3ª tentação: o pináculo do templo e o Salmo 91
+29:21 A oração tem poder?
+30:17 Venha o teu reino
+31:16 O circo da fé
+34:11 Jesus abriu mão do poder
+35:44 Por que queremos poder?
+37:30 Se é deserto, é deserto
+38:53 Cabeça e não cauda?
 
 🔔 Inscreva-se no canal e ative o sininho para receber novas pregações.
 💬 Comente: você tem vivido como servo ou querendo ser rei?
@@ -54,4 +54,4 @@ Zé Bruno, Pr Zé Bruno, pregação Zé Bruno, Casa da Rocha, tentação de Jesu
 ## Roteiro do avatar (Google Flow, ~45 s)
 "Se você tem orado, jejuado e feito tudo do jeito certo esperando que Deus finalmente te dê o que você quer, e mesmo assim parece que nada muda, esta mensagem é pra você. Nela, o pastor Zé Bruno abre o capítulo 4 de Lucas e mostra as três tentações de Jesus no deserto: transformar pedras em pães, receber os reinos do mundo e se jogar do alto do templo. Você vai entender por que a maior tentação não é adorar o diabo, mas querer ser rei no lugar de Deus, e vai descobrir a liberdade de viver como servo. Seja abençoado por esta mensagem e se inscreva no canal pra receber mais vídeos como este."
 
-Os capítulos serão recalculados quando o vídeo do avatar entrar (a duração dele desloca tudo depois do hook).
+Capítulos calculados com o avatar de 20,5 s (1:11–1:31). Se o avatar real tiver outra duração, recalcular a partir de 1:31.
