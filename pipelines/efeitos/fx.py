@@ -517,7 +517,7 @@ def flash(img, t, t0, kind="white", d=0.16):
     inv = ImageOps.posterize(ImageOps.invert(img.convert("RGB")), 3)
     return Image.blend(img, inv, 1.0 if k > 0.35 else k / 0.35)
 
-def stack_phrase(layer, items, t, cx, y, ink=(255, 255, 255), accent=None, small=54, big=150, t_end=None, lead=0.1):
+def stack_phrase(layer, items, t, cx, y, ink=(255, 255, 255), accent=None, small=54, big=150, t_end=None, lead=0.1, shadow=(0, 0, 0, 150)):
     """Frase de efeito empilhada (ref. A): cada item [t_fala, texto, estilo, dx] vira uma linha que entra na palavra.
     estilo: 's' sans negrito pequeno · 'i' serifa itálica gigante (accent, se dado) · 'b' sans black gigante.
     dx desloca a linha (escada). Saída desfocando em t_end."""
@@ -529,7 +529,7 @@ def stack_phrase(layer, items, t, cx, y, ink=(255, 255, 255), accent=None, small
         f, col = fonts[sty]; asc, desc = f.getmetrics(); hh = (asc + desc) * (0.78 if sty != "s" else 0.95)
         if t >= ts - lead:
             k = eo(pr(t, ts - lead, 0.18))
-            spr, pad = text_sprite(txt, f, col + (255,), pad=30)
+            spr, pad = text_sprite(txt, f, col + (255,), shadow=shadow, pad=30)
             spr = blur_reveal(spr, k * (1 - ko), 14)
             s = 1.12 - 0.12 * k if sty != "s" else 1.0
             if s != 1.0: spr = spr.resize((int(spr.width * s), int(spr.height * s)), Image.BICUBIC)

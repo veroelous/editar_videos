@@ -1,0 +1,282 @@
+"""Reel 9:16 da pregação, identidade "cinema" (ref. snapgram A, 11/12/2026; ver referencias/snapgram_2026_12/ANALISE.md).
+Palco recortado em tela cheia, enquadramento que troca por frase (aberto / médio / fechado, corte seco que também esconde
+os cortes de conteúdo), desfoque de lente nas bordas e na base, gradação quente, legenda curta no peito com entrada desfocada,
+frase de efeito empilhada (sans pequeno + serifa itálica dourada gigante + black gigante), flash na virada, pad suave por baixo.
+O 1º quadro é a capa (título empilhado já completo). Mesmo reel.json do reel_palco.py, mais:
+  title_stack: [[texto, estilo]]  estilo s / i / b (o título da capa; fica até o fim da 1ª frase ou até "title_until")
+  stacks: [{"lines": [[texto, estilo, "frase âncora"]], "hold": s}]  cada linha entra quando a âncora é dita; legenda some
+  flash: [["frase âncora", "white" | "invert"]]
+  gold: [palavras da legenda em dourado]
+  music: true/false (pad), handle: "@perfil" (cartão Seguir no fim, só se informado)
+Uso: reel_palco2.py <reel.json> [cover | sheet]"""
+import json, os, sys, math, re, subprocess, unicodedata
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE); sys.path.insert(0, "/home/user/editar_videos/pipelines/efeitos")
+import fx
+from fx import eo, eio, pr, tw, F, FS_, text_sprite, blur_reveal, with_alpha, lens_edge_blur, stack_phrase, flash
+
+R = json.load(open(sys.argv[1])); PLAN = json.load(open(R["plan"]))
+E = f"{PLAN['proj']}/edit"; WK = f"{E}/work_{PLAN['id']}"; D = json.load(open(f"{WK}/dump.json")); SRC = D["src"]
+TRK = json.load(open(f"{WK}/track.json")); SPEED = PLAN.get("speed", 1.0); FPS = 30 / SPEED
+W, H = 1080, 1920; SW, SH = 1920, 1080
+GOLD = (232, 196, 120); INK = (255, 255, 255)
+OUT = R["out"].replace(".mp4", "") + ".mp4"; TMP = OUT + ".tmp2"; os.makedirs(TMP, exist_ok=True)
+MODE = sys.argv[2] if len(sys.argv) > 2 else "render"
+def norm(s): return re.sub(r"[^a-z0-9 ]", "", unicodedata.normalize("NFD", s.lower()).encode("ascii", "ignore").decode())
+
+# ------------------------------------------------------------------ trecho (igual ao reel_palco.py)
+ws = [w for w in D["words"] if w["blk"] in R["blks"]]
+def find_in(lst, ph, last=False, start=0):
+    n = norm(ph).split(); k = len(n)
+    for i in range(start, len(lst) - k + 1):
+        if [norm(w["text"]) for w in lst[i:i + k]] == n: return i + k - 1 if last else i
+    raise KeyError(ph)
+a = find_in(ws, R["from"]) if R.get("from") else 0; b = find_in(ws, R["to"], True) if R.get("to") else len(ws) - 1
+drop = set()
+for f_, t_ in R.get("skip", []): drop |= set(range(find_in(ws, f_), find_in(ws, t_, True) + 1))
+ws = [w for j, w in enumerate(ws) if a <= j <= b and j not in drop]
+rg = D["ranges"]; segs = []
+for w in ws:
+    r = rg[w["rk"]]; s0 = r["s"] + (w["start"] - r["o"]); s1 = r["s"] + (w["end"] - r["o"])
+    if segs and segs[-1][3] == (w["rk"], w["i"] - 1): segs[-1][1] = s1; segs[-1][2].append((w, s0, s1)); segs[-1][3] = (w["rk"], w["i"])
+    else: segs.append([s0, s1, [(w, s0, s1)], (w["rk"], w["i"])])
+o = 0.0; SEG = []; WR = []
+for s0, s1, lst, _ in segs:
+    s0 -= 0.12; s1 += 0.25; SEG.append((s0, s1, o))
+    for w, a_, b_ in lst: WR.append(dict(text=w["text"], start=o + a_ - s0, end=o + b_ - s0, seg=len(SEG) - 1))
+    o += s1 - s0
+HOLD = R.get("cover_hold", 0.35); TAIL = R.get("tail", 3.4); SPEECH = o; TOTAL = HOLD + o + TAIL
+print("reel", round(TOTAL / SPEED, 1), "s finais;", len(SEG), "trechos", flush=True)
+if MODE == "words":
+    for w in WR: print(f"{HOLD + w['start']:6.2f} {w['text']}")
+    sys.exit()
+def at(ph, last=False):   # frase do trecho → tempo no reel (1x, com HOLD)
+    j = find_in(WR, ph, last); return HOLD + (WR[j]["end"] if last else WR[j]["start"])
+
+# ------------------------------------------------------------------ legenda: 2–4 palavras, troca rápida
+PH, cur = [], []
+for j, w in enumerate(WR):
+    cur.append(w); nx = WR[j + 1] if j + 1 < len(WR) else None
+    if w["text"][-1] in ".?!,;:" or len(cur) >= 4 or sum(len(x["text"]) + 1 for x in cur) > 20 or not nx or nx["start"] - w["end"] > 0.35: PH.append(cur); cur = []
+
+# ------------------------------------------------------------------ eventos do roteiro
+T_TITLE_END = at(R["title_until"], True) + 0.25 if R.get("title_until") else HOLD + next(
+    (w["end"] for w in WR if w["text"][-1] in ".?!"), 3.0) + 0.25
+T_TITLE_END = min(T_TITLE_END, HOLD + 4.0)
+STK = []
+for s in R.get("stacks", []):
+    items = []; dy = [-90, 40, -40, 70, 0]
+    for i, ln in enumerate(s["lines"]):
+        items.append((at(ln[2]) if len(ln) > 2 else (items[-1][0] + 0.25 if items else 0), ln[0], ln[1], ln[3] if len(ln) > 3 else dy[i % 5]))
+    t_end = max(at(ln[2], True) for ln in s["lines"] if len(ln) > 2) + s.get("hold", 1.4)
+    STK.append(dict(items=items, t0=items[0][0], t1=t_end))
+FLASH = [(at(ph) - 0.05, kind) for ph, kind in R.get("flash", [])]
+GOLDW = {norm(x) for x in R.get("gold", [])}
+T_CTA = HOLD + SPEECH + 0.15
+
+# ------------------------------------------------------------------ enquadramento por frase
+LEV = {"W": 1.0, "M": 1.32, "C": 1.62}
+CYCLE = R.get("cycle", "MCWCMC")
+SHOTS = [(0.0, "C")]   # (t no reel, nível); capa e gancho fechados
+lastcut = 0.0; ci = 0
+for i, p in enumerate(PH[1:], 1):
+    t = HOLD + p[0]["start"] - 0.06; prev = PH[i - 1][-1]
+    newseg = p[0]["seg"] != prev["seg"]
+    if newseg or (t - lastcut >= 1.6 and prev["text"][-1] in ".?!,;:") or t - lastcut >= 3.4:
+        lv = CYCLE[ci % len(CYCLE)]; ci += 1
+        if lv == SHOTS[-1][1]: lv = CYCLE[ci % len(CYCLE)]; ci += 1
+        SHOTS.append((t, lv)); lastcut = t
+def shot(t):
+    k = max(i for i, (ts, _) in enumerate(SHOTS) if ts <= t or i == 0); t0 = SHOTS[k][0]
+    t1 = SHOTS[k + 1][0] if k + 1 < len(SHOTS) else TOTAL
+    if any(s["t0"] - 0.1 <= t <= s["t1"] for s in STK): lvl = "M"   # frase empilhada: médio, sem trocar
+    elif t >= T_CTA: lvl = "W"
+    else: lvl = SHOTS[k][1]
+    push = 1.0 + 0.035 * pr(t, t0, max(1.0, t1 - t0))   # empurrão lento dentro do plano
+    return LEV[lvl] * push
+
+# ------------------------------------------------------------------ vídeo
+def person(ts):
+    i = ts / TRK["dt"]; n = np.arange(len(TRK["x"])); return float(np.interp(i, n, TRK["x"])), float(np.interp(i, n, TRK["y"]))
+def src_at(t):
+    if t < HOLD: return None
+    u = min(t - HOLD, SPEECH - 0.02)
+    for s0, s1, oo in SEG:
+        if u < oo + (s1 - s0): return s0 + (u - oo)
+    return SEG[-1][1] - 0.05
+_dec = {"p": None, "k": None, "f": None, "img": None}
+def frame_at(ts, k):
+    fi = int(round((ts - SEG[k][0]) * FPS))
+    if _dec["k"] != k or _dec["f"] != fi:
+        if _dec["p"]: _dec["p"].kill()
+        _dec["p"] = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{ts:.3f}", "-i", SRC, "-vf", f"fps={FPS},scale={SW}:{SH}:flags=bicubic", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE); _dec["k"] = k
+    b = _dec["p"].stdout.read(SW * SH * 3); _dec["f"] = fi + 1
+    if len(b) == SW * SH * 3: _dec["img"] = Image.frombytes("RGB", (SW, SH), b)
+    return _dec["img"] or Image.new("RGB", (SW, SH))
+def still(ts):
+    b = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{ts:.3f}", "-i", SRC, "-frames:v", "1", "-vf", f"scale={SW}:{SH}:flags=bicubic", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    return Image.frombytes("RGB", (SW, SH), b[:SW * SH * 3])
+
+_lx = np.arange(256, dtype=np.float32) / 255
+def _curve(x, lift, gain, gamma):
+    x = np.where(x > 0.62, 0.62 + (x - 0.62) * 0.6, x)   # segura os altos (telão branco) para o look de cinema
+    return np.clip((lift + (gain - lift) * x) ** gamma, 0, 1)
+LUT = np.concatenate([(_curve(_lx, 0.025, 1.03, 1.04) * 255), (_curve(_lx, 0.02, 0.995, 1.06) * 255), (_curve(_lx, 0.03, 0.93, 1.10) * 255)]).astype(np.uint8).tolist()
+yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+VIG = Image.fromarray((np.clip(1 - 0.42 * (((xx - W / 2) / (W * 0.72)) ** 2 + ((yy - H * 0.45) / (H * 0.62)) ** 2), 0.55, 1) * 255).astype(np.uint8), "L")
+BOT = Image.fromarray(np.maximum(np.clip((yy - H * 0.58) / (H * 0.42), 0, 1) ** 1.4 * 190,
+                                  np.clip((H * 0.24 - yy) / (H * 0.24), 0, 1) ** 1.2 * 150).astype(np.uint8), "L")   # escurece a base (legenda e CTA) e o telão no alto
+BLACK = Image.new("RGB", (W, H), (0, 0, 0))
+
+def frame_crop(im, ts, z):
+    px, py = person(ts); cw = SH * W / H / z; ch = SH / z
+    x0 = min(max(px - cw / 2, 0), SW - cw); y0 = min(max(py - (0.20 if z > 1.1 else 0.16) * ch - 30 / z, 0), SH - ch)
+    out = im.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
+    if z > 1.2: out = out.filter(ImageFilter.UnsharpMask(radius=2.2, percent=45, threshold=2))
+    hx, hy = (px - x0) / cw * W, (py - y0) / ch * H
+    return out, hx, hy
+
+def grade(img, hx, hy, z):
+    img = lens_edge_blur(img, hx, hy + 330 + 120 * (z - 1), 400 + 60 * (z - 1), 720, blur=20, feather=0.6, strength=0.95)
+    img = img.point(LUT)
+    img = Image.composite(img, BLACK, VIG)
+    return Image.composite(BLACK, img, BOT)
+
+def caption(L, t):
+    u = t - HOLD
+    k = next((i for i, p in enumerate(PH) if p[0]["start"] - 0.06 <= u < (PH[i + 1][0]["start"] - 0.06 if i + 1 < len(PH) else p[-1]["end"] + 0.4)), None)
+    if k is None: return
+    p = PH[k]; f = F("InterDisplay-Bold", 74); sp = f.getlength(" ")
+    words = [w["text"] for w in p]; tot = sum(tw(x, f) for x in words) + sp * (len(words) - 1)
+    a = eo(pr(u, p[0]["start"] - 0.06, 0.16)); x = W / 2 - tot / 2; y = 1268
+    for w in p:
+        col = GOLD if norm(w["text"]) in GOLDW else INK
+        spr, pad = text_sprite(w["text"], f, col + (255,), shadow=(0, 0, 0, 150), pad=26)
+        spr = blur_reveal(spr, a, 10)
+        L.alpha_composite(spr, (int(x - pad), int(y - pad + 14 * (1 - a)))); x += tw(w["text"], f) + sp
+
+def title_stack(L, t, k=1.0):
+    ko = pr(t, T_TITLE_END - 0.25, 0.25) if t > HOLD else 0
+    if ko >= 1: return
+    items = [(-1, ln[0], ln[1], ln[2] if len(ln) > 2 else [-30, 40, 0][i % 3]) for i, ln in enumerate(R["title_stack"])]
+    stack_phrase(L, items, 0.5 if t < HOLD else t, W / 2, R.get("title_y", 1040), ink=INK, accent=GOLD, small=60, big=170, t_end=T_TITLE_END)
+    kk = R.get("kicker", "MANOEL GONÇALVES · PREGAÇÃO").upper()
+    f = F("Inter-SemiBold", 26); sp_ = " ".join(kk)   # espaçado
+    d = ImageDraw.Draw(L); al = int(220 * (1 - ko))
+    y_k = R.get("title_y", 1040) - 105; d.text((W / 2 - tw(sp_, f) / 2, y_k), sp_, font=f, fill=(235, 225, 205, al))
+    d.line([(W / 2 - 40, y_k + 46), (W / 2 + 40, y_k + 46)], fill=GOLD + (al,), width=3)
+
+def cta(L, t):
+    if t < T_CTA: return
+    lines = R.get("cta", ["Comenta *AMÉM*."])
+    items = []; tt_ = T_CTA
+    q = lines[0]; items.append((tt_, q, "s", 0))
+    m = re.match(r"(.*?)\*(.+?)\*", lines[1]) if len(lines) > 1 else None
+    if m:
+        items.append((tt_ + 0.35, m.group(1).strip() or "Comenta", "i", -40)); items.append((tt_ + 0.7, m.group(2).strip(" ."), "b", 30))
+    stack_phrase(L, items, t, W / 2, 1020, ink=INK, accent=GOLD, small=56, big=150)
+    if R.get("handle"): fx.follow_card(L, R["handle"], t, tt_ + 1.2, W / 2, 1600, scale=2.0)
+
+def render(t):
+    cover = t < HOLD; ts = src_at(t) if not cover else src_at(HOLD + R.get("cover_at", 0.5))
+    if cover:
+        im = COVER; z = LEV["C"]
+    else:
+        tt = min(t, HOLD + SPEECH - 0.02)
+        k = next((j for j, (s0, s1, _) in enumerate(SEG) if s0 <= ts <= s1 + 0.01), len(SEG) - 1); im = frame_at(ts, k); z = shot(t)
+    img, hx, hy = frame_crop(im, ts, z)
+    img = grade(img, hx, hy, z).convert("RGBA")
+    if t >= T_CTA:   # depois da fala: quadro congela, desfoca e escurece sob o CTA
+        kc = eo(pr(t, T_CTA, 0.5)); bl = img.filter(ImageFilter.GaussianBlur(14 * kc))
+        img = Image.blend(bl, Image.new("RGBA", (W, H), (0, 0, 0, 255)), 0.45 * kc)
+    L = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    in_title = t < T_TITLE_END; in_stack = any(s["t0"] - 0.1 <= t <= s["t1"] for s in STK)
+    if in_title: title_stack(L, t)
+    for s in STK:
+        if s["t0"] - 0.15 <= t <= s["t1"] + 0.25: stack_phrase(L, s["items"], t, W / 2, 1000, ink=INK, accent=GOLD, small=58, big=165, t_end=s["t1"] + 0.2)
+    if not cover and not in_title and not in_stack and t < T_CTA: caption(L, t)
+    cta(L, t)
+    img.alpha_composite(L); out = img.convert("RGB")
+    for tf, kind in FLASH: out = flash(out, t, tf, kind)
+    if t > TOTAL - 0.45: out = Image.blend(BLACK, out, max(0.0, (TOTAL - t) / 0.45))
+    return out
+
+# capa: quadro do pregador (cover_at em s do trecho)
+if R.get("cover_src") is not None: COVER = still(R["cover_src"])
+else: COVER = still(src_at(HOLD + R.get("cover_at", 0.5)))
+
+if MODE == "cover":
+    render(0).save(OUT.replace(".mp4", "_capa.jpg"), quality=92); print("capa ok"); sys.exit()
+if MODE == "sheet":   # folha de conferência: 12 quadros espalhados
+    ts_ = [0.0] + [float(x) for x in np.linspace(HOLD + 0.5, TOTAL - 0.6, 11)]
+    th = [render(t).resize((270, 480)) for t in ts_]; sh = Image.new("RGB", (270 * 6, 480 * 2))
+    for i, im in enumerate(th): sh.paste(im, ((i % 6) * 270, (i // 6) * 480))
+    sh.save(OUT.replace(".mp4", "_folha.jpg"), quality=88); print("folha ok", [round(x, 1) for x in ts_]); sys.exit()
+
+# ------------------------------------------------------------------ áudio: voz + pad + efeitos
+inp, fl = [], []
+for j, (s0, s1, _) in enumerate(SEG):
+    inp += ["-ss", f"{s0:.3f}", "-t", f"{s1 - s0:.3f}", "-i", SRC]
+    fl.append(f"[{j}:a]aresample=48000,afade=t=in:d=0.03,afade=t=out:st={s1 - s0 - 0.04:.3f}:d=0.04[a{j}]")
+chain = (";".join(fl) + ";" + "".join(f"[a{j}]" for j in range(len(SEG))) + f"concat=n={len(SEG)}:v=0:a=1,adelay={int(HOLD * 1000)}|{int(HOLD * 1000)},apad=pad_dur={TAIL},"
+         "highpass=f=90,afftdn=nf=-28:nr=10,acompressor=threshold=-22dB:ratio=3:attack=6:release=120:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=7,"
+         f"atempo={SPEED}[out]")
+subprocess.run(["ffmpeg", "-v", "error", "-y"] + inp + ["-filter_complex", chain, "-map", "[out]", "-ac", "2", "-ar", "48000", f"{TMP}/voz.wav"], check=True)
+import soundfile as sf
+v, SR_ = sf.read(f"{TMP}/voz.wav", dtype="float32"); N = len(v); rng = np.random.default_rng(7)
+def tt(n): return np.arange(n) / SR_
+def put(buf, x, t, g=1.0):
+    i = int(t * SR_)
+    if i >= len(buf) or i + len(x) <= 0: return
+    x = x[max(0, -i):]; i = max(0, i); n = min(len(x), len(buf) - i); buf[i:i + n] += g * x[:n]
+def lp(x, fc):
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR_); return np.fft.irfft(X / (1 + (f / fc) ** 4), len(x))
+mix = np.zeros(N)
+if R.get("music", True):   # pad de adoração: acordes longos, ataque lento, sem bateria
+    def hz(m): return 440 * 2 ** ((m - 69) / 12)
+    prog = [[48, 55, 64, 67], [43, 55, 62, 71], [45, 57, 64, 72], [41, 57, 65, 69]]   # C  G/B  Am  F
+    bar = 60 / 68 * 4 * 2; pad = np.zeros(N)
+    for bi in range(int(N / SR_ / bar) + 2):
+        n = int((bar + 2.5) * SR_); t_ = tt(n); ch = prog[bi % 4]
+        sig = sum(np.sin(2 * np.pi * hz(m) * t_) + 0.5 * np.sin(2 * np.pi * hz(m) * 1.003 * t_ + 1.1) + 0.18 * np.sin(2 * np.pi * hz(m + 12) * t_) for m in ch)
+        env = np.minimum(1, t_ / 1.8) * np.exp(-np.maximum(0, t_ - bar) * 1.6)
+        put(pad, sig * env, bi * bar)
+    pad = lp(pad, 1400); pad /= np.abs(pad).max() + 1e-9
+    vm = np.abs(v).mean(1); hop = int(0.05 * SR_)
+    e_ = np.array([vm[i:i + hop].mean() for i in range(0, N, hop)]); act = np.convolve((e_ > 0.02).astype(float), np.ones(10) / 10, "same")
+    duck = np.interp(np.arange(N), np.arange(len(act)) * hop, act)
+    tN = np.arange(N) / SR_; tc = T_CTA / SPEED
+    g = 10 ** (-25 / 20) * (1 - 0.45 * duck) * np.where(tN >= tc, 1.9, 1.0)
+    g[: int(0.8 * SR_)] *= np.linspace(0.3, 1, int(0.8 * SR_))
+    fo = int(max(0, (TOTAL / SPEED - 1.2)) * SR_); g[fo:] *= np.linspace(1, 0, N - fo) if fo < N else 1
+    mix += pad * g
+def whoosh(d=0.45):
+    n = int(d * SR_); x = rng.standard_normal(n); y = np.zeros(n)
+    for k_ in range(10): a_, b_ = k_ * n // 10, (k_ + 1) * n // 10; y[a_:b_] = lp(x[a_:b_], 300 + 2600 * (k_ / 10) ** 1.4)
+    return y * np.sin(np.linspace(0, np.pi, n)) ** 2 / (np.abs(y).max() + 1e-9)
+def bell(f=880, d=1.6):
+    n = int(d * SR_); t_ = tt(n); return sum(a_ * np.sin(2 * np.pi * f * h_ * t_) * np.exp(-t_ * (2 + h_)) for h_, a_ in ((1, 1), (2.76, .35), (5.4, .12)))
+def boom(d=1.4):
+    n = int(d * SR_); t_ = tt(n); return np.sin(2 * np.pi * np.cumsum(40 + 50 * np.exp(-t_ * 6)) / SR_) * np.exp(-t_ * 3.2)
+for tf, kind in FLASH: put(mix, whoosh(0.5), (tf - 0.3) / SPEED, 0.16); put(mix, boom(), tf / SPEED, 0.22)
+for s in STK:
+    for it in s["items"]:
+        if it[2] != "s": put(mix, bell(990 if it[2] == "i" else 660, 1.3), it[0] / SPEED, 0.09)
+put(mix, bell(1046, 1.4), (T_CTA + 0.7) / SPEED, 0.12)
+fin = v + mix[:, None]
+pk = np.abs(fin).max()
+if pk > 0.97: fin *= 0.97 / pk
+sf.write(f"{TMP}/mix.wav", fin.astype(np.float32), SR_)
+
+NF = int(TOTAL * FPS)
+enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", f"{FPS}", "-i", "-", "-i", f"{TMP}/mix.wav",
+                        "-map", "0:v", "-map", "1:a", "-vf", f"setpts=PTS/{SPEED},fps=30", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-shortest", OUT], stdin=subprocess.PIPE)
+for fi in range(NF):
+    enc.stdin.write(render(fi / FPS).tobytes())
+    if fi % 300 == 0: print("quadro", fi, "/", NF, flush=True)
+enc.stdin.close(); enc.wait()
+render(0).save(OUT.replace(".mp4", "_capa.jpg"), quality=92)
+print("ok", OUT, round(os.path.getsize(OUT) / 2 ** 20, 1), "MiB")

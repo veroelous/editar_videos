@@ -1,0 +1,100 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1901/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Adoração",
+  "*não é só música.*"
+ ],
+ "cover_at": 17.0,
+ "cta": [
+  "Onde você adora a Deus?",
+  "Comenta *ADORAÇÃO*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_1901/entrega/reels_v2/01_adoracao_nao_e_so_musica.mp4",
+ "blks": [
+  "c11",
+  "engano",
+  "c12"
+ ],
+ "from": "Adoração é igual à música, o que é uma mentira,",
+ "to": "E os levitas não são o grupo de louvor.",
+ "skip": [
+  [
+   "Me ajuda aí, você que está naquela outra,",
+   "Fala alto."
+  ],
+  [
+   "Deixa essa estação para lá,",
+   "Só para me ajudar aqui."
+  ]
+ ],
+ "title_stack": [
+  [
+   "Adoração",
+   "i"
+  ],
+  [
+   "não é só",
+   "s"
+  ],
+  [
+   "música.",
+   "b"
+  ]
+ ],
+ "title_until": "uma mentira,",
+ "stacks": [
+  {
+   "lines": [
+    [
+     "as duas coisas",
+     "s",
+     "as duas coisas"
+    ],
+    [
+     "estão",
+     "i",
+     "estão erradas."
+    ],
+    [
+     "erradas.",
+     "b",
+     "erradas."
+    ]
+   ],
+   "hold": 1.2
+  },
+  {
+   "lines": [
+    [
+     "a adoração",
+     "s",
+     "porque a adoração"
+    ],
+    [
+     "não é",
+     "i",
+     "não é só música."
+    ],
+    [
+     "só música.",
+     "b",
+     "só música."
+    ]
+   ],
+   "hold": 1.6
+  }
+ ],
+ "flash": [
+  [
+   "porque a adoração",
+   "white"
+  ]
+ ],
+ "gold": [
+  "mentira,",
+  "mentira.",
+  "engano,",
+  "engano"
+ ]
+}
