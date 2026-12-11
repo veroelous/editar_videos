@@ -80,3 +80,15 @@ Status: ✅ implementado em `pipelines/efeitos/fx.py` · 🟡 parcial · ⬜ cat
 | Text Shimmer | Linha dourada dos cards e títulos de profundidade | `pro.shimmer` |
 | Legenda karaokê | Palavra falada em amarelo; esconder quando houver card com o mesmo texto | `pro.karaoke` + `pro.phrases` |
 | Light leak | Transição de capítulo e virada gancho → título | `pro.light_leak` |
+
+## 6. Referências snapgram (11/12/2026, `referencias/snapgram_2026_12/ANALISE.md`), status: **em teste**
+R4 = pregação em tela cheia (ref. A, nova identidade dos curtos do Seu Missias) · R5 = lista com cartas e prova (ref. B, Desenvolve Mais).
+| O que a fala pede | Efeito | Ref | Função |
+|---|---|---|---|
+| Pregação no palco → Reel | Recorte 9:16 do palco em tela cheia; troca de enquadramento (fechado/médio/aberto) a cada frase de 1–3 s; desfoque de lente nas bordas e na base; gradação quente | R4 | ✅ `fx.lens_edge_blur` |
+| **Frase de efeito** na pregação | Frase empilhada no peito: sans pequeno + palavra-chave em serifa itálica gigante + palavra final em black gigante, cada linha entra na palavra | R4 | ✅ `fx.stack_phrase` |
+| Virada forte / clímax | Flash branco (superexposição) ou 2–3 quadros invertidos | R4 | ✅ `fx.flash` (usar no máx. 1–2 por reel) |
+| Final pedindo para seguir | Cartão de perfil com cursor clicando "Seguir" → "Seguindo" | R4 | ✅ `fx.follow_card` |
+| **Lista de itens a revelar** ("4 certificados") | Cartas "?" que viram e mostram cada item | R5 | ✅ `fx.flip_cards` |
+| Benefício curto de um item | Pílula translúcida com ✓ | R5 | ✅ `fx.check_pill` |
+| **Prova** (site, print) | Tela cheia preta com título + print em card e caixa de destaque roxa que anda pelos pontos citados | R5 | ✅ `fx.highlight_box` |
