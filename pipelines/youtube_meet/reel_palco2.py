@@ -205,7 +205,7 @@ def cta(L, t):
     if R.get("handle"): fx.follow_card(L, R["handle"], t, tt_ + 0.9, W / 2 + 60, 1660, avatar=AVATAR, scale=2.6, verified=False)
 
 def render(t):
-    cover = t < HOLD; ts = src_at(t) if not cover else src_at(HOLD + R.get("cover_at", 0.5))
+    cover = t < HOLD; ts = src_at(t) if not cover else COVER_TS
     if cover:
         im = COVER; z = LEV["C"]
     else:
@@ -234,10 +234,10 @@ def render(t):
     return out
 
 # capa: quadro do pregador (cover_at em s do trecho)
-if R.get("cover_src") is not None: COVER = still(R["cover_src"])
-else: COVER = still(src_at(HOLD + R.get("cover_at", 0.5)))
+COVER_TS = float(R["cover_src"]) if R.get("cover_src") is not None else src_at(HOLD + R.get("cover_at", 0.5))   # cover_src: s do vídeo-fonte (quadro de outro ponto da pregação)
+COVER = still(COVER_TS)
 
-_px, _py = person(src_at(HOLD + R.get("cover_at", 0.5))); AVATAR = COVER.crop((int(_px - 65), int(_py), int(_px + 65), int(_py + 130)))
+_px, _py = person(COVER_TS); AVATAR = COVER.crop((int(_px - 65), int(_py), int(_px + 65), int(_py + 130)))
 if MODE == "cover":
     render(0).save(OUT.replace(".mp4", "_capa.jpg"), quality=92); print("capa ok"); sys.exit()
 if MODE == "sheet":   # folha de conferência: 12 quadros espalhados
