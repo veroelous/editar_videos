@@ -47,7 +47,7 @@ for s0, s1, lst, _ in segs:
     s0 -= 0.12; s1 += 0.25; SEG.append((s0, s1, o))
     for w, a_, b_ in lst: WR.append(dict(text=w["text"], start=o + a_ - s0, end=o + b_ - s0, seg=len(SEG) - 1))
     o += s1 - s0
-HOLD = R.get("cover_hold", 0.35); TAIL = R.get("tail", 3.4); SPEECH = o; TOTAL = HOLD + o + TAIL
+HOLD = R.get("cover_hold", 0.35); TAIL = R.get("tail", 4.8 if R.get("handle") else 3.4); SPEECH = o; TOTAL = HOLD + o + TAIL
 print("reel", round(TOTAL / SPEED, 1), "s finais;", len(SEG), "trechos", flush=True)
 if MODE == "words":
     for w in WR: print(f"{HOLD + w['start']:6.2f} {w['text']}")
@@ -202,7 +202,7 @@ def cta(L, t):
     if m:
         items.append((tt_ + 0.35, m.group(1).strip() or "Comenta", "i", -40)); items.append((tt_ + 0.7, m.group(2).strip(" ."), "b", 30))
     stack_phrase(L, items, t, W / 2, 1020, ink=INK, accent=GOLD, small=56, big=150)
-    if R.get("handle"): fx.follow_card(L, R["handle"], t, tt_ + 1.2, W / 2, 1600, avatar=AVATAR, scale=2.0, verified=False)
+    if R.get("handle"): fx.follow_card(L, R["handle"], t, tt_ + 0.9, W / 2 + 60, 1660, avatar=AVATAR, scale=2.6, verified=False)
 
 def render(t):
     cover = t < HOLD; ts = src_at(t) if not cover else src_at(HOLD + R.get("cover_at", 0.5))
@@ -237,7 +237,7 @@ def render(t):
 if R.get("cover_src") is not None: COVER = still(R["cover_src"])
 else: COVER = still(src_at(HOLD + R.get("cover_at", 0.5)))
 
-_px, _py = person(src_at(HOLD + R.get("cover_at", 0.5))); AVATAR = COVER.crop((int(_px - 95), int(_py - 85), int(_px + 95), int(_py + 105)))
+_px, _py = person(src_at(HOLD + R.get("cover_at", 0.5))); AVATAR = COVER.crop((int(_px - 65), int(_py), int(_px + 65), int(_py + 130)))
 if MODE == "cover":
     render(0).save(OUT.replace(".mp4", "_capa.jpg"), quality=92); print("capa ok"); sys.exit()
 if MODE == "sheet":   # folha de conferência: 12 quadros espalhados
