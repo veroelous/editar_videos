@@ -1,0 +1,20 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1901/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "O difícil",
+  "*é fazer.*"
+ ],
+ "cover_at": 0.5,
+ "cta": [
+  "O que você sabe, mas não faz?",
+  "Comenta *ESPÍRITO*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_1901/entrega/reels/09_o_dificil_e_fazer.mp4",
+ "blks": [
+  "dificil",
+  "querer"
+ ],
+ "from": "A gente sabe que tem que tomar dois",
+ "to": "tanto o querer como o efetuar."
+}

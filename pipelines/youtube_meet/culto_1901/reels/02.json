@@ -1,0 +1,20 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1901/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Você adora a Deus",
+  "*em tudo.*"
+ ],
+ "cover_at": 0.5,
+ "cta": [
+  "Como você adora a Deus no trabalho?",
+  "Comenta *TUDO*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_1901/entrega/reels/02_voce_adora_a_deus_em_tudo.mp4",
+ "blks": [
+  "c14",
+  "adora"
+ ],
+ "from": "O Pai procura por adoradores.",
+ "to": "louve ao Senhor."
+}

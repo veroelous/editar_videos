@@ -1,0 +1,20 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1901/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "E os boletos?",
+  "*Tesouro no céu.*"
+ ],
+ "cover_at": 0.5,
+ "cta": [
+  "Onde está o seu tesouro?",
+  "Comenta *TESOURO*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_1901/entrega/reels/05_e_os_boletos.mp4",
+ "blks": [
+  "c4",
+  "mesma"
+ ],
+ "from": "Mas, mano, como que a gente vive aqui",
+ "to": "Ou juntar tesouros do céu."
+}

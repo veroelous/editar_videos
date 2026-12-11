@@ -1,0 +1,25 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1901/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Eu já venho",
+  "*carregado.*"
+ ],
+ "cover_at": 0.5,
+ "cta": [
+  "Do que você está carregado?",
+  "Comenta *JESUS*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_1901/entrega/reels/06_eu_ja_venho_carregado.mp4",
+ "blks": [
+  "carregado"
+ ],
+ "from": "Eu não preciso me recarregar aqui.",
+ "to": "o tesouro você vai encontrar durante o seu dia a dia.",
+ "skip": [
+  [
+   "Essa mesa é boa",
+   "com mais segurança."
+  ]
+ ]
+}

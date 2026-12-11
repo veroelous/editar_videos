@@ -1,0 +1,20 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1901/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "O teste",
+  "*do churrasco.*"
+ ],
+ "cover_at": 0.5,
+ "cta": [
+  "Você é o mesmo em todo lugar?",
+  "Comenta *SACERDOTE*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_1901/entrega/reels/07_o_teste_do_churrasco.mp4",
+ "blks": [
+  "errado",
+  "churrasco"
+ ],
+ "from": "Entenda que ser um sacerdote,",
+ "to": "você não deveria estar nesse churrasco."
+}
