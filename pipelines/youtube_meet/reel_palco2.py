@@ -186,7 +186,7 @@ def title_stack(L, t, k=1.0):
     ko = pr(t, T_TITLE_END - 0.25, 0.25) if t > HOLD else 0
     if ko >= 1: return
     items = [(-1, ln[0], ln[1], ln[2] if len(ln) > 2 else [-30, 40, 0][i % 3]) for i, ln in enumerate(R["title_stack"])]
-    stack_phrase(L, items, 0.5 if t < HOLD else t, W / 2, R.get("title_y", 1040), ink=INK, accent=GOLD, small=60, big=170, t_end=T_TITLE_END)
+    stack_phrase(L, items, 0.5 if t < HOLD else t, W / 2, R.get("title_y", 1040), ink=INK, accent=GOLD, small=60, big=170, t_end=T_TITLE_END, maxw=R.get("title_maxw", 860))
     kk = R.get("kicker", "MANOEL GONÇALVES · PREGAÇÃO").upper()
     f = F("Inter-SemiBold", 26); sp_ = " ".join(kk)   # espaçado
     d = ImageDraw.Draw(L); al = int(220 * (1 - ko))
