@@ -631,3 +631,43 @@ def highlight_box(layer, boxes, t, color=(132, 96, 255), width=5, radius=10, fil
     ov = Image.new("RGBA", layer.size, (0, 0, 0, 0)); dr = ImageDraw.Draw(ov)
     dr.rounded_rectangle([x0, y0, x1, y1], radius=radius, fill=color + (int(fill_a * k0),), outline=color + (int(255 * k0),), width=width)
     layer.alpha_composite(ov)
+
+# ---------------------------------------------------------------- legenda estilo Nelmo (11/12/2026)
+_REF = "ÁÇgjpqy|"
+def caption_nelmo(layer, words, t, cx, y, small=62, big=84, ink=(255, 255, 255), strong=(255, 255, 255), emph=(232, 196, 120),
+                  t_in=None, t_out=None, gap=10):
+    """Legenda em 2 linhas centradas (ref. Nelmo): linha 1 pequena (ligação), linha 2 maior em negrito (o que importa).
+    words: [(t_ini, texto, linha 0|1, enfase:bool)] de UM bloco. Cada palavra entra na hora em que é dita, de desfocada
+    para nítida; palavra de ênfase em dourado, um pouco maior e com 'pop'. O bloco sai desfocando em t_out.
+    Todas as palavras de uma linha usam o mesmo bbox vertical (_REF), então ficam na mesma linha de base.
+    y = linha de base da linha 1 (a linha 2 vem logo abaixo; se só houver linha 2, ela ocupa o lugar)."""
+    fs, fb, fe = F("InterDisplay-SemiBold", small), F("InterDisplay-ExtraBold", big), F("InterDisplay-Black", int(big * 1.1))
+    ko = pr(t, t_out - 0.05, 0.16) if t_out else 0
+    if ko >= 1: return
+    has0 = any(w[2] == 0 for w in words)
+    vis = [w for w in words if t >= w[0] - 0.05]   # a linha cresce centralizada conforme as palavras são ditas
+    rows = [[w for w in vis if w[2] == 0], [w for w in vis if w[2] == 1]]
+    ys = [y, y + 0.80 * big + 0.22 * small + gap] if has0 else [None, y + 0.5 * big]
+    for r, row in enumerate(rows):
+        if not row: continue
+        fonts = [(fe if w[3] else fb) if r == 1 else (fe if w[3] else fs) for w in row]
+        sp = tw(" ", fonts[0]); widths = [tw(w[1], f) for w, f in zip(row, fonts)]
+        x = cx - (sum(widths) + sp * (len(row) - 1)) / 2
+        for (ts, txt, _, em), f, wd in zip(row, fonts, widths):
+            if t >= ts - 0.05:
+                k = eo(pr(t, ts - 0.05, 0.14))
+                col = emph if em else (strong if r == 1 else ink)
+                spr, pad = text_sprite(txt, f, col + (255,), shadow=True, pad=28, ref=_REF)
+                h0 = spr.height; top = ys[r] - (pad - f.getbbox(_REF)[1] + f.getmetrics()[0])   # linha de base comum
+                if em:   # brilho dourado suave atrás da palavra
+                    gl = Image.new("RGBA", spr.size, (0, 0, 0, 0)); bb = f.getbbox(_REF)
+                    ImageDraw.Draw(gl).text((pad - f.getbbox(txt)[0], pad - bb[1]), txt, font=f, fill=emph + (110,))
+                    spr = Image.alpha_composite(gl.filter(ImageFilter.GaussianBlur(14)), spr)
+                    s = 1 + 0.16 * (1 - back(pr(t, ts - 0.05, 0.22), 2.0)) if t < ts + 0.2 else 1.0
+                    if abs(s - 1) > 0.005: spr = spr.resize((int(spr.width * s), int(spr.height * s)), Image.BICUBIC)
+                else: s = 1.0
+                spr = blur_reveal(spr, k * (1 - ko), 10)
+                a_ = 1.0 if r == 1 or em else 0.92
+                yy = top + h0 / 2 - spr.height / 2
+                layer.alpha_composite(with_alpha(spr, a_), (int(x + wd / 2 - spr.width / 2), int(yy + 8 * (1 - k))))
+            x += wd + sp

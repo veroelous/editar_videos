@@ -91,10 +91,15 @@
    "white"
   ]
  ],
- "gold": [
+ "emph": [
   "mentira,",
   "mentira.",
+  "erradas.",
   "engano,",
-  "engano"
- ]
+  "engano",
+  "insiste",
+  "Espírito",
+  "Santo,"
+ ],
+ "music_db": -10
 }

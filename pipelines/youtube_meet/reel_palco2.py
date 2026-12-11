@@ -56,10 +56,32 @@ def at(ph, last=False):   # frase do trecho → tempo no reel (1x, com HOLD)
     j = find_in(WR, ph, last); return HOLD + (WR[j]["end"] if last else WR[j]["start"])
 
 # ------------------------------------------------------------------ legenda: 2–4 palavras, troca rápida
+# blocos estilo Nelmo: até 6 palavras / 30 letras, quebra em ponto, vírgula (com ≥ 3 palavras) e pausa
+EMPH = {norm(x) for x in R.get("emph", []) + R.get("gold", [])}
+STOP = set("a o as os e é de do da dos das que com em na no nas nos um uma uns umas para pra por se te me ao à mas pelo pela seu sua".split())
 PH, cur = [], []
 for j, w in enumerate(WR):
-    cur.append(w); nx = WR[j + 1] if j + 1 < len(WR) else None
-    if w["text"][-1] in ".?!,;:" or len(cur) >= 4 or sum(len(x["text"]) + 1 for x in cur) > 20 or not nx or nx["start"] - w["end"] > 0.35: PH.append(cur); cur = []
+    cur.append(w); nx = WR[j + 1] if j + 1 < len(WR) else None; c = w["text"][-1]
+    if c in ".?!" or (c in ",;:" and len(cur) >= 3) or not nx or nx["start"] - w["end"] > 0.4:
+        PH.append(cur); cur = []
+    elif (len(cur) >= 7 or sum(len(x["text"]) + 1 for x in cur) > 32) and not (norm(w["text"]) in EMPH and nx and norm(nx["text"]) in EMPH):   # quebra forçada: não terminar em palavra de ligação nem separar "Espírito Santo"
+        keep = []
+        while len(cur) > 2 and norm(cur[-1]["text"]) in STOP: keep.insert(0, cur.pop())
+        PH.append(cur); cur = keep
+def rows_of(p):
+    """Linha 2 (grande) = o fim da ideia: última palavra de conteúdo (+ a anterior, se curta) e um artigo antes.
+    Se a linha 1 ficaria com uma palavrinha solta, o bloco inteiro vai para a linha 2."""
+    n = len(p); em = [i for i, w in enumerate(p) if norm(w["text"]) in EMPH]
+    tx = [w["text"] for w in p]; st = [norm(x) in STOP for x in tx]
+    e0 = em[-1] if em else None
+    while e0 is not None and e0 - 1 in em: e0 -= 1   # "Espírito Santo" juntos
+    if em and 1 <= e0 and n - e0 <= 3: cut = e0
+    else:
+        cut = n - 1
+        if n >= 3 and not st[n - 2] and len(tx[n - 2]) + len(tx[n - 1]) <= 16: cut = n - 2
+        if cut - 1 >= 1 and st[cut - 1]: cut -= 1
+    if len(" ".join(tx[:cut])) <= 4 and len(" ".join(tx)) <= 22: cut = 0
+    return [(HOLD + w["start"], w["text"], 0 if i < cut else 1, norm(w["text"]) in EMPH) for i, w in enumerate(p)]
 
 # ------------------------------------------------------------------ eventos do roteiro
 T_TITLE_END = at(R["title_until"], True) + 0.25 if R.get("title_until") else HOLD + next(
@@ -144,18 +166,19 @@ def grade(img, hx, hy, z):
     img = Image.composite(img, BLACK, VIG)
     return Image.composite(BLACK, img, BOT)
 
+CAP_Y = R.get("caption_y", 1160)
 def caption(L, t):
     u = t - HOLD
-    k = next((i for i, p in enumerate(PH) if p[0]["start"] - 0.06 <= u < (PH[i + 1][0]["start"] - 0.06 if i + 1 < len(PH) else p[-1]["end"] + 0.4)), None)
-    if k is None: return
-    p = PH[k]; f = F("InterDisplay-Bold", 74); sp = f.getlength(" ")
-    words = [w["text"] for w in p]; tot = sum(tw(x, f) for x in words) + sp * (len(words) - 1)
-    a = eo(pr(u, p[0]["start"] - 0.06, 0.16)); x = W / 2 - tot / 2; y = 1268
-    for w in p:
-        col = GOLD if norm(w["text"]) in GOLDW else INK
-        spr, pad = text_sprite(w["text"], f, col + (255,), shadow=(0, 0, 0, 150), pad=26)
-        spr = blur_reveal(spr, a, 10)
-        L.alpha_composite(spr, (int(x - pad), int(y - pad + 14 * (1 - a)))); x += tw(w["text"], f) + sp
+    for i, p in enumerate(PH):
+        t_out = (PH[i + 1][0]["start"] - 0.04) if i + 1 < len(PH) else p[-1]["end"] + 0.5
+        if p[0]["start"] - 0.06 <= u < t_out + 0.12:
+            fx.caption_nelmo(L, rows_of(p), t, W / 2, CAP_Y, strong=(250, 244, 232), emph=GOLD, t_out=HOLD + t_out)
+_hm = None
+def hands(img, t):
+    global _hm
+    if _hm is None: _hm = fx.HandMasker("/tmp/claude-0/-home-user-editar-videos/0ca601e2-5ead-5526-97c2-0a2240f4e1d5/scratchpad/models", video=True)
+    m = _hm(img.convert("RGB").resize((540, 960)), t=t)
+    return m.resize((W, H), Image.BILINEAR)
 
 def title_stack(L, t, k=1.0):
     ko = pr(t, T_TITLE_END - 0.25, 0.25) if t > HOLD else 0
@@ -196,9 +219,14 @@ def render(t):
     if in_title: title_stack(L, t)
     for s in STK:
         if s["t0"] - 0.15 <= t <= s["t1"] + 0.25: stack_phrase(L, s["items"], t, W / 2, 1000, ink=INK, accent=GOLD, small=58, big=165, t_end=s["t1"] + 0.2)
-    if not cover and not in_title and not in_stack and t < T_CTA: caption(L, t)
     cta(L, t)
-    img.alpha_composite(L); out = img.convert("RGB")
+    base = img.copy(); img.alpha_composite(L)
+    if not cover and not in_title and not in_stack and t < T_CTA:   # legenda no peito, mãos passam na frente
+        C = Image.new("RGBA", (W, H), (0, 0, 0, 0)); caption(C, t)
+        if C.getbbox():
+            hm = hands(base, t); capd = img.copy(); capd.alpha_composite(C)
+            img = Image.composite(img, capd, hm)
+    out = img.convert("RGB")
     for tf, kind in FLASH: out = flash(out, t, tf, kind)
     if t > TOTAL - 0.45: out = Image.blend(BLACK, out, max(0.0, (TOTAL - t) / 0.45))
     return out
@@ -234,24 +262,21 @@ def put(buf, x, t, g=1.0):
 def lp(x, fc):
     X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR_); return np.fft.irfft(X / (1 + (f / fc) ** 4), len(x))
 mix = np.zeros(N)
-if R.get("music", True):   # pad de adoração: acordes longos, ataque lento, sem bateria
-    def hz(m): return 440 * 2 ** ((m - 69) / 12)
-    prog = [[48, 55, 64, 67], [43, 55, 62, 71], [45, 57, 64, 72], [41, 57, 65, 69]]   # C  G/B  Am  F
-    bar = 60 / 68 * 4 * 2; pad = np.zeros(N)
-    for bi in range(int(N / SR_ / bar) + 2):
-        n = int((bar + 2.5) * SR_); t_ = tt(n); ch = prog[bi % 4]
-        sig = sum(np.sin(2 * np.pi * hz(m) * t_) + 0.5 * np.sin(2 * np.pi * hz(m) * 1.003 * t_ + 1.1) + 0.18 * np.sin(2 * np.pi * hz(m + 12) * t_) for m in ch)
-        env = np.minimum(1, t_ / 1.8) * np.exp(-np.maximum(0, t_ - bar) * 1.6)
-        put(pad, sig * env, bi * bar)
-    pad = lp(pad, 1400); pad /= np.abs(pad).max() + 1e-9
+MUSIC = R.get("music_file", "/home/user/editar_videos/brutos/musica/tensions_run_high.m4a")
+if R.get("music", True) and os.path.exists(MUSIC):   # trilha do canal (curtos), em loop com cruzamento, abaixando na fala
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(R.get("music_start", 0)), "-i", MUSIC, "-ar", str(SR_), "-ac", "2", f"{TMP}/mus.wav"], check=True)
+    m_, _ = sf.read(f"{TMP}/mus.wav", dtype="float32"); xf = int(2.0 * SR_)
+    while len(m_) < N:
+        r_ = np.linspace(0, 1, xf)[:, None]; m_ = np.concatenate([m_[:-xf], m_[-xf:] * (1 - r_) + m_[:xf] * r_, m_[xf:]])
+    pad = m_[:N] / (np.sqrt(np.mean(m_[:N] ** 2)) + 1e-9) * 0.1   # RMS fixo (−20 dBFS) antes do ganho
     vm = np.abs(v).mean(1); hop = int(0.05 * SR_)
     e_ = np.array([vm[i:i + hop].mean() for i in range(0, N, hop)]); act = np.convolve((e_ > 0.02).astype(float), np.ones(10) / 10, "same")
     duck = np.interp(np.arange(N), np.arange(len(act)) * hop, act)
     tN = np.arange(N) / SR_; tc = T_CTA / SPEED
-    g = 10 ** (-25 / 20) * (1 - 0.45 * duck) * np.where(tN >= tc, 1.9, 1.0)
+    g = 10 ** (R.get("music_db", -13) / 20) * (1 - 0.5 * duck) * np.where(tN >= tc, 1.8, 1.0)
     g[: int(0.8 * SR_)] *= np.linspace(0.3, 1, int(0.8 * SR_))
     fo = int(max(0, (TOTAL / SPEED - 1.2)) * SR_); g[fo:] *= np.linspace(1, 0, N - fo) if fo < N else 1
-    mix += pad * g
+    mix_m = pad * g[:, None]
 def whoosh(d=0.45):
     n = int(d * SR_); x = rng.standard_normal(n); y = np.zeros(n)
     for k_ in range(10): a_, b_ = k_ * n // 10, (k_ + 1) * n // 10; y[a_:b_] = lp(x[a_:b_], 300 + 2600 * (k_ / 10) ** 1.4)
@@ -265,7 +290,7 @@ for s in STK:
     for it in s["items"]:
         if it[2] != "s": put(mix, bell(990 if it[2] == "i" else 660, 1.3), it[0] / SPEED, 0.09)
 put(mix, bell(1046, 1.4), (T_CTA + 0.7) / SPEED, 0.12)
-fin = v + mix[:, None]
+fin = v + mix[:, None] + (mix_m if R.get("music", True) and os.path.exists(MUSIC) else 0)
 pk = np.abs(fin).max()
 if pk > 0.97: fin *= 0.97 / pk
 sf.write(f"{TMP}/mix.wav", fin.astype(np.float32), SR_)
