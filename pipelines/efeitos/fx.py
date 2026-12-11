@@ -517,7 +517,7 @@ def flash(img, t, t0, kind="white", d=0.16):
     inv = ImageOps.posterize(ImageOps.invert(img.convert("RGB")), 3)
     return Image.blend(img, inv, 1.0 if k > 0.35 else k / 0.35)
 
-def stack_phrase(layer, items, t, cx, y, ink=(255, 255, 255), accent=None, small=54, big=150, t_end=None, lead=0.1, shadow=(0, 0, 0, 150)):
+def stack_phrase(layer, items, t, cx, y, ink=(255, 255, 255), accent=None, small=54, big=150, t_end=None, lead=0.1, shadow=(0, 0, 0, 150), maxw=980):
     """Frase de efeito empilhada (ref. A): cada item [t_fala, texto, estilo, dx] vira uma linha que entra na palavra.
     estilo: 's' sans negrito pequeno · 'i' serifa itálica gigante (accent, se dado) · 'b' sans black gigante.
     dx desloca a linha (escada). Saída desfocando em t_end."""
@@ -532,9 +532,10 @@ def stack_phrase(layer, items, t, cx, y, ink=(255, 255, 255), accent=None, small
             spr, pad = text_sprite(txt, f, col + (255,), shadow=shadow, pad=30)
             spr = blur_reveal(spr, k * (1 - ko), 14)
             s = 1.12 - 0.12 * k if sty != "s" else 1.0
+            fit = min(1.0, maxw / max(1, spr.width - 2 * pad)); s *= fit   # linha longa: reduz para caber
             if s != 1.0: spr = spr.resize((int(spr.width * s), int(spr.height * s)), Image.BICUBIC)
             layer.alpha_composite(spr, (int(cx + dx - spr.width / 2), int(yy - pad * s)))
-        yy += hh
+        yy += hh * (min(1.0, maxw / max(1, tw(txt, f))) if sty != "s" else 1.0)
 
 def follow_card(layer, handle, t, t0, cx, cy, avatar=None, scale=2.2, verified=True, btn=(0, 149, 246)):
     """Cartão de perfil com cursor clicando em 'Seguir' (ref. A, final). avatar: PIL RGB/RGBA (recortado em círculo).

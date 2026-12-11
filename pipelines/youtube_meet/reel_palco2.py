@@ -39,7 +39,7 @@ for f_, t_ in R.get("skip", []): drop |= set(range(find_in(ws, f_), find_in(ws, 
 ws = [w for j, w in enumerate(ws) if a <= j <= b and j not in drop]
 rg = D["ranges"]; segs = []
 for w in ws:
-    r = rg[w["rk"]]; s0 = r["s"] + (w["start"] - r["o"]); s1 = r["s"] + (w["end"] - r["o"])
+    r = rg[w["rk"]]; s0 = r["s"] + (w["start"] - r["o"]); s1 = r["s"] + (min(w["end"], w["start"] + 1.2) - r["o"])   # palavra esticada pelo ASR (silêncio) não entra
     if segs and segs[-1][3] == (w["rk"], w["i"] - 1): segs[-1][1] = s1; segs[-1][2].append((w, s0, s1)); segs[-1][3] = (w["rk"], w["i"])
     else: segs.append([s0, s1, [(w, s0, s1)], (w["rk"], w["i"])])
 o = 0.0; SEG = []; WR = []
@@ -52,7 +52,9 @@ print("reel", round(TOTAL / SPEED, 1), "s finais;", len(SEG), "trechos", flush=T
 if MODE == "words":
     for w in WR: print(f"{HOLD + w['start']:6.2f} {w['text']}")
     sys.exit()
-def at(ph, last=False):   # frase do trecho → tempo no reel (1x, com HOLD)
+def at(ph, last=False):   # frase do trecho → tempo no reel (1x, com HOLD); "frase|k" = a k-ésima palavra da frase
+    if "|" in ph:
+        ph, k = ph.rsplit("|", 1); j = find_in(WR, ph) + int(k); return HOLD + (WR[j]["end"] if last else WR[j]["start"])
     j = find_in(WR, ph, last); return HOLD + (WR[j]["end"] if last else WR[j]["start"])
 
 # ------------------------------------------------------------------ legenda: 2–4 palavras, troca rápida
@@ -86,7 +88,7 @@ def rows_of(p):
 # ------------------------------------------------------------------ eventos do roteiro
 T_TITLE_END = at(R["title_until"], True) + 0.25 if R.get("title_until") else HOLD + next(
     (w["end"] for w in WR if w["text"][-1] in ".?!"), 3.0) + 0.25
-T_TITLE_END = min(T_TITLE_END, HOLD + 4.0)
+T_TITLE_END = min(T_TITLE_END, HOLD + R.get("title_max", 4.0))
 STK = []
 for s in R.get("stacks", []):
     items = []; dy = [-90, 40, -40, 70, 0]
@@ -200,7 +202,7 @@ def cta(L, t):
     if m:
         items.append((tt_ + 0.35, m.group(1).strip() or "Comenta", "i", -40)); items.append((tt_ + 0.7, m.group(2).strip(" ."), "b", 30))
     stack_phrase(L, items, t, W / 2, 1020, ink=INK, accent=GOLD, small=56, big=150)
-    if R.get("handle"): fx.follow_card(L, R["handle"], t, tt_ + 1.2, W / 2, 1600, scale=2.0)
+    if R.get("handle"): fx.follow_card(L, R["handle"], t, tt_ + 1.2, W / 2, 1600, avatar=AVATAR, scale=2.0, verified=False)
 
 def render(t):
     cover = t < HOLD; ts = src_at(t) if not cover else src_at(HOLD + R.get("cover_at", 0.5))
@@ -235,6 +237,7 @@ def render(t):
 if R.get("cover_src") is not None: COVER = still(R["cover_src"])
 else: COVER = still(src_at(HOLD + R.get("cover_at", 0.5)))
 
+_px, _py = person(src_at(HOLD + R.get("cover_at", 0.5))); AVATAR = COVER.crop((int(_px - 95), int(_py - 85), int(_px + 95), int(_py + 105)))
 if MODE == "cover":
     render(0).save(OUT.replace(".mp4", "_capa.jpg"), quality=92); print("capa ok"); sys.exit()
 if MODE == "sheet":   # folha de conferência: 12 quadros espalhados

@@ -1,0 +1,92 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1901/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "O meu",
+  "*maior sonho.*"
+ ],
+ "cover_at": 0.5,
+ "cta": [
+  "Você já está servindo?",
+  "Comenta *SIRVO*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_1901/entrega/reels_v2/04_o_meu_maior_sonho.mp4",
+ "blks": [
+  "c10",
+  "sonho",
+  "integral"
+ ],
+ "from": "Eu tenho nessa Bíblia aqui uma frase",
+ "to": "Não preciso, já estou servindo.",
+ "handle": "seumissias",
+ "title_stack": [
+  [
+   "O meu",
+   "s"
+  ],
+  [
+   "maior",
+   "i"
+  ],
+  [
+   "sonho.",
+   "b"
+  ]
+ ],
+ "emph": [
+  "pérola",
+  "integralmente",
+  "arcanjo",
+  "flamejante,",
+  "valoroso."
+ ],
+ "stacks": [
+  {
+   "lines": [
+    [
+     "eu já estou",
+     "s",
+     "eu já estou no ministério integral,|0"
+    ],
+    [
+     "no ministério",
+     "i",
+     "eu já estou no ministério integral,|3"
+    ],
+    [
+     "integral.",
+     "b",
+     "eu já estou no ministério integral,|5"
+    ]
+   ],
+   "hold": 1.3
+  },
+  {
+   "lines": [
+    [
+     "não preciso.",
+     "s",
+     "Não preciso, já estou servindo.|0"
+    ],
+    [
+     "já estou",
+     "i",
+     "Não preciso, já estou servindo.|2"
+    ],
+    [
+     "servindo.",
+     "b",
+     "Não preciso, já estou servindo.|4"
+    ]
+   ],
+   "hold": 1.6
+  }
+ ],
+ "flash": [
+  [
+   "Não preciso, já estou servindo.",
+   "white"
+  ]
+ ],
+ "music_db": -10
+}

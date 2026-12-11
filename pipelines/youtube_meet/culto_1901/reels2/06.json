@@ -1,0 +1,77 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1901/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Eu já venho",
+  "*carregado.*"
+ ],
+ "cover_at": 0.5,
+ "cta": [
+  "Do que você está carregado?",
+  "Comenta *JESUS*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_1901/entrega/reels_v2/06_eu_ja_venho_carregado.mp4",
+ "blks": [
+  "carregado"
+ ],
+ "from": "Eu não preciso me recarregar aqui.",
+ "to": "o tesouro você vai encontrar durante o seu dia a dia.",
+ "skip": [
+  [
+   "Essa mesa é boa",
+   "com mais segurança."
+  ]
+ ],
+ "handle": "seumissias",
+ "title_stack": [
+  [
+   "Eu já venho",
+   "s"
+  ],
+  [
+   "carregado.",
+   "i"
+  ]
+ ],
+ "emph": [
+  "demônio,",
+  "capiroto,",
+  "negativa.",
+  "Espírito",
+  "Santo.",
+  "Santo,",
+  "frito",
+  "tesouro"
+ ],
+ "stacks": [
+  {
+   "lines": [
+    [
+     "estou carregado",
+     "s",
+     "Estou carregado de Jesus Cristo.|0"
+    ],
+    [
+     "de Jesus",
+     "i",
+     "Estou carregado de Jesus Cristo.|3"
+    ],
+    [
+     "Cristo.",
+     "b",
+     "Estou carregado de Jesus Cristo.|4"
+    ]
+   ],
+   "hold": 1.4
+  }
+ ],
+ "flash": [
+  [
+   "Estou carregado de Jesus Cristo.",
+   "white"
+  ]
+ ],
+ "music_db": -10,
+ "title_until": "Eu já venho carregado.",
+ "title_max": 5.6
+}

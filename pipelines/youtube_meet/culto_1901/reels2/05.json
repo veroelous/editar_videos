@@ -1,0 +1,93 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1901/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "E os boletos?",
+  "*Tesouro no céu.*"
+ ],
+ "cover_at": 0.5,
+ "cta": [
+  "Onde está o seu tesouro?",
+  "Comenta *TESOURO*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_1901/entrega/reels_v2/05_e_os_boletos.mp4",
+ "blks": [
+  "c4",
+  "mesma"
+ ],
+ "from": "Mas, mano, como que a gente vive aqui",
+ "to": "Ou juntar tesouros do céu.",
+ "handle": "seumissias",
+ "title_stack": [
+  [
+   "Tesouro no céu?",
+   "i"
+  ],
+  [
+   "e os",
+   "s"
+  ],
+  [
+   "boletos?",
+   "b"
+  ]
+ ],
+ "emph": [
+  "IPVA",
+  "IPTU",
+  "carne",
+  "arcanjo,",
+  "dinheiro?",
+  "motivação",
+  "coração?"
+ ],
+ "stacks": [
+  {
+   "lines": [
+    [
+     "é a",
+     "s",
+     "É a mesma pessoa.|0"
+    ],
+    [
+     "mesma",
+     "i",
+     "É a mesma pessoa.|2"
+    ],
+    [
+     "pessoa.",
+     "b",
+     "É a mesma pessoa.|3"
+    ]
+   ],
+   "hold": 1.2
+  },
+  {
+   "lines": [
+    [
+     "onde está",
+     "s",
+     "onde está a motivação|0"
+    ],
+    [
+     "a motivação",
+     "i",
+     "onde está a motivação|3"
+    ],
+    [
+     "do seu coração?",
+     "b",
+     "do seu coração?|2"
+    ]
+   ],
+   "hold": 1.6
+  }
+ ],
+ "flash": [
+  [
+   "Só que onde está a motivação",
+   "white"
+  ]
+ ],
+ "music_db": -10
+}

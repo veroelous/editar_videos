@@ -1,0 +1,95 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1901/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Você adora a Deus",
+  "*em tudo.*"
+ ],
+ "cover_at": 0.5,
+ "cta": [
+  "Como você adora a Deus no trabalho?",
+  "Comenta *TUDO*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_1901/entrega/reels_v2/02_voce_adora_a_deus_em_tudo.mp4",
+ "blks": [
+  "c14",
+  "adora"
+ ],
+ "from": "O Pai procura por adoradores.",
+ "to": "louve ao Senhor.",
+ "handle": "seumissias",
+ "title_stack": [
+  [
+   "Você adora",
+   "s"
+  ],
+  [
+   "a Deus",
+   "i"
+  ],
+  [
+   "em tudo.",
+   "b"
+  ]
+ ],
+ "title_until": "adoradores.",
+ "emph": [
+  "casa.",
+  "joia.",
+  "chão",
+  "crianças.",
+  "evangelismo.",
+  "dízimo",
+  "churrasco,",
+  "mecânico"
+ ],
+ "stacks": [
+  {
+   "lines": [
+    [
+     "em tudo",
+     "i",
+     "Em tudo|0"
+    ],
+    [
+     "o que você",
+     "s",
+     "Em tudo o que você|2"
+    ],
+    [
+     "faz.",
+     "b",
+     "Em tudo o que você faz,|5"
+    ]
+   ],
+   "hold": 1.2
+  },
+  {
+   "lines": [
+    [
+     "todo ser",
+     "s",
+     "todo ser que respira,|0"
+    ],
+    [
+     "que respira,",
+     "i",
+     "todo ser que respira,|2"
+    ],
+    [
+     "louve ao Senhor.",
+     "b",
+     "louve ao Senhor.|0"
+    ]
+   ],
+   "hold": 1.6
+  }
+ ],
+ "flash": [
+  [
+   "todo ser que respira,",
+   "white"
+  ]
+ ],
+ "music_db": -10
+}

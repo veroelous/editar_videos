@@ -1,0 +1,88 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1901/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Por que eu não fui",
+  "*evangelizar no carnaval.*"
+ ],
+ "cover_at": 0.5,
+ "cta": [
+  "Você está forte para ir?",
+  "Comenta *FORTE*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_1901/entrega/reels_v2/08_evangelizar_no_carnaval.mp4",
+ "blks": [
+  "carnaval",
+  "necessidade"
+ ],
+ "from": "Uma vez me chamaram para evangelizar",
+ "to": "Então fica bem logo.",
+ "handle": "seumissias",
+ "title_stack": [
+  [
+   "Por que eu",
+   "s"
+  ],
+  [
+   "não fui",
+   "i"
+  ],
+  [
+   "no carnaval?",
+   "b"
+  ]
+ ],
+ "emph": [
+  "carnaval.",
+  "errado",
+  "fraco.",
+  "sérias.",
+  "proteja,",
+  "fortaleça,",
+  "necessidade"
+ ],
+ "stacks": [
+  {
+   "lines": [
+    [
+     "eu estou",
+     "s",
+     "Eu estou fraco.|0"
+    ],
+    [
+     "fraco.",
+     "b",
+     "Eu estou fraco.|2"
+    ]
+   ],
+   "hold": 1.3
+  },
+  {
+   "lines": [
+    [
+     "então",
+     "s",
+     "Então fica bem logo.|0"
+    ],
+    [
+     "fica bem",
+     "i",
+     "Então fica bem logo.|1"
+    ],
+    [
+     "logo.",
+     "b",
+     "Então fica bem logo.|3"
+    ]
+   ],
+   "hold": 1.6
+  }
+ ],
+ "flash": [
+  [
+   "Eu estou fraco.",
+   "invert"
+  ]
+ ],
+ "music_db": -10
+}

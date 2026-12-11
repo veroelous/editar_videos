@@ -1,0 +1,94 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1901/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "O difícil",
+  "*é fazer.*"
+ ],
+ "cover_at": 0.5,
+ "cta": [
+  "O que você sabe, mas não faz?",
+  "Comenta *ESPÍRITO*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_1901/entrega/reels_v2/09_o_dificil_e_fazer.mp4",
+ "blks": [
+  "dificil",
+  "querer"
+ ],
+ "from": "A gente sabe que tem que tomar dois",
+ "to": "tanto o querer como o efetuar.",
+ "handle": "seumissias",
+ "title_stack": [
+  [
+   "O difícil",
+   "s"
+  ],
+  [
+   "é",
+   "i"
+  ],
+  [
+   "fazer.",
+   "b"
+  ]
+ ],
+ "emph": [
+  "água",
+  "exercício.",
+  "açúcar.",
+  "orar.",
+  "perdoar.",
+  "força.",
+  "querer",
+  "efetuar."
+ ],
+ "stacks": [
+  {
+   "lines": [
+    [
+     "o difícil",
+     "s",
+     "O difícil é fazer.|0"
+    ],
+    [
+     "é",
+     "i",
+     "O difícil é fazer.|2"
+    ],
+    [
+     "fazer.",
+     "b",
+     "O difícil é fazer.|3"
+    ]
+   ],
+   "hold": 1.0
+  },
+  {
+   "lines": [
+    [
+     "é através do teu",
+     "s",
+     "É através do teu Espírito Santo agindo|0"
+    ],
+    [
+     "Espírito",
+     "i",
+     "É através do teu Espírito Santo agindo|4"
+    ],
+    [
+     "Santo.",
+     "b",
+     "É através do teu Espírito Santo agindo|5"
+    ]
+   ],
+   "hold": 1.4
+  }
+ ],
+ "flash": [
+  [
+   "É através do teu Espírito Santo agindo",
+   "white"
+  ]
+ ],
+ "music_db": -10
+}
