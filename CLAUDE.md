@@ -57,10 +57,10 @@
 ## Hook no padrão Zé Bruno (regra do Manoel, 12/12/2026: Seu Missias E Desenvolve Mais)
 Modelo: "Servo ou rei?" (Drive: `servo_ou_rei_preview_720p.mp4` + `SEO_servo_ou_rei.md`, canal Chamados por Deus). Todo vídeo longo abre assim:
 1. **Hook de ~60–70 s** (capítulo "0:00 <pergunta/tema>"): montagem das frases mais fortes da própria gravação, de pontos diferentes, em ordem de tensão crescente (provocação → contraste/denúncia → verdade dura). Termina num **corte em suspense**: a última frase para antes da conclusão (ex.: "Se eu quero um Deus para me dar o que eu quero, é porque eu sou—" e corta).
-2. **Ponte "Para quem é esta mensagem" (~15–20 s)**, falada por um apresentador (no Zé Bruno, avatar do Google Flow), em 3 frases fixas: "Se você [situação/dor do público], esta mensagem é pra você. Você vai entender [promessa concreta]. Seja abençoado por esta mensagem e se inscreva no canal pra receber mais vídeos como este." (na D+, adaptar o fecho à identidade do canal). Entregar o roteiro da ponte no arquivo de publicação.
+2. **Sem ponte/avatar nos vídeos do Manoel** (Seu Missias e D+, decisão de 12/12/2026): depois do corte em suspense, entra direto o título cinético e a pregação/aula.
 3. A pregação/aula começa (leitura do texto ou abertura), sem apresentação lenta.
 - Título no padrão **afirmação-mistério** ("A Tentação Oculta de Querer Ser Deus | Pr. Zé Bruno"), 2 alternativas no mesmo padrão; **texto da thumb diferente do título** e mais forte ("O DIABO NÃO QUER / QUE VOCÊ O ADORE").
-- Capítulos contam o hook e a ponte (0:00 hook · ~1:10 "Para quem é esta mensagem" · depois o conteúdo).
+- Capítulos contam o hook (0:00 hook · ~1:10 início do conteúdo).
 - Título, thumb e hook com processo cuidadoso (pesquisa, 3 opções, escolha justificada): é isso que decide o clique.
 
 ## Gancho matador em TODO vídeo (meta do canal: DHO no lugar da música)
