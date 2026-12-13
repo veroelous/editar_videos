@@ -13,6 +13,7 @@ W, H, FPS = 1920, 1080, 30
 SP = float(os.environ.get("SP", 1.15))          # 1.0 = sem acelerar (base = bruto.mp4)
 BASE = os.environ.get("BASE", f"{E}/base_fast.mov")
 PRO = os.environ.get("PRO", "") == "1"          # gradação de cinema (pro.py) + texto atrás da pessoa
+BGDIM = float(os.environ.get("BGDIM", 0))       # >0 (com PRO=1): escurece e desfoca só o fundo (ex.: marca de outro contexto projetada atrás)
 END_CARD = 20.0
 PAL = dict(bg=(14, 16, 26), ink=(255, 255, 255), accent=(43, 107, 251), cream=(255, 211, 77), glow=(43, 107, 251), muted=(170, 175, 190))
 GOLD, BLUE, INK, MUTED = PAL["cream"], PAL["accent"], PAL["ink"], PAL["muted"]
@@ -429,6 +430,17 @@ def grade(img):
     for c in range(3): o[..., c] = _LUT[:, c][a[..., c]]
     return Image.fromarray(((o.astype(np.uint16) * _V16) >> 8).astype(np.uint8))
 
+_BSEG = [None, -9.0]
+def bg_dim(src, t):
+    """Fundo escurecido (BGDIM) e levemente desfocado; a pessoa fica intacta (segmentação)."""
+    if _BSEG[0] is None: _BSEG[0] = pro.Segmenter(ema=0.6)
+    if t - _BSEG[1] > 0.2: _BSEG[0].prev = None
+    _BSEG[1] = t
+    m = _BSEG[0](src)
+    b = src.resize((480, 270), Image.BILINEAR).filter(ImageFilter.GaussianBlur(5)).resize((W, H), Image.BICUBIC)
+    b = Image.blend(b, Image.new("RGB", (W, H), PAL["bg"]), BGDIM)
+    b.paste(src, (0, 0), Image.fromarray((m * 255).astype(np.uint8))); return b
+
 _SEG = [None, -9.0]
 def depth_compose(frame, t, e):
     if _SEG[0] is None: _SEG[0] = pro.Segmenter()
@@ -524,6 +536,7 @@ def render(src, t):
     if t >= BASE_DUR: return end_card(t)
     act = [e for e in EV if e["t0"] <= t < e["t1"]]
     if PRO: src = grade(src)
+    if PRO and BGDIM > 0: src = bg_dim(src, t)
     pan = next((e for e in act if e["kind"] == "panel"), None)
     frame = compose_panel(src, t, pan) if pan else full_frame(src, t)
     dep = next((e for e in act if e["kind"] == "depth"), None)

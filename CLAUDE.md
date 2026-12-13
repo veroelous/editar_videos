@@ -50,6 +50,11 @@
     - escolher **só os trechos com mais potencial de engajamento**: gancho forte nos 3 primeiros segundos, ideia completa sozinha, frase de efeito, contraste, ilustração ou humor;
     - descartar trechos explicativos ou históricos sem aplicação, mesmo que sobrem poucos reels;
     - entregar também título de Shorts e descrição única (Reels e Shorts).
+- **NÃO FAZER THUMBNAIL (regra do Manoel, 13/12/2026, vale para todos os canais):** ele faz as thumbs no GPT ("fica muito melhor lá"). Não gastar tempo renderizando thumb. Entregar só:
+  - as 3 ideias (conceito, expressão/gesto, texto da thumb ≠ título, palavra-chave em destaque);
+  - os tempos dos quadros da gravação que servem de foto, se ajudar (opcional, sem montar a arte);
+  - **um prompt pronto para colar no GPT** por versão, no `Informações para publicar.md`.
+  Os padrões abaixo (Seu Missias e D+) passam a valer como **guia para as ideias e os prompts**, não para render. Os scripts `thumb_palco.py` / `thumb_dmais2.py` só se ele pedir.
 - **Thumb do Seu Missias (padrão do canal, print de 04/12/2026):** `pipelines/thumbnails/thumb_palco.py` — foto real do palco com fundo desfocado e escuro, pregador grande à direita com gesto (braço erguido, celular na mão, apontando), kicker pequeno espaçado (ex.: "JOÃO 15"), linha 1 branca + linha 2 em itálico dourado, fio dourado curto. Nada de recorte flutuando com contorno brilhante nem enfeites. Escolher o quadro varrendo a pregação (rosto de frente, olhos abertos, gesto) e entregar 3 versões para o "Testar e comparar" do YouTube.
 - **Thumb da Desenvolve Mais (regra de 06/12/2026, depois do "não me fazem parar"):** `pipelines/thumbnails/thumb_dmais2.py`.
   - varrer a gravação por **emoção forte** (sobrancelha erguida/"sério?", olhos arregalados, mão na cabeça, gesto). Rosto neutro não serve;

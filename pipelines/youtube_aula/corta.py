@@ -101,10 +101,11 @@ by_src = {}
 for src, fa, fb, fid in segs: by_src.setdefault((fid, src), []).append((fa, fb))
 parts = []
 for j, ((_, src), rr) in enumerate(by_src.items()):
-    expr = "+".join(f"between(n,{fa},{fb - 1})" for fa, fb in rr)
+    f0 = max(0, min(fa for fa, _ in rr) - 1)   # pula direto para o 1º quadro usado (seek preciso), em vez de decodificar a fonte inteira
+    expr = "+".join(f"between(n,{fa - f0},{fb - 1 - f0})" for fa, fb in rr)
     open(f"{E}/sel_{j}.txt", "w").write(f"fps={FPS},scale={W}:{H}:flags=lanczos,setsar=1,select='{expr}',setpts=N/{FPS}/TB")
     out = f"{E}/vpart_{j}.mp4"; parts.append(out)
-    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f"{D}/{src}", "-filter_script:v", f"{E}/sel_{j}.txt", "-an",
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{f0 / FPS:.4f}", "-t", f"{(max(fb for _, fb in rr) - f0 + 2) / FPS:.4f}", "-i", f"{D}/{src}", "-filter_script:v", f"{E}/sel_{j}.txt", "-an",
                     "-c:v", "libx264", "-preset", "fast", "-crf", str(C.get("crf", 16)), "-pix_fmt", "yuv420p", "-r", str(FPS), out], check=True)
     want = sum(fb - fa for fa, fb in rr)
     got = int(subprocess.check_output(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", out]).decode())

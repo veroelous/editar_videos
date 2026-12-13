@@ -22,6 +22,10 @@ def build(video, t, cx, out, lines, zoom=1.35, fxr=0.68):
     mask = person_mask(base).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(2))
     a = np.asarray(base).astype(np.float32) / 255; xs = np.linspace(0, 1, W)[None, :, None]; ys = np.linspace(-1, 1, H)[:, None, None]
     m = np.asarray(mask).astype(np.float32)[..., None] / 255
+    BGD = float(os.environ.get("THUMB_BGDIM", 0))                        # >0: escurece/desfoca só o fundo (marca de outro contexto atrás dele)
+    if BGD > 0:
+        ab = np.asarray(base.filter(ImageFilter.GaussianBlur(14))).astype(np.float32) / 255
+        a = a * m + ab * (1 - m) * (1 - BGD)
     dark = 1 - 0.62 * np.clip((0.62 - xs) / 0.5, 0, 1) ** 1.2            # degradê só do lado do texto (cenário continua visível)
     a = a * (m + (1 - m) * dark)
     a *= 1 - 0.25 * np.clip(((xs - 0.5) * 2) ** 2 * 0.5 + ys ** 2 * 0.6 - 0.2, 0, 1)
