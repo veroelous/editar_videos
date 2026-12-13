@@ -56,6 +56,7 @@ R = [
       cta=["Qual ministério ninguém vê na sua igreja?", "Comenta *HONRA*."],
       blks=["honra"],
       **{"from": "Não é você que honra.", "to": "É ele que tem que ver."},
+      skip=[["Tem ministério na igreja que é mais,", "tem ministério que é o anos da igreja."]],
       title_stack=[["A parte", "s"], ["menos honrosa", "i"], ["é a mais importante.", "b"]],
       title_until="mais honrosa no corpo.",
       stacks=[{"lines": [["quem tem", "s", "mas quem tem que ver"], ["que ver", "i", "tem que ver"], ["vai ver.", "b", "vai ver."]], "hold": 1.4}],

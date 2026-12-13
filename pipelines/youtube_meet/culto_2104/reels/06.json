@@ -16,6 +16,12 @@
  ],
  "from": "Não é você que honra.",
  "to": "É ele que tem que ver.",
+ "skip": [
+  [
+   "Tem ministério na igreja que é mais,",
+   "tem ministério que é o anos da igreja."
+  ]
+ ],
  "title_stack": [
   [
    "A parte",

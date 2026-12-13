@@ -247,7 +247,7 @@ A parte menos honrosa é a mais importante | Orações sem resposta
 ```
 Descrição:
 ```
-Não é você que decide qual parte do corpo é mais honrosa. Tem ministério que fica em cima do palco e tem ministério que ninguém vê. A parte menos honrosa é a mais importante. Ninguém está vendo? Quem tem que ver vai ver.
+Não é você que decide qual parte do corpo é mais honrosa. A parte da igreja menos honrosa é a mais importante. "Ah, mas isso aqui ninguém está nem vendo." Quem tem que ver vai ver.
 
 💬 Qual ministério ninguém vê na sua igreja? Comenta HONRA.
 ▶ Pregação completa no canal Seu Missias.
