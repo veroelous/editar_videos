@@ -26,7 +26,7 @@ depth(0.0, Wt(Hk(1382)) - 0.15, [(0.0, "", "VOCÊ VIROU", 0.235, 0.36, 104, INKc
 depth(Wt(Hk(1382)) - 0.05, We(Hk(1391)) + 0.3, [(0.0, "", "VOCÊ NÃO É", 0.235, 0.35, 110, INKc), (0.25, "", "MÁQUINA", 0.235, 0.52, 150, GOLDc), (1.2, "", "você é uma pessoa", 0.235, 0.66, 64, INKc)])
 stmt(Wt(Hk(1170)) - 0.2, We(Hk(1191)) + 0.3, [("sonhou com liberdade", "ink"), ("e vive mais preso do que empregado", "gold")])
 stmt(Wt(Hk(503)) - 0.15, We(Hk(518)) + 0.4, [("não adianta ter faturamento", "ink"), ("e não ter presença", "gold")])
-depth(Wt(Hk(1955)) - 0.1, We(Hk(1961)) + 0.4, [(0.0, "", "ISSO NÃO É", 0.235, 0.37, 100, INKc), (0.15, "", "DEDICAÇÃO", 0.235, 0.50, 116, INKc), (0.9, "", "É ESGOTAMENTO", 0.235, 0.65, 104, GOLDc)])
+depth(Wt(Hk(1955)) - 0.1, We(Hk(1961)) + 0.4, [(0.0, "", "ISSO NÃO É", 0.235, 0.37, 100, INKc), (0.15, "", "DEDICAÇÃO", 0.235, 0.50, 116, INKc), (0.9, "", "É ESGOTAMENTO", 0.225, 0.65, 84, GOLDc)])
 stmt(Wt(Hk(1993)) - 0.15, We(Hk(2011)) + 0.3, [("sua empresa existe", "ink"), ("por causa da sua família", "gold")])
 # a pergunta fica sem texto: só ele, para o corte em suspense
 
@@ -43,7 +43,7 @@ P(c, eB(256) + 0.8, "Antes do CNPJ", "tem um CPF", [
 ev("lower", tB(277) - 0.2, tB(277) + 5.2, name="Manoel Gonçalves", role="Desenvolve Mais · desenvolvimento de pessoas")
 ev("comment", tB(284) + 0.3, eB(308) + 0.6, text="O que o trabalho tem tirado da sua vida?")
 stmt(a("chega", 309, -0.2), eB(325) + 1.0, [("em casa,", "ink"), ("mas ainda no trabalho", "gold")])
-ev("subscribe", tB(326) + 0.1, tB(326) + 5.4, small=True)
+ev("subscribe", tB(326) + 1.2, tB(326) + 6.4, small=True)
 
 # ---------------------------------------------------------------- capítulos em tela inteira
 CH = [("Controle sem fé", B(374)), ("O que a planilha não mostra", B(603)), ("O negócio não é Deus", B(976)),
@@ -166,7 +166,7 @@ P(c, eB(1982) + 0.6, "Pare de chamar", "uma vida saudável", [
     row(a("Parar", 1915), "warning", "Bagunça de fase", "não é fase, isso é bagunça"),
     row(a("esgotamento", 1934), "tired_face", "Esgotamento de dedicação", "isso não é dedicação, é esgotamento"),
     row(a("ausência", 1962), "house", "Ausência de responsabilidade", "você também tem que ser presente")])
-depth(tB(1993) - 0.1, eB(2011) + 0.8, [(0.0, "", "SUA EMPRESA", 0.235, 0.36, 104, INKc), (0.2, "", "EXISTE POR CAUSA", 0.235, 0.49, 80, INKc), (0.5, "", "DA SUA FAMÍLIA", 0.235, 0.62, 96, GOLDc)])
+depth(tB(1993) - 0.1, eB(2011) + 0.8, [(0.0, "", "SUA EMPRESA", 0.225, 0.36, 92, INKc), (0.2, "", "EXISTE POR CAUSA", 0.225, 0.48, 66, INKc), (0.5, "", "DA SUA FAMÍLIA", 0.225, 0.60, 78, GOLDc)])
 c = tB(2012) - 0.2
 P(c, eB(2065) + 0.6, "Uma vida saudável", "na prática", [
     num(a("Uma", 2012), 1, "folded_hands", "Pede perdão"),
@@ -183,7 +183,14 @@ P(c, eB(2208) + 0.6, "Fé no negócio", "não é frase bonita na parede", [
     row(a("Pagar", 2195), "money_bag", "Pagar o que precisa ser pago"),
     row(a("Reconhecer", 2205), "check_mark_button", "Reconhecer o erro, não manipular")])
 stmt(a("você", 2209, -0.1), eB(2219) + 0.6, [("você não precisa", "ink"), ("carregar tudo sozinho", "gold")])
-ev("subscribe", tB(2220), tB(2220) + 5.5, small=False)
+ev("subscribe", eB(2219) + 0.75, eB(2219) + 6.2, small=False)
 stmt(a("como", 2256, -0.1), eB(2276) + 0.6, [("como construir algo sólido", "ink"), ("sem deixar de ser quem Deus me chamou para ser?", "gold")])
 t = tB(2319) - 0.2
-ev("kinetic", t, BASE_DUR + 0.5, kicker="a empresa importa", title="A PESSOA POR TRÁS DELA IMPORTA MAIS", exit=None, y=880, size=92)
+ev("kinetic", t, BASE_DUR + 0.5, kicker="a empresa importa", title="A PESSOA POR TRÁS DELA IMPORTA MAIS", exit=None, y=880, size=74)
+
+# nada de card/painel por cima de capítulo, título cinético ou outro card: o anterior termina antes
+_cuts = sorted(e["t0"] for e in EV if e["kind"] in ("chapter", "kinetic", "statement", "panel", "subscribe"))
+for e in EV:
+    if e["kind"] in ("statement", "panel", "depth"):
+        nxt = [c for c in _cuts if e["t0"] + 0.5 < c < e["t1"]]
+        if nxt: e["t1"] = nxt[0] - 0.1

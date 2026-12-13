@@ -67,11 +67,11 @@ Duração: 14:06 de fala + 20 s de tela final = **14:26**. A direção sugeria 8
 | 0:53 | "Antes de um CNPJ tem um CPF" | Título cinético "fé e negócios · O PREÇO OCULTO DE EMPREENDER"; painel "Antes do CNPJ / tem um CPF" |
 | ~1:38 | "Uma pessoa que sorri por fora…" | **CTA de comentário cedo:** "O que o trabalho tem tirado da sua vida?" + nome/cargo |
 | ~1:52 | "chega em casa fisicamente…" | Card "em casa, mas ainda no trabalho"; inscreva-se pequeno |
-| 2:17 | Cap. 1 Controle sem fé | Painel "Eu acredito em gestão" (chips); "tem gente que…"; "não adianta ter faturamento…"; "uma não substitui a outra" |
-| 4:04 | Cap. 2 O que a planilha não mostra | Tabela mostra/não mostra; texto atrás dele "GESTÃO para a empresa / DIREÇÃO para a pessoa"; "fé + responsabilidade"; "eu estou falando de…" |
+| 2:18 | Cap. 1 Controle sem fé | Painel "Eu acredito em gestão" (chips); "tem gente que…"; "não adianta ter faturamento…"; "uma não substitui a outra" |
+| 4:05 | Cap. 2 O que a planilha não mostra | Tabela mostra/não mostra; texto atrás dele "GESTÃO para a empresa / DIREÇÃO para a pessoa"; "fé + responsabilidade"; "eu estou falando de…" |
 | 6:06 | Cap. 3 O negócio não é Deus | Texto atrás dele "NÃO IDOLATRE A SUA EMPRESA"; "Jesus é o centro"; "isso se torna uma prisão" |
-| 6:42 | Cap. 4 Preso no próprio negócio | Painel "preso em…" (WhatsApp, caixa, agenda, aprovação); "você não é fraco"; "talvez o problema…"; "vai pressionando"; texto atrás "VOCÊ NÃO É MÁQUINA"; "uma pessoa precisa de…" |
-| 8:22 | Cap. 5 Fé e gestão juntas | Tabela Fé × Gestão; "gestão sem fé vira dureza…"; "Vamos…"; "na prática: urgência atrás de urgência" |
+| 6:43 | Cap. 4 Preso no próprio negócio | Painel "preso em…" (WhatsApp, caixa, agenda, aprovação); "você não é fraco"; "talvez o problema…"; "vai pressionando"; texto atrás "VOCÊ NÃO É MÁQUINA"; "uma pessoa precisa de…" |
+| 8:23 | Cap. 5 Fé e gestão juntas | Tabela Fé × Gestão; "gestão sem fé vira dureza…"; "Vamos…"; "na prática: urgência atrás de urgência" |
 | 9:59 | Cap. 6 Que pessoa você está se tornando? | Texto atrás dele com a pergunta; "consciência é o primeiro passo"; as 4 perguntas; "empresa saudável não depende de uma pessoa se destruir" |
 | 11:09 | Cap. 7 Uma vida saudável | "Pare de chamar…" (bagunça/fase, esgotamento/dedicação, ausência/responsabilidade); texto atrás "SUA EMPRESA EXISTE POR CAUSA DA SUA FAMÍLIA"; checklist 1–4; "cuide da sua saúde"; "volte a orar pedindo sabedoria"; "fé no negócio…"; inscreva-se grande |
 | ~14:04 | "a empresa importa, mas a pessoa por trás da empresa importa mais" | Título cinético final "a empresa importa · A PESSOA POR TRÁS DELA IMPORTA MAIS" |

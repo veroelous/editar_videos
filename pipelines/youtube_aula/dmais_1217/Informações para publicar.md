@@ -102,11 +102,11 @@ Instagram: @desenvolvemaisbr
 Capítulos:
 0:00 Você não é uma máquina
 0:53 Antes do CNPJ, tem um CPF
-2:17 Controle sem fé
-4:04 O que a planilha não mostra
+2:18 Controle sem fé
+4:05 O que a planilha não mostra
 6:06 O negócio não é Deus
-6:42 Preso no próprio negócio
-8:22 Fé e gestão juntas
+6:43 Preso no próprio negócio
+8:23 Fé e gestão juntas
 9:59 Que pessoa você está se tornando?
 11:09 Uma vida saudável
 
