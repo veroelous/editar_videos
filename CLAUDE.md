@@ -42,6 +42,11 @@
   - palco em tela cheia como base, zoom suave acompanhando o pregador, painel de vidro do lado oposto, frases e versículos sobre o palco desfocado, capítulos sobreposto, sem trilha (só efeitos), mesma identidade (grafite, Inter + Instrument Serif com itálico dourado);
   - **sincronia:** sempre transcrever o áudio do próprio vídeo-fonte. Se a transcrição veio de outro arquivo, realinhar com `pipelines/youtube_meet/alinha_transcricao.py`;
   - **reels/shorts:** `pipelines/youtube_meet/reel_palco.py` (no máximo 90 s, 1,15x, capa no 1º quadro, legenda sincronizada, CTA "Comenta PALAVRA");
+    - **câmera acompanha o pregador (regra do Manoel, 13/12/2026):**
+      - se fechar o close nele, o recorte tem que segui-lo quando ele anda de um lado para o outro; a tela nunca pode ficar vazia nem com ele cortado na borda;
+      - andando rápido, abrir o plano (amplo, ele aparece andando);
+      - o `reel_palco2.py` faz isso com rastreio fino (5/s) nos trechos do reel e plano que abre com a velocidade;
+      - conferir com `reel_palco2.py <reel.json> sheet 60` antes de entregar. Se o log disser "AVISO: pregador fora do quadro", cortar esse trecho do reel;
     - escolher **só os trechos com mais potencial de engajamento**: gancho forte nos 3 primeiros segundos, ideia completa sozinha, frase de efeito, contraste, ilustração ou humor;
     - descartar trechos explicativos ou históricos sem aplicação, mesmo que sobrem poucos reels;
     - entregar também título de Shorts e descrição única (Reels e Shorts).

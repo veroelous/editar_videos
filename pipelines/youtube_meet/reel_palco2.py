@@ -122,14 +122,79 @@ def shot(t):
     return LEV[lvl] * push
 
 # ------------------------------------------------------------------ vídeo
-def person(ts):
+def person_coarse(ts):
     i = ts / TRK["dt"]; n = np.arange(len(TRK["x"])); return float(np.interp(i, n, TRK["x"])), float(np.interp(i, n, TRK["y"]))
+
+# Câmera que acompanha (regra do Manoel, 13/12/2026): o track.json do longo tem 1 ponto a cada 2 s e é muito suavizado,
+# então o close ficava para trás quando ele anda e a tela esvaziava. Aqui: rastreio fino (5/s) só nos trechos do reel,
+# suavização curta (~0,4 s) dentro de cada trecho; e plano que abre sozinho quando ele anda rápido (ver SHOTS abaixo).
+FDT = 0.2
+def fine_track():
+    cache = f"{TMP}/track_fine.json"; key = [[round(a, 3), round(b, 3)] for a, b, _ in SEG]
+    if os.path.exists(cache):
+        c = json.load(open(cache))
+        if c.get("key") == key: return c["segs"]
+    import cv2, mediapipe as mp
+    from mediapipe.tasks.python import vision, BaseOptions
+    from scipy.ndimage import median_filter, gaussian_filter1d
+    sg = vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(base_options=BaseOptions(
+        model_asset_path="/tmp/claude-0/-home-user-editar-videos/0ca601e2-5ead-5526-97c2-0a2240f4e1d5/scratchpad/models/selfie_multiclass.tflite"),
+        output_category_mask=True))
+    segs = []
+    for s0, s1, _ in SEG:
+        p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{s0:.3f}", "-t", f"{s1 - s0 + 0.4:.3f}", "-i", SRC, "-vf", f"fps={1 / FDT},scale=960:540",
+                              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        xs, ys, ws_ = [], [], []
+        while True:
+            b = p.stdout.read(960 * 540 * 3)
+            if len(b) < 960 * 540 * 3: break
+            im = np.frombuffer(b, np.uint8).reshape(540, 960, 3)
+            m = (np.squeeze(sg.segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(im))).category_mask.numpy_view()) > 0).astype(np.uint8)
+            n, lab, st_, cen = cv2.connectedComponentsWithStats(m)
+            i = 1 + int(np.argmax(st_[1:, 4])) if n > 1 else 0
+            if i and st_[i, 4] > 600: xs.append(2 * cen[i, 0]); ys.append(2 * st_[i, 1]); ws_.append(2 * st_[i, 2])
+            else: xs.append(np.nan); ys.append(np.nan); ws_.append(np.nan)
+        xs, ys = np.array(xs), np.array(ys); ok = ~np.isnan(xs); idx = np.arange(len(xs)); miss = (~ok).astype(int).tolist()
+        if ok.sum() == 0: cx, cy = person_coarse((s0 + s1) / 2); xs[:] = cx; ys[:] = cy
+        else: xs = np.interp(idx, idx[ok], xs[ok]); ys = np.interp(idx, idx[ok], ys[ok])
+        if len(xs) > 4: xs = gaussian_filter1d(median_filter(xs, 3), 2.0); ys = gaussian_filter1d(median_filter(ys, 3), 2.5)
+        segs.append(dict(s0=s0, x=xs.round(1).tolist(), y=ys.round(1).tolist(), miss=miss))
+    json.dump({"key": key, "segs": segs}, open(cache, "w")); return segs
+FT = fine_track() if MODE in ("render", "sheet") else []
+def _ft(ts):
+    for s in FT:
+        if s["s0"] - 0.05 <= ts <= s["s0"] + len(s["x"]) * FDT: return s
+    return None
+def person(ts):
+    s = _ft(ts)
+    if s is None: return person_coarse(ts)
+    i = (ts - s["s0"]) / FDT; n = np.arange(len(s["x"])); return float(np.interp(i, n, s["x"])), float(np.interp(i, n, s["y"]))
+def speed(ts):   # px/s na fonte (1920)
+    s = _ft(ts)
+    if s is None or len(s["x"]) < 3: return 0.0
+    i = int(min(max(round((ts - s["s0"]) / FDT), 1), len(s["x"]) - 2)); return abs(s["x"][i + 1] - s["x"][i - 1]) / (2 * FDT)
 def src_at(t):
     if t < HOLD: return None
     u = min(t - HOLD, SPEECH - 0.02)
     for s0, s1, oo in SEG:
         if u < oo + (s1 - s0): return s0 + (u - oo)
     return SEG[-1][1] - 0.05
+if FT:   # plano que acompanha o movimento: andando rápido → aberto; andando → no máximo médio
+    _new = []
+    for k, (t0, lv) in enumerate(SHOTS):
+        t1 = SHOTS[k + 1][0] if k + 1 < len(SHOTS) else T_CTA
+        sp = max([speed(src_at(t)) for t in np.arange(max(t0, HOLD), max(t1, HOLD + 0.01), 0.2) if src_at(t) is not None] or [0.0])
+        if sp > 260: lv = "W"
+        elif sp > 140 and lv == "C": lv = "M"
+        _new.append((t0, lv))
+    SHOTS[:] = _new
+    for s in FT:   # aviso: pregador fora do quadro por mais de 1 s (cortar o trecho)
+        run = 0
+        for j, m_ in enumerate(s["miss"] + [0]):
+            if m_: run += 1
+            elif run:
+                if run * FDT > 1.0: print(f"AVISO: pregador fora do quadro {run * FDT:.1f} s na fonte {s['s0'] + (j - run) * FDT:.1f}", flush=True)
+                run = 0
 _dec = {"p": None, "k": None, "f": None, "img": None}
 def frame_at(ts, k):
     fi = int(round((ts - SEG[k][0]) * FPS))
@@ -241,9 +306,10 @@ _px, _py = person(COVER_TS); AVATAR = COVER.crop((int(_px - 65), int(_py), int(_
 if MODE == "cover":
     render(0).save(OUT.replace(".mp4", "_capa.jpg"), quality=92); print("capa ok"); sys.exit()
 if MODE == "sheet":   # folha de conferência: 12 quadros espalhados
-    ts_ = [0.0] + [float(x) for x in np.linspace(HOLD + 0.5, TOTAL - 0.6, 11)]
-    th = [render(t).resize((270, 480)) for t in ts_]; sh = Image.new("RGB", (270 * 6, 480 * 2))
-    for i, im in enumerate(th): sh.paste(im, ((i % 6) * 270, (i // 6) * 480))
+    NS = int(sys.argv[3]) if len(sys.argv) > 3 else 12   # "sheet 48": folha densa para conferir se a câmera acompanha
+    ts_ = [0.0] + [float(x) for x in np.linspace(HOLD + 0.5, TOTAL - 0.6, NS - 1)]
+    th = [render(t).resize((270, 480)) for t in ts_]; rows = (NS + 11) // 12; sh = Image.new("RGB", (270 * 12, 480 * rows))
+    for i, im in enumerate(th): sh.paste(im, ((i % 12) * 270, (i // 12) * 480))
     sh.save(OUT.replace(".mp4", "_folha.jpg"), quality=88); print("folha ok", [round(x, 1) for x in ts_]); sys.exit()
 
 # ------------------------------------------------------------------ áudio: voz + pad + efeitos
