@@ -33,16 +33,19 @@ for sp in PLAN["spans"]:
     if sp[0] == "card": ranges.append(dict(card=True, dur=float(sp[1]), blk=sp[2])); continue
     seg, a, b, blk = sp[:4]; mode = sp[4] if len(sp) > 4 else "tile"
     ws = WSRC[seg]; cur = dict(seg=seg, a=a, blk=blk, mode=mode)
+    HMW = PLAN.get("hook_maxword") if blk == "hook" else None   # hook: a transcrição estica a palavra sobre a pausa; aperta
+    we = (lambda i: min(ws[i]["end"], ws[i]["start"] + HMW)) if HMW else (lambda i: ws[i]["end"])
+    g = PLAN.get("hook_gap", 0.45) if HMW else GAP
     for i in range(a + 1, b + 1):
-        if ws[i]["start"] - ws[i - 1]["end"] > GAP: cur["b"] = i - 1; ranges.append(cur); cur = dict(seg=seg, a=i, blk=blk, mode=mode)
-    cur["b"] = b; ranges.append(cur)
+        if ws[i]["start"] - we(i - 1) > g: cur["b"] = i - 1; cur["cap"] = we(i - 1); ranges.append(cur); cur = dict(seg=seg, a=i, blk=blk, mode=mode)
+    cur["b"] = b; cur["cap"] = we(b); ranges.append(cur)
 o = 0.0; WORDS = []; WD = {}; BLK = {}
 for k, r in enumerate(ranges):
     if r.get("card"):
         r["nf"] = round(r["dur"] * FPS); r["d"] = r["nf"] / FPS; r["o"] = o; BLK[r["blk"]] = [o, o + r["d"]]; o += r["d"]; continue
     ws = WSRC[r["seg"]]; off = OFF[r["seg"]]; a, b = r["a"], r["b"]
     prev_end = ws[a - 1]["end"] if a > 0 else 0; nxt = ws[b + 1]["start"] if b + 1 < len(ws) else ws[b]["end"] + 1
-    r["s"] = off + max(ws[a]["start"] - PRE, prev_end + 0.01); r["e"] = off + min(ws[b]["end"] + POST, nxt - 0.01)
+    r["s"] = off + max(ws[a]["start"] - PRE, prev_end + 0.01); r["e"] = off + min(r.get("cap", ws[b]["end"]) + POST, nxt - 0.01)
     fc = [f[1] for f in FT if r["s"] - 4 <= f[0] <= r["e"] + 4]
     r["x"] = int(min(max((float(np.median(fc)) if fc else 1036.0) - TILE["s"] / 2, TILE["x0"]), TILE["x1"] - TILE["s"]))
     d = r["e"] - r["s"]; r["nf"] = max(1, round(d * FPS)); r["o"] = o; r["d"] = r["nf"] / FPS

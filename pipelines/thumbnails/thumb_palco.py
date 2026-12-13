@@ -24,7 +24,11 @@ def person_mask(img):
     seg = vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(
         base_options=BaseOptions(model_asset_path=f"{MODELS}/selfie_multiclass.tflite"), output_category_mask=True))
     cat = np.squeeze(seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.asarray(img))).category_mask.numpy_view()).copy(); seg.close()
-    return Image.fromarray(((cat > 0) * 255).astype(np.uint8))
+    m = (cat > 0).astype(np.uint8)
+    import cv2   # fica só a maior região (o pregador): flores/objetos claros às vezes entram na máscara
+    nl, lab, stt, _ = cv2.connectedComponentsWithStats(m, 8)
+    if nl > 2: m = (lab == 1 + int(np.argmax(stt[1:, cv2.CC_STAT_AREA]))).astype(np.uint8)
+    return Image.fromarray(m * 255)
 
 def build(video, t, face, out, l1, l2, kicker="", face_x=0.70, face_h=0.16):
     cx, cy, fh = face
@@ -59,7 +63,7 @@ def build(video, t, face, out, l1, l2, kicker="", face_x=0.70, face_h=0.16):
     # mede a altura do bloco para centralizar na vertical
     tmp = Image.new("RGBA", (W, H)); s1 = st.line_rich(tmp, l1, x, 0, 210, 1.0, maxw=880); s2 = st.line_rich(tmp, l2, x, 0, s1, 1.0, maxw=880)
     block = (70 if kicker else 0) + s1 * 0.98 + s2 * 1.1 + 60
-    y = (H - block) / 2 - 20
+    y = (H - block) / 2 - 20 + float(os.environ.get("THUMB_DY", 0))   # THUMB_DY<0 sobe o texto (ex.: mão na frente)
     if kicker: st.kicker(L, kicker, x + 4, y, 0.95, size=30); y += 70
     st.line_rich(L, l1, x, y, s1, 1.0, maxw=880); y += s1 * 0.98
     st.line_rich(L, l2, x, y, s2, 1.0, maxw=880); y += s2 * 1.1 + 40

@@ -1,0 +1,1400 @@
+{
+ "id": "culto2104",
+ "proj": "/home/user/editar_videos/brutos/culto_2104",
+ "src": "/home/user/editar_videos/brutos/culto_2104/dl/culto.mp4",
+ "audio_only": false,
+ "segs": {
+  "1": 0.0
+ },
+ "layout": "stage",
+ "max_dur": {
+  "c_": 13.0,
+  "c_flow": 26.0,
+  "c_list": 22.0,
+  "c_versus": 16.0,
+  "c_verse": 16.0,
+  "f_": 6.5,
+  "f_verse": 9.0
+ },
+ "fps": 26.08695652173913,
+ "speed": 1.15,
+ "gap": 999.0,
+ "fade_in": 1.0,
+ "fade_out": 2.5,
+ "part_crf": 21,
+ "tfile": {
+  "1": "culto.json"
+ },
+ "tag": "Pregação · orações sem resposta",
+ "cold_title": "Por que suas orações não têm resposta?",
+ "stage_ymax": 0.745,
+ "hook_maxword": 0.7,
+ "hook_gap": 0.45,
+ "stage_zooms": [
+  1.36,
+  1.46,
+  1.36,
+  1.54
+ ],
+ "voice_eq": "aexciter=amount=1.5:drive=6:blend=0:freq=2200:ceil=12000,equalizer=f=3200:t=q:w=1.2:g=4,highshelf=f=4500:g=6,equalizer=f=350:t=q:w=1:g=-3",
+ "fix": {
+  "Manuel,": "Manoel,",
+  "Manuel?": "Manoel?",
+  "Manuel.": "Manoel.",
+  "Manuel": "Manoel",
+  "Seia,": "Ceia,",
+  "Esté,": "Esther,",
+  "feste,": "fast,",
+  "urma": "Urbanova",
+  "lã": "Land",
+  "rover.": "Rover.",
+  "Atus": "Atos",
+  "Oséias": "Oseias",
+  "cumpridas,": "compridas,",
+  "vans": "vãs",
+  "masticar": "mastigar",
+  "capite.": "capte.",
+  "Capite.": "Capte.",
+  "dezeove.": "dezenove.",
+  "virrugas.": "verrugas.",
+  "Saúl,": "Saul,",
+  "Saúl?": "Saul?",
+  "peger,": "PG,",
+  "empeg,": "PG,",
+  "certares": "certos lugares",
+  "detorno": "dono",
+  "Sea": "Ceia",
+  "sea": "ceia",
+  "ness": "nessas"
+ },
+ "punch": [],
+ "spans": [
+  [
+   1,
+   4846,
+   4863,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   4864,
+   4881,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   3039,
+   3056,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   5149,
+   5197,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   5364,
+   5378,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   9686,
+   9709,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   9748,
+   9768,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   9620,
+   9639,
+   "hook",
+   "stage"
+  ],
+  [
+   "card",
+   4.2,
+   "intro"
+  ],
+  [
+   1,
+   2507,
+   2547,
+   "c1",
+   "stage"
+  ],
+  [
+   1,
+   2548,
+   2819,
+   "cta",
+   "stage"
+  ],
+  [
+   1,
+   2820,
+   2916,
+   "c2",
+   "stage"
+  ],
+  [
+   1,
+   2917,
+   3003,
+   "fariseu",
+   "stage"
+  ],
+  [
+   1,
+   3004,
+   3172,
+   "parte",
+   "stage"
+  ],
+  [
+   1,
+   3173,
+   3219,
+   "sesc",
+   "stage"
+  ],
+  [
+   1,
+   3229,
+   3261,
+   "sesc",
+   "stage"
+  ],
+  [
+   1,
+   3294,
+   3309,
+   "sesc",
+   "stage"
+  ],
+  [
+   1,
+   3310,
+   3343,
+   "c3",
+   "stage"
+  ],
+  [
+   1,
+   3384,
+   3400,
+   "c3",
+   "stage"
+  ],
+  [
+   1,
+   3401,
+   3474,
+   "mt65",
+   "stage"
+  ],
+  [
+   1,
+   3475,
+   3630,
+   "mt67",
+   "stage"
+  ],
+  [
+   1,
+   3631,
+   3717,
+   "segredo",
+   "stage"
+  ],
+  [
+   1,
+   3718,
+   3816,
+   "graca",
+   "stage"
+  ],
+  [
+   1,
+   3817,
+   3973,
+   "c4",
+   "stage"
+  ],
+  [
+   1,
+   3974,
+   4089,
+   "lc181",
+   "stage"
+  ],
+  [
+   1,
+   4090,
+   4163,
+   "lc187",
+   "stage"
+  ],
+  [
+   1,
+   4168,
+   4238,
+   "lc187",
+   "stage"
+  ],
+  [
+   1,
+   4239,
+   4448,
+   "reza",
+   "stage"
+  ],
+  [
+   1,
+   4449,
+   4565,
+   "c5",
+   "stage"
+  ],
+  [
+   1,
+   4566,
+   4648,
+   "examine",
+   "stage"
+  ],
+  [
+   1,
+   4649,
+   4696,
+   "lc115",
+   "stage"
+  ],
+  [
+   1,
+   4697,
+   4845,
+   "lc118",
+   "stage"
+  ],
+  [
+   1,
+   4846,
+   5117,
+   "cansar",
+   "stage"
+  ],
+  [
+   1,
+   5123,
+   5249,
+   "louvor",
+   "stage"
+  ],
+  [
+   1,
+   5250,
+   5277,
+   "c6",
+   "stage"
+  ],
+  [
+   1,
+   5278,
+   5325,
+   "lc1110",
+   "stage"
+  ],
+  [
+   1,
+   5326,
+   5433,
+   "pedindo",
+   "stage"
+  ],
+  [
+   1,
+   5434,
+   5639,
+   "caderno",
+   "stage"
+  ],
+  [
+   1,
+   5640,
+   5676,
+   "c7",
+   "stage"
+  ],
+  [
+   1,
+   5677,
+   5719,
+   "lc1111",
+   "stage"
+  ],
+  [
+   1,
+   5720,
+   5778,
+   "pedemal",
+   "stage"
+  ],
+  [
+   1,
+   5785,
+   5842,
+   "pedemal",
+   "stage"
+  ],
+  [
+   1,
+   5843,
+   5906,
+   "tg4",
+   "stage"
+  ],
+  [
+   1,
+   5907,
+   6026,
+   "urbanova",
+   "stage"
+  ],
+  [
+   1,
+   6027,
+   6082,
+   "orcerta",
+   "stage"
+  ],
+  [
+   1,
+   6083,
+   6204,
+   "c8",
+   "stage"
+  ],
+  [
+   1,
+   6205,
+   6387,
+   "saul",
+   "stage"
+  ],
+  [
+   1,
+   6388,
+   6447,
+   "manoel",
+   "stage"
+  ],
+  [
+   1,
+   6453,
+   6506,
+   "c9",
+   "stage"
+  ],
+  [
+   1,
+   6507,
+   6592,
+   "os46",
+   "stage"
+  ],
+  [
+   1,
+   6593,
+   6661,
+   "conhece",
+   "stage"
+  ],
+  [
+   1,
+   6662,
+   6686,
+   "c10",
+   "stage"
+  ],
+  [
+   1,
+   6687,
+   6818,
+   "1co1123",
+   "stage"
+  ],
+  [
+   1,
+   6826,
+   6889,
+   "1co1123",
+   "stage"
+  ],
+  [
+   1,
+   6890,
+   7010,
+   "1co111",
+   "stage"
+  ],
+  [
+   1,
+   7016,
+   7069,
+   "1co111",
+   "stage"
+  ],
+  [
+   1,
+   7291,
+   7538,
+   "1co1117",
+   "stage"
+  ],
+  [
+   1,
+   7539,
+   7587,
+   "ensinado",
+   "stage"
+  ],
+  [
+   1,
+   7602,
+   7617,
+   "ensinado",
+   "stage"
+  ],
+  [
+   1,
+   7633,
+   7715,
+   "ensinado",
+   "stage"
+  ],
+  [
+   1,
+   7716,
+   7787,
+   "novela",
+   "stage"
+  ],
+  [
+   1,
+   7788,
+   7830,
+   "errado",
+   "stage"
+  ],
+  [
+   1,
+   7831,
+   7930,
+   "1co1127",
+   "stage"
+  ],
+  [
+   1,
+   7931,
+   8090,
+   "boca",
+   "stage"
+  ],
+  [
+   1,
+   8091,
+   8108,
+   "c11",
+   "stage"
+  ],
+  [
+   1,
+   8109,
+   8266,
+   "1co1212",
+   "stage"
+  ],
+  [
+   1,
+   8267,
+   8406,
+   "igual",
+   "stage"
+  ],
+  [
+   1,
+   8407,
+   8496,
+   "c12",
+   "stage"
+  ],
+  [
+   1,
+   8497,
+   8572,
+   "1co1218",
+   "stage"
+  ],
+  [
+   1,
+   8573,
+   8641,
+   "deixa",
+   "stage"
+  ],
+  [
+   1,
+   8642,
+   8761,
+   "engolir",
+   "stage"
+  ],
+  [
+   1,
+   8762,
+   8781,
+   "c13",
+   "stage"
+  ],
+  [
+   1,
+   8836,
+   8840,
+   "c13",
+   "stage"
+  ],
+  [
+   1,
+   8841,
+   8967,
+   "1co1221",
+   "stage"
+  ],
+  [
+   1,
+   8968,
+   9031,
+   "crianca",
+   "stage"
+  ],
+  [
+   1,
+   9043,
+   9075,
+   "crianca",
+   "stage"
+  ],
+  [
+   1,
+   9076,
+   9253,
+   "honra",
+   "stage"
+  ],
+  [
+   1,
+   9254,
+   9276,
+   "1co1226",
+   "stage"
+  ],
+  [
+   1,
+   9277,
+   9333,
+   "1co1227",
+   "stage"
+  ],
+  [
+   1,
+   9334,
+   9417,
+   "somos",
+   "stage"
+  ],
+  [
+   1,
+   9418,
+   9544,
+   "naodigno",
+   "stage"
+  ],
+  [
+   1,
+   9545,
+   9558,
+   "c14",
+   "stage"
+  ],
+  [
+   1,
+   9559,
+   9607,
+   "at319",
+   "stage"
+  ],
+  [
+   1,
+   9608,
+   9670,
+   "v19",
+   "stage"
+  ],
+  [
+   1,
+   9671,
+   9830,
+   "c15",
+   "stage"
+  ],
+  [
+   1,
+   9831,
+   9986,
+   "verruga",
+   "stage"
+  ],
+  [
+   1,
+   9987,
+   10067,
+   "lc531",
+   "stage"
+  ],
+  [
+   1,
+   10068,
+   10188,
+   "tira",
+   "stage"
+  ],
+  [
+   1,
+   10189,
+   10290,
+   "globo",
+   "stage"
+  ],
+  [
+   1,
+   10291,
+   10304,
+   "c16",
+   "stage"
+  ],
+  [
+   1,
+   10305,
+   10437,
+   "principio",
+   "stage"
+  ],
+  [
+   1,
+   10438,
+   10487,
+   "fim1",
+   "stage"
+  ],
+  [
+   "card",
+   18.0,
+   "fim"
+  ]
+ ],
+ "events": [
+  {
+   "k": "intro",
+   "t0": "b:intro",
+   "t1": "B:intro",
+   "kicker": "Manoel Gonçalves · pregação",
+   "title": "O erro oculto *das orações sem resposta*",
+   "sub": "Mateus 6 · Lucas 11 · 1 Coríntios 12"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c1+0.6",
+   "t1": "b:c1+3.4",
+   "n": 1,
+   "title": "Passar tempo *com Deus*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c2+0.3",
+   "t1": "b:c2+3.4",
+   "n": 2,
+   "title": "O *tripé*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c3+0.3",
+   "t1": "b:c3+3.4",
+   "n": 3,
+   "title": "Orar *em secreto*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c4+0.3",
+   "t1": "b:c4+3.4",
+   "n": 4,
+   "title": "Orar *sem desanimar*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c5+0.3",
+   "t1": "b:c5+3.4",
+   "n": 5,
+   "title": "O amigo *à meia-noite*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c6+0.3",
+   "t1": "b:c6+3.4",
+   "n": 6,
+   "title": "Quem pede *recebe*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c7+0.3",
+   "t1": "b:c7+3.4",
+   "n": 7,
+   "title": "Por que *pedimos mal*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c8+0.3",
+   "t1": "b:c8+3.4",
+   "n": 8,
+   "title": "O reino *não para*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c9+0.3",
+   "t1": "b:c9+3.4",
+   "n": 9,
+   "title": "Conhecer *a palavra*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c10+0.3",
+   "t1": "b:c10+3.4",
+   "n": 10,
+   "title": "A ceia *que eu aprendi*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c11+0.3",
+   "t1": "b:c11+3.4",
+   "n": 11,
+   "title": "O corpo *somos nós*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c12+0.3",
+   "t1": "b:c12+3.4",
+   "n": 12,
+   "title": "Cada parte *no seu lugar*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c13+0.3",
+   "t1": "b:c13+3.4",
+   "n": 13,
+   "title": "As partes *mais fracas*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c14+0.3",
+   "t1": "b:c14+3.4",
+   "n": 14,
+   "title": "Primeiro passo: *arrependimento*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c15+0.3",
+   "t1": "b:c15+3.4",
+   "n": 15,
+   "title": "Parar *de patinar*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c16+0.3",
+   "t1": "b:c16+3.4",
+   "n": 16,
+   "title": "O tripé *é princípio*"
+  },
+  {
+   "k": "lower3",
+   "t0": "b:c1+4.0",
+   "t1": "b:c1+10",
+   "name": "Manoel Gonçalves",
+   "role": "pregação · culto de domingo",
+   "x": 1430,
+   "y": 860
+  },
+  {
+   "t0": "b:cta-0.1",
+   "t1": "B:cta+0.2",
+   "k": "c_title",
+   "kicker": "comenta aqui embaixo",
+   "lines": [
+    "Por quanto tempo você ora",
+    "*antes de desistir?*"
+   ],
+   "size": 76
+  },
+  {
+   "t0": "b:fariseu-0.1",
+   "t1": "B:fariseu+0.2",
+   "k": "c_list",
+   "title": "o tripé",
+   "numbered": true,
+   "items": [
+    [
+     "b:fariseu",
+     "oração"
+    ],
+    [
+     "b:fariseu+1.5",
+     "comunhão"
+    ],
+    [
+     "b:fariseu+3",
+     "*estudo da palavra*"
+    ]
+   ]
+  },
+  {
+   "t0": "b:parte-0.1",
+   "t1": "B:parte+0.2",
+   "k": "c_title",
+   "kicker": "não é versículo",
+   "lines": [
+    "“Faz a tua parte",
+    "*que eu te ajudarei.”*"
+   ],
+   "size": 80
+  },
+  {
+   "t0": "b:sesc-0.1",
+   "t1": "B:sesc+0.2",
+   "k": "f_word",
+   "lines": [
+    "Comunhão sem Bíblia e sem oração",
+    "*é um clube.*"
+   ],
+   "size": 96
+  },
+  {
+   "t0": "b:mt65-0.1",
+   "t1": "B:mt65+0.2",
+   "k": "c_verse",
+   "ref": "Mateus 6:5-6",
+   "text": "E, quando orardes, não sereis como os hipócritas; porque gostam de orar em pé nas sinagogas e nos cantos das praças, para serem vistos dos homens. Tu, porém, quando orares, entra no teu quarto e, fechada a porta, orarás a teu Pai, que está em secreto; e teu Pai, que vê em secreto, te recompensará."
+  },
+  {
+   "t0": "b:mt67-0.1",
+   "t1": "B:mt67+0.2",
+   "k": "c_verse",
+   "ref": "Mateus 6:7-8",
+   "text": "E, orando, não useis de vãs repetições, como os gentios; porque presumem que pelo seu muito falar serão ouvidos. Não vos assemelheis, pois, a eles; porque Deus, o vosso Pai, sabe o de que tendes necessidade, antes que lho peçais."
+  },
+  {
+   "t0": "b:segredo-0.1",
+   "t1": "B:segredo+0.2",
+   "k": "f_word",
+   "lines": [
+    "A recompensa vem",
+    "*do que você faz em segredo.*"
+   ],
+   "size": 96
+  },
+  {
+   "t0": "b:graca-0.1",
+   "t1": "B:graca+0.2",
+   "k": "f_word",
+   "lines": [
+    "A nossa sorte",
+    "*é a graça.*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:lc181-0.1",
+   "t1": "B:lc181+0.2",
+   "k": "c_verse",
+   "ref": "Lucas 18:1",
+   "text": "Disse-lhes Jesus uma parábola sobre o dever de orar sempre e nunca esmorecer."
+  },
+  {
+   "t0": "b:lc187-0.1",
+   "t1": "B:lc187+0.2",
+   "k": "c_verse",
+   "ref": "Lucas 18:7-8",
+   "text": "Não fará Deus justiça aos seus escolhidos, que a ele clamam dia e noite, embora pareça demorado em defendê-los? Digo-vos que, depressa, lhes fará justiça. Contudo, quando vier o Filho do Homem, achará, porventura, fé na terra?"
+  },
+  {
+   "t0": "b:reza-0.1",
+   "t1": "B:reza+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "Repetir para pagar um erro",
+     "b:reza"
+    ],
+    [
+     "*não é perseverar.*",
+     "b:reza+5"
+    ]
+   ]
+  },
+  {
+   "t0": "b:examine-0.1",
+   "t1": "B:examine+0.2",
+   "k": "f_word",
+   "lines": [
+    "Não acredite só porque eu falei.",
+    "*Examine.*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:lc115-0.1",
+   "t1": "B:lc115+0.2",
+   "k": "c_verse",
+   "ref": "Lucas 11:5-6",
+   "text": "Disse-lhes ainda Jesus: Qual dentre vós, tendo um amigo, e este for procurá-lo à meia-noite e lhe disser: Amigo, empresta-me três pães, pois um meu amigo, chegando de viagem, procurou-me, e eu nada tenho que lhe oferecer."
+  },
+  {
+   "t0": "b:lc118-0.1",
+   "t1": "B:lc118+0.2",
+   "k": "c_verse",
+   "ref": "Lucas 11:8",
+   "text": "Digo-vos que, se não se levantar para dar-lhos por ser seu amigo, todavia, o fará por causa da importunação e lhe dará tudo o de que tiver necessidade."
+  },
+  {
+   "t0": "b:cansar-0.1",
+   "t1": "B:cansar+0.2",
+   "k": "f_word",
+   "lines": [
+    "Até você cansar",
+    "*ou até ter a resposta?*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:louvor-0.1",
+   "t1": "B:louvor+0.2",
+   "k": "c_title",
+   "kicker": "ênfase demais",
+   "lines": [
+    "“Vou abrir o céu",
+    "*só com louvor.”*"
+   ],
+   "size": 86
+  },
+  {
+   "t0": "b:lc1110-0.1",
+   "t1": "B:lc1110+0.2",
+   "k": "c_verse",
+   "ref": "Lucas 11:9-10",
+   "text": "Por isso, vos digo: pedi, e dar-se-vos-á; buscai e achareis; batei, e abrir-se-vos-á. Pois todo o que pede recebe; o que busca encontra; e, a quem bate, abrir-se-lhe-á."
+  },
+  {
+   "t0": "b:pedindo-0.1",
+   "t1": "B:pedindo+0.2",
+   "k": "f_word",
+   "lines": [
+    "Não está recebendo?",
+    "*Então nem está pedindo.*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:caderno-0.1",
+   "t1": "B:caderno+0.2",
+   "k": "c_title",
+   "kicker": "um caderno desde 2017",
+   "lines": [
+    "Para não largar uma oração",
+    "*no meio do caminho.*"
+   ],
+   "size": 76
+  },
+  {
+   "t0": "b:lc1111-0.1",
+   "t1": "B:lc1111+0.2",
+   "k": "c_verse",
+   "ref": "Lucas 11:11-13",
+   "text": "Qual dentre vós é o pai que, se o filho lhe pedir pão, lhe dará uma pedra? Ou, se pedir um peixe, lhe dará em lugar de peixe uma cobra? Ou, se lhe pedir um ovo, lhe dará um escorpião? Ora, se vós, que sois maus, sabeis dar boas dádivas aos vossos filhos, quanto mais o Pai celestial dará o Espírito Santo àqueles que lho pedirem?"
+  },
+  {
+   "t0": "b:pedemal-0.1",
+   "t1": "B:pedemal+0.2",
+   "k": "f_word",
+   "lines": [
+    "Por que não vem resposta?",
+    "*A gente pede mal.*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:tg4-0.1",
+   "t1": "B:tg4+0.2",
+   "k": "c_verse",
+   "ref": "Tiago 4:2-3",
+   "text": "Cobiçais e nada tendes; matais, e invejais, e nada podeis obter; viveis a lutar e a fazer guerras. Nada tendes, porque não pedis; pedis e não recebeis, porque pedis mal, para esbanjardes em vossos prazeres."
+  },
+  {
+   "t0": "b:urbanova-0.1",
+   "t1": "B:urbanova+0.2",
+   "k": "c_title",
+   "kicker": "deus não deu?",
+   "lines": [
+    "Talvez Ele tenha",
+    "*outro propósito.*"
+   ],
+   "size": 86
+  },
+  {
+   "t0": "b:orcerta-0.1",
+   "t1": "B:orcerta+0.2",
+   "k": "f_word",
+   "lines": [
+    "Até para orar",
+    "*você precisa conhecer a Deus.*"
+   ],
+   "size": 96
+  },
+  {
+   "t0": "b:saul-0.1",
+   "t1": "B:saul+0.2",
+   "k": "c_list",
+   "title": "o reino não parou",
+   "numbered": false,
+   "items": [
+    [
+     "b:saul",
+     "Saul se desviou"
+    ],
+    [
+     "f:Davi@saul",
+     "Davi teve problemas"
+    ],
+    [
+     "f:Salomão@saul",
+     "Salomão também"
+    ],
+    [
+     "b:manoel",
+     "*e não vai parar*"
+    ]
+   ]
+  },
+  {
+   "t0": "b:manoel-0.1",
+   "t1": "B:manoel+0.2",
+   "k": "f_word",
+   "lines": [
+    "Com o Manoel ou sem o Manoel,",
+    "*o reino não vai parar.*"
+   ],
+   "size": 96
+  },
+  {
+   "t0": "b:os46-0.1",
+   "t1": "B:os46+0.2",
+   "k": "f_verse",
+   "ref": "Oseias 4:6",
+   "text": "O meu povo está sendo destruído, porque lhe falta o conhecimento.",
+   "size": 100
+  },
+  {
+   "t0": "b:conhece-0.1",
+   "t1": "B:conhece+0.2",
+   "k": "f_word",
+   "lines": [
+    "Pode orar, pode ter comunhão,",
+    "*mas tem que conhecer a Deus.*"
+   ],
+   "size": 90
+  },
+  {
+   "t0": "b:1co1123-0.1",
+   "t1": "B:1co1123+0.2",
+   "k": "c_verse",
+   "ref": "1 Coríntios 11:23-24",
+   "text": "Porque eu recebi do Senhor o que também vos entreguei: que o Senhor Jesus, na noite em que foi traído, tomou o pão; e, tendo dado graças, o partiu e disse: Isto é o meu corpo, que é dado por vós; fazei isto em memória de mim."
+  },
+  {
+   "t0": "b:1co111-0.1",
+   "t1": "B:1co111+0.2",
+   "k": "c_verse",
+   "ref": "1 Coríntios 11:1",
+   "text": "Sede meus imitadores, como também eu sou de Cristo."
+  },
+  {
+   "t0": "b:1co1117-0.1",
+   "t1": "B:1co1117+0.2",
+   "k": "c_verse",
+   "ref": "1 Coríntios 11:17-18",
+   "text": "Nisto, porém, que vos prescrevo, não vos louvo, porquanto vos ajuntais não para melhor, e sim para pior. Porque, antes de tudo, estou informado haver divisões entre vós quando vos reunis na igreja; e eu, em parte, o creio."
+  },
+  {
+   "t0": "b:ensinado-0.1",
+   "t1": "B:ensinado+0.2",
+   "k": "c_title",
+   "kicker": "como eu fui ensinado",
+   "lines": [
+    "Tem pecado?",
+    "*Não tome a ceia.*"
+   ],
+   "size": 90
+  },
+  {
+   "t0": "b:novela-0.1",
+   "t1": "B:novela+0.2",
+   "k": "f_word",
+   "lines": [
+    "A ceia virou",
+    "*novela mexicana.*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:1co1127-0.1",
+   "t1": "B:1co1127+0.2",
+   "k": "c_verse",
+   "ref": "1 Coríntios 11:27",
+   "text": "Por isso, aquele que comer o pão ou beber o cálice do Senhor, indignamente, será réu do corpo e do sangue do Senhor."
+  },
+  {
+   "t0": "b:boca-0.1",
+   "t1": "B:boca+0.2",
+   "k": "c_title",
+   "kicker": "a carga",
+   "lines": [
+    "Quem sou eu para pôr",
+    "*o corpo do Senhor na boca?*"
+   ],
+   "size": 76
+  },
+  {
+   "t0": "b:1co1212-0.1",
+   "t1": "B:1co1212+0.2",
+   "k": "c_verse",
+   "ref": "1 Coríntios 12:12-13",
+   "text": "Porque, assim como o corpo é um e tem muitos membros, e todos os membros, sendo muitos, constituem um só corpo, assim também com respeito a Cristo. Pois, em um só Espírito, todos nós fomos batizados em um corpo, quer judeus, quer gregos, quer escravos, quer livres. E a todos nós foi dado beber de um só Espírito."
+  },
+  {
+   "t0": "b:igual-0.1",
+   "t1": "B:igual+0.2",
+   "k": "f_word",
+   "lines": [
+    "Não é todo mundo igual.",
+    "*E não precisa ser.*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:1co1218-0.1",
+   "t1": "B:1co1218+0.2",
+   "k": "c_verse",
+   "ref": "1 Coríntios 12:18",
+   "text": "Mas Deus dispôs os membros, colocando cada um deles no corpo, como lhe aprouve."
+  },
+  {
+   "t0": "b:deixa-0.1",
+   "t1": "B:deixa+0.2",
+   "k": "f_word",
+   "lines": [
+    "Deixa Deus ser Deus",
+    "*na vida da pessoa.*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:engolir-0.1",
+   "t1": "B:engolir+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "Muitas partes.",
+     "b:engolir"
+    ],
+    [
+     "*Um só corpo.*",
+     "f:Um@engolir"
+    ]
+   ]
+  },
+  {
+   "t0": "b:1co1221-0.1",
+   "t1": "B:1co1221+0.2",
+   "k": "c_verse",
+   "ref": "1 Coríntios 12:21-22",
+   "text": "Não podem os olhos dizer à mão: Não precisamos de ti; nem ainda a cabeça, aos pés: Não preciso de vós. Pelo contrário, os membros do corpo que parecem ser mais fracos são necessários."
+  },
+  {
+   "t0": "b:crianca-0.1",
+   "t1": "B:crianca+0.2",
+   "k": "f_word",
+   "lines": [
+    "Uma igreja sem criança",
+    "*dura quanto tempo?*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:honra-0.1",
+   "t1": "B:honra+0.2",
+   "k": "f_word",
+   "lines": [
+    "Não é você quem decide",
+    "*a honra de cada parte.*"
+   ],
+   "size": 96
+  },
+  {
+   "t0": "b:1co1226-0.1",
+   "t1": "B:1co1226+0.2",
+   "k": "c_verse",
+   "ref": "1 Coríntios 12:26-27",
+   "text": "De maneira que, se um membro sofre, todos sofrem com ele; e, se um deles é honrado, com ele todos se regozijam. Ora, vós sois corpo de Cristo; e, individualmente, membros desse corpo."
+  },
+  {
+   "t0": "b:somos-0.1",
+   "t1": "B:somos+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "O pão não é o corpo.",
+     "b:somos"
+    ],
+    [
+     "*O corpo somos nós.*",
+     "f:corpo,@somos"
+    ]
+   ]
+  },
+  {
+   "t0": "b:naodigno-0.1",
+   "t1": "B:naodigno+0.2",
+   "k": "f_word",
+   "lines": [
+    "Não é sobre o pão.",
+    "*É sobre o corpo.*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:at319-0.1",
+   "t1": "B:at319+0.2",
+   "k": "c_verse",
+   "ref": "Atos 3:19-20",
+   "text": "Arrependei-vos, pois, e convertei-vos para serem cancelados os vossos pecados, a fim de que, da presença do Senhor, venham tempos de refrigério, e que envie ele o Cristo, que já vos foi designado, Jesus."
+  },
+  {
+   "t0": "b:v19-0.1",
+   "t1": "B:v19+0.2",
+   "k": "f_word",
+   "lines": [
+    "Você quer o versículo 20",
+    "*sem passar pelo 19.*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:verruga-0.1",
+   "t1": "B:verruga+0.2",
+   "k": "f_word",
+   "lines": [
+    "Não é remover.",
+    "*É tratar.*"
+   ],
+   "size": 130
+  },
+  {
+   "t0": "b:lc531-0.1",
+   "t1": "B:lc531+0.2",
+   "k": "c_verse",
+   "ref": "Lucas 5:31-32",
+   "text": "Respondeu-lhes Jesus: Os sãos não precisam de médico, e sim os doentes. Não vim chamar justos, e sim pecadores, ao arrependimento."
+  },
+  {
+   "t0": "b:tira-0.1",
+   "t1": "B:tira+0.2",
+   "k": "f_word",
+   "lines": [
+    "Vamos parar",
+    "*de patinar.*"
+   ],
+   "size": 130
+  },
+  {
+   "t0": "b:globo-0.1",
+   "t1": "B:globo+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "Pisar em quem caiu",
+     "b:globo"
+    ],
+    [
+     "*não é corpo.*",
+     "f:Isso@globo"
+    ]
+   ]
+  },
+  {
+   "t0": "b:principio-0.1",
+   "t1": "B:principio+0.2",
+   "k": "c_list",
+   "title": "o tripé é princípio",
+   "numbered": true,
+   "items": [
+    [
+     "b:principio",
+     "oração"
+    ],
+    [
+     "f:Comunhão.@principio",
+     "comunhão"
+    ],
+    [
+     "f:Estudo@principio",
+     "*estudo da palavra*"
+    ]
+   ]
+  },
+  {
+   "k": "endcard",
+   "t0": "b:fim",
+   "t1": "B:fim",
+   "kicker": "pregação",
+   "lines": [
+    "Suas orações",
+    "*têm resposta?*"
+   ],
+   "sub": "Comenta: por quanto tempo você ora antes de desistir? E inscreva-se no canal."
+  }
+ ],
+ "music": {
+  "off": true
+ }
+}
