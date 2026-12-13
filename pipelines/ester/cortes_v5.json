@@ -1,0 +1,527 @@
+{
+ "canal": "Ester Nunes | Simples Assim",
+ "fonte": "O MÉDICO DISSE QUE EU NÃO DARIA CONTA — Maternidade sem uma mão (Drive 1IAnyHSVe3kVTLj-7dtcx5C97piWc0ulL) 1920x1080",
+ "speed": 1.1,
+ "max_gap_s": 0.6,
+ "fx_default": 800,
+ "cap_marginv": 250,
+ "drop_words": [
+  "Eh",
+  "Mm",
+  "Mm.",
+  "Yeah",
+  "Yeah.",
+  "і",
+  "See",
+  "The",
+  "Qu",
+  "said"
+ ],
+ "fix_words": {
+  "Esther,": "Ester,",
+  "Esther?": "Ester?",
+  "Estele,": "Ester,",
+  "cassei": "casei",
+  "sapazes": "rapazes"
+ },
+ "fix_t": [
+  {
+   "t": 314.66,
+   "w": "ela"
+  },
+  {
+   "t": 314.98,
+   "w": "em"
+  },
+  {
+   "t": 315.14,
+   "w": "namoro?"
+  },
+  {
+   "t": 522.26,
+   "w": "de"
+  },
+  {
+   "t": 522.5,
+   "w": "minissaia,"
+  },
+  {
+   "t": 841.01,
+   "w": "Ester,"
+  },
+  {
+   "t": 1.08,
+   "w": "Disseram"
+  },
+  {
+   "t": 1.24,
+   "w": ""
+  },
+  {
+   "t": 1.56,
+   "w": ""
+  },
+  {
+   "t": 25.97,
+   "w": "Ah,"
+  },
+  {
+   "t": 26.29,
+   "w": ""
+  },
+  {
+   "t": 28.05,
+   "w": "Ah,"
+  },
+  {
+   "t": 28.37,
+   "w": ""
+  }
+ ],
+ "cortes": [
+  {
+   "id": "01",
+   "slug": "disseram-que-eu-nunca-me-casaria",
+   "headline": "“VOCÊ NUNCA VAI *CASAR*”",
+   "cta": "Já te disseram que você *não ia conseguir*?",
+   "ranges": [
+    {
+     "a": 1.0,
+     "b": 6.7
+    },
+    {
+     "a": 22.37,
+     "b": 31.4
+    },
+    {
+     "a": 32.4,
+     "b": 36.3
+    },
+    {
+     "a": 58.4,
+     "b": 70.8
+    },
+    {
+     "a": 71.7,
+     "b": 88.5
+    }
+   ],
+   "behind": [
+    {
+     "t": 2.6,
+     "w": "nunca",
+     "text": "NUNCA",
+     "dur": 1.7
+    },
+    {
+     "t": 4.6,
+     "w": "amor",
+     "text": "AMOR",
+     "dur": 2.0
+    },
+    {
+     "t": 70.4,
+     "w": "Deus",
+     "text": "DEUS",
+     "dur": 1.8
+    }
+   ],
+   "pops": [
+    {
+     "t": 59.3,
+     "w": "ninguém",
+     "text": "NINGUÉM VAI QUERER",
+     "dur": 1.7
+    },
+    {
+     "t": 86.5,
+     "w": "verdade",
+     "text": "NÃO É VERDADE",
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "slug": "por-que-voce-casou-comigo",
+   "headline": "“POR QUE VOCÊ\n*CASOU* COMIGO?”",
+   "cta": "Você já duvidou do *amor* que recebeu?",
+   "ranges": [
+    {
+     "a": 433.5,
+     "b": 441.3
+    },
+    {
+     "a": 441.9,
+     "b": 444.7
+    },
+    {
+     "a": 446.0,
+     "b": 454.7
+    },
+    {
+     "a": 455.7,
+     "b": 464.3
+    },
+    {
+     "a": 464.8,
+     "b": 465.4
+    }
+   ],
+   "behind": [
+    {
+     "t": 462.0,
+     "w": "amo",
+     "text": "EU TE AMO",
+     "dur": 2.2
+    }
+   ],
+   "pops": [
+    {
+     "t": 443.5,
+     "w": "aceitava",
+     "text": "NÃO ME ACEITAVA",
+     "dur": 1.7
+    },
+    {
+     "t": 449.0,
+     "w": "dó",
+     "text": "COM DÓ DE MIM?",
+     "dur": 1.7
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "slug": "eu-tampava-o-olho-dele",
+   "headline": "EU *TAMPAVA*\nO OLHO DELE",
+   "cta": "Você já deixou o *medo* mandar na sua relação?",
+   "ranges": [
+    {
+     "a": 503.2,
+     "b": 509.0
+    },
+    {
+     "a": 510.1,
+     "b": 512.4
+    },
+    {
+     "a": 513.5,
+     "b": 519.2
+    },
+    {
+     "a": 519.9,
+     "b": 526.6
+    },
+    {
+     "a": 527.4,
+     "b": 535.6
+    },
+    {
+     "a": 536.8,
+     "b": 538.8
+    }
+   ],
+   "behind": [
+    {
+     "t": 507.0,
+     "w": "ciúmes",
+     "text": "CIÚMES",
+     "dur": 2.2
+    }
+   ],
+   "pops": [
+    {
+     "t": 537.2,
+     "w": "doentio",
+     "text": "CIÚMES DOENTIO",
+     "dur": 1.7
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "slug": "ela-e-perfeita",
+   "headline": "A PRIMEIRA PERGUNTA:\nELA É *PERFEITA*?",
+   "cta": "O que a sua *voz interior* diz?",
+   "ranges": [
+    {
+     "a": 697.3,
+     "b": 699.2
+    },
+    {
+     "a": 700.0,
+     "b": 705.4
+    },
+    {
+     "a": 706.3,
+     "b": 710.4
+    },
+    {
+     "a": 710.9,
+     "b": 712.8
+    },
+    {
+     "a": 713.3,
+     "b": 714.2
+    },
+    {
+     "a": 714.8,
+     "b": 721.6
+    },
+    {
+     "a": 722.2,
+     "b": 725.1
+    },
+    {
+     "a": 725.7,
+     "b": 731.0
+    },
+    {
+     "a": 733.8,
+     "b": 739.9
+    }
+   ],
+   "behind": [
+    {
+     "t": 699.9,
+     "w": "Natália",
+     "text": "NATÁLIA",
+     "dur": 2.0
+    },
+    {
+     "t": 713.8,
+     "w": "perfeita",
+     "text": "PERFEITA",
+     "dur": 2.0
+    }
+   ],
+   "pops": [
+    {
+     "t": 718.0,
+     "w": "linda",
+     "text": "UMA MENINA LINDA",
+     "dur": 1.6
+    },
+    {
+     "t": 726.5,
+     "w": "vozes",
+     "text": "VOZES NA CABEÇA",
+     "dur": 1.7
+    }
+   ]
+  },
+  {
+   "id": "05",
+   "slug": "voce-e-louca",
+   "headline": "O MÉDICO DISSE:\n“VOCÊ É *LOUCA*?”",
+   "cta": "O que já *disseram* sobre as suas escolhas?",
+   "ranges": [
+    {
+     "a": 759.4,
+     "b": 765.1
+    },
+    {
+     "a": 765.8,
+     "b": 767.9
+    },
+    {
+     "a": 768.4,
+     "b": 771.1
+    },
+    {
+     "a": 771.8,
+     "b": 777.3
+    },
+    {
+     "a": 777.9,
+     "b": 778.9
+    },
+    {
+     "a": 779.9,
+     "b": 784.0
+    },
+    {
+     "a": 784.7,
+     "b": 785.8
+    },
+    {
+     "a": 786.9,
+     "b": 791.5
+    }
+   ],
+   "behind": [
+    {
+     "t": 769.8,
+     "w": "louca",
+     "text": "LOUCA",
+     "dur": 2.0
+    }
+   ],
+   "pops": [
+    {
+     "t": 776.0,
+     "w": "novo",
+     "text": "ENGRAVIDAR DE NOVO?",
+     "dur": 1.7
+    },
+    {
+     "t": 785.0,
+     "w": "feito",
+     "text": "AGORA JÁ TÁ FEITO",
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "id": "06",
+   "slug": "ele-via-o-medo-no-meu-olhar",
+   "headline": "ELE VIA O *MEDO*\nNO MEU OLHAR",
+   "cta": "O que o *medo* já te fez imaginar?",
+   "ranges": [
+    {
+     "a": 834.4,
+     "b": 837.4
+    },
+    {
+     "a": 838.1,
+     "b": 842.1
+    },
+    {
+     "a": 842.8,
+     "b": 844.1
+    },
+    {
+     "a": 844.7,
+     "b": 849.0
+    },
+    {
+     "a": 850.1,
+     "b": 851.0
+    },
+    {
+     "a": 881.4,
+     "b": 883.4
+    },
+    {
+     "a": 883.9,
+     "b": 887.6
+    },
+    {
+     "a": 888.2,
+     "b": 890.1
+    },
+    {
+     "a": 890.6,
+     "b": 892.0
+    },
+    {
+     "a": 892.9,
+     "b": 898.7
+    }
+   ],
+   "behind": [
+    {
+     "t": 843.0,
+     "w": "perfeita",
+     "text": "PERFEITA",
+     "dur": 2.0
+    },
+    {
+     "t": 881.6,
+     "w": "medo",
+     "text": "MEDO",
+     "dur": 2.0
+    }
+   ],
+   "pops": [
+    {
+     "t": 850.2,
+     "w": "olhar",
+     "text": "O MEDO NO OLHAR",
+     "dur": 1.7
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "slug": "hoje-eu-me-amo",
+   "headline": "HOJE EU ME *AMO*\nDO JEITO QUE EU SOU",
+   "cta": "Quando você começou a se *aceitar*?",
+   "ranges": [
+    {
+     "a": 1000.2,
+     "b": 1005.3
+    },
+    {
+     "a": 1005.9,
+     "b": 1012.6
+    },
+    {
+     "a": 1013.3,
+     "b": 1015.6
+    },
+    {
+     "a": 1016.2,
+     "b": 1018.8
+    },
+    {
+     "a": 1019.3,
+     "b": 1024.0
+    },
+    {
+     "a": 1026.6,
+     "b": 1028.2
+    },
+    {
+     "a": 1029.1,
+     "b": 1031.5
+    },
+    {
+     "a": 1032.1,
+     "b": 1035.6
+    },
+    {
+     "a": 1036.1,
+     "b": 1038.0
+    },
+    {
+     "a": 1038.4,
+     "b": 1040.7
+    },
+    {
+     "a": 1041.2,
+     "b": 1044.9
+    }
+   ],
+   "behind": [
+    {
+     "t": 1027.5,
+     "w": "amo",
+     "text": "EU ME AMO",
+     "dur": 2.2
+    }
+   ],
+   "pops": [
+    {
+     "t": 1002.0,
+     "w": "processo",
+     "text": "CONFIO NO PROCESSO",
+     "dur": 1.8
+    },
+    {
+     "t": 1021.0,
+     "w": "mentiras",
+     "text": "MENTIRAS",
+     "dur": 1.5
+    },
+    {
+     "t": 1033.0,
+     "w": "família",
+     "text": "UMA FAMÍLIA QUE ME AMA",
+     "dur": 1.8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,510 @@
+{
+ "max_gap_s": 0.8,
+ "cap_marginv": 50,
+ "accent_min_s": 30,
+ "drop_words": [
+  "Eh",
+  "Mm",
+  "Mm.",
+  "Yeah",
+  "Yeah.",
+  "і",
+  "See",
+  "The",
+  "Qu"
+ ],
+ "fix_words": {
+  "Esther,": "Ester,",
+  "Esther?": "Ester?",
+  "Estele,": "Ester,",
+  "cassei": "casei",
+  "sapazes": "rapazes"
+ },
+ "fix_t": [
+  {
+   "t": 1.08,
+   "w": "Disseram"
+  },
+  {
+   "t": 1.24,
+   "w": ""
+  },
+  {
+   "t": 1.56,
+   "w": ""
+  },
+  {
+   "t": 25.97,
+   "w": "Ah,"
+  },
+  {
+   "t": 26.29,
+   "w": ""
+  },
+  {
+   "t": 28.05,
+   "w": "Ah,"
+  },
+  {
+   "t": 28.37,
+   "w": ""
+  },
+  {
+   "t": 314.66,
+   "w": "ela"
+  },
+  {
+   "t": 314.98,
+   "w": "em"
+  },
+  {
+   "t": 315.14,
+   "w": "namoro?"
+  },
+  {
+   "t": 522.26,
+   "w": "de"
+  },
+  {
+   "t": 522.5,
+   "w": "minissaia,"
+  },
+  {
+   "t": 841.01,
+   "w": "Ester,"
+  }
+ ],
+ "ranges": [
+  {
+   "a": 1.0,
+   "b": 6.7
+  },
+  {
+   "nowords": true,
+   "s": 6.72,
+   "e": 21.32
+  },
+  {
+   "a": 22.37,
+   "b": 70.8
+  },
+  {
+   "a": 71.7,
+   "b": 143.7
+  },
+  {
+   "a": 144.5,
+   "b": 245.1
+  },
+  {
+   "a": 261.0,
+   "b": 421.4
+  },
+  {
+   "a": 422.1,
+   "b": 543.4
+  },
+  {
+   "a": 544.5,
+   "b": 604.9
+  },
+  {
+   "a": 606.2,
+   "b": 742.7
+  },
+  {
+   "a": 744.9,
+   "b": 851.0
+  },
+  {
+   "a": 851.6,
+   "b": 1024.0
+  },
+  {
+   "a": 1024.7,
+   "b": 1044.9
+  },
+  {
+   "a": 1045.6,
+   "b": 1167.3
+  }
+ ],
+ "chapters": [
+  {
+   "t": 22.37,
+   "title": "Você nunca vai casar"
+  },
+  {
+   "t": 71.7,
+   "title": "Deus já sabia"
+  },
+  {
+   "t": 144.5,
+   "title": "Um dia, no ponto de ônibus"
+  },
+  {
+   "t": 261.0,
+   "title": "Ele quis conversar"
+  },
+  {
+   "t": 422.1,
+   "title": "Casei, mas vieram outras lutas"
+  },
+  {
+   "t": 544.5,
+   "title": "O sonho de ser mãe"
+  },
+  {
+   "t": 606.2,
+   "title": "A primeira gravidez"
+  },
+  {
+   "t": 744.9,
+   "title": "A segunda gravidez"
+  },
+  {
+   "t": 851.6,
+   "title": "Os processos de cura"
+  },
+  {
+   "t": 1024.7,
+   "title": "Hoje eu me amo"
+  },
+  {
+   "t": 1045.6,
+   "title": "No próximo vídeo"
+  }
+ ],
+ "behind": [
+  {
+   "t": 2.6,
+   "w": "nunca",
+   "text": "NUNCA",
+   "dur": 1.9,
+   "dir": 1
+  },
+  {
+   "t": 4.6,
+   "w": "amor",
+   "text": "AMOR",
+   "dur": 2.0,
+   "dir": -1
+  },
+  {
+   "t": 24.85,
+   "w": "adolescência",
+   "text": "ADOLESCÊNCIA",
+   "dur": 2.4,
+   "dir": 1
+  },
+  {
+   "t": 70.4,
+   "w": "Deus",
+   "text": "DEUS",
+   "dur": 2.0,
+   "dir": -1
+  },
+  {
+   "t": 136.5,
+   "w": "sonho",
+   "text": "SONHO",
+   "dur": 2.2,
+   "dir": 1
+  },
+  {
+   "t": 237.6,
+   "w": "marido",
+   "text": "MARIDO",
+   "dur": 2.0,
+   "dir": -1
+  },
+  {
+   "t": 322.0,
+   "w": "namorar",
+   "text": "NAMORO",
+   "dur": 2.0,
+   "dir": 1
+  },
+  {
+   "t": 428.0,
+   "w": "casei",
+   "text": "CASEI",
+   "dur": 2.0,
+   "dir": -1
+  },
+  {
+   "t": 507.0,
+   "w": "ciúmes",
+   "text": "CIÚMES",
+   "dur": 1.8,
+   "dir": 1
+  },
+  {
+   "t": 574.5,
+   "w": "mãe",
+   "text": "MÃE",
+   "dur": 2.2,
+   "dir": -1
+  },
+  {
+   "t": 606.5,
+   "w": "engravidei",
+   "text": "ENGRAVIDEI",
+   "dur": 2.2,
+   "dir": 1
+  },
+  {
+   "t": 659.0,
+   "w": "egoísmo",
+   "text": "EGOÍSMO",
+   "dur": 2.2,
+   "dir": -1
+  },
+  {
+   "t": 699.9,
+   "w": "Natália",
+   "text": "NATÁLIA",
+   "dur": 2.2,
+   "dir": 1
+  },
+  {
+   "t": 769.8,
+   "w": "louca",
+   "text": "LOUCA",
+   "dur": 2.0,
+   "dir": -1
+  },
+  {
+   "t": 843.0,
+   "w": "perfeita",
+   "text": "PERFEITA",
+   "dur": 2.2,
+   "dir": 1
+  },
+  {
+   "t": 881.6,
+   "w": "medo",
+   "text": "MEDO",
+   "dur": 2.0,
+   "dir": -1
+  },
+  {
+   "t": 1027.5,
+   "w": "amo",
+   "text": "EU ME AMO",
+   "dur": 2.4,
+   "dir": 1
+  },
+  {
+   "t": 1130.0,
+   "w": "cura",
+   "text": "CURA",
+   "dur": 2.0,
+   "dir": -1
+  }
+ ],
+ "pops": [
+  {
+   "t": 40.0,
+   "w": "acreditar",
+   "text": "ACREDITAR",
+   "dur": 1.4
+  },
+  {
+   "t": 59.3,
+   "w": "ninguém",
+   "text": "NINGUÉM VAI QUERER",
+   "dur": 1.8
+  },
+  {
+   "t": 142.5,
+   "w": "fechando",
+   "text": "ME FECHANDO",
+   "dur": 1.6
+  },
+  {
+   "t": 150.0,
+   "w": "ponto",
+   "text": "PONTO DE ÔNIBUS",
+   "dur": 1.8
+  },
+  {
+   "t": 198.5,
+   "text": "1989",
+   "dur": 1.4
+  },
+  {
+   "t": 335.5,
+   "w": "três",
+   "text": "3 ANOS E MEIO",
+   "dur": 1.8
+  },
+  {
+   "t": 353.0,
+   "w": "contra",
+   "text": "CONTRA A FAMÍLIA",
+   "dur": 1.8
+  },
+  {
+   "t": 414.0,
+   "w": "outubro",
+   "text": "15 DE OUTUBRO DE 89",
+   "dur": 2.4
+  },
+  {
+   "t": 420.3,
+   "w": "94",
+   "text": "1994",
+   "dur": 1.6
+  },
+  {
+   "t": 443.5,
+   "w": "aceitava",
+   "text": "NÃO ME ACEITAVA",
+   "dur": 1.8
+  },
+  {
+   "t": 449.0,
+   "w": "dó",
+   "text": "COM DÓ DE MIM?",
+   "dur": 1.8
+  },
+  {
+   "t": 537.2,
+   "w": "doentio",
+   "text": "CIÚMES DOENTIO",
+   "dur": 1.8
+  },
+  {
+   "t": 622.0,
+   "w": "ultrassom",
+   "text": "ULTRASSOM",
+   "dur": 1.4
+  },
+  {
+   "t": 662.8,
+   "w": "nove",
+   "text": "NOVE MESES",
+   "dur": 1.6
+  },
+  {
+   "t": 691.8,
+   "w": "menina",
+   "text": "UMA MENINA",
+   "dur": 1.6
+  },
+  {
+   "t": 713.5,
+   "w": "perfeita",
+   "text": "ELA É PERFEITA?",
+   "dur": 1.8
+  },
+  {
+   "t": 748.6,
+   "w": "segunda",
+   "text": "SEGUNDA FILHA",
+   "dur": 1.6
+  },
+  {
+   "t": 822.4,
+   "w": "morfológico",
+   "text": "ULTRASSOM MORFOLÓGICO",
+   "dur": 1.8
+  },
+  {
+   "t": 850.2,
+   "w": "olhar",
+   "text": "O MEDO NO OLHAR",
+   "dur": 1.8
+  },
+  {
+   "t": 864.5,
+   "w": "Manuela",
+   "text": "MANUELA",
+   "dur": 1.4
+  },
+  {
+   "t": 972.9,
+   "w": "dentro",
+   "text": "CURA AQUI DENTRO",
+   "dur": 1.8
+  },
+  {
+   "t": 1002.0,
+   "w": "processo",
+   "text": "CONFIO NO PROCESSO",
+   "dur": 2.0
+  },
+  {
+   "t": 1021.0,
+   "w": "mentiras",
+   "text": "MENTIRAS",
+   "dur": 1.6
+  },
+  {
+   "t": 1033.0,
+   "w": "família",
+   "text": "UMA FAMÍLIA QUE ME AMA",
+   "dur": 2.0
+  },
+  {
+   "t": 1052.5,
+   "w": "maternidade",
+   "text": "PRÓXIMO VÍDEO: MATERNIDADE",
+   "dur": 2.4
+  },
+  {
+   "t": 1062.5,
+   "w": "vozes",
+   "text": "VOZES NA CABEÇA",
+   "dur": 1.8
+  },
+  {
+   "t": 1150.0,
+   "w": "inscreva",
+   "text": "INSCREVA-SE NO CANAL",
+   "dur": 3.0,
+   "style": "cta"
+  },
+  {
+   "t": 1157.0,
+   "w": "Instagram",
+   "text": "TEM MAIS NO INSTAGRAM",
+   "dur": 3.0,
+   "style": "cta"
+  }
+ ],
+ "emph": [
+  "nunca",
+  "ninguém",
+  "Deus",
+  "amor",
+  "sonho",
+  "medo",
+  "perfeita",
+  "perfeito",
+  "cura",
+  "aceito",
+  "amo",
+  "processo",
+  "sozinho",
+  "sozinha",
+  "mãe",
+  "filha",
+  "filhos",
+  "família",
+  "casar",
+  "casei",
+  "louca",
+  "medo",
+  "verdade",
+  "mentira",
+  "mentiras"
+ ],
+ "nozoom": [
+  [
+   509.3,
+   513.8
+  ]
+ ]
+}
