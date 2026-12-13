@@ -191,6 +191,11 @@ def build_plan(a):
         trans[j] = dict(kind=k, dir=(-1 if (ci // 2) % 2 == 0 else 1))
         ev.append(dict(kind="banner", f0=segs[j]["f0"] + 4, f1=segs[j]["f0"] + 4 + 2.2 * FPS, text=c["title"], n=ci + 1, of=len(cfg["chapters"])))
         chap_out.append((segs[j]["f0"] / FPS, c["title"]))
+    # banner de capítulo não pode sobrepor palavra gigante: se coincidir, o banner entra logo depois
+    for b in [e for e in ev if e["kind"] == "banner"]:
+        for g in [e for e in ev if e["kind"] == "behind"]:
+            if b["f0"] < g["f1"] and g["f0"] < b["f1"]:
+                d_ = b["f1"] - b["f0"]; b["f0"] = g["f1"] + 3; b["f1"] = b["f0"] + d_
     # acentos automáticos nos cortes de "parágrafo" (pausa natural longa)
     last = -999.0
     acc = ["zoomthru", "dip"]

@@ -7,7 +7,7 @@ Baseado só no que a Ester diz no vídeo (transcrição do áudio). Os minutos d
 - [ ] **Título**: o arquivo se chama "O MÉDICO DISSE QUE EU NÃO DARIA CONTA". No vídeo, o que o ortopedista diz é "Você é louca? Com uma deficiência, vai engravidar de novo? Você tinha que pensar mais. Agora já tá feito." Ele não diz literalmente "não daria conta". Mantive o título do arquivo como opção 1 (é o que a Ester escolheu), mas deixei alternativas mais fiéis à fala.
 - [ ] **Primeira palavra do início do vídeo**: a transcrição automática entendeu "Just said 'em." Reescrevi na legenda como **"Disseram que eu nunca me casaria"**. Conferir de ouvido com a Ester (0:01).
 - [ ] Outros trechos que a transcrição errou e eu corrigi pelo contexto: "ali na Moro" → "ela em namoro"; "sem minua" → "de minissaia"; "Esther/Estele/Sério" → "Ester". "Nath" mantido (apelido da filha Natália).
-- [ ] **Trecho em preto e branco no bruto (8:30–8:34)**: o vídeo original já vem com um close em tons de cinza ("Eu era realmente uma pessoa maluca"). Mantive como veio e não coloquei zoom nem palavra gigante em cima.
+- [ ] **Trecho em preto e branco no bruto (8:30–8:34)**: o vídeo original já vem com um close em tons de cinza ("Eu era realmente uma pessoa maluca"). Mantive como veio e não coloquei zoom nem palavra gigante em cima. Esse close também aparece no **corte 03**; se a Ester preferir, é só cortar essa fala ("Eu era realmente uma pessoa maluca").
 - [ ] A vinheta azul do canal (0:07–0:21 do bruto) veio no arquivo. Mantida, sem legenda e sem motion.
 - [ ] Cortei a lista de estações/idades (4:05–4:19 do bruto) por ser repetitiva. Se quiser de volta, é só dizer.
 - [ ] Tem menção religiosa (Deus, Satanás). É a fala dela e está só no vídeo longo e no corte 07. Confirmar se a Ester quer manter.
@@ -74,7 +74,7 @@ maternidade com deficiência, mãe com deficiência, mulher com deficiência, de
 
 Ordem sugerida (segue a história): 01 · 02 · 03 · 04 · 05 · 06 · 07. Voz em 1,10x. Tema creme (A) e café (B) alternando.
 
-## Corte 01 — Disseram que eu nunca me casaria (43,5 s)
+## Corte 01 — Disseram que eu nunca me casaria (39,4 s)
 
 **YouTube Shorts — título**
 Disseram que eu nunca me casaria
@@ -103,7 +103,7 @@ Uma mão. Muitas possibilidades.
 
 ---
 
-## Corte 02 — "Por que você casou comigo?" (25,9 s)
+## Corte 02 — "Por que você casou comigo?" (26,1 s)
 
 **YouTube Shorts — título**
 "Por que você casou comigo?" Eu perguntava isso ao meu marido
@@ -132,7 +132,7 @@ Uma mão. Muitas possibilidades.
 
 ---
 
-## Corte 03 — Eu tampava o olho dele (27,9 s)
+## Corte 03 — Eu tampava o olho dele (28,6 s)
 
 **YouTube Shorts — título**
 Eu tampava o olho dele na TV (os meus ciúmes)
@@ -161,7 +161,7 @@ Uma mão. Muitas possibilidades.
 
 ---
 
-## Corte 04 — A primeira pergunta: "Ela é perfeita?" (32,1 s)
+## Corte 04 — A primeira pergunta: "Ela é perfeita?" (33,5 s)
 
 **YouTube Shorts — título**
 "Ela é perfeita?" A primeira pergunta que fiz ao médico
@@ -190,7 +190,7 @@ Uma mão. Muitas possibilidades.
 
 ---
 
-## Corte 05 — O médico disse: "Você é louca?" (24,4 s)
+## Corte 05 — O médico disse: "Você é louca?" (25,2 s)
 
 **YouTube Shorts — título**
 "Você é louca? Com uma deficiência, vai engravidar de novo?"
@@ -219,7 +219,7 @@ Uma mão. Muitas possibilidades.
 
 ---
 
-## Corte 06 — Ele via o medo no meu olhar (25,7 s)
+## Corte 06 — Ele via o medo no meu olhar (26,7 s)
 
 **YouTube Shorts — título**
 Ele via o medo no meu olhar
@@ -248,7 +248,7 @@ Uma mão. Muitas possibilidades.
 
 ---
 
-## Corte 07 — Hoje eu me amo do jeito que eu sou (33,5 s)
+## Corte 07 — Hoje eu me amo do jeito que eu sou (34,7 s)
 
 **YouTube Shorts — título**
 Hoje eu me amo do jeito que eu sou
