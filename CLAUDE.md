@@ -14,6 +14,9 @@
 - **Se o laudo não for BOM** (áudio abafado, saturado/clipado, voz distante, eco, ruído), **parar e avisar o usuário antes de qualquer edição**, com o laudo em linguagem simples e a amostra de 20 s do pior trecho, e perguntar se ele quer usar esse material. Ele não assiste a pregação inteira para conferir.
 - Também avisar quando o vídeo vier em baixa resolução (ex.: 640×360 do vidIQ).
 
+## Horários (regra do Manoel, 13/12/2026)
+- Sempre falar horários no fuso de **São Paulo (America/Sao_Paulo, UTC−3)**. A máquina está em UTC: converter (`TZ=America/Sao_Paulo date`) antes de dizer qualquer hora.
+
 ## Padrões de edição (usar por padrão nas próximas edições)
 - **Antes de editar, leia `referencias/ACERVO.md`**: é o guia de decisão (qual efeito para cada momento da fala), com regras de bom gosto e paletas. Escolha os efeitos pelo que a fala pede, não por variedade.
 - Biblioteca de efeitos: `pipelines/efeitos/fx.py` (ver o README da pasta). Reúne todas as referências.
