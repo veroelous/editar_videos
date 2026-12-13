@@ -1,0 +1,51 @@
+{
+  "max_gap_s": 0.7,
+  "cap_marginv": 46,
+  "drop_words": [
+    "Eh",
+    "Mm",
+    "Mm.",
+    "See",
+    "Qu",
+    "The",
+    "cácia.",
+    "Yeah",
+    "Yeah."
+  ],
+  "fix_words": {
+    "Sérgio,": "Ester,",
+    "Sério,": "Ester,",
+    "Esther?": "Ester?",
+    "pontuários.": "prontuários.",
+    "Presa.": "na empresa.",
+    "é.": ""
+  },
+  "ranges": [
+    {
+      "a": 0.4,
+      "b": 8.7,
+      "keep": true
+    },
+    {
+      "nowords": true,
+      "s": 8.96,
+      "e": 23.6
+    },
+    {
+      "a": 24.3,
+      "b": 758.5
+    },
+    {
+      "a": 771.1,
+      "b": 929.6
+    },
+    {
+      "a": 931.0,
+      "b": 933.3,
+      "e": 933.4
+    }
+  ],
+  "fix_at": {
+    "6.5": "fui"
+  }
+}

@@ -100,6 +100,8 @@ def resolve(cut, words, audio, cfg):
             for k, i in enumerate(g):
                 t = words[i]["w"]
                 t = fix_at.get(f"{words[i]['s']:.1f}", cfg["fix_words"].get(t, t))
+                if t == "":
+                    continue
                 if k == 0 and r.get("prepend"):
                     t = r["prepend"] + " " + t.lower()
                 ws.append((t, words[i]["s"], words[i]["e"]))

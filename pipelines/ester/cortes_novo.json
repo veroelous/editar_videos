@@ -1,0 +1,213 @@
+{
+  "canal": "Ester Nunes | Simples Assim",
+  "fonte": "EU ME ESCONDIA DE MIM MESMA (Drive 1fglXs8Oouq9dHBsSXZ806uPBuRoOp2kc) 1920x1080",
+  "speed": 1.1,
+  "max_gap_s": 0.6,
+  "crop_w": 700,
+  "crop_h": 778,
+  "crop_y": 90,
+  "fx_default": 960,
+  "drop_words": [
+    "Eh",
+    "Mm",
+    "Mm.",
+    "See",
+    "Qu",
+    "The",
+    "cácia.",
+    "Yeah",
+    "Yeah."
+  ],
+  "fix_words": {
+    "Sérgio,": "Ester,",
+    "Sério,": "Ester,",
+    "Esther?": "Ester?",
+    "pontuários.": "prontuários.",
+    "Presa.": "na empresa.",
+    "é.": ""
+  },
+  "cortes": [
+    {
+      "id": "01",
+      "slug": "passei-em-tudo-nao-fui-contratada",
+      "headline": "PASSEI EM *TUDO*,\nMAS NÃO FUI *CONTRATADA*",
+      "cta": "Isso já aconteceu com *você*?",
+      "ranges": [
+        {
+          "a": 0.4,
+          "b": 8.7
+        },
+        {
+          "a": 92.2,
+          "b": 101.0
+        },
+        {
+          "a": 103.0,
+          "b": 115.8
+        },
+        {
+          "a": 139.2,
+          "b": 158.1
+        }
+      ],
+      "fix_at": {
+        "6.5": "fui"
+      }
+    },
+    {
+      "id": "02",
+      "slug": "por-que-voce-esconde-tanto-o-braco",
+      "headline": "POR QUE VOCÊ ESCONDE\nTANTO O SEU *BRAÇO*?",
+      "cta": "Você já *se escondeu* assim?",
+      "ranges": [
+        {
+          "a": 286.0,
+          "b": 299.7
+        },
+        {
+          "a": 300.6,
+          "b": 308.3
+        },
+        {
+          "a": 319.0,
+          "b": 326.5
+        },
+        {
+          "a": 338.1,
+          "b": 361.0
+        },
+        {
+          "a": 362.2,
+          "b": 373.5
+        },
+        {
+          "a": 374.7,
+          "b": 381.6
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "slug": "eu-me-escondia-de-mim-mesma",
+      "headline": "EU ME ESCONDIA\nDE *MIM MESMA*",
+      "cta": "O que você *escondia* de você?",
+      "fix_at": {
+        "405.0": ""
+      },
+      "ranges": [
+        {
+          "a": 405.0,
+          "b": 407.9
+        },
+        {
+          "a": 408.7,
+          "b": 417.9
+        },
+        {
+          "a": 418.6,
+          "b": 429.3
+        },
+        {
+          "a": 429.8,
+          "b": 433.5
+        },
+        {
+          "a": 468.3,
+          "b": 476.2
+        },
+        {
+          "a": 477.6,
+          "b": 486.8
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "slug": "crianca-perguntou-por-que-nao-tem-a-mao",
+      "headline": "A CRIANÇA PERGUNTOU:\nPOR QUE VOCÊ NÃO TEM A *MÃO*?",
+      "cta": "Como você *responde* quando perguntam?",
+      "ranges": [
+        {
+          "a": 487.6,
+          "b": 494.9
+        },
+        {
+          "a": 495.3,
+          "b": 498.3
+        },
+        {
+          "a": 498.9,
+          "b": 507.8
+        },
+        {
+          "a": 508.8,
+          "b": 513.6
+        },
+        {
+          "a": 514.6,
+          "b": 523.3
+        },
+        {
+          "a": 525.7,
+          "b": 533.5
+        },
+        {
+          "a": 534.0,
+          "b": 538.3
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "slug": "antes-nao-contratavam-hoje-ligam",
+      "headline": "ANTES, NÃO ME CONTRATAVAM.\nHOJE, ELES ME *LIGAM*",
+      "cta": "O que mudou na *sua* história?",
+      "ranges": [
+        {
+          "a": 587.5,
+          "b": 602.7
+        },
+        {
+          "a": 644.0,
+          "b": 658.0
+        },
+        {
+          "a": 658.5,
+          "b": 662.3
+        },
+        {
+          "a": 675.7,
+          "b": 682.6
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "slug": "eu-cruzava-o-braco",
+      "headline": "EU *CRUZAVA* O BRAÇO\nPARA NINGUÉM *SEGURAR*",
+      "cta": "O que hoje é *natural* pra você?",
+      "ranges": [
+        {
+          "a": 823.9,
+          "b": 831.7
+        },
+        {
+          "a": 833.4,
+          "b": 838.5
+        },
+        {
+          "a": 839.6,
+          "b": 862.2
+        },
+        {
+          "a": 862.8,
+          "b": 865.2
+        },
+        {
+          "a": 866.5,
+          "b": 868.1
+        }
+      ]
+    }
+  ]
+}
