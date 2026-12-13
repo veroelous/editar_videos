@@ -1,0 +1,72 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2104/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "music_db": -10,
+ "handle": "seumissias",
+ "title": [
+  "Você nem",
+  "*está pedindo.*"
+ ],
+ "cta": [
+  "Você desistiu de pedir o quê?",
+  "Comenta *PEDIR*."
+ ],
+ "blks": [
+  "pedindo"
+ ],
+ "from": "Não está falando aqui que você vai receber",
+ "to": "parou de pedir, desistiu, mudou.",
+ "title_stack": [
+  [
+   "Quem pede",
+   "s"
+  ],
+  [
+   "recebe.",
+   "i"
+  ],
+  [
+   "Você está pedindo?",
+   "b"
+  ]
+ ],
+ "title_until": "quem pede, recebe.",
+ "stacks": [
+  {
+   "lines": [
+    [
+     "você não",
+     "s",
+     "Então você não está nem pedindo."
+    ],
+    [
+     "está nem",
+     "i",
+     "está nem pedindo."
+    ],
+    [
+     "pedindo.",
+     "b",
+     "pedindo."
+    ]
+   ],
+   "hold": 1.4
+  }
+ ],
+ "flash": [
+  [
+   "Então você não está nem pedindo.",
+   "white"
+  ]
+ ],
+ "emph": [
+  "recebe.",
+  "pedindo.",
+  "desistiu,",
+  "Outra.",
+  "oração?"
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2104/entrega/reels/03_voce_nem_esta_pedindo.mp4",
+ "cover_at": 0.5,
+ "cover_src": 2558
+}

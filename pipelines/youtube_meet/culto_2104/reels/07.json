@@ -1,0 +1,72 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2104/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "music_db": -10,
+ "handle": "seumissias",
+ "title": [
+  "Isso",
+  "*não é corpo.*"
+ ],
+ "cta": [
+  "Você ajuda ou termina de pisar?",
+  "Comenta *UM*."
+ ],
+ "blks": [
+  "globo"
+ ],
+ "from": "Quando alguém está doente,",
+ "to": "não vai ser reconhecido.",
+ "title_stack": [
+  [
+   "Isso",
+   "s"
+  ],
+  [
+   "não é",
+   "i"
+  ],
+  [
+   "corpo.",
+   "b"
+  ]
+ ],
+ "title_until": "por causa de uma parte do corpo.",
+ "stacks": [
+  {
+   "lines": [
+    [
+     "isso",
+     "s",
+     "Isso não é corpo."
+    ],
+    [
+     "não é",
+     "i",
+     "não é corpo."
+    ],
+    [
+     "corpo.",
+     "b",
+     "corpo."
+    ]
+   ],
+   "hold": 1.4
+  }
+ ],
+ "flash": [
+  [
+   "Isso não é corpo.",
+   "white"
+  ]
+ ],
+ "emph": [
+  "Globo",
+  "macetar,",
+  "corpo.",
+  "um.",
+  "reconhecido."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2104/entrega/reels/07_isso_nao_e_corpo.mp4",
+ "cover_at": 0.5,
+ "cover_src": 2558
+}
