@@ -221,6 +221,7 @@ if MODE == "prep":
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{WK}/cams.txt", "-c", "copy", f"{WK}/cam.mp4"], check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{WK}/auds.txt", "-c", "copy", f"{WK}/aud_raw.wav"], check=True)
     chain = "highpass=f=90,afftdn=nf=-28:nr=10,acompressor=threshold=-22dB:ratio=3:attack=6:release=120:makeup=2"
+    if PLAN.get("voice_eq"): chain += "," + PLAN["voice_eq"]   # ex.: clarear voz abafada (aexciter + highshelf)
     m = subprocess.run(["ffmpeg", "-hide_banner", "-i", f"{WK}/aud_raw.wav", "-af", chain + ",loudnorm=I=-16:TP=-1.5:LRA=7:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
     js = json.loads(m[m.rfind("{"):m.rfind("}") + 1])
     ln = (f"loudnorm=I=-16:TP=-1.5:LRA=7:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:"
@@ -413,8 +414,10 @@ if STAGE:
         cf = frac(t, lambda s: 1.0 if s == "col" else 0.0); df = frac(t, lambda s: 1.0 if s in ("full", "card") else 0.0)
         sd = side_at(t); px, py = person(src_at(t))
         z = stage_zoom(t); z = z + (max(z, 1.42) - z) * cf
+        YMAX = PLAN.get("stage_ymax", 1.0)   # <1: esconde a faixa de baixo (ex.: versículo gravado na transmissão)
+        z = max(z, 1.0 / YMAX)
         xs_t = W / 2 + ((0.27 if sd == "R" else 0.73) * W - W / 2) * cf
-        cw, ch = W / z, H / z; x0 = min(max(px - xs_t / z, 0), W - cw); y0 = min(max(py - 0.20 * H / z, 0), H - ch)
+        cw, ch = W / z, H / z; x0 = min(max(px - xs_t / z, 0), W - cw); y0 = min(max(py - 0.20 * H / z, 0), YMAX * H - ch)
         im = src_frame(t)
         if z > 1.001: im = im.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
         if df > 0.01:
