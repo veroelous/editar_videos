@@ -5,6 +5,7 @@ amb.wav: som ambiente do bruto já remontado na linha do tempo (gerado por rende
 import os, sys
 import numpy as np, soundfile as sf
 sys.path.insert(0, os.path.dirname(__file__))
+import compose as P
 from compose import SEGS, END0, END1, COVER, OUTRO, PHRASES, HOOK_TITLE
 from synth import *  # noqa  (instrumentos e utilitários)
 
@@ -73,6 +74,14 @@ C = np.zeros(int(COVER * SR))
 add(C, impact(0.7), 0.0); add(C, shimmer(0.9), 0.05, 1.2); add(C, riser(COVER - 0.1), 0.0, 0.7); add(C, whoosh(0.35), COVER - 0.3, 0.8)
 C = np.tanh(C * 1.1) / np.tanh(1.1); C = C / (np.abs(C).max() + 1e-9) * 0.7
 mix = np.concatenate([C, mix])
-st = np.stack([mix, mix], 1)
+music = getattr(P, "MUSIC", None)
+if music:  # trilha da biblioteca (assets/musicas) no lugar da sintetizada; SFX + ambiente por cima
+    sfx = np.concatenate([C * 0.7, (S * 0.8 + amb)])
+    sfx = np.tanh(sfx * 1.1) / np.tanh(1.1)
+    mus = load_music(music, getattr(P, "MUSIC_START", 0.0), len(sfx) / SR + 0.01, fade_out=1.6)[:len(sfx)]
+    st = mus * 0.62 + sfx[:, None] * 0.55
+    st = st / (np.abs(st).max() + 1e-9) * 0.89
+else:
+    st = np.stack([mix, mix], 1)
 sf.write(f"{PROJ}/audio_mix.wav", st, SR)
-print("ok", len(mix) / SR)
+print("ok", len(st) / SR, "música:", music or "sintetizada")

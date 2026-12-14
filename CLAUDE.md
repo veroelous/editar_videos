@@ -16,7 +16,7 @@
 
 | Arquivo | Clima | Entrada forte | Usada em |
 |---|---|---|---|
-| `mokka_inspiring_corporate_stares_to_the_sky.mp3` | inspirador, corporativo | 16,85 s | Repost instalação de vidro (2026-11-30) |
+| `mokka_inspiring_corporate_stares_to_the_sky.mp3` | inspirador, corporativo | 16,85 s | Repost instalação de vidro (2026-11-30); EP.03 concretagem (2026-12-14) |
 | `mokka_corporate_official.mp3` | corporativo animado, constante | desde ~2 s | Paredão de vidro industrial (2026-12-07) |
 | `mokka_future_technologies_pray_for_u.mp3` | tecnológico, forte | 1,70 s | Divisórias em vidro corporativo (2026-12-02) |
 | `mokka_ambient_cinematic_soft_light.mp3` | ambiente/cinemático, calmo | 14,2 s | Janelas alumínio preto (2026-12-07) |

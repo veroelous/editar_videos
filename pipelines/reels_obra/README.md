@@ -19,6 +19,7 @@ Cada episódio é só um roteiro; o compositor é o mesmo. Para um episódio nov
 |---|---|---|---|
 | 01 | O antes | 0 → 5% | gancho "O ANTES", cartão ANTES/DEPOIS |
 | 02 | A demolição | 5 → 7% | 2 comparativos (corredor e entrada da oficina), telhado e forro retirados |
+| 03 | A concretagem | 7 → 10% | caminhão-bomba, malha de aço, concreto; comparativos com o EP.02 (corredor e quintal); trilha da biblioteca (`MUSIC`) |
 
 ## O que muda de um episódio para outro (`compose.py`)
 - `SEGS`: trechos do bruto, com zoom (Ken Burns) e a transição de entrada (`whip_x`, `whip_y`, `zoom`, `leak`). Cortes nas batidas (múltiplos de 0,5 s).
