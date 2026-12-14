@@ -28,6 +28,10 @@
   - CTA "Comenta PALAVRA" com `kinetic_title` + `comment_card`;
   - "plim" (`chime`) nas revelações.
 - **Capa = 1º quadro (todo vídeo curto, Reels/Shorts, qualquer canal):** o primeiro quadro precisa ser uma boa capa — ele olhando para a câmera, de preferência sério, olhos abertos (sem piscar), boca fechada e reta, imagem nítida, com o título já completo. Na Desenvolve Mais: `pipelines/shorts_desenvolve/capa.py` (`scan` → `sheet` para conferir a olho → `make <sid> <t>`).
+- **Encerramento de todo Short/Reel (regra do Manoel, 14/12/2026, Seu Missias E Desenvolve Mais):** o vídeo curto sempre termina com um convite para a pessoa **ir ao canal no YouTube assistir o conteúdo completo** e **se inscrever no canal**. Os dois pedidos aparecem juntos no fim, na identidade de cada canal:
+  - D+: "Assista o vídeo COMPLETO" no canal + botão/selo **Inscreva-se** (@CanalDesenvolveMais), paleta azul/amarelo; o WhatsApp com palavra-chave continua na descrição;
+  - Seu Missias: o mesmo convite no padrão grafite/Instrument Serif, com o nome do canal;
+  - o "Comenta PALAVRA" (quando houver) vem antes; o fechamento é sempre canal completo + inscrição. Dar tempo para ler (≥ 2,5 s).
 - **Efeitos "pro" (Desenvolve Mais, regra do Manoel 06/12/2026):** `pipelines/efeitos/pro.py` — gradação de cinema, cards de vidro com borda de luz, legenda karaokê, texto atrás dele.
   - **não desfocar o fundo** por padrão: ele sempre prepara o cenário para ser gravável. Desfoque/escurecimento do fundo só se for estritamente necessário (fundo bagunçado, distração); a segmentação continua sendo usada para o texto passar atrás dele;
   - **texto atrás dele só no gancho e em frases de efeito**: ele de um lado da tela (zoom ≥ 1,14) e a frase empilhada do outro, passando só um pouco por trás da cabeça (`pro.depth_text`);
