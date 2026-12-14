@@ -101,7 +101,13 @@ Versículos citados (ARA):
 Salmo 37:4-5 · Mateus 6:33 · João 15:5 · Provérbios 3:5-6 · 1 Pedro 5:7 · Isaías 55:7-9 · Romanos 12:2 · Apocalipse 3:20 · Jeremias 29:13
 
 Capítulos:
-CAPITULOS_AQUI
+0:00 O versículo que quase todo mundo lê errado
+0:47 Entrega o teu caminho (Salmo 37)
+1:13 A presença antes das bênçãos
+3:01 Entregar e confiar
+4:10 A vontade de Deus é melhor
+5:46 Para quem Deus está falando? (Isaías 55:7)
+9:09 Ele está à porta (Apocalipse 3:20)
 
 #isaías55 #estudobíblico #entrega #fé #vidacristã
 ```

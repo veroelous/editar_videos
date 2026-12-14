@@ -523,6 +523,7 @@ def stack_phrase(layer, items, t, cx, y, ink=(255, 255, 255), accent=None, small
     dx desloca a linha (escada). Saída desfocando em t_end."""
     fonts = {"s": (F("InterDisplay-Bold", small), ink), "i": (FS_("InstrumentSerif-Italic", big * 1.12), accent or ink),
              "b": (F("InterDisplay-Black", big * 0.78), ink)}
+    if t_end and t >= t_end: return   # já saiu: não deixa resto desfocado por baixo do que vem depois
     ko = pr(t, t_end - 0.2, 0.2) if t_end else 0; yy = y
     for it in items:
         ts, txt, sty = it[0], it[1], it[2]; dx = it[3] if len(it) > 3 else 0
