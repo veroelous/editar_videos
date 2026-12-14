@@ -12,8 +12,11 @@
   ]
  ],
  "framed": true,
- "caption_y": 1300,
- "title_y": 1335,
+ "layout": "mid",
+ "card_w": 900,
+ "card_y": 545,
+ "caption_y": 1550,
+ "title_y": 230,
  "blks": [
   "filosofia",
   "is558",

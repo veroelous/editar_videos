@@ -12,6 +12,8 @@ O 1º quadro é a capa (título empilhado já completo). Mesmo reel.json do reel
            "Assista o estudo completo no canal" + botão Inscreva-se (≥ 2,5 s); end_line: troca "Assista o estudo"
   srcfx: [[t0, t1, filtro]] filtro ffmpeg na fonte por trecho (ex.: miniatura do Meet ampliada para 1920x1080)
   framed: true → rosto num cartão (câmera fraca, ex.: Meet) em vez de tela cheia; fundo = o próprio quadro desfocado
+  layout: "mid" (pedido do Manoel, 14/12/2026) → vídeo no meio (cartão), título FIXO em cima o tempo todo, legenda embaixo
+          do cartão (sem frases empilhadas por cima do rosto). card_w/card_y/caption_y/title_y ajustam as posições.
 Uso: reel_palco2.py <reel.json> [cover | sheet]"""
 import json, os, sys, math, re, subprocess, unicodedata
 import numpy as np
@@ -29,6 +31,7 @@ GOLD = (232, 196, 120); INK = (255, 255, 255)
 OUT = R["out"].replace(".mp4", "") + ".mp4"; TMP = OUT + ".tmp2"; os.makedirs(TMP, exist_ok=True)
 MODE = sys.argv[2] if len(sys.argv) > 2 else "render"
 SRCFX = R.get("srcfx", []); FRAMED = R.get("framed", False); CHN = R.get("channel")
+MID = R.get("layout") == "mid"; FRAMED = FRAMED or MID
 def pre(ts):
     for a_, b_, f_ in SRCFX:
         if a_ <= ts < b_: return f_ + ","
@@ -275,6 +278,19 @@ def hands(img, t):
     m = _hm(img.convert("RGB").resize((540, 960)), t=t)
     return m.resize((W, H), Image.BILINEAR)
 
+def title_fixed(L, t):
+    """layout mid: título fixo no topo do começo até o encerramento do canal."""
+    ko = pr(t, T_CH - 0.3, 0.3) if CHN else 0
+    if ko >= 1: return
+    ty = R.get("title_y", 225); al = int(220 * (1 - ko))
+    items = [(-1, ln[0], ln[1], 0) for ln in R["title_stack"]]
+    stack_phrase(L, items, 0.5, W / 2, ty, ink=INK, accent=GOLD, small=50, big=112, maxw=R.get("title_maxw", 900))
+    if ko > 0:   # saída: apaga o título suavemente
+        a = L.getchannel("A").point(lambda v: int(v * (1 - ko))); L.putalpha(a)
+    kk = R.get("kicker", "MANOEL GONÇALVES · PREGAÇÃO").upper(); f = F("Inter-SemiBold", 24); sp_ = " ".join(kk)
+    d = ImageDraw.Draw(L); y_k = ty - 62
+    d.text((W / 2 - tw(sp_, f) / 2, y_k), sp_, font=f, fill=(235, 225, 205, al)); d.line([(W / 2 - 36, y_k + 40), (W / 2 + 36, y_k + 40)], fill=GOLD + (al,), width=3)
+
 def title_stack(L, t, k=1.0):
     ko = pr(t, T_TITLE_END - 0.25, 0.25) if t > HOLD else 0
     if ko >= 1: return
@@ -338,15 +354,17 @@ def render(t):
         kc = eo(pr(t, T_CTA, 0.5)); bl = img.filter(ImageFilter.GaussianBlur(14 * kc))
         img = Image.blend(bl, Image.new("RGBA", (W, H), (0, 0, 0, 255)), 0.45 * kc)
     L = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    in_title = t < T_TITLE_END; in_stack = any(s["t0"] - 0.1 <= t <= s["t1"] for s in STK)
-    if in_title: title_stack(L, t)
-    for s in STK:
+    in_title = t < T_TITLE_END and not MID; in_stack = any(s["t0"] - 0.1 <= t <= s["t1"] for s in STK) and not MID
+    if MID: title_fixed(L, t)
+    elif in_title: title_stack(L, t)
+    for s in (STK if not MID else []):
         if s["t0"] - 0.15 <= t <= s["t1"] + 0.25: stack_phrase(L, s["items"], t, W / 2, 1000, ink=INK, accent=GOLD, small=58, big=165, t_end=s["t1"] + 0.2)
     cta(L, t); channel_end(L, t)
     base = img.copy(); img.alpha_composite(L)
     if not cover and not in_title and not in_stack and t < T_CTA:   # legenda no peito, mãos passam na frente
         C = Image.new("RGBA", (W, H), (0, 0, 0, 0)); caption(C, t)
-        if C.getbbox():
+        if C.getbbox() and MID: img.alpha_composite(C)
+        elif C.getbbox():
             hm = hands(base, t); capd = img.copy(); capd.alpha_composite(C)
             img = Image.composite(img, capd, hm)
     out = img.convert("RGB")

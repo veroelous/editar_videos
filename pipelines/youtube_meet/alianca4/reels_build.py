@@ -8,7 +8,7 @@ P = f"{HERE}/plano.json"
 O = "/home/user/editar_videos/brutos/alianca4/entrega/curtos"
 TILE = [[352.0, 99999.0, "delogo=x=1448:y=644:w=170:h=27,crop=480:266:1440:406,scale=1920:1064:flags=lanczos,pad=1920:1080:0:8"]]
 BASE = dict(plan=P, kicker="Manoel Gonçalves · Aliança de Fé", music_db=-12, channel="Seu Missias")
-MEET = dict(srcfx=TILE, framed=True, caption_y=1300, title_y=1335)
+MEET = dict(srcfx=TILE, framed=True, layout="mid", card_w=900, card_y=545, caption_y=1550, title_y=230)   # vídeo no meio, título fixo em cima, legenda embaixo (pedido de 14/12/2026)
 R = [
  dict(slug="01_para_quem_deus_esta_falando", cover_src=805.5, **MEET, blks=["volta7", "inalc", "is557", "impio", "filho"],
       **{"from": "Para quem Deus está falando isso?", "to": "É isso que ele tem para nós."},
