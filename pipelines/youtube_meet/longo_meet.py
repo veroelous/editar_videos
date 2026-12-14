@@ -147,6 +147,12 @@ def prep_range(k):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{r['s']:.3f}", "-t", f"{d + 0.2:.3f}", "-i", SRC, "-frames:v", str(r["nf"]),
                         "-vf", f"crop={S}:{S}:{x}:{y},scale={CS}:{CS}:flags=lanczos,unsharp=5:5:0.6,fps={FPS}", "-an"] + enc + [out], check=True)
         return k
+    if r["mode"] in PLAN.get("crops", {}):   # recorte fixo [x, y, lado] da fonte (webcam cheia ou miniatura), ampliado com lanczos
+        c_ = PLAN["crops"][r["mode"]]; x, y, S = c_[:3]; sh = ",unsharp=5:5:0.7" if S < 400 else ""
+        pre = c_[3] + "," if len(c_) > 3 else ""   # filtro antes do recorte (ex.: delogo no nome do Meet)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{r['s']:.3f}", "-t", f"{d + 0.2:.3f}", "-i", SRC, "-frames:v", str(r["nf"]),
+                        "-vf", f"{pre}crop={S}:{S}:{x}:{y},scale={CS}:{CS}:flags=lanczos{sh},fps={FPS}", "-an"] + enc + [out], check=True)
+        return k
     if r["mode"] == "full":
         cx, cy = face_full(r); S = 600; x = int(min(max(cx - S / 2, 0), 1280 - S)); y = int(min(max(cy - S * 0.42, 0), 720 - S))
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{r['s']:.3f}", "-t", f"{d + 0.2:.3f}", "-i", SRC, "-frames:v", str(r["nf"]),

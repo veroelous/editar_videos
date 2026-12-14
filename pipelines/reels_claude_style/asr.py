@@ -7,7 +7,7 @@ x,sr=sf.read(wav,dtype="float32")
 # chunk on silences roughly every <=20s to stay in model limits
 import subprocess
 words=[]
-CH=20.0
+import os; CH=float(os.environ.get("ASR_CH", "20"))   # trechos menores evitam o modelo "trocar" de idioma no meio da fala
 i=0.0; N=len(x)/sr
 # pick chunk boundaries at quietest 50ms frame near target
 hop=int(0.05*sr); rms=np.sqrt(np.convolve(x**2,np.ones(hop)/hop,'same'))

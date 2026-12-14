@@ -8,6 +8,10 @@ O 1º quadro é a capa (título empilhado já completo). Mesmo reel.json do reel
   flash: [["frase âncora", "white" | "invert"]]
   gold: [palavras da legenda em dourado]
   music: true/false (pad), handle: "@perfil" (cartão Seguir no fim, só se informado)
+  channel: "Seu Missias" → encerramento obrigatório de todo curto (regra de 14/12/2026): depois do "Comenta PALAVRA",
+           "Assista o estudo completo no canal" + botão Inscreva-se (≥ 2,5 s); end_line: troca "Assista o estudo"
+  srcfx: [[t0, t1, filtro]] filtro ffmpeg na fonte por trecho (ex.: miniatura do Meet ampliada para 1920x1080)
+  framed: true → rosto num cartão (câmera fraca, ex.: Meet) em vez de tela cheia; fundo = o próprio quadro desfocado
 Uso: reel_palco2.py <reel.json> [cover | sheet]"""
 import json, os, sys, math, re, subprocess, unicodedata
 import numpy as np
@@ -24,6 +28,11 @@ W, H = 1080, 1920; SW, SH = 1920, 1080
 GOLD = (232, 196, 120); INK = (255, 255, 255)
 OUT = R["out"].replace(".mp4", "") + ".mp4"; TMP = OUT + ".tmp2"; os.makedirs(TMP, exist_ok=True)
 MODE = sys.argv[2] if len(sys.argv) > 2 else "render"
+SRCFX = R.get("srcfx", []); FRAMED = R.get("framed", False); CHN = R.get("channel")
+def pre(ts):
+    for a_, b_, f_ in SRCFX:
+        if a_ <= ts < b_: return f_ + ","
+    return ""
 def norm(s): return re.sub(r"[^a-z0-9 ]", "", unicodedata.normalize("NFD", s.lower()).encode("ascii", "ignore").decode())
 
 # ------------------------------------------------------------------ trecho (igual ao reel_palco.py)
@@ -47,7 +56,7 @@ for s0, s1, lst, _ in segs:
     s0 -= 0.12; s1 += 0.25; SEG.append((s0, s1, o))
     for w, a_, b_ in lst: WR.append(dict(text=w["text"], start=o + a_ - s0, end=o + b_ - s0, seg=len(SEG) - 1))
     o += s1 - s0
-HOLD = R.get("cover_hold", 0.35); TAIL = R.get("tail", 4.8 if R.get("handle") else 3.4); SPEECH = o; TOTAL = HOLD + o + TAIL
+HOLD = R.get("cover_hold", 0.35); TAIL = R.get("tail", 6.6 if CHN else 4.8 if R.get("handle") else 3.4); SPEECH = o; TOTAL = HOLD + o + TAIL
 print("reel", round(TOTAL / SPEED, 1), "s finais;", len(SEG), "trechos", flush=True)
 if MODE == "words":
     for w in WR: print(f"{HOLD + w['start']:6.2f} {w['text']}")
@@ -99,6 +108,7 @@ for s in R.get("stacks", []):
 FLASH = [(at(ph) - 0.05, kind) for ph, kind in R.get("flash", [])]
 GOLDW = {norm(x) for x in R.get("gold", [])}
 T_CTA = HOLD + SPEECH + 0.15
+T_CH = T_CTA + (2.9 if R.get("cta", True) else 0.0)   # canal + inscreva-se depois do "Comenta"
 
 # ------------------------------------------------------------------ enquadramento por frase
 LEV = {"W": 1.0, "M": 1.32, "C": 1.62}
@@ -142,7 +152,7 @@ def fine_track():
         output_category_mask=True))
     segs = []
     for s0, s1, _ in SEG:
-        p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{s0:.3f}", "-t", f"{s1 - s0 + 0.4:.3f}", "-i", SRC, "-vf", f"fps={1 / FDT},scale=960:540",
+        p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{s0:.3f}", "-t", f"{s1 - s0 + 0.4:.3f}", "-i", SRC, "-vf", f"{pre(s0)}fps={1 / FDT},scale=960:540",
                               "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
         xs, ys, ws_ = [], [], []
         while True:
@@ -200,12 +210,12 @@ def frame_at(ts, k):
     fi = int(round((ts - SEG[k][0]) * FPS))
     if _dec["k"] != k or _dec["f"] != fi:
         if _dec["p"]: _dec["p"].kill()
-        _dec["p"] = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{ts:.3f}", "-i", SRC, "-vf", f"fps={FPS},scale={SW}:{SH}:flags=bicubic", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE); _dec["k"] = k
+        _dec["p"] = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{ts:.3f}", "-i", SRC, "-vf", f"{pre(ts)}fps={FPS},scale={SW}:{SH}:flags=bicubic", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE); _dec["k"] = k
     b = _dec["p"].stdout.read(SW * SH * 3); _dec["f"] = fi + 1
     if len(b) == SW * SH * 3: _dec["img"] = Image.frombytes("RGB", (SW, SH), b)
     return _dec["img"] or Image.new("RGB", (SW, SH))
 def still(ts):
-    b = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{ts:.3f}", "-i", SRC, "-frames:v", "1", "-vf", f"scale={SW}:{SH}:flags=bicubic", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    b = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{ts:.3f}", "-i", SRC, "-frames:v", "1", "-vf", f"{pre(ts)}scale={SW}:{SH}:flags=bicubic", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
     return Image.frombytes("RGB", (SW, SH), b[:SW * SH * 3])
 
 _lx = np.arange(256, dtype=np.float32) / 255
@@ -227,7 +237,25 @@ def frame_crop(im, ts, z):
     hx, hy = (px - x0) / cw * W, (py - y0) / ch * H
     return out, hx, hy
 
+CW, CY = R.get("card_w", 940), R.get("card_y", 250)   # cartão do rosto (modo framed)
+_cmask = Image.new("L", (CW, CW), 0); ImageDraw.Draw(_cmask).rounded_rectangle([0, 0, CW - 1, CW - 1], radius=34, fill=255)
+_csh = Image.new("L", (W, H), 0); ImageDraw.Draw(_csh).rounded_rectangle([(W - CW) // 2 - 6, CY + 18, (W + CW) // 2 + 6, CY + CW + 30], radius=40, fill=170)
+_csh = _csh.filter(ImageFilter.GaussianBlur(28))
+def framed_img(im, ts, z):
+    """Câmera fraca: rosto num cartão quadrado de cantos suaves, fundo = o mesmo quadro desfocado e escuro."""
+    px, py = person(ts); zf = 1 + (z - 1) * 0.35; S = SH / zf
+    x0 = min(max(px - S / 2, 0), SW - S); y0 = min(max(py - 0.10 * S, 0), SH - S)
+    card = im.resize((CW, CW), Image.LANCZOS, box=(x0, y0, x0 + S, y0 + S)).filter(ImageFilter.UnsharpMask(radius=2, percent=50, threshold=2))
+    bw = SH * W / H; bx = min(max(px - bw / 2, 0), SW - bw)
+    bg = im.resize((54, 96), Image.BILINEAR, box=(bx, 0, bx + bw, SH)).filter(ImageFilter.GaussianBlur(3)).resize((W, H), Image.BICUBIC)
+    bg = Image.blend(bg, Image.new("RGB", (W, H), (16, 16, 18)), 0.62)
+    bg = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), bg, _csh)
+    bg.paste(card, ((W - CW) // 2, CY), _cmask)
+    d = ImageDraw.Draw(bg); d.rounded_rectangle([(W - CW) // 2, CY, (W + CW) // 2 - 1, CY + CW - 1], radius=34, outline=(235, 225, 205), width=2)
+    return bg, W / 2, CY + (py - y0) / S * CW
+
 def grade(img, hx, hy, z):
+    if FRAMED: return Image.composite(BLACK, img.point(LUT), BOT)
     img = lens_edge_blur(img, hx, hy + 330 + 120 * (z - 1), 400 + 60 * (z - 1), 720, blur=20, feather=0.6, strength=0.95)
     img = img.point(LUT)
     img = Image.composite(img, BLACK, VIG)
@@ -266,8 +294,36 @@ def cta(L, t):
     m = re.match(r"(.*?)\*(.+?)\*", lines[1]) if len(lines) > 1 else None
     if m:
         items.append((tt_ + 0.35, m.group(1).strip() or "Comenta", "i", -40)); items.append((tt_ + 0.7, m.group(2).strip(" ."), "b", 30))
-    stack_phrase(L, items, t, W / 2, 1020, ink=INK, accent=GOLD, small=56, big=150)
+    stack_phrase(L, items, t, W / 2, 1020, ink=INK, accent=GOLD, small=56, big=150, t_end=T_CH - 0.05 if CHN else None)
     if R.get("handle"): fx.follow_card(L, R["handle"], t, tt_ + 0.9, W / 2 + 60, 1660, avatar=AVATAR, scale=2.6, verified=False)
+
+def sub_button(L, t, t0, cx, cy):
+    """Botão Inscreva-se (vermelho fosco) → cursor clica → 'Inscrito' grafite com sino."""
+    if t < t0: return
+    k = eo(pr(t, t0, 0.3)); clicked = t >= t0 + 1.0; pk = 1.0 + 0.08 * math.sin(math.pi * pr(t, t0 + 1.0, 0.25)) if clicked else 1.0
+    lab = "Inscrito" if clicked else "Inscreva-se"; f = F("Inter-Bold", 54); bw, bh = (tw(lab, f) + 150) * pk, 124 * pk
+    d = ImageDraw.Draw(L); a = int(255 * k); y = cy + 30 * (1 - k)
+    col = (58, 58, 62, a) if clicked else (196, 22, 28, a)
+    d.rounded_rectangle([cx - bw / 2, y - bh / 2, cx + bw / 2, y + bh / 2], radius=int(bh / 2), fill=col)
+    ix = cx - bw / 2 + 52 * pk; iy = y   # ícone: play (antes) / sino (depois)
+    if clicked:
+        d.pieslice([ix - 18, iy - 24, ix + 18, iy + 16], 180, 360, fill=(255, 255, 255, a)); d.rectangle([ix - 18, iy - 5, ix + 18, iy + 12], fill=(255, 255, 255, a))
+        d.ellipse([ix - 6, iy + 12, ix + 6, iy + 22], fill=(255, 255, 255, a))
+    else: d.polygon([(ix - 14, iy - 20), (ix - 14, iy + 20), (ix + 20, iy)], fill=(255, 255, 255, a))
+    d.text((ix + 40 * pk, y - 33), lab, font=f, fill=(255, 255, 255, a))
+    if t0 + 0.35 <= t < t0 + 2.2:   # cursor
+        cu = eio(pr(t, t0 + 0.35, 0.6)); mx = cx + bw * 0.18 + (1 - cu) * 220; my = y + 20 + (1 - cu) * 160
+        if t0 + 0.95 <= t < t0 + 1.1: mx += 2; my += 3
+        z = 3.2; pts = [(0, 0), (0, 17), (4.5, 13), (7.5, 20), (10, 19), (7, 12.5), (12.5, 12.5)]
+        d.polygon([(mx + x * z, my + y_ * z) for x, y_ in pts], fill=(255, 255, 255, 255), outline=(20, 20, 20, 255))
+
+def channel_end(L, t):
+    if not CHN or t < T_CH: return
+    items = [(T_CH, R.get("end_line", "Assista o estudo"), "s", 0), (T_CH + 0.3, "completo", "i", -40), (T_CH + 0.6, "no canal.", "b", 30)]
+    stack_phrase(L, items, t, W / 2, 930, ink=INK, accent=GOLD, small=58, big=150)
+    kk = " ".join(f"{CHN.upper()} · YOUTUBE"); f = F("Inter-SemiBold", 28); d = ImageDraw.Draw(L); al = int(225 * eo(pr(t, T_CH, 0.4)))
+    d.text((W / 2 - tw(kk, f) / 2, 820), kk, font=f, fill=(235, 225, 205, al)); d.line([(W / 2 - 40, 868), (W / 2 + 40, 868)], fill=GOLD + (al,), width=3)
+    sub_button(L, t, T_CH + 0.9, W / 2, 1470)
 
 def render(t):
     cover = t < HOLD; ts = src_at(t) if not cover else COVER_TS
@@ -276,7 +332,7 @@ def render(t):
     else:
         tt = min(t, HOLD + SPEECH - 0.02)
         k = next((j for j, (s0, s1, _) in enumerate(SEG) if s0 <= ts <= s1 + 0.01), len(SEG) - 1); im = frame_at(ts, k); z = shot(t)
-    img, hx, hy = frame_crop(im, ts, z)
+    img, hx, hy = framed_img(im, ts, z) if FRAMED else frame_crop(im, ts, z)
     img = grade(img, hx, hy, z).convert("RGBA")
     if t >= T_CTA:   # depois da fala: quadro congela, desfoca e escurece sob o CTA
         kc = eo(pr(t, T_CTA, 0.5)); bl = img.filter(ImageFilter.GaussianBlur(14 * kc))
@@ -286,7 +342,7 @@ def render(t):
     if in_title: title_stack(L, t)
     for s in STK:
         if s["t0"] - 0.15 <= t <= s["t1"] + 0.25: stack_phrase(L, s["items"], t, W / 2, 1000, ink=INK, accent=GOLD, small=58, big=165, t_end=s["t1"] + 0.2)
-    cta(L, t)
+    cta(L, t); channel_end(L, t)
     base = img.copy(); img.alpha_composite(L)
     if not cover and not in_title and not in_stack and t < T_CTA:   # legenda no peito, mãos passam na frente
         C = Image.new("RGBA", (W, H), (0, 0, 0, 0)); caption(C, t)
@@ -318,7 +374,7 @@ for j, (s0, s1, _) in enumerate(SEG):
     inp += ["-ss", f"{s0:.3f}", "-t", f"{s1 - s0:.3f}", "-i", SRC]
     fl.append(f"[{j}:a]aresample=48000,afade=t=in:d=0.03,afade=t=out:st={s1 - s0 - 0.04:.3f}:d=0.04[a{j}]")
 chain = (";".join(fl) + ";" + "".join(f"[a{j}]" for j in range(len(SEG))) + f"concat=n={len(SEG)}:v=0:a=1,adelay={int(HOLD * 1000)}|{int(HOLD * 1000)},apad=pad_dur={TAIL},"
-         "highpass=f=90,afftdn=nf=-28:nr=10,acompressor=threshold=-22dB:ratio=3:attack=6:release=120:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=7,"
+         "highpass=f=90,afftdn=nf=-28:nr=10,acompressor=threshold=-22dB:ratio=3:attack=6:release=120:makeup=2," + (PLAN["voice_eq"] + "," if PLAN.get("voice_eq") else "") + "loudnorm=I=-14:TP=-1.5:LRA=7,"
          f"atempo={SPEED}[out]")
 subprocess.run(["ffmpeg", "-v", "error", "-y"] + inp + ["-filter_complex", chain, "-map", "[out]", "-ac", "2", "-ar", "48000", f"{TMP}/voz.wav"], check=True)
 import soundfile as sf
@@ -359,6 +415,7 @@ for s in STK:
     for it in s["items"]:
         if it[2] != "s": put(mix, bell(990 if it[2] == "i" else 660, 1.3), it[0] / SPEED, 0.09)
 put(mix, bell(1046, 1.4), (T_CTA + 0.7) / SPEED, 0.12)
+if CHN: put(mix, whoosh(0.45), (T_CH - 0.2) / SPEED, 0.12); put(mix, bell(1318, 0.9), (T_CH + 1.9) / SPEED, 0.10)
 fin = v + mix[:, None] + (mix_m if R.get("music", True) and os.path.exists(MUSIC) else 0)
 pk = np.abs(fin).max()
 if pk > 0.97: fin *= 0.97 / pk

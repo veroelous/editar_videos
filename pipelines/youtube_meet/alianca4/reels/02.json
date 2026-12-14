@@ -1,0 +1,80 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/alianca4/plano.json",
+ "kicker": "Manoel Gonçalves · Aliança de Fé",
+ "music_db": -12,
+ "channel": "Seu Missias",
+ "cover_src": 593.0,
+ "srcfx": [
+  [
+   352.0,
+   99999.0,
+   "delogo=x=1448:y=644:w=170:h=27,crop=480:266:1440:406,scale=1920:1064:flags=lanczos,pad=1920:1080:0:8"
+  ]
+ ],
+ "framed": true,
+ "caption_y": 1300,
+ "title_y": 1335,
+ "blks": [
+  "coitado",
+  "quero",
+  "virada"
+ ],
+ "from": "Não é um caminho assim,",
+ "to": "uma virada de chave para completar.",
+ "title_stack": [
+  [
+   "Coitadinho,",
+   "s"
+  ],
+  [
+   "humilde,",
+   "i"
+  ],
+  [
+   "miserável?",
+   "b"
+  ]
+ ],
+ "title_until": "humilde, miserável.",
+ "stacks": [
+  {
+   "lines": [
+    [
+     "a graça",
+     "s",
+     "mas a graça de Jesus"
+    ],
+    [
+     "de Jesus",
+     "i",
+     "de Jesus me alcançou,"
+    ],
+    [
+     "me alcançou.",
+     "b",
+     "me alcançou,"
+    ]
+   ],
+   "hold": 1.2
+  }
+ ],
+ "flash": [
+  [
+   "Eu sou sim,",
+   "white"
+  ]
+ ],
+ "emph": [
+  "coitadinho,",
+  "graça",
+  "luz.",
+  "escuridão,",
+  "melhores,",
+  "chave"
+ ],
+ "cta": [
+  "Você ainda se vê como coitadinho?",
+  "Comenta *GRAÇA*."
+ ],
+ "out": "/home/user/editar_videos/brutos/alianca4/entrega/curtos/02_coitadinho_nao.mp4"
+}
