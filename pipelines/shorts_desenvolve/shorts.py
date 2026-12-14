@@ -24,6 +24,7 @@ GAP, PRE, POST, TAIL = 0.35, 0.06, 0.10, 2.4
 FIXES = {"Dweig": "Duhigg", "Sialdini": "Cialdini", "Cloud": "Claude", **P.get("fixes", {})}
 HANDLE = P.get("handle", "CanalDesenvolveMais")
 TAIL_ONLY = os.environ.get("TAIL_ONLY") == "1"   # re-renderiza só o CTA final e emenda no video.mp4 existente
+BGDIM = float(os.environ.get("BGDIM", "0"))   # >0: escurece/desfoca só o fundo (ex.: logo ou bagunça no cenário); a pessoa fica intacta
 
 # ------------------------------------------------------------------ 1. corte
 ranges = []
@@ -107,6 +108,16 @@ def draw_card(frame, layer, t, t0, t1, lines):
 
 # ------------------------------------------------------------------ 4. render
 HM = fx.HandMasker(MODELS, video=True)
+if BGDIM > 0:
+    import pro
+    SEG = pro.Segmenter(ema=0.6, work=(360, 640)); CUTS = {int(round(r["o"] * FPS)) for r in ranges}
+def bg_dim(src, fi):
+    """Fundo escurecido (BGDIM) e levemente desfocado; a pessoa fica intacta (segmentação)."""
+    if fi in CUTS: SEG.prev = None
+    m = SEG(src)
+    b = src.resize((270, 480), Image.BILINEAR).filter(ImageFilter.GaussianBlur(5)).resize((W, H), Image.BICUBIC)
+    b = Image.blend(b, Image.new("RGB", (W, H), PAL["bg"]), BGDIM)
+    b.paste(src, (0, 0), Image.fromarray((m * 255).astype(np.uint8))); return b
 dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", f"{WK}/base.mov", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
 F0 = int((T_SPEECH - 0.6) * FPS) if TAIL_ONLY else 0
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
@@ -116,7 +127,9 @@ for fi in range(NFR):
     b = dec.stdout.read(W * H * 3)
     if len(b) < W * H * 3: break
     if fi < F0: continue
-    t = fi / FPS; src = Image.frombytes("RGB", (W, H), b); frame = src.convert("RGBA")
+    t = fi / FPS; src = Image.frombytes("RGB", (W, H), b)
+    if BGDIM > 0: src = bg_dim(src, fi)
+    frame = src.convert("RGBA")
     # camada no espaço: legenda em 2 camadas no peito (as mãos passam na frente)
     in_card = any(c0 <= t < c1 + 0.3 for c0, c1, _ in CARDS)
     space = Image.new("RGBA", (W, H), (0, 0, 0, 0))

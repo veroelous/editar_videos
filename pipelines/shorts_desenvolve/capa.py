@@ -17,6 +17,7 @@ D = os.environ.get("PROJ", "/home/user/editar_videos/brutos/desenvolve"); E = f"
 MODELS = "/tmp/claude-0/-home-user-editar-videos/0ca601e2-5ead-5526-97c2-0a2240f4e1d5/scratchpad/models"
 W, H = 1080, 1920
 PAL = dict(bg=(12, 12, 20), ink=(255, 255, 255), accent=(43, 107, 251), cream=(255, 211, 77), glow=(43, 107, 251), muted=(160, 160, 170))
+BGDIM = float(os.environ.get("BGDIM", "0"))   # >0: escurece/desfoca só o fundo, como no shorts.py
 HOLD = 0.4   # duração da capa antes da fala (s)
 
 
@@ -81,7 +82,14 @@ def frame_at(t):
     x = int(min(max(f["cx"] * 1920 - 304, 0), 1920 - 608))
     b = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", SRC, "-frames:v", "1", "-vf", f"crop=608:1080:{x}:0,scale={W}:{H}:flags=lanczos",
                         "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
-    return Image.frombytes("RGB", (W, H), b)
+    im = Image.frombytes("RGB", (W, H), b)
+    if BGDIM > 0:   # mesmo escurecimento de fundo do shorts.py (BGDIM), para a capa casar com o vídeo
+        import pro
+        m = pro.Segmenter(ema=1.0, work=(360, 640))(im)
+        bg = im.resize((270, 480), Image.BILINEAR).filter(ImageFilter.GaussianBlur(5)).resize((W, H), Image.BICUBIC)
+        bg = Image.blend(bg, Image.new("RGB", (W, H), PAL["bg"]), BGDIM)
+        bg.paste(im, (0, 0), Image.fromarray((m * 255).astype(np.uint8))); im = bg
+    return im
 
 
 def sheet(sid, n):
