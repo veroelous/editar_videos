@@ -18,7 +18,7 @@
 |---|---|---|---|
 | `mokka_inspiring_corporate_stares_to_the_sky.mp3` | inspirador, corporativo | 16,85 s | Repost instalação de vidro (2026-11-30); EP.03 concretagem (2026-12-14) |
 | `mokka_corporate_official.mp3` | corporativo animado, constante | desde ~2 s | Paredão de vidro industrial (2026-12-07) |
-| `mokka_future_technologies_pray_for_u.mp3` | tecnológico, forte | 1,70 s | Divisórias em vidro corporativo (2026-12-02) |
+| `mokka_future_technologies_pray_for_u.mp3` | tecnológico, forte | 1,70 s | Divisórias em vidro corporativo (2026-12-02); Porta camarão (2026-12-16) |
 | `mokka_ambient_cinematic_soft_light.mp3` | ambiente/cinemático, calmo | 14,2 s | Janelas alumínio preto (2026-12-07) |
 
 ## Padrões de edição (usar por padrão nas próximas edições)
@@ -45,4 +45,5 @@
 - `pipelines/efeitos/`: biblioteca de efeitos reutilizável + demo.
 - `pipelines/reels_claude_style/`: pipeline de reels vertical.
 - `pipelines/youtube_longo/`: pipeline de vídeo longo 16:9 + cortes verticais.
-- `brutos/`: vídeos brutos e saídas de edição (ignorado pelo git).
+- `brutos/`: vídeos brutos e saídas de edição (ignorado pelo git; **some quando o computador da sessão é trocado**).
+- `assets/logos/g2b_logo_branco.png`: logo branco da G2B (copie para `brutos/<proj>/logo/1.png`). Original no Drive: G2B GOLFINHO / LOGO GOLFINHO G2B v11.
