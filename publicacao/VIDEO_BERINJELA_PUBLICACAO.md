@@ -4,7 +4,7 @@
 Baseado só no que a Ester diz no vídeo (transcrição do áudio). Os minutos dos capítulos são da prévia (5:10): conferir no render final.
 
 ## Decisões que preciso de você (antes do render final)
-- [ ] **Música**: as faixas da pasta "TRILHA SONORA - SOUNDTRACK" do Drive (Bensound etc.) estão privadas e não consegui baixar daqui. Usei a única trilha que está no repositório, **MokkaMusic "Stares To The Sky (Inspiring Corporate)"**, baixinha por baixo dos trechos acelerados e desligada quando ela fala e nos sons originais. Se preferir outra faixa, compartilhe a pasta com "qualquer pessoa com o link" (ou suba o mp3) e eu troco. A MokkaMusic e a Bensound pedem crédito na descrição (já deixei abaixo).
+- [ ] **Música**: o YouTube reivindicou a MokkaMusic ("Stares To The Sky") no vídeo do tempero, então **não está mais neste vídeo**. Troquei pela trilha que você enviou: **Stock Waves – "Relaxed Corporate (Copyright Safe Background Music)"**, baixinha por baixo dos trechos acelerados e desligada quando ela fala e nos sons originais. Depois de enviar ao YouTube, conferir em Studio → Conteúdo → Direitos autorais se apareceu alguma reivindicação; se aparecer, me avise que eu troco de novo. Se a licença da Stock Waves pedir crédito, está na descrição abaixo.
 - [ ] **Cabeça cortada**: no bruto 1 ela fica com o cabelo colado no topo do quadro; no bruto 2 (vertical) a cabeça sai do quadro em alguns momentos. Não reconstruí nem estiquei nada. Na abertura e no fechamento ela aparece numa **janela arredondada** sobre fundo creme/café (o topo da janela passa a ser a moldura), e a janela se abre para tela cheia quando o corte vai para a bancada. Onde a cabeça sai do quadro (~2:20, azeite) o plano fecha nas mãos e no frasco. O resultado final (vídeo vertical) fica numa janela vertical com legenda ao lado; começo a cena quando o rosto dela já aparece inteiro.
 - [ ] **Sons originais em velocidade normal (1x)**: azeite caindo, colher no molho, faca no tomate, tomate fatiado, mussarela, orégano e o forno, com selo "SOM ORIGINAL · 1x". O som de manuseio no bruto é muito baixo; realcei (filtro de ruído + ganho). Conferir de ouvido se está agradável ou se tem chiado demais.
 - [ ] **Legendas**: a transcrição automática errou alguns trechos e eu **não legendei**: "Empire Bay" (~1:54), "What egg didn't" (~2:01), "Much picking in here" (~5:52) e "My survivor" (~9:07 do bruto). Em "Um pouquinho de…" (~1:51 do bruto) ela cita um tempero que não entendi; a legenda para em "um pouquinho de". Se souber qual é, me diga. Escrevi "mussarela" onde a transcrição trouxe "moçarela".
@@ -52,7 +52,7 @@ Capítulos:
 
 E você, como come berinjela? Conta aqui nos comentários. Se você ainda não é inscrito no canal, se inscreva, e passa também no meu Instagram.
 
-Música: "Stares To The Sky (Inspiring Corporate)" — MokkaMusic.
+Música: "Relaxed Corporate (Copyright Safe Background Music)" — Stock Waves.
 
 Ester Nunes | Simples Assim — Uma mão. Muitas possibilidades.
 
@@ -71,7 +71,7 @@ berinjela assada, receita de berinjela, berinjela com mussarela, berinjela com m
 
 # Os 4 vídeos curtos (Shorts e Reels, 1080x1920, todos com menos de 59 s)
 
-Todos terminam com um cartão de ~4 s: **"O VÍDEO COMPLETO está no canal da Ester no YouTube"** + "INSCREVA-SE NO CANAL" (texto na tela e efeito sonoro; a Ester não grava essa fala, então a chamada é só escrita. Se quiser ela falando, é só gravar uma frase de 3 s e eu coloco). Sem @ nem link, que ainda não existem. Tema creme (A) e café (B) alternando; música MokkaMusic baixinha nos trechos acelerados.
+Todos terminam com um cartão de ~4 s: **"O VÍDEO COMPLETO está no canal da Ester no YouTube"** + "INSCREVA-SE NO CANAL" (texto na tela e efeito sonoro; a Ester não grava essa fala, então a chamada é só escrita. Se quiser ela falando, é só gravar uma frase de 3 s e eu coloco). Sem @ nem link, que ainda não existem. Tema creme (A) e café (B) alternando; música Stock Waves baixinha nos trechos acelerados.
 Ordem sugerida: 01 · 02 · 03 · 04.
 
 ## Corte 01 — Berinjela assada em poucos passos (56,8 s)

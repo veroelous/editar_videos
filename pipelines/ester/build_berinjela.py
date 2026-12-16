@@ -696,7 +696,7 @@ def main():
     ap.add_argument("--plan-out", default=os.path.join(HERE, "plano_berinjela.json"))
     ap.add_argument("--tmp"); ap.add_argument("--preview", action="store_true")
     ap.add_argument("--only"); ap.add_argument("--plan-only", action="store_true"); ap.add_argument("--no-audio", action="store_true")
-    ap.add_argument("--shorts", nargs="*"); ap.add_argument("--reuse", action="store_true"); ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--shorts", nargs="*"); ap.add_argument("--remux", nargs="?", const="1", help="só refaz o áudio e reaproveita o vídeo já renderizado (longo: caminho do video.mp4)"); ap.add_argument("--reuse", action="store_true"); ap.add_argument("--jobs", type=int, default=4)
     a = ap.parse_args()
     if a.shorts:
         outdir = os.path.dirname(os.path.abspath(a.out)); os.makedirs(outdir, exist_ok=True)
@@ -707,15 +707,16 @@ def main():
             if a.plan_only: continue
             tmp = os.path.join(a.tmp or tempfile.mkdtemp(prefix="berinjela_"), "s" + key); os.makedirs(tmp, exist_ok=True)
             args = dict(v1=a.v1, v2=a.v2, tmp=tmp, preview=a.preview, music=a.music, short=True)
-            with Pool(a.jobs) as pool:
-                paths = pool.map(render_clip, [dict(clip=c, args=args, reuse=a.reuse) for c in plan], chunksize=1)
-            lst = os.path.join(tmp, "list.txt"); open(lst, "w").write("".join(f"file '{p}'\n" for p in paths))
             vid = os.path.join(tmp, "video.mp4")
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", vid], check=True)
+            if not a.remux:
+                with Pool(a.jobs) as pool:
+                    paths = pool.map(render_clip, [dict(clip=c, args=args, reuse=a.reuse) for c in plan], chunksize=1)
+                lst = os.path.join(tmp, "list.txt"); open(lst, "w").write("".join(f"file '{p}'\n" for p in paths))
+                subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", vid], check=True)
             aud = build_audio(plan, args, tmp)
             out = os.path.join(outdir, f"corte_{key}_{SHORTS[key]['slug']}.mp4")
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", vid, "-i", aud, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
+                            "-c:a", "aac", "-b:a", "320k", "-shortest", "-movflags", "+faststart", out], check=True)
             print("OK", out)
         return
     plan = build_plan(a)
@@ -730,19 +731,22 @@ def main():
     sel = plan
     if a.only:
         lo, hi = [int(x) for x in a.only.split("-")]; sel = [c for c in plan if lo <= c["i"] <= hi]
-    jobs = [dict(clip=c, args=args, reuse=a.reuse) for c in sel]
-    with Pool(a.jobs) as pool:
-        paths = pool.map(render_clip, jobs, chunksize=1)
-    if a.only: return
-    lst = os.path.join(tmp, "list.txt")
-    open(lst, "w").write("".join(f"file '{p}'\n" for p in paths))
     vid = os.path.join(tmp, "video.mp4")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", vid], check=True)
+    if a.remux:
+        vid = a.remux
+    else:
+        jobs = [dict(clip=c, args=args, reuse=a.reuse) for c in sel]
+        with Pool(a.jobs) as pool:
+            paths = pool.map(render_clip, jobs, chunksize=1)
+        if a.only: return
+        lst = os.path.join(tmp, "list.txt")
+        open(lst, "w").write("".join(f"file '{p}'\n" for p in paths))
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", vid], check=True)
     if a.no_audio:
         shutil.copy(vid, a.out); return
     aud = build_audio(plan, args, tmp)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", vid, "-i", aud, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                    "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", a.out], check=True)
+                    "-c:a", "aac", "-b:a", "320k", "-shortest", "-movflags", "+faststart", a.out], check=True)
     print("OK", a.out)
 
 
