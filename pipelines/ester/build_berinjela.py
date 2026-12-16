@@ -408,8 +408,9 @@ def crop_to(fr, ww, wh, z, fx, fy):
 
 def title_sprite(text, size, col, hi, maxw):
     toks = []
-    for i, part in enumerate(text.split("*")):
-        glue = part[:1] not in (" ", "") and i > 0
+    parts = text.split("*")
+    for i, part in enumerate(parts):
+        glue = i > 0 and part[:1] not in (" ", "") and parts[i - 1][-1:] not in (" ", "")
         for j, w in enumerate(part.split(" ")):
             if not w: continue
             toks.append((w, i % 2 == 1, glue and j == 0))
