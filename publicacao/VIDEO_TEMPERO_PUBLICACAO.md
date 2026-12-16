@@ -8,7 +8,7 @@ Thumb: já existe (cliente).
 - [ ] `[LINK DO VÍDEO COMPLETO]` não se aplica aqui (este É o vídeo completo). Se houver playlist de receitas/cozinha, preencher `[LINK DA PLAYLIST]` ou apagar a linha.
 - [ ] @ do canal não confirmado, não coloquei.
 - [ ] Capítulos abaixo são sugeridos pelos pontos da fala: conferir os minutos no vídeo final.
-- [ ] Creditar a música (MokkaMusic, "Stares To The Sky") se a licença pedir.
+- [ ] Música: a trilha original deste vídeo recebeu reivindicação de Content ID e foi removida do projeto. No YouTube Studio use "Substituir música" por uma faixa da Biblioteca de Áudio do YouTube, ou peça para refazer o vídeo com a trilha nova.
 
 ## Título (escolha uma)
 1. **Tempero de alho e cebola para a semana toda (prático e sem estragar)** ← recomendada (68 caracteres)

@@ -9,7 +9,7 @@ Vídeo completo (YouTube): https://youtu.be/Af5Y76238lg
 - [ ] @ do Instagram/YouTube da Ester não confirmado, não coloquei nenhum.
 - [ ] Todos os cortes têm menos de 59 s, então servem para Shorts e Reels.
 - [ ] No Instagram o link não fica clicável na legenda: por isso a legenda manda procurar o canal pelo nome.
-- [ ] Música dos trechos de mão na massa: MokkaMusic, "Stares To The Sky". Creditar se a licença pedir.
+- [ ] Música dos trechos de mão na massa: a trilha original foi reivindicada pelo YouTube (Content ID) e saiu do projeto. Trocar por uma trilha segura (ex.: Biblioteca de Áudio do YouTube, "atribuição não obrigatória") antes de publicar.
 
 ## Ordem sugerida (segue o vídeo)
 1. Corte 01 · 2. Corte 02 · 3. Corte 05 · 4. Corte 04 · 5. Corte 06 · 6. Corte 03 · 7. Corte 07
