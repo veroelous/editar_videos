@@ -217,7 +217,7 @@ def frames_range(t_a, t_b):
     n0, n1 = int(round(t_a * FPS)), int(round(min(t_b, BODY) * FPS)); i = n0
     while i < n1:
         t = i / FPS; si = seg_of(t); a, b = SEGS[si]; s_end = SEG0[si] + (b - a)
-        j1 = min(n1, int(math.ceil(s_end * FPS - 1e-6))); tc0 = cam_t(t)
+        j1 = max(i + 1, min(n1, int(math.ceil(s_end * FPS - 1e-6)))); tc0 = cam_t(t)
         rc = reader(PL["cam"], tc0, (j1 - i) / FPS, (CW, CH)); rt = reader(PL["tab"], tc0 - OFF, (j1 - i) / FPS, (TW, TH))
         for j in range(i, j1):
             tt = j / FPS; ci, ti = rc(), rt()
