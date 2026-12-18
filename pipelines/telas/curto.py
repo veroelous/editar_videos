@@ -11,12 +11,18 @@ Plano (JSON), além do que o compor.py usa (cam, tab, off, face, work, regions, 
   highlight: [{t: [ini, fim], box: [x0, y0, x1, y1] em pixels do tablet}]  caixa de destaque sobre a tela + plim
   grid: {dur, title, sub}  grade final com os formatos numerados ("comenta o número")
   end: {dur, kicker, handle}  encerramento: assista o vídeo COMPLETO no canal + Inscreva-se
+  v2 (18/12/2026, termos de motion de motion.py): "v2": true liga som em cada movimento (whoosh/swipe/pop/tick/click),
+      motion blur nos cartões durante as transformações, etiqueta entrando com borrão, grão no vídeo todo ("grain"),
+      título da grade com mask reveal e brilho no título fixo;
+      trans: {índice da timeline: {type: "wipe"|"pullback", d, angle, focus [x, y], z0}} troca a transformação daquela troca;
+      highlight[i].style = "circle" desenha o círculo à mão no lugar da caixa; crf: qualidade da codificação.
 Uso: curto.py <plano.json> [parte k n | thumbs | audio | pack n saída | frame <t_saida>]"""
 import json, os, sys, math, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, "/home/user/editar_videos/pipelines/efeitos")
 import fx, pro
+import motion as M
 from fx import F, tw, eo, eio, pr, back, _persp_coeffs
 
 PL = json.load(open(sys.argv[1])); MODE = sys.argv[2] if len(sys.argv) > 2 else "frame"
@@ -28,6 +34,8 @@ ACC = tuple(PL.get("accent", [43, 107, 251])); YEL = tuple(PL.get("yellow", [255
 PAL = dict(bg=(12, 12, 20), ink=(255, 255, 255), accent=ACC, cream=YEL, glow=ACC, muted=(160, 160, 170))
 LAY = PL["layouts"]; ORDER = list(LAY.keys()); NUM = {k: i + 1 for i, k in enumerate(ORDER)}
 MORPH = PL.get("morph", 0.5)
+V2 = PL.get("v2", False); GRAIN = PL.get("grain", 0.0)
+TRANS = {int(k): v for k, v in PL.get("trans", {}).items()}
 
 # ------------------------------------------------------------------ tempo de saída ↔ tempo da câmera
 SEGS = PL["segs"]; SEG0 = []; acc = 0.0
@@ -69,11 +77,13 @@ def lerp(a, b, k):
     return b if k >= 0.5 else a
 TL = PL["timeline"]
 TL_OUT = [out_t(t0) for t0, _ in TL]   # instante de saída de cada troca
+TRANS_T = [TL_OUT[i] for i in TRANS if TL_OUT[i] is not None]
+def tl_index(t): return max([j for j, to in enumerate(TL_OUT) if to is not None and to <= t + 1e-6], default=0)
 def state(t):
     """Estado no instante de SAÍDA t (a transformação corre em tempo de saída, atravessando emendas)."""
-    tc = cam_t(t); i = max([j for j, to in enumerate(TL_OUT) if to is not None and to <= t + 1e-6], default=0)
+    tc = cam_t(t); i = tl_index(t)
     lid = TL[i][1]; cur = lay_state(lid, tc)
-    if i == 0: return cur, lid, TL_OUT[i], 1.0
+    if i == 0 or i in TRANS: return cur, lid, TL_OUT[i], 1.0   # wipe/pullback: troca seca, o efeito faz a passagem
     k = (t - TL_OUT[i]) / MORPH
     if k >= 1: return cur, lid, TL_OUT[i], 1.0
     prev = lay_state(TL[i - 1][1], tc); mix = lerp(prev, cur, eio(k))
@@ -173,6 +183,7 @@ def cutout(base, cam_im, st, tc, a):
     base.paste(Image.new("RGB", im.size, tuple(min(255, c + 80) for c in ACC)), (int(x), int(y)), edge)
 
 def label(L, lid, t_in, t):
+    if V2: return label2(L, lid, t_in, t)
     k_in = eo(pr(t, t_in + 0.1, 0.35)); k_out = pr(t, t_in + 3.2, 0.35); a = k_in * (1 - k_out)
     if a <= 0.01: return
     n = f"{NUM[lid]:02d}"; name = LAY[lid]["nome"]; fn, fs = F("Inter-Bold", 30), F("Inter-SemiBold", 27)
@@ -183,15 +194,27 @@ def label(L, lid, t_in, t):
     d.text((x + 28 - tw(n, fn) / 2, y + 11), n, font=fn, fill=(255, 255, 255, int(255 * a)))
     d.text((x + 62, y + 12), name, font=fs, fill=(240, 240, 245, int(255 * a)))
 
+def label2(L, lid, t_in, t):
+    """Etiqueta do formato entrando da esquerda com motion blur (easing expo) e saindo esmaecendo."""
+    if t < t_in + 0.1 or t > t_in + 3.6: return
+    n = f"{NUM[lid]:02d}"; name = LAY[lid]["nome"]; fn, fs = M.font("botao", 30), M.font("texto", 27)
+    wpill = int(68 + tw(name, fs) + 30); sp = Image.new("RGBA", (wpill + 4, 60), (0, 0, 0, 0)); d = ImageDraw.Draw(sp)
+    d.rounded_rectangle([0, 0, wpill, 56], radius=28, fill=(14, 14, 18, 215), outline=(255, 255, 255, 40), width=2)
+    d.ellipse([8, 8, 48, 48], fill=ACC + (255,)); d.text((28 - tw(n, fn) / 2, 11), n, font=fn, fill=(255, 255, 255, 255))
+    d.text((62, 12), name, font=fs, fill=(240, 240, 245, 255))
+    a = 1 - pr(t, t_in + 3.2, 0.35); cx, cy = 36 + sp.width / 2, 46 + sp.height / 2
+    M.move(L, sp, (cx - 380, cy), (cx, cy), t, t_in + 0.1, 0.45, kind="expo", blur=0.45, alpha=(a, a))
+
 def title_fixed(L, a):
     if a <= 0.01: return
     T = PL["title"]; d = ImageDraw.Draw(L)
-    kk = " ".join(T["kicker"].upper()); fk = F("Inter-SemiBold", 26)
+    kk = " ".join(T["kicker"].upper()); fk = M.font("apoio", 26) if V2 else F("Inter-SemiBold", 26)
     d.text((W / 2 - tw(kk, fk) / 2, 150), kk, font=fk, fill=(215, 220, 235, int(230 * a)))
     d.line([(W / 2 - 40, 196), (W / 2 + 40, 196)], fill=YEL + (int(255 * a),), width=3)
-    f1 = F("Inter-Bold", 60); sp, pad = fx.text_sprite(T["l1"], f1, (255, 255, 255, 255))
+    f1 = M.font("titulo", 60) if V2 else F("Inter-Bold", 60); sp, pad = fx.text_sprite(T["l1"], f1, (255, 255, 255, 255))
     L.alpha_composite(fx.with_alpha(sp, a), (int(W / 2 - sp.width / 2), 222 - pad))
     f2 = F("InterDisplay-Black", 124); sp, pad = fx.text_sprite(T["l2"], f2, YEL + (255,))
+    if V2: sp, gp = M.glow_sprite(sp, YEL, radius=22, strength=0.45); pad += gp   # brilho discreto na palavra-chave
     L.alpha_composite(fx.with_alpha(sp, a), (int(W / 2 - sp.width / 2), 296 - pad))
 
 def tab_to_screen(st, crop, tx, ty):
@@ -215,7 +238,27 @@ def _phrases():
 PHR = _phrases()
 
 def compose(cam_im, tab_im, t, with_label=True):
-    tc = cam_t(t); st, lid, t_in, k = state(t)
+    i = tl_index(t); tr = TRANS.get(i) if i else None; dt = t - TL_OUT[i] if tr else 99.0
+    if tr and tr["type"] == "wipe" and 0 <= dt < tr.get("d", 0.55):   # a cena nova entra varrendo a anterior
+        a = _compose(cam_im, tab_im, t, False, force=TL[i - 1][1]); b = _compose(cam_im, tab_im, t, with_label)
+        out = M.wipe(a, b, dt / tr.get("d", 0.55), angle=tr.get("angle", -18), edge=YEL, edge_w=9)
+    else:
+        pb = tr if (tr and tr["type"] == "pullback" and 0 <= dt < tr.get("d", 0.9)) else None
+        out = _compose(cam_im, tab_im, t, with_label, pb=(pb, TL_OUT[i]) if pb else None)
+    for s0 in SEG0[1:]:   # emenda: whip curto (não onde já há wipe/pullback)
+        dt = t - s0
+        if -0.16 < dt < 0.16 and not any(abs(s0 - x) < 1e-3 for x in TRANS_T):
+            kk = 1 - abs(dt) / 0.16; z = 1 + 0.04 * kk
+            o = out.resize((int(W * z), int(H * z)), Image.BILINEAR); ox, oy = (o.width - W) // 2, (o.height - H) // 2
+            out = o.crop((ox, oy, ox + W, oy + H)).filter(ImageFilter.GaussianBlur(9 * kk))
+    if GRAIN: out = M.grain(out, t, GRAIN)
+    return out
+
+def _compose(cam_im, tab_im, t, with_label=True, force=None, pb=None):
+    tc = cam_t(t)
+    if force: st, lid, t_in, k = lay_state(force, tc), force, 0.0, 1.0
+    else: st, lid, t_in, k = state(t)
+    stp = state(t - 1 / FPS)[0] if (V2 and not force and 0 < k < 1) else None   # para o motion blur da transformação
     base = STUDIO.copy()
     tcrop = tab_crop(st["tab"])
     if st["bg"] > 0.01: base = Image.blend(base, blur_fill(cam_im), min(1, st["bg"]))
@@ -226,29 +269,29 @@ def compose(cam_im, tab_im, t, with_label=True):
         a = s["a"] * (1 - st["cut"]) if kind == "cam" else s["a"]
         if a <= 0.01: continue
         sp, X, Y = card(im, crop, s, kind)
+        if stp is not None:   # borrão na direção em que o cartão anda neste quadro
+            x0, y0, w0, h0 = stp[kind]["box"]; x1, y1, w1, h1 = s["box"]
+            dx, dy = (x1 + w1 / 2) - (x0 + w0 / 2), (y1 + h1 / 2) - (y0 + h0 / 2)
+            if math.hypot(dx, dy) > 4: sp = M.motion_blur(sp, dx * 0.6, dy * 0.6, max_len=40, steps=9)
         full = s["box"][2] >= W - 2 and s["box"][3] >= H - 2 and s["r"] < 1
         put(base, sp, X, Y, a, shadow=not full)
     if st["cut"] > 0.01 or LAY[lid].get("cut"): cutout(base, cam_im, st, tc, st["cut"])
+    if pb:   # pull back: a cena nova começa no detalhe e abre até o quadro (legenda e etiquetas ficam paradas)
+        tr, t0 = pb; base = M.pullback(base, t, t0, tr.get("d", 0.9), tr["focus"], z0=tr.get("z0", 2.0), kind="expo")
     L = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     for hl in PL.get("highlight", []):   # caixa de destaque presa ao conteúdo do tablet
         h0, h1 = hl["t"]
         if h0 <= tc < h1 + 0.3:
             x0, y0 = tab_to_screen(st["tab"], tcrop, hl["box"][0], hl["box"][1]); x1, y1 = tab_to_screen(st["tab"], tcrop, hl["box"][2], hl["box"][3])
             ka = 1 - pr(tc, h1, 0.3); ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            fx.highlight_box(ov, [(out_t(h0), (x0, y0, x1, y1))], t, color=YEL, width=7, radius=16, fill_a=46)
+            if hl.get("style") == "circle": M.hand_circle(ov, (x0, y0, x1, y1), t, out_t(h0), d=0.5, color=YEL, width=7, pad=(26, 18))
+            else: fx.highlight_box(ov, [(out_t(h0), (x0, y0, x1, y1))], t, color=YEL, width=7, radius=16, fill_a=46)
             L.alpha_composite(fx.with_alpha(ov, ka))
     title_fixed(L, st["title"])
     ph = next((p for p in reversed(PHR) if p[0][0] - 0.2 <= t), None)   # uma frase por vez: a última que começou
     if ph and t <= ph[-1][1] + 0.4 and t >= 0.3: pro.karaoke(L, ph, t, W / 2, st["cap_y"], PAL, size=60)
     if with_label: label(L, lid, t_in, t)
-    base = base.convert("RGBA"); base.alpha_composite(L); out = base.convert("RGB")
-    for s0 in SEG0[1:]:   # emenda: whip curto
-        dt = t - s0
-        if -0.16 < dt < 0.16:
-            kk = 1 - abs(dt) / 0.16; z = 1 + 0.04 * kk
-            o = out.resize((int(W * z), int(H * z)), Image.BILINEAR); ox, oy = (o.width - W) // 2, (o.height - H) // 2
-            out = o.crop((ox, oy, ox + W, oy + H)).filter(ImageFilter.GaussianBlur(9 * kk))
-    return out
+    base = base.convert("RGBA"); base.alpha_composite(L); return base.convert("RGB")
 
 # ------------------------------------------------------------------ leitura dos vídeos (com velocidade)
 def reader(src, t0, dur, size):
@@ -281,7 +324,8 @@ def frames_range(t_a, t_b):
 def grid_card(t, thumbs):
     G = PL["grid"]; base = STUDIO.copy().convert("RGBA"); L = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
     k = eo(pr(t, 0, 0.45)); ft = F("Inter-Bold", 58); s = G["title"]
-    d.text((W / 2 - tw(s, ft) / 2, 120 - 20 * (1 - k)), s, font=ft, fill=(255, 255, 255, int(255 * k)))
+    if V2: M.mask_reveal(L, s, t, 0.05, W / 2, 178, font=M.font("titulo", 64), color=(255, 255, 255), line_col=YEL, d=0.5)
+    else: d.text((W / 2 - tw(s, ft) / 2, 120 - 20 * (1 - k)), s, font=ft, fill=(255, 255, 255, int(255 * k)))
     cols = 4; tw_, th_ = 222, 395; gx, gy = 22, 74; n = len(thumbs)
     y0 = 250
     fn, fs = F("Inter-Bold", 24), F("Inter-SemiBold", 19)
@@ -345,11 +389,12 @@ def thumbs_load():
     return [(lid, Image.open(f"{WK}/thumb_{lid}.jpg")) for lid in ORDER if os.path.exists(f"{WK}/thumb_{lid}.jpg")]
 
 def tail_frame(t, th):
-    return grid_card(t, th) if t < GD else end_card(t - GD)
+    out = grid_card(t, th) if t < GD else end_card(t - GD)
+    return M.grain(out, BODY + t, GRAIN) if GRAIN else out
 
 def encode(path):
     return subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                             "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", path], stdin=subprocess.PIPE)
+                             "-c:v", "libx264", "-preset", "medium", "-crf", str(PL.get("crf", 18)), "-pix_fmt", "yuv420p", path], stdin=subprocess.PIPE)
 
 if MODE == "frame":
     t = float(sys.argv[3])
@@ -396,11 +441,28 @@ elif MODE == "audio":
         i0 = int(at * sr)
         if i0 < 0 or i0 >= len(x): return
         s = sig[: len(x) - i0] * g; x[i0:i0 + len(s)] += s[:, None]
-    for to in TL_OUT[1:]:
-        if to is not None: add(ws, to - 0.25, 1.0)
-    add(ws, BODY - 0.25, 1.3); add(ws, BODY + GD - 0.25, 1.3)
-    for hl in PL.get("highlight", []): add(fx.chime(sr), out_t(hl["t"][0]) + 0.05, 10 ** (-24 / 20))
-    add(fx.chime(sr, f=988), BODY + 1.25, 10 ** (-25 / 20)); add(fx.chime(sr, f=1568), BODY + GD + 1.9, 10 ** (-24 / 20))
+    db = lambda v: 10 ** (v / 20)
+    if not V2:
+        for to in TL_OUT[1:]:
+            if to is not None: add(ws, to - 0.25, 1.0)
+        add(ws, BODY - 0.25, 1.3); add(ws, BODY + GD - 0.25, 1.3)
+        for hl in PL.get("highlight", []): add(fx.chime(sr), out_t(hl["t"][0]) + 0.05, db(-24))
+    else:   # som em cada movimento (motion.SFX), baixo sob a voz
+        S = M.SFX(sr)
+        for i, to in enumerate(TL_OUT):
+            if to is None: continue
+            if i:
+                ty = TRANS.get(i, {}).get("type", "morph")
+                if ty == "wipe": add(S.swipe(0.32), to - 0.02, db(-15))
+                elif ty == "pullback": add(S.whoosh(0.7, 1900, 450, 800), to - 0.05, db(-16)); add(S.hit(64, 0.5), to + 0.03, db(-25))
+                else: add(S.whoosh(0.45, 600, 1400, 600), to - 0.2, db(-18))
+            add(S.pop(660), to + 0.14, db(-29))   # etiqueta do formato
+        for hl in PL.get("highlight", []):
+            t0 = out_t(hl["t"][0]); add(S.whoosh(0.5, 2600, 3600, 900), t0, db(-27)); add(fx.chime(sr), t0 + 0.45, db(-24))
+        add(S.whoosh(0.5, 700, 1500, 600), BODY - 0.25, db(-15)); add(S.whoosh(0.5, 700, 1500, 600), BODY + GD - 0.25, db(-15))
+        for j in range(len(ORDER)): add(S.tick(1700 + 70 * j), BODY + 0.2 + 0.07 * j + 0.05, db(-30))
+        add(S.pop(520), BODY + 1.22, db(-22)); add(S.click(), BODY + GD + 1.9, db(-17))
+    add(fx.chime(sr, f=988), BODY + 1.25, db(-25)); add(fx.chime(sr, f=1568), BODY + GD + 1.9, db(-24))
     sf.write(f"{WK}/audio.wav", np.clip(x, -1, 1), sr); print("audio ok", round(len(x) / sr, 2))
 elif MODE == "pack":
     n = int(sys.argv[3]); out = sys.argv[4]

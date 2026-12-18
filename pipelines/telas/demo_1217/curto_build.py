@@ -43,4 +43,13 @@ P = dict(
     grid=dict(dur=6.0, title="Qual formato você quer?", sub=["Comenta o", "NÚMERO"]),
     end=dict(dur=3.6, kicker="Desenvolve Mais · YouTube", handle="@CanalDesenvolveMais"),
     accent=[43, 107, 251], yellow=[255, 211, 77], voice_eq=VEQ, tab_sys_track=0, sys_gain=0.5)
+import sys
+if len(sys.argv) > 1 and sys.argv[1] == "v2":   # versão 2 (18/12/2026): termos de motion só onde a fala pede
+    P.update(v2=True, grain=4.5, crf=21, work=f"{B}/edit/work_curto2",
+             trans={"2": dict(type="wipe", d=0.55),                                  # eu → tela empilhada: "vira a página"
+                    "3": dict(type="pullback", d=0.9, focus=[540, 650], z0=2.0),    # a lousa: começa no detalhe e abre
+                    "8": dict(type="pullback", d=0.9, focus=[540, 1000], z0=1.8),   # recorte: começa no rosto e abre
+                    "9": dict(type="wipe", d=0.55, angle=18)})                       # cinema: entra varrendo
+    P["highlight"] = [dict(h, style="circle") for h in P["highlight"]]
+    json.dump(P, open(f"{HERE}/curto_v2.json", "w"), ensure_ascii=False, indent=1); print("plano v2 ok"); sys.exit()
 json.dump(P, open(f"{HERE}/curto.json", "w"), ensure_ascii=False, indent=1); print("plano ok")
