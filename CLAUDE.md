@@ -69,6 +69,14 @@
   - **título = o que a pessoa digita na busca** (pesquisar no vidIQ `keyword_research`, país BR, termos com nexo com a fala; citar volume e data). **Não usar frase do vídeo como título nem como texto da thumb**;
   - **texto da thumb = o que quem pesquisa está sentindo** (a dúvida ou o medo dele). Modelo aprovado pelo Manoel: "Como saber se devo esperar em Deus ou agir?" → "DEVO ESPERAR OU AGIR?"; "Como começar mesmo com medo?" → "VAI COM MEDO MESMO"; "Por que minha vida não sai do lugar?" → "MINHA VIDA NÃO ANDA", até 5 palavras, enorme, sem repetir o título. Palavra-chave em caixa amarela;
   - as 3 versões com conceitos diferentes (expressão e texto), não a mesma foto com outra frase.
+- **Tipografia padrão (aprovada pelo Manoel em 18/12/2026, demo de motion: "mantém essas fontes"), D+ e Seu Missias:** só a família Inter + Instrument Serif, cada uma com seu papel (`motion.TIPO`):
+  - título de impacto / palavra gigante: **Inter Display Black**;
+  - título de seção e título de card: **Inter Display Bold** (com ponto final na cor de acento);
+  - legenda e texto corrido: **Inter SemiBold**;
+  - kicker, rótulo e texto de apoio: **Inter Medium**;
+  - pílulas, botões e @: **Inter Bold**;
+  - palavra de ênfase: **Instrument Serif Italic** (maior que o texto em volta).
+  Não misturar outras famílias (nada de Montserrat, Bebas, fontes manuscritas em texto). A Caveat fica só para anotações à mão, se pedirem.
 - Paletas: `PAL_EBO` (creme/preto/azul #2B6BFB) para o EBO; `PAL_TECH` (azul-marinho, laranja, creme) para conteúdo de tecnologia.
 
 ## Hook no padrão Zé Bruno (regra do Manoel, 12/12/2026: Seu Missias E Desenvolve Mais)

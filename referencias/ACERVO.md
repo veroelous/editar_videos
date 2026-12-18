@@ -59,6 +59,17 @@ Status: ✅ implementado em `pipelines/efeitos/fx.py` · 🟡 parcial · ⬜ cat
 | `PAL_TECH` | tecnologia/IA | azul-marinho #0C0C1C | laranja #E8734A | creme #F3E3B0 | roxo #8460FF |
 | `PAL_GOLD` | impacto/números (R3) | quarto desfocado | amarelo-ouro #F5C542 | branco | verde-água #5EE6C8 |
 
+### Tipografia padrão (aprovada em 18/12/2026, D+ e Seu Missias)
+| Papel | Fonte |
+|---|---|
+| Título de impacto / palavra gigante (track matte, mask reveal, preço) | Inter Display Black |
+| Título de seção / título de card | Inter Display Bold (ponto final na cor de acento) |
+| Legenda e texto corrido | Inter SemiBold |
+| Kicker, rótulo, apoio | Inter Medium |
+| Pílula, botão, @ | Inter Bold |
+| Ênfase dentro da frase | Instrument Serif Italic (~1,35× o tamanho do texto) |
+No código: `motion.TIPO` + `motion.font(papel, tamanho)`.
+
 ## 4. Aprendizados de produção (por tipo de material)
 | Material | O que fazer | Onde |
 |---|---|---|

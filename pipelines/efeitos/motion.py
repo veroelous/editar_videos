@@ -235,6 +235,21 @@ _REF = "ÁÇgjpqy|"
 def _norm(w): return w.lower().strip(".,!?;:\"'")
 
 _SERIF = {}
+# Tipografia padrão aprovada (18/12/2026): papel -> fonte. Usar font(papel, tamanho) nos próximos vídeos.
+TIPO = {
+    "impacto": "InterDisplay-Black",   # palavra gigante, track matte, mask reveal, preço
+    "titulo": "InterDisplay-Bold",     # título de seção / card (ponto final no acento)
+    "texto": "Inter-SemiBold",         # legenda, texto corrido
+    "apoio": "Inter-Medium",           # kicker, rótulo
+    "botao": "Inter-Bold",             # pílula, botão, @handle
+    "enfase": "serif",                 # Instrument Serif Italic
+}
+
+def font(papel, size):
+    """Fonte do sistema tipográfico padrão pelo papel (ver TIPO)."""
+    nome = TIPO[papel]
+    return fx_serif(size) if nome == "serif" else F(nome, size)
+
 def fx_serif(size):
     """Serifa itálica para ênfase (Instrument Serif Italic se existir; senão DejaVu Serif Italic)."""
     from PIL import ImageFont
