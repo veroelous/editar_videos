@@ -1,0 +1,72 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2104/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "music_db": -10,
+ "handle": "seumissias",
+ "title": [
+  "Você vai ter",
+  "*que me engolir.*"
+ ],
+ "cta": [
+  "Quem você precisa engolir na igreja?",
+  "Comenta *CORPO*."
+ ],
+ "blks": [
+  "engolir"
+ ],
+ "from": "De fato, existem muitas partes.",
+ "to": "Quem não captar, não capita.",
+ "title_stack": [
+  [
+   "Você vai",
+   "s"
+  ],
+  [
+   "ter que",
+   "i"
+  ],
+  [
+   "me engolir.",
+   "b"
+  ]
+ ],
+ "title_until": "Um só corpo.",
+ "stacks": [
+  {
+   "lines": [
+    [
+     "todos",
+     "s",
+     "Todos somos um."
+    ],
+    [
+     "somos",
+     "i",
+     "somos um."
+    ],
+    [
+     "um.",
+     "b",
+     "um."
+    ]
+   ],
+   "hold": 1.2
+  }
+ ],
+ "flash": [
+  [
+   "E você vai ter que me engolir.",
+   "white"
+  ]
+ ],
+ "emph": [
+  "corpo.",
+  "engolir.",
+  "engula",
+  "um.",
+  "Deus"
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2104/entrega/reels/05_voce_vai_ter_que_me_engolir.mp4",
+ "cover_at": 0.5,
+ "cover_src": 2558
+}

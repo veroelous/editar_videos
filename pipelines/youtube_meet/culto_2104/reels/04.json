@@ -1,0 +1,50 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2104/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "music_db": -10,
+ "handle": "seumissias",
+ "title": [
+  "Só o louvor",
+  "*abre o céu?*"
+ ],
+ "cta": [
+  "Qual dos três você mais esquece?",
+  "Comenta *COMUNHÃO*."
+ ],
+ "blks": [
+  "louvor"
+ ],
+ "from": "Eu sou músico, eu gosto de louvor.",
+ "to": "um aleluia aqui na igreja.",
+ "title_stack": [
+  [
+   "Só o louvor",
+   "s"
+  ],
+  [
+   "abre",
+   "i"
+  ],
+  [
+   "o céu?",
+   "b"
+  ]
+ ],
+ "title_until": "eu gosto de louvor.",
+ "flash": [
+  [
+   "Se eu for bênção lá em casa,",
+   "white"
+  ]
+ ],
+ "emph": [
+  "tripé.",
+  "louvor.",
+  "louvor,",
+  "céu",
+  "aleluia"
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2104/entrega/reels/04_o_louvor_abre_o_ceu.mp4",
+ "cover_at": 0.5,
+ "cover_src": 2509
+}

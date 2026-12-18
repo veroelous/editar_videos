@@ -1,0 +1,21 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1901/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "O meu",
+  "*maior sonho.*"
+ ],
+ "cover_at": 0.5,
+ "cta": [
+  "Você já está servindo?",
+  "Comenta *SIRVO*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_1901/entrega/reels/04_o_meu_maior_sonho.mp4",
+ "blks": [
+  "c10",
+  "sonho",
+  "integral"
+ ],
+ "from": "Eu tenho nessa Bíblia aqui uma frase",
+ "to": "Não preciso, já estou servindo."
+}

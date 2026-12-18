@@ -1,0 +1,78 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/alianca4/plano.json",
+ "kicker": "Manoel Gonçalves · Aliança de Fé",
+ "music_db": -12,
+ "channel": "Seu Missias",
+ "cover_src": 592.5,
+ "srcfx": [
+  [
+   352.0,
+   99999.0,
+   "delogo=x=1448:y=644:w=170:h=27,crop=480:266:1440:406,scale=1920:1064:flags=lanczos,pad=1920:1080:0:8"
+  ]
+ ],
+ "framed": true,
+ "layout": "mid",
+ "card_w": 900,
+ "card_y": 545,
+ "caption_y": 1550,
+ "title_y": 230,
+ "blks": [
+  "mt633",
+  "jo155",
+  "ore"
+ ],
+ "from": "Inclusive, é o que está tatuado aqui.",
+ "to": "Então, ore a palavra, tá?",
+ "title_stack": [
+  [
+   "O versículo",
+   "s"
+  ],
+  [
+   "tatuado",
+   "i"
+  ],
+  [
+   "no meu braço.",
+   "b"
+  ]
+ ],
+ "title_until": "No meu braço, tá?",
+ "stacks": [
+  {
+   "lines": [
+    [
+     "ore",
+     "s",
+     "Então, ore a palavra,"
+    ],
+    [
+     "a palavra.",
+     "i",
+     "a palavra,"
+    ]
+   ],
+   "hold": 1.4
+  }
+ ],
+ "flash": [
+  [
+   "Na sua oração,",
+   "white"
+  ]
+ ],
+ "emph": [
+  "reino",
+  "justiça.",
+  "videira",
+  "ramos.",
+  "fruto,",
+  "fruto."
+ ],
+ "cta": [
+  "Qual versículo você usa para orar?",
+  "Comenta *PALAVRA*."
+ ],
+ "out": "/home/user/editar_videos/brutos/alianca4/entrega/curtos/06_ore_a_palavra.mp4"
+}

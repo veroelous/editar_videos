@@ -1,0 +1,1008 @@
+{
+ "id": "culto1901",
+ "proj": "/home/user/editar_videos/brutos/culto_1901",
+ "src": "/home/user/editar_videos/brutos/culto_1901/dl/culto.mp4",
+ "audio_only": false,
+ "segs": {
+  "1": 0.0
+ },
+ "layout": "stage",
+ "max_dur": {
+  "c_": 13.0,
+  "c_flow": 26.0,
+  "c_list": 22.0,
+  "c_versus": 16.0,
+  "c_verse": 16.0,
+  "f_": 6.5,
+  "f_verse": 9.0
+ },
+ "fps": 26.08695652173913,
+ "speed": 1.15,
+ "gap": 999.0,
+ "fade_in": 1.0,
+ "fade_out": 2.5,
+ "part_crf": 21,
+ "tfile": {
+  "1": "culto.json"
+ },
+ "tag": "Pregação · adoração além da música",
+ "cold_title": "Abertura",
+ "fix": {
+  "Manuel,": "Manoel,",
+  "Manuel?": "Manoel?",
+  "Manuel.": "Manoel.",
+  "Manuel": "Manoel",
+  "levites.": "levitas.",
+  "levit": "levitas",
+  "virtud": "virtudes",
+  "eres": "éreis",
+  "gló": "glória",
+  "filme": "firme",
+  "panguando,": "boiando,",
+  "evangelizá": "evangelizar",
+  "cumprida.": "comprida.",
+  "divinho,": "divino,",
+  "habitaraii": "habitarei",
+  "piso,": "Pix,",
+  "postes.": "impostos.",
+  "Jar?": "jarra?",
+  "Pacero.": "prazer."
+ },
+ "punch": [],
+ "spans": [
+  [
+   1,
+   5606,
+   5615,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   7017,
+   7044,
+   "hook",
+   "stage"
+  ],
+  [
+   "card",
+   4.2,
+   "intro"
+  ],
+  [
+   1,
+   2199,
+   2205,
+   "c1",
+   "stage"
+  ],
+  [
+   1,
+   2235,
+   2330,
+   "mt620",
+   "stage"
+  ],
+  [
+   1,
+   2331,
+   2451,
+   "c2",
+   "stage"
+  ],
+  [
+   1,
+   2452,
+   2534,
+   "caixao",
+   "stage"
+  ],
+  [
+   1,
+   2535,
+   2632,
+   "bitcoin",
+   "stage"
+  ],
+  [
+   1,
+   2633,
+   2673,
+   "c3",
+   "stage"
+  ],
+  [
+   1,
+   2674,
+   2762,
+   "mt622",
+   "stage"
+  ],
+  [
+   1,
+   2989,
+   3001,
+   "mt622",
+   "stage"
+  ],
+  [
+   1,
+   3002,
+   3063,
+   "olhos",
+   "stage"
+  ],
+  [
+   1,
+   3064,
+   3130,
+   "c4",
+   "stage"
+  ],
+  [
+   1,
+   3131,
+   3184,
+   "mesma",
+   "stage"
+  ],
+  [
+   1,
+   3185,
+   3231,
+   "c5",
+   "stage"
+  ],
+  [
+   1,
+   3252,
+   3255,
+   "c5",
+   "stage"
+  ],
+  [
+   1,
+   3256,
+   3467,
+   "mt1344",
+   "stage"
+  ],
+  [
+   1,
+   3468,
+   3579,
+   "c6",
+   "stage"
+  ],
+  [
+   1,
+   3580,
+   3622,
+   "mt1345",
+   "stage"
+  ],
+  [
+   1,
+   3623,
+   3770,
+   "profissoes",
+   "stage"
+  ],
+  [
+   1,
+   3817,
+   3820,
+   "profissoes",
+   "stage"
+  ],
+  [
+   1,
+   3821,
+   3926,
+   "c7",
+   "stage"
+  ],
+  [
+   1,
+   3927,
+   4011,
+   "trabalhando",
+   "stage"
+  ],
+  [
+   1,
+   4012,
+   4169,
+   "c8",
+   "stage"
+  ],
+  [
+   1,
+   4170,
+   4369,
+   "carregado",
+   "stage"
+  ],
+  [
+   1,
+   4370,
+   4413,
+   "c9",
+   "stage"
+  ],
+  [
+   1,
+   4414,
+   4667,
+   "bencao",
+   "stage"
+  ],
+  [
+   1,
+   4668,
+   4748,
+   "atoa",
+   "stage"
+  ],
+  [
+   1,
+   4749,
+   4870,
+   "ironia",
+   "stage"
+  ],
+  [
+   1,
+   4871,
+   4882,
+   "c10",
+   "stage"
+  ],
+  [
+   1,
+   4883,
+   4958,
+   "sonho",
+   "stage"
+  ],
+  [
+   1,
+   4959,
+   5060,
+   "integral",
+   "stage"
+  ],
+  [
+   1,
+   5061,
+   5250,
+   "quervir",
+   "stage"
+  ],
+  [
+   1,
+   5321,
+   5360,
+   "quervir",
+   "stage"
+  ],
+  [
+   1,
+   5361,
+   5403,
+   "c11",
+   "stage"
+  ],
+  [
+   1,
+   5404,
+   5467,
+   "jo423",
+   "stage"
+  ],
+  [
+   1,
+   5547,
+   5583,
+   "jo423",
+   "stage"
+  ],
+  [
+   1,
+   5584,
+   5760,
+   "engano",
+   "stage"
+  ],
+  [
+   1,
+   5761,
+   5771,
+   "c12",
+   "stage"
+  ],
+  [
+   1,
+   5772,
+   6062,
+   "levi",
+   "stage"
+  ],
+  [
+   1,
+   6063,
+   6162,
+   "ap15",
+   "stage"
+  ],
+  [
+   1,
+   6163,
+   6248,
+   "1pe29",
+   "stage"
+  ],
+  [
+   1,
+   6249,
+   6252,
+   "c13",
+   "stage"
+  ],
+  [
+   1,
+   6253,
+   6333,
+   "errado",
+   "stage"
+  ],
+  [
+   1,
+   6334,
+   6456,
+   "churrasco",
+   "stage"
+  ],
+  [
+   1,
+   6457,
+   6600,
+   "pedro",
+   "stage"
+  ],
+  [
+   1,
+   6601,
+   6707,
+   "carnaval",
+   "stage"
+  ],
+  [
+   1,
+   6708,
+   6771,
+   "necessidade",
+   "stage"
+  ],
+  [
+   1,
+   6925,
+   6993,
+   "necessidade",
+   "stage"
+  ],
+  [
+   1,
+   6994,
+   7016,
+   "c14",
+   "stage"
+  ],
+  [
+   1,
+   7017,
+   7137,
+   "adora",
+   "stage"
+  ],
+  [
+   1,
+   7138,
+   7239,
+   "respira",
+   "stage"
+  ],
+  [
+   1,
+   7240,
+   7285,
+   "tudo",
+   "stage"
+  ],
+  [
+   1,
+   7644,
+   7674,
+   "c15",
+   "stage"
+  ],
+  [
+   1,
+   7765,
+   7896,
+   "c15",
+   "stage"
+  ],
+  [
+   1,
+   7897,
+   7974,
+   "oracao",
+   "stage"
+  ],
+  [
+   1,
+   7988,
+   8013,
+   "oracao",
+   "stage"
+  ],
+  [
+   1,
+   8027,
+   8070,
+   "oracao",
+   "stage"
+  ],
+  [
+   1,
+   8071,
+   8122,
+   "dificil",
+   "stage"
+  ],
+  [
+   1,
+   8123,
+   8186,
+   "querer",
+   "stage"
+  ],
+  [
+   1,
+   8187,
+   8339,
+   "obra",
+   "stage"
+  ],
+  [
+   1,
+   8351,
+   8365,
+   "obra",
+   "stage"
+  ],
+  [
+   "card",
+   18.0,
+   "fim"
+  ]
+ ],
+ "events": [
+  {
+   "k": "intro",
+   "t0": "b:intro",
+   "t1": "B:intro",
+   "kicker": "Manoel Gonçalves · pregação",
+   "title": "Adoração *além da música*",
+   "sub": "Mateus 6 · ajuntar tesouros no céu"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c1+0.6",
+   "t1": "b:c1+3.4",
+   "n": 1,
+   "title": "Tesouros *no céu*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c2+0.3",
+   "t1": "b:c2+3.4",
+   "n": 2,
+   "title": "O tesouro *terreno*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c3+0.3",
+   "t1": "b:c3+3.4",
+   "n": 3,
+   "title": "Onde estão *os seus olhos?*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c4+0.3",
+   "t1": "b:c4+3.4",
+   "n": 4,
+   "title": "E os *boletos?*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c5+0.3",
+   "t1": "b:c5+3.4",
+   "n": 5,
+   "title": "O tesouro *escondido no campo*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c6+0.3",
+   "t1": "b:c6+3.4",
+   "n": 6,
+   "title": "O corretor *e o joalheiro*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c7+0.3",
+   "t1": "b:c7+3.4",
+   "n": 7,
+   "title": "Encontraram o tesouro *trabalhando*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c8+0.3",
+   "t1": "b:c8+3.4",
+   "n": 8,
+   "title": "Carregado *de Jesus*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c9+0.3",
+   "t1": "b:c9+3.4",
+   "n": 9,
+   "title": "Não precisa *largar tudo*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c10+0.3",
+   "t1": "b:c10+3.4",
+   "n": 10,
+   "title": "O meu *maior sonho*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c11+0.3",
+   "t1": "b:c11+3.4",
+   "n": 11,
+   "title": "Adoração *não é só música*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c12+0.3",
+   "t1": "b:c12+3.4",
+   "n": 12,
+   "title": "Todos *sacerdotes*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c13+0.3",
+   "t1": "b:c13+3.4",
+   "n": 13,
+   "title": "Quem você é *em todo lugar*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c14+0.3",
+   "t1": "b:c14+3.4",
+   "n": 14,
+   "title": "Você adora a Deus *em tudo*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c15+0.3",
+   "t1": "b:c15+3.4",
+   "n": 15,
+   "title": "O difícil *é fazer*"
+  },
+  {
+   "k": "lower3",
+   "t0": "b:c1+4.0",
+   "t1": "b:c1+10",
+   "name": "Manoel Gonçalves",
+   "role": "pregação · culto de domingo",
+   "x": 1430,
+   "y": 860
+  },
+  {
+   "k": "c_title",
+   "t0": "B:c1-8",
+   "t1": "B:c1-0.2",
+   "kicker": "comenta aqui embaixo",
+   "lines": [
+    "Onde você adora a Deus",
+    "*durante a semana?*"
+   ],
+   "size": 76
+  },
+  {
+   "t0": "b:mt620-0.1",
+   "t1": "B:mt620+0.2",
+   "k": "c_verse",
+   "ref": "Mateus 6:20-21",
+   "text": "Mas ajuntai para vós outros tesouros no céu, onde traça nem ferrugem corrói, e onde ladrões não escavam, nem roubam; porque, onde está o teu tesouro, aí estará também o teu coração."
+  },
+  {
+   "t0": "b:caixao-0.1",
+   "t1": "B:caixao+0.2",
+   "k": "f_word",
+   "lines": [
+    "O que você não leva no caixão",
+    "*é tesouro terreno.*"
+   ],
+   "size": 96
+  },
+  {
+   "t0": "b:bitcoin-0.1",
+   "t1": "B:bitcoin+0.2",
+   "k": "c_title",
+   "kicker": "e o tesouro do céu?",
+   "lines": [
+    "Como é que se investe",
+    "*no céu?*"
+   ]
+  },
+  {
+   "t0": "b:mt622-0.1",
+   "t1": "B:mt622+0.2",
+   "k": "c_verse",
+   "ref": "Mateus 6:22-23",
+   "text": "São os olhos a lâmpada do corpo. Se os teus olhos forem bons, todo o teu corpo será luminoso; se, porém, os teus olhos forem maus, todo o teu corpo estará em trevas. Portanto, caso a luz que em ti há sejam trevas, que grandes trevas serão!"
+  },
+  {
+   "t0": "b:olhos-0.1",
+   "t1": "B:olhos+0.2",
+   "k": "f_word",
+   "lines": [
+    "Onde estão",
+    "*os seus olhos?*"
+   ],
+   "size": 130
+  },
+  {
+   "k": "c_title",
+   "t0": "b:c4+3.6",
+   "t1": "B:c4+0.2",
+   "kicker": "e os boletos?",
+   "lines": [
+    "O IPVA venceu.",
+    "*O IPTU chegou.*"
+   ]
+  },
+  {
+   "t0": "b:mesma-0.1",
+   "t1": "B:mesma+0.2",
+   "k": "f_word",
+   "lines": [
+    "Quem vai para o céu e quem paga boleto",
+    "*é a mesma pessoa.*"
+   ],
+   "size": 80
+  },
+  {
+   "t0": "b:mt1344-0.1",
+   "t1": "B:mt1344+0.2",
+   "k": "c_verse",
+   "ref": "Mateus 13:44",
+   "text": "O reino dos céus é semelhante a um tesouro oculto no campo, o qual certo homem, tendo-o achado, escondeu. E, transbordante de alegria, vai, vende tudo o que tem e compra aquele campo."
+  },
+  {
+   "t0": "b:mt1345-0.1",
+   "t1": "B:mt1345+0.2",
+   "k": "c_verse",
+   "ref": "Mateus 13:45-46",
+   "text": "O reino dos céus é também semelhante a um que negocia e procura boas pérolas; e, tendo achado uma pérola de grande valor, vende tudo o que possui e a compra."
+  },
+  {
+   "t0": "b:profissoes-0.1",
+   "t1": "B:profissoes+0.2",
+   "k": "c_list",
+   "title": "duas profissões",
+   "numbered": true,
+   "items": [
+    [
+     "b:profissoes",
+     "o corretor de imóveis"
+    ],
+    [
+     "f:joalheiro@profissoes",
+     "*o joalheiro*"
+    ]
+   ]
+  },
+  {
+   "t0": "b:trabalhando-0.1",
+   "t1": "B:trabalhando+0.2",
+   "k": "f_word",
+   "lines": [
+    "Eles acharam o tesouro",
+    "*trabalhando.*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:carregado-0.1",
+   "t1": "B:carregado+0.2",
+   "k": "c_title",
+   "kicker": "recarregar no domingo?",
+   "lines": [
+    "Eu não venho me recarregar.",
+    "*Eu já venho carregado.*"
+   ],
+   "size": 76
+  },
+  {
+   "t0": "b:bencao-0.1",
+   "t1": "B:bencao+0.2",
+   "k": "f_word",
+   "lines": [
+    "Eu posso continuar sendo bênção",
+    "*comprando e vendendo casa.*"
+   ],
+   "size": 90
+  },
+  {
+   "t0": "b:atoa-0.1",
+   "t1": "B:atoa+0.2",
+   "k": "f_word",
+   "lines": [
+    "Não é à toa que Deus",
+    "*te deixou onde você está.*"
+   ],
+   "size": 100
+  },
+  {
+   "t0": "b:ironia-0.1",
+   "t1": "B:ironia+0.2",
+   "k": "c_title",
+   "kicker": "ironia",
+   "lines": [
+    "“Ser Uber não é adorar…",
+    "*adorar é tocar.”*"
+   ]
+  },
+  {
+   "t0": "b:sonho-0.1",
+   "t1": "B:sonho+0.2",
+   "k": "c_title",
+   "kicker": "anotado na minha Bíblia",
+   "lines": [
+    "“Meu maior sonho:",
+    "*me dedicar integralmente ao ministério.”*"
+   ],
+   "size": 70
+  },
+  {
+   "t0": "b:integral-0.1",
+   "t1": "B:integral+0.2",
+   "k": "f_word",
+   "lines": [
+    "Eu já estou",
+    "*no ministério integral.*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:quervir-0.1",
+   "t1": "B:quervir+0.2",
+   "k": "f_word",
+   "lines": [
+    "Jesus olha nos seus olhos",
+    "*e pergunta: quer vir?*"
+   ],
+   "size": 100
+  },
+  {
+   "t0": "b:jo423-0.1",
+   "t1": "B:jo423+0.2",
+   "k": "c_verse",
+   "ref": "João 4:23-24",
+   "text": "Mas vem a hora e já chegou, em que os verdadeiros adoradores adorarão o Pai em espírito e em verdade; porque são estes que o Pai procura para seus adoradores. Deus é espírito; e importa que os seus adoradores o adorem em espírito e em verdade."
+  },
+  {
+   "t0": "b:engano-0.1",
+   "t1": "B:engano+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "Adoração não é só música.",
+     "f:Adoração@engano"
+    ],
+    [
+     "*Levita não é só o grupo de louvor.*",
+     "f:levit@engano"
+    ]
+   ]
+  },
+  {
+   "t0": "b:levi-0.1",
+   "t1": "B:levi+0.2",
+   "k": "c_title",
+   "kicker": "as doze tribos",
+   "lines": [
+    "Levi cuidava do tabernáculo.",
+    "*As outras onze trabalhavam.*"
+   ],
+   "size": 76
+  },
+  {
+   "t0": "b:ap15-0.1",
+   "t1": "B:ap15+0.2",
+   "k": "c_verse",
+   "ref": "Apocalipse 1:5-6",
+   "text": "Àquele que nos ama, e, pelo seu sangue, nos libertou dos nossos pecados, e nos constituiu reino, sacerdotes para o seu Deus e Pai, a ele a glória e o domínio pelos séculos dos séculos. Amém."
+  },
+  {
+   "t0": "b:1pe29-0.1",
+   "t1": "B:1pe29+0.2",
+   "k": "c_verse",
+   "ref": "1 Pedro 2:9-10",
+   "text": "Vós, porém, sois raça eleita, sacerdócio real, nação santa, povo de propriedade exclusiva de Deus, a fim de proclamardes as virtudes daquele que vos chamou das trevas para a sua maravilhosa luz; vós, sim, que, antes, não éreis povo, mas, agora, sois povo de Deus."
+  },
+  {
+   "t0": "b:errado-0.1",
+   "t1": "B:errado+0.2",
+   "k": "f_word",
+   "lines": [
+    "Se ali você não pode ser quem você é,",
+    "*o errado não é você.*"
+   ],
+   "size": 86
+  },
+  {
+   "t0": "b:churrasco-0.1",
+   "t1": "B:churrasco+0.2",
+   "k": "c_title",
+   "kicker": "o teste do churrasco",
+   "lines": [
+    "Se você não pode ser quem é ali,",
+    "*não deveria estar ali.*"
+   ],
+   "size": 76
+  },
+  {
+   "t0": "b:pedro-0.1",
+   "t1": "B:pedro+0.2",
+   "k": "f_verse",
+   "ref": "Atos 10:15",
+   "text": "Ao que Deus purificou não consideres comum.",
+   "size": 100
+  },
+  {
+   "t0": "b:carnaval-0.1",
+   "t1": "B:carnaval+0.2",
+   "k": "c_title",
+   "kicker": "evangelizar no carnaval?",
+   "lines": [
+    "Eu não fui.",
+    "*Eu estava fraco.*"
+   ]
+  },
+  {
+   "t0": "b:necessidade-0.1",
+   "t1": "B:necessidade+0.2",
+   "k": "f_word",
+   "lines": [
+    "A necessidade não deixa de existir",
+    "*porque você não está bem.*"
+   ],
+   "size": 86
+  },
+  {
+   "t0": "b:adora-0.1",
+   "t1": "B:adora+0.2",
+   "k": "c_list",
+   "title": "você adora a Deus…",
+   "numbered": false,
+   "items": [
+    [
+     "b:adora",
+     "comprando e vendendo uma casa"
+    ],
+    [
+     "f:joia@adora",
+     "negociando uma joia"
+    ],
+    [
+     "f:pano@adora",
+     "passando um pano de chão"
+    ],
+    [
+     "f:crianças@adora",
+     "ajudando com as crianças"
+    ],
+    [
+     "f:dízimo@adora",
+     "*dando o seu dízimo e a sua oferta*"
+    ]
+   ]
+  },
+  {
+   "t0": "b:respira-0.1",
+   "t1": "B:respira+0.2",
+   "k": "f_verse",
+   "ref": "Salmo 150:6",
+   "text": "Todo ser que respira louve ao Senhor.",
+   "size": 110
+  },
+  {
+   "k": "f_verse",
+   "t0": "f:Pix@respira-0.3",
+   "t1": "f:Pix@respira+6",
+   "ref": "1 Coríntios 10:31",
+   "text": "Portanto, quer comais, quer bebais ou façais outra coisa qualquer, fazei tudo para a glória de Deus.",
+   "size": 80
+  },
+  {
+   "t0": "b:tudo-0.1",
+   "t1": "B:tudo+0.2",
+   "k": "f_word",
+   "lines": [
+    "“Eu quero tudo.",
+    "*Eu quero a sua vida.”*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:dificil-0.1",
+   "t1": "B:dificil+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "A gente sabe o que tem que fazer.",
+     "b:dificil"
+    ],
+    [
+     "*O difícil é fazer.*",
+     "f:difícil@dificil"
+    ]
+   ]
+  },
+  {
+   "t0": "b:querer-0.1",
+   "t1": "B:querer+0.2",
+   "k": "f_verse",
+   "ref": "Filipenses 2:13",
+   "text": "Porque Deus é quem efetua em vós tanto o querer como o realizar, segundo a sua boa vontade.",
+   "size": 86
+  },
+  {
+   "t0": "b:obra-0.1",
+   "t1": "B:obra+0.2",
+   "k": "c_verse",
+   "ref": "Filipenses 1:6",
+   "text": "Estou plenamente certo de que aquele que começou boa obra em vós há de completá-la até ao Dia de Cristo Jesus."
+  },
+  {
+   "k": "c_title",
+   "t0": "f:além@obra-0.2",
+   "t1": "B:obra+0.2",
+   "kicker": "oração",
+   "lines": [
+    "Além da música:",
+    "*com a nossa vida.*"
+   ]
+  },
+  {
+   "k": "endcard",
+   "t0": "b:fim",
+   "t1": "B:fim",
+   "kicker": "pregação",
+   "lines": [
+    "Adoração",
+    "*além da música.*"
+   ],
+   "sub": "Comenta: onde você adora a Deus durante a semana? E inscreva-se no canal."
+  }
+ ],
+ "music": {
+  "off": true
+ }
+}

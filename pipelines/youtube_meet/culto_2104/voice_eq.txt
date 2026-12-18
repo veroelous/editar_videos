@@ -1,0 +1,1 @@
+aexciter=amount=1.5:drive=6:blend=0:freq=2200:ceil=12000,equalizer=f=3200:t=q:w=1.2:g=4,highshelf=f=4500:g=6,equalizer=f=350:t=q:w=1:g=-3

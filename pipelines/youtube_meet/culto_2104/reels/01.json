@@ -1,0 +1,103 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2104/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "music_db": -10,
+ "handle": "seumissias",
+ "title": [
+  "Fui ensinado errado",
+  "*sobre a ceia.*"
+ ],
+ "cta": [
+  "Como te ensinaram sobre a ceia?",
+  "Comenta *CEIA*."
+ ],
+ "blks": [
+  "ensinado",
+  "novela",
+  "somos",
+  "naodigno"
+ ],
+ "from": "Eu fui ensinado assim quando a gente vai tomar ceia.",
+ "to": "Não, não é isso.",
+ "skip": [
+  [
+   "Examine-se si mesmo.",
+   "Certo?"
+  ],
+  [
+   "Tem mais alguém que foi ensinado assim?",
+   "Isso aqui é do jeito que eu fui ensinado."
+  ],
+  [
+   "Se tiver que pedir perdão para alguém,",
+   "não é isso?"
+  ],
+  [
+   "e aí não sei o quê lá",
+   "blá blá blá."
+  ],
+  [
+   "era uma alegria,",
+   "não era uma festa, gente,"
+  ],
+  [
+   "Você precisa se conectar porque daí",
+   "versículo 27:"
+  ]
+ ],
+ "title_stack": [
+  [
+   "Fui ensinado",
+   "s"
+  ],
+  [
+   "errado",
+   "i"
+  ],
+  [
+   "sobre a ceia.",
+   "b"
+  ]
+ ],
+ "title_until": "tomar ceia.",
+ "stacks": [
+  {
+   "lines": [
+    [
+     "o pão",
+     "s",
+     "O pão não é corpo,"
+    ],
+    [
+     "não é",
+     "i",
+     "não é corpo,"
+    ],
+    [
+     "o corpo.",
+     "b",
+     "o corpo somos nós,"
+    ]
+   ],
+   "hold": 1.4
+  }
+ ],
+ "flash": [
+  [
+   "O pão não é corpo,",
+   "white"
+  ]
+ ],
+ "emph": [
+  "novela",
+  "mexicana,",
+  "safada!",
+  "corpo,",
+  "nós,",
+  "pão.",
+  "digno"
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2104/entrega/reels/01_fui_ensinado_errado_sobre_a_ceia.mp4",
+ "cover_at": 0.5,
+ "cover_src": 2558
+}

@@ -1,0 +1,20 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1901/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Não é à toa",
+  "*que você está aí.*"
+ ],
+ "cover_at": 0.5,
+ "cta": [
+  "Onde Deus te colocou?",
+  "Comenta *AQUI*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_1901/entrega/reels/03_nao_e_a_toa_que_voce_esta_ai.mp4",
+ "blks": [
+  "atoa",
+  "ironia"
+ ],
+ "from": "Você foi convertido lá,",
+ "to": "Está sentindo a ironia aqui na frase, né?"
+}

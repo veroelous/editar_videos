@@ -1,0 +1,81 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/alianca4/plano.json",
+ "kicker": "Manoel Gonçalves · Aliança de Fé",
+ "music_db": -12,
+ "channel": "Seu Missias",
+ "cover_src": 805.0,
+ "srcfx": [
+  [
+   352.0,
+   99999.0,
+   "delogo=x=1448:y=644:w=170:h=27,crop=480:266:1440:406,scale=1920:1064:flags=lanczos,pad=1920:1080:0:8"
+  ]
+ ],
+ "framed": true,
+ "layout": "mid",
+ "card_w": 900,
+ "card_y": 545,
+ "caption_y": 1550,
+ "title_y": 230,
+ "blks": [
+  "filosofia",
+  "is558",
+  "melhor"
+ ],
+ "from": "não é uma ideia,",
+ "to": "Não sou eu.",
+ "title_stack": [
+  [
+   "Deus quer",
+   "s"
+  ],
+  [
+   "algo melhor",
+   "i"
+  ],
+  [
+   "do que você pede.",
+   "b"
+  ]
+ ],
+ "title_until": "é Bíblia, tá?",
+ "stacks": [
+  {
+   "lines": [
+    [
+     "algo",
+     "s",
+     "algo melhor ainda"
+    ],
+    [
+     "melhor",
+     "i",
+     "melhor ainda"
+    ],
+    [
+     "do que você quer.",
+     "b",
+     "o que você quer."
+    ]
+   ],
+   "hold": 1.2
+  }
+ ],
+ "flash": [
+  [
+   "Saiba que Deus quer",
+   "white"
+  ]
+ ],
+ "emph": [
+  "filosofia,",
+  "Bíblia,",
+  "altos",
+  "melhor"
+ ],
+ "cta": [
+  "O que você está pedindo a Deus?",
+  "Comenta *MELHOR*."
+ ],
+ "out": "/home/user/editar_videos/brutos/alianca4/entrega/curtos/05_algo_melhor_do_que_voce_quer.mp4"
+}
