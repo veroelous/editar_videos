@@ -240,8 +240,9 @@ PHR = _phrases()
 def compose(cam_im, tab_im, t, with_label=True):
     i = tl_index(t); tr = TRANS.get(i) if i else None; dt = t - TL_OUT[i] if tr else 99.0
     if tr and tr["type"] == "wipe" and 0 <= dt < tr.get("d", 0.55):   # a cena nova entra varrendo a anterior
-        a = _compose(cam_im, tab_im, t, False, force=TL[i - 1][1]); b = _compose(cam_im, tab_im, t, with_label)
-        out = M.wipe(a, b, dt / tr.get("d", 0.55), angle=tr.get("angle", -18), edge=YEL, edge_w=9)
+        a = _compose(cam_im, tab_im, t, False, force=TL[i - 1][1], cap=False); b = _compose(cam_im, tab_im, t, with_label, cap=False)
+        out = M.wipe(a, b, dt / tr.get("d", 0.55), angle=tr.get("angle", -18), edge=YEL, edge_w=9).convert("RGBA")
+        Lc = Image.new("RGBA", (W, H), (0, 0, 0, 0)); caption(Lc, t, state(t)[0]); out.alpha_composite(Lc); out = out.convert("RGB")   # legenda por cima da varredura
     else:
         pb = tr if (tr and tr["type"] == "pullback" and 0 <= dt < tr.get("d", 0.9)) else None
         out = _compose(cam_im, tab_im, t, with_label, pb=(pb, TL_OUT[i]) if pb else None)
@@ -254,7 +255,11 @@ def compose(cam_im, tab_im, t, with_label=True):
     if GRAIN: out = M.grain(out, t, GRAIN)
     return out
 
-def _compose(cam_im, tab_im, t, with_label=True, force=None, pb=None):
+def caption(L, t, st):
+    ph = next((p for p in reversed(PHR) if p[0][0] - 0.2 <= t), None)   # uma frase por vez: a última que começou
+    if ph and t <= ph[-1][1] + 0.4 and t >= 0.3: pro.karaoke(L, ph, t, W / 2, st["cap_y"], PAL, size=60)
+
+def _compose(cam_im, tab_im, t, with_label=True, force=None, pb=None, cap=True):
     tc = cam_t(t)
     if force: st, lid, t_in, k = lay_state(force, tc), force, 0.0, 1.0
     else: st, lid, t_in, k = state(t)
@@ -288,8 +293,7 @@ def _compose(cam_im, tab_im, t, with_label=True, force=None, pb=None):
             else: fx.highlight_box(ov, [(out_t(h0), (x0, y0, x1, y1))], t, color=YEL, width=7, radius=16, fill_a=46)
             L.alpha_composite(fx.with_alpha(ov, ka))
     title_fixed(L, st["title"])
-    ph = next((p for p in reversed(PHR) if p[0][0] - 0.2 <= t), None)   # uma frase por vez: a última que começou
-    if ph and t <= ph[-1][1] + 0.4 and t >= 0.3: pro.karaoke(L, ph, t, W / 2, st["cap_y"], PAL, size=60)
+    if cap: caption(L, t, st)
     if with_label: label(L, lid, t_in, t)
     base = base.convert("RGBA"); base.alpha_composite(L); return base.convert("RGB")
 
