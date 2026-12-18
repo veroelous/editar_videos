@@ -31,6 +31,11 @@ Demos com as imagens do reels do EBO: `demo_fx.py` (R2) e `demo_fx3.py` (R3), co
 | 18 | `orbit_recap(..., front_layer=)` | Recap: elementos do vídeo orbitando a pessoa + linhas de velocidade (frente/trás) | final | final |
 | — | `chime()` | "Plim" sintetizado para revelações | sim | com parcimônia |
 
+## `motion.py`: termos de motion (ref. `referencias/anima_motion/`)
+Movimento (`ease`, `spring`, `move` com motion blur, `pullback`, `parallax`), transições (`match_cut`, `track_matte`, `wipe`, `glitch_cut`), textos (`mask_reveal`, `split_text`, `section_title`), acabamento (`grain`, `glow`, `SFX` + `mix`) e recursos de reel (`price_drop`, `pause_break`, `sticker_pill`, `hand_circle`, `prompt_card`, `post_save`). Cores padrão D+; passe outras para o Seu Missias.
+
+Demo: `demo_motion.py <dir_stills> <work> [parte k n | audio | pack n saída | frame t]` (18 seções, 67 s, 9:16). Saída de exemplo em `brutos/motion_demo/`.
+
 ## Ordem das camadas em cada frame
 1. Vídeo (ou fundo `dark_bg` nos templates).
 2. **Camada "no espaço":** títulos atrás da cabeça e `caption2`.

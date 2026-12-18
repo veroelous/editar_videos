@@ -113,7 +113,7 @@ Modelo: "Servo ou rei?" (Drive: `servo_ou_rei_preview_720p.mp4` + `SEO_servo_ou_
 - `referencias/nelmoricalde_meet/ANALISE.md`: estilo "tech premium" (vidro, desfoque, template Exemplo N, badges, CTA de comentário).
 - `referencias/nelmoricalde_chatgpt/ANALISE.md`: estilo cinematográfico (objetos na mão, partículas, mockup 3D, card que evolui, bastidor no editor, recap).
 - `referencias/ACERVO.md`: **acervo unificado + guia de decisão**.
-- `pipelines/efeitos/`: biblioteca de efeitos reutilizável + demo.
+- `pipelines/efeitos/`: biblioteca de efeitos reutilizável + demo. `motion.py` = termos de motion (easing, motion blur, pull back, parallax, match cut, track matte, wipe, glitch, mask reveal, split text, grain, glow, SFX) + recursos de reel (preço que cai, pausa rapidinho, círculo à mão, card de prompt, salvar post); demo `demo_motion.py`, guia em `referencias/anima_motion/ANALISE.md`.
 - `pipelines/reels_claude_style/`: pipeline de reels vertical.
 - `pipelines/youtube_longo/`: pipeline de vídeo longo 16:9 + cortes verticais.
 - `pipelines/youtube_aula/`: vídeo-aula 16:9 sem cortes (ritmo, painéis didáticos, ícones).

@@ -92,3 +92,27 @@ R4 = pregação em tela cheia (ref. A, nova identidade dos curtos do Seu Missias
 | **Lista de itens a revelar** ("4 certificados") | Cartas "?" que viram e mostram cada item | R5 | ✅ `fx.flip_cards` |
 | Benefício curto de um item | Pílula translúcida com ✓ | R5 | ✅ `fx.check_pill` |
 | **Prova** (site, print) | Tela cheia preta com título + print em card e caixa de destaque roxa que anda pelos pontos citados | R5 | ✅ `fx.highlight_box` |
+
+## 7. Termos de motion (18/12/2026, `referencias/anima_motion/ANALISE.md`), status: ✅ implementado em `pipelines/efeitos/motion.py`
+Demo com tudo: `pipelines/efeitos/demo_motion.py` (9:16, D+). Os nomes são os termos que o Manoel pode usar ao pedir ("põe um match cut aqui").
+| O que a fala pede | Efeito | Função |
+|---|---|---|
+| Qualquer movimento de elemento | **Easing** (sai devagar, acelera, freia; `back`/`spring` para "pop") | ✅ `motion.ease`, `motion.spring` |
+| Algo rápido entrando/saindo, troca de título | **Motion blur** proporcional à velocidade | ✅ `motion.move`, `motion.motion_blur` |
+| Revelar o contexto ("olha o tamanho disso") | **Pull back**: começa no detalhe e abre até o todo | ✅ `motion.pullback` |
+| Cena estática que precisa de vida (foto, fundo) | **Parallax**: camadas em velocidades diferentes | ✅ `motion.parallax` |
+| Passar de uma ideia para outra que "rima" visualmente | **Match cut**: a forma que fecha uma cena abre a próxima | ✅ `motion.match_cut` |
+| Palavra-tema que abre a próxima cena | **Track matte**: vídeo dentro das letras, que crescem até a tela cheia | ✅ `motion.track_matte` |
+| Virar a página, antes → depois | **Wipe** diagonal com borda de acento | ✅ `motion.wipe` |
+| Mudança brusca, "mas atenção" (com parcimônia; nunca em pregação) | **Glitch** de corte | ✅ `motion.glitch_cut` |
+| Palavra-chave nascendo | **Mask reveal**: sobe detrás de um fio | ✅ `motion.mask_reveal` |
+| Legenda/frase no ritmo da voz (lista de dicas) | **Split text**: palavra a palavra, chave na cor de acento, ênfase em serifa itálica | ✅ `motion.split_text` |
+| Acabamento de todo gráfico chapado | **Grain** sutil (4–6) | ✅ `motion.grain` |
+| Puxar o olho para o principal | **Glow** (bloom) no elemento | ✅ `motion.glow`, `motion.glow_sprite` |
+| Peso nos movimentos | **SFX** sintetizados: whoosh, pop, click, hit, glitch, tick, riser, swipe | ✅ `motion.SFX` + `motion.mix` |
+| Vídeo de lista/termos por seções | Título de seção "(05) kicker / Título." com saída borrada | ✅ `motion.section_title` |
+| Oferta, "de graça", "isso custa caro" | Preço riscado caindo para R$0 | ✅ `motion.price_drop` (no máx. 1 por vídeo) |
+| Retenção no meio do reel + pedido de seguir | "Pausa rapidinho" + pílula-adesivo "combinado?" | ✅ `motion.pause_break` + `motion.sticker_pill` (+ `fx.follow_card`) |
+| Destacar UMA palavra na tela | Círculo desenhado à mão | ✅ `motion.hand_circle` |
+| Recap de termos/passos | Card de prompt digitando + chips acendendo | ✅ `motion.prompt_card` |
+| CTA "salva pra depois" | Mockup de post com o ícone de salvar mudando de estado | ✅ `motion.post_save` (antes do encerramento canal + inscrição) |
