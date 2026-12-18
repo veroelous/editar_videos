@@ -1,0 +1,74 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2104/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "music_db": -10,
+ "handle": "seumissias",
+ "title": [
+  "Isso não está",
+  "*na Bíblia.*"
+ ],
+ "cta": [
+  "Qual frase você achava que era versículo?",
+  "Comenta *TRIPÉ*."
+ ],
+ "blks": [
+  "parte",
+  "sesc"
+ ],
+ "from": "Como é que é uma coisa que todo mundo fala",
+ "to": "Isso é um Sesc.",
+ "title_stack": [
+  [
+   "Isso",
+   "s"
+  ],
+  [
+   "não está",
+   "i"
+  ],
+  [
+   "na Bíblia.",
+   "b"
+  ]
+ ],
+ "title_until": "que não é da Bíblia?",
+ "stacks": [
+  {
+   "lines": [
+    [
+     "isso",
+     "s",
+     "Isso é um Sesc."
+    ],
+    [
+     "é um",
+     "i",
+     "é um Sesc."
+    ],
+    [
+     "Sesc.",
+     "b",
+     "Sesc."
+    ]
+   ],
+   "hold": 1.6
+  }
+ ],
+ "flash": [
+  [
+   "Isso é um Sesc.",
+   "white"
+  ]
+ ],
+ "emph": [
+  "versículo,",
+  "versículo.",
+  "clube,",
+  "Sesc",
+  "Sesc.",
+  "oração."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2104/entrega/reels/02_isso_nao_esta_na_biblia.mp4",
+ "cover_at": 0.5,
+ "cover_src": 2509
+}

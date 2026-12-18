@@ -1,0 +1,787 @@
+{
+ "id": "alianca4",
+ "proj": "/home/user/editar_videos/brutos/alianca4",
+ "src": "/home/user/editar_videos/brutos/alianca4/dl/fonte.mp4",
+ "segs": {
+  "0": 0.0
+ },
+ "tfile": {
+  "0": "fonte_fix.json"
+ },
+ "crops": {
+  "full": [
+   560,
+   0,
+   1080
+  ],
+  "tile": [
+   1568,
+   407,
+   263,
+   "delogo=x=1448:y=644:w=170:h=27"
+  ]
+ },
+ "max_dur": {
+  "c_": 13.0,
+  "c_list": 20.0,
+  "c_versus": 14.0,
+  "c_verse": 18.0,
+  "f_": 6.5,
+  "f_verse": 9.0
+ },
+ "fps": 26.08695652173913,
+ "speed": 1.15,
+ "gap": 0.6,
+ "fade_in": 1.0,
+ "fade_out": 2.5,
+ "part_crf": 21,
+ "tag": "Aliança de Fé · Isaías 55",
+ "cold_title": "Para quem Deus está falando?",
+ "hook_maxword": 0.7,
+ "hook_gap": 0.45,
+ "zoom_smooth": 7,
+ "zoom_mult": 0.93,
+ "voice_eq": "aexciter=amount=1.5:drive=6:blend=0:freq=2200:ceil=12000,equalizer=f=3200:t=q:w=1.2:g=4,highshelf=f=4500:g=6,equalizer=f=350:t=q:w=1:g=-3",
+ "fix": {
+  "searei": "cearei"
+ },
+ "punch": [],
+ "spans": [
+  [
+   0,
+   598,
+   609,
+   "hook",
+   "full"
+  ],
+  [
+   0,
+   1253,
+   1273,
+   "hook",
+   "tile"
+  ],
+  [
+   0,
+   1937,
+   1963,
+   "hook",
+   "tile"
+  ],
+  [
+   0,
+   1931,
+   1936,
+   "hook",
+   "tile"
+  ],
+  [
+   0,
+   2026,
+   2043,
+   "hook",
+   "tile"
+  ],
+  [
+   0,
+   2083,
+   2091,
+   "hook",
+   "tile"
+  ],
+  [
+   0,
+   2105,
+   2130,
+   "hook",
+   "tile"
+  ],
+  [
+   "card",
+   4.2,
+   "intro"
+  ],
+  [
+   0,
+   380,
+   413,
+   "c1",
+   "full"
+  ],
+  [
+   0,
+   488,
+   490,
+   "c1",
+   "full"
+  ],
+  [
+   0,
+   522,
+   563,
+   "cta",
+   "full"
+  ],
+  [
+   0,
+   564,
+   575,
+   "c2",
+   "full"
+  ],
+  [
+   0,
+   598,
+   609,
+   "muitos",
+   "full"
+  ],
+  [
+   0,
+   610,
+   630,
+   "segredo",
+   "full"
+  ],
+  [
+   0,
+   631,
+   735,
+   "carona",
+   "full"
+  ],
+  [
+   0,
+   876,
+   941,
+   "mt633",
+   "tile"
+  ],
+  [
+   0,
+   942,
+   975,
+   "jo155",
+   "tile"
+  ],
+  [
+   0,
+   976,
+   1050,
+   "ore",
+   "tile"
+  ],
+  [
+   0,
+   1051,
+   1063,
+   "c3",
+   "tile"
+  ],
+  [
+   0,
+   1064,
+   1128,
+   "sl37b",
+   "tile"
+  ],
+  [
+   0,
+   1132,
+   1172,
+   "pv3",
+   "tile"
+  ],
+  [
+   0,
+   1180,
+   1195,
+   "1pe57",
+   "tile"
+  ],
+  [
+   0,
+   1196,
+   1226,
+   "ansiedade",
+   "tile"
+  ],
+  [
+   0,
+   1227,
+   1252,
+   "c4",
+   "tile"
+  ],
+  [
+   0,
+   1253,
+   1310,
+   "controle",
+   "tile"
+  ],
+  [
+   0,
+   1311,
+   1333,
+   "filosofia",
+   "tile"
+  ],
+  [
+   0,
+   1334,
+   1403,
+   "is558",
+   "tile"
+  ],
+  [
+   0,
+   1404,
+   1450,
+   "melhor",
+   "tile"
+  ],
+  [
+   0,
+   1576,
+   1611,
+   "rm122",
+   "tile"
+  ],
+  [
+   0,
+   1739,
+   1764,
+   "c5",
+   "tile"
+  ],
+  [
+   0,
+   1765,
+   1785,
+   "forca",
+   "tile"
+  ],
+  [
+   0,
+   1809,
+   1864,
+   "colega",
+   "tile"
+  ],
+  [
+   0,
+   1877,
+   1914,
+   "colega",
+   "tile"
+  ],
+  [
+   0,
+   1915,
+   1936,
+   "volta7",
+   "tile"
+  ],
+  [
+   0,
+   1937,
+   1963,
+   "inalc",
+   "tile"
+  ],
+  [
+   0,
+   1964,
+   2020,
+   "is557",
+   "tile"
+  ],
+  [
+   0,
+   2021,
+   2082,
+   "impio",
+   "tile"
+  ],
+  [
+   0,
+   2083,
+   2146,
+   "filho",
+   "tile"
+  ],
+  [
+   0,
+   2147,
+   2181,
+   "coitado",
+   "tile"
+  ],
+  [
+   0,
+   2182,
+   2264,
+   "quero",
+   "tile"
+  ],
+  [
+   0,
+   2265,
+   2284,
+   "virada",
+   "tile"
+  ],
+  [
+   0,
+   2285,
+   2327,
+   "le4",
+   "tile"
+  ],
+  [
+   0,
+   2339,
+   2370,
+   "estatura",
+   "tile"
+  ],
+  [
+   0,
+   2371,
+   2397,
+   "c6",
+   "tile"
+  ],
+  [
+   0,
+   2398,
+   2429,
+   "ap320",
+   "tile"
+  ],
+  [
+   0,
+   2430,
+   2442,
+   "jr2913",
+   "tile"
+  ],
+  [
+   0,
+   2443,
+   2467,
+   "palavra",
+   "tile"
+  ],
+  [
+   0,
+   2485,
+   2523,
+   "conclusao",
+   "tile"
+  ],
+  [
+   "card",
+   18.0,
+   "fim"
+  ]
+ ],
+ "events": [
+  {
+   "k": "intro",
+   "t0": "b:intro",
+   "t1": "B:intro",
+   "kicker": "Aliança de Fé · semana 4",
+   "title": "O versículo de Isaías 55 *que quase todo mundo lê errado*",
+   "sub": "Salmo 37 · Isaías 55 · Apocalipse 3"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c1+0.6",
+   "t1": "b:c1+3.4",
+   "n": 1,
+   "title": "Entrega o *teu caminho*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c2+0.3",
+   "t1": "b:c2+3.4",
+   "n": 2,
+   "title": "A presença *antes das bênçãos*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c3+0.3",
+   "t1": "b:c3+3.4",
+   "n": 3,
+   "title": "Entregar *e confiar*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c4+0.3",
+   "t1": "b:c4+3.4",
+   "n": 4,
+   "title": "A vontade de Deus *é melhor*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c5+0.3",
+   "t1": "b:c5+3.4",
+   "n": 5,
+   "title": "Para quem Deus *está falando?*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c6+0.3",
+   "t1": "b:c6+3.4",
+   "n": 6,
+   "title": "Ele está *à porta*"
+  },
+  {
+   "k": "c_verse",
+   "t0": "b:c1+3.6",
+   "t1": "B:c1+0.2",
+   "ref": "Salmo 37:4-5",
+   "text": "Agrada-te do Senhor, e ele satisfará os desejos do teu coração. Entrega o teu caminho ao Senhor, confia nele, e o mais ele fará."
+  },
+  {
+   "k": "lower3",
+   "t0": "b:cta+0.3",
+   "t1": "b:cta+6",
+   "name": "Manoel Gonçalves",
+   "role": "Aliança de Fé · semana 4",
+   "x": 1430,
+   "y": 860
+  },
+  {
+   "t0": "b:cta-0.1",
+   "t1": "B:cta+0.2",
+   "k": "c_title",
+   "kicker": "comenta aqui embaixo",
+   "lines": [
+    "Qual área da sua vida",
+    "*você ainda não entregou?*"
+   ],
+   "size": 76
+  },
+  {
+   "t0": "b:muitos-0.1",
+   "t1": "B:muitos+0.2",
+   "k": "f_word",
+   "lines": [
+    "Muitos buscam a Deus",
+    "*só quando precisam.*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:segredo-0.1",
+   "t1": "B:segredo+0.2",
+   "k": "c_versus",
+   "left": [
+    "só na hora do aperto",
+    "correr atrás|das bênçãos",
+    "b:segredo"
+   ],
+   "right": [
+    "o verdadeiro segredo",
+    "viver na|presença",
+    "f:presença@segredo"
+   ]
+  },
+  {
+   "t0": "b:carona-0.1",
+   "t1": "B:carona+0.2",
+   "k": "c_title",
+   "kicker": "no carro, hoje cedo",
+   "lines": [
+    "Permanecer com Ele,",
+    "*não só na hora que eu preciso.*"
+   ],
+   "size": 76
+  },
+  {
+   "t0": "b:mt633-0.1",
+   "t1": "B:mt633+0.2",
+   "k": "c_verse",
+   "ref": "Mateus 6:33",
+   "text": "Buscai, pois, em primeiro lugar, o seu reino e a sua justiça, e todas estas coisas vos serão acrescentadas."
+  },
+  {
+   "t0": "b:jo155-0.1",
+   "t1": "B:jo155+0.2",
+   "k": "c_verse",
+   "ref": "João 15:5",
+   "text": "Eu sou a videira, vós, os ramos. Quem permanece em mim, e eu, nele, esse dá muito fruto; porque sem mim nada podeis fazer."
+  },
+  {
+   "t0": "b:ore-0.1",
+   "t1": "B:ore+0.2",
+   "k": "f_word",
+   "kicker": "uma dica para a sua oração",
+   "lines": [
+    "Ore",
+    "*a palavra.*"
+   ],
+   "size": 150
+  },
+  {
+   "t0": "b:sl37b-0.1",
+   "t1": "B:sl37b+0.2",
+   "k": "c_title",
+   "kicker": "Salmo 37:5",
+   "lines": [
+    "Entregar tudo",
+    "*e confiar nele.*"
+   ],
+   "size": 90
+  },
+  {
+   "t0": "b:pv3-0.1",
+   "t1": "B:pv3+0.2",
+   "k": "c_verse",
+   "ref": "Provérbios 3:5-6",
+   "text": "Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento. Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas."
+  },
+  {
+   "t0": "b:1pe57-0.1",
+   "t1": "B:1pe57+0.2",
+   "k": "f_verse",
+   "ref": "1 Pedro 5:7",
+   "text": "Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.",
+   "size": 100
+  },
+  {
+   "t0": "b:ansiedade-0.1",
+   "t1": "B:ansiedade+0.2",
+   "k": "f_word",
+   "lines": [
+    "Lança sobre Ele essa ansiedade.",
+    "*Não desanime.*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:controle-0.1",
+   "t1": "B:controle+0.2",
+   "k": "c_versus",
+   "left": [
+    "o que a gente quer",
+    "estar no|controle",
+    "b:controle"
+   ],
+   "right": [
+    "a verdadeira entrega",
+    "Deus é|soberano",
+    "f:soberano@controle"
+   ]
+  },
+  {
+   "t0": "b:filosofia-0.1",
+   "t1": "B:filosofia+0.2",
+   "k": "f_word",
+   "lines": [
+    "Não é filosofia.",
+    "*É Bíblia.*"
+   ],
+   "size": 140
+  },
+  {
+   "t0": "b:is558-0.1",
+   "t1": "B:is558+0.2",
+   "k": "c_verse",
+   "ref": "Isaías 55:8-9",
+   "text": "Porque os meus pensamentos não são os vossos pensamentos, nem os vossos caminhos, os meus caminhos, diz o Senhor, porque, assim como os céus são mais altos do que a terra, assim são os meus caminhos mais altos do que os vossos caminhos, e os meus pensamentos, mais altos do que os vossos pensamentos.",
+   "size": 48
+  },
+  {
+   "t0": "b:melhor-0.1",
+   "t1": "B:melhor+0.2",
+   "k": "f_word",
+   "lines": [
+    "Deus quer algo melhor",
+    "*do que você está pedindo.*"
+   ],
+   "size": 104
+  },
+  {
+   "t0": "b:rm122-0.1",
+   "t1": "B:rm122+0.2",
+   "k": "c_verse",
+   "ref": "Romanos 12:2",
+   "text": "E não vos conformeis com este século, mas transformai-vos pela renovação da vossa mente, para que experimenteis qual seja a boa, agradável e perfeita vontade de Deus."
+  },
+  {
+   "t0": "b:forca-0.1",
+   "t1": "B:forca+0.2",
+   "k": "f_word",
+   "lines": [
+    "Ele não força a porta.",
+    "*Ele espera você abrir.*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:volta7-0.1",
+   "t1": "B:volta7+0.2",
+   "k": "c_title",
+   "kicker": "Isaías 55",
+   "lines": [
+    "Para quem Deus",
+    "*está falando isso?*"
+   ],
+   "size": 96
+  },
+  {
+   "t0": "b:inalc-0.1",
+   "t1": "B:inalc+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "“Os caminhos de Deus",
+     "b:inalc"
+    ],
+    [
+     "sempre vão ser mais altos…",
+     "f:sempre@inalc"
+    ],
+    [
+     "*é inalcançável.*”",
+     "f:inalcançável@inalc-0.4"
+    ]
+   ]
+  },
+  {
+   "t0": "b:is557-0.1",
+   "t1": "B:is557+0.2",
+   "k": "c_verse",
+   "ref": "Isaías 55:7",
+   "text": "Deixe o perverso o seu caminho, o iníquo, os seus pensamentos; converta-se ao Senhor, que se compadecerá dele, e volte-se para o nosso Deus, porque é rico em perdoar."
+  },
+  {
+   "t0": "b:impio-0.1",
+   "t1": "B:impio+0.2",
+   "k": "f_word",
+   "lines": [
+    "Ele está falando",
+    "*com o ímpio.*"
+   ],
+   "size": 140
+  },
+  {
+   "t0": "b:filho-0.1",
+   "t1": "B:filho+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "Para quem é filho,",
+     "b:filho"
+    ],
+    [
+     "lavado pelo sangue de Jesus,",
+     "f:lavado@filho"
+    ],
+    [
+     "*o caminho pode ser alto*",
+     "f:possibilidade@filho"
+    ],
+    [
+     "*junto com o de Deus.*",
+     "f:junto@filho"
+    ]
+   ]
+  },
+  {
+   "t0": "b:coitado-0.1",
+   "t1": "B:coitado+0.2",
+   "k": "f_word",
+   "lines": [
+    "Coitadinho, não.",
+    "*A graça me alcançou.*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:virada-0.1",
+   "t1": "B:virada+0.2",
+   "k": "f_word",
+   "lines": [
+    "Uma virada",
+    "*de chave.*"
+   ],
+   "size": 150
+  },
+  {
+   "t0": "b:estatura-0.1",
+   "t1": "B:estatura+0.2",
+   "k": "c_title",
+   "kicker": "a recompensa da entrega",
+   "lines": [
+    "Não eu aqui e Ele lá.",
+    "*Caminhos altos, juntos.*"
+   ],
+   "size": 84
+  },
+  {
+   "t0": "b:ap320-0.1",
+   "t1": "B:ap320+0.2",
+   "k": "c_verse",
+   "ref": "Apocalipse 3:20",
+   "text": "Eis que estou à porta e bato; se alguém ouvir a minha voz e abrir a porta, entrarei em sua casa e cearei com ele, e ele, comigo."
+  },
+  {
+   "t0": "b:jr2913-0.1",
+   "t1": "B:jr2913+0.2",
+   "k": "f_verse",
+   "ref": "Jeremias 29:13",
+   "text": "Buscar-me-eis e me achareis quando me buscardes de todo o vosso coração.",
+   "size": 100
+  },
+  {
+   "t0": "b:palavra-0.1",
+   "t1": "B:palavra+0.2",
+   "k": "f_word",
+   "lines": [
+    "O que muda a nossa vida",
+    "*é a palavra de Deus.*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:conclusao-0.1",
+   "t1": "B:conclusao+0.2",
+   "k": "c_list",
+   "title": "a entrega total",
+   "numbered": false,
+   "items": [
+    [
+     "b:conclusao",
+     "abre caminho para uma vida plena"
+    ],
+    [
+     "f:priorizarmos@conclusao",
+     "a presença antes das bênçãos"
+    ],
+    [
+     "f:favor@conclusao",
+     "o favor e a direção dele"
+    ]
+   ]
+  },
+  {
+   "k": "endcard",
+   "t0": "b:fim",
+   "t1": "B:fim",
+   "kicker": "Aliança de Fé · semana 4",
+   "lines": [
+    "Qual área da sua vida",
+    "*você ainda não entregou?*"
+   ],
+   "sub": "Comenta aqui embaixo e inscreva-se no canal."
+  }
+ ],
+ "music": {
+  "off": true
+ }
+}

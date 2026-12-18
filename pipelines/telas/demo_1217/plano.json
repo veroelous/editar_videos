@@ -1,0 +1,377 @@
+{
+ "cam": "/home/user/editar_videos/brutos/telas_demo/dl_cam/src.mp4",
+ "tab": "/home/user/editar_videos/brutos/telas_demo/dl_tab/src.mp4",
+ "off": 13.68,
+ "face": "/home/user/editar_videos/brutos/telas_demo/edit/face.json",
+ "work": "/home/user/editar_videos/brutos/telas_demo/edit/work",
+ "segs": [
+  [
+   61.7,
+   175.6
+  ],
+  [
+   215.0,
+   256.5
+  ],
+  [
+   318.15,
+   344.5
+  ]
+ ],
+ "regions": {
+  "full": [
+   0,
+   0,
+   1440,
+   1080
+  ],
+  "papel": [
+   66,
+   196,
+   1440,
+   1080
+  ],
+  "detalhe": [
+   120,
+   320,
+   1040,
+   838
+  ],
+  "player": [
+   0,
+   80,
+   990,
+   600
+  ],
+  "cinema": [
+   0,
+   235,
+   1440,
+   860
+  ]
+ },
+ "auto": [
+  [
+   64.0,
+   115.6,
+   "papel"
+  ],
+  [
+   229.5,
+   257,
+   "player"
+  ],
+  [
+   322.8,
+   345,
+   "cinema"
+  ]
+ ],
+ "layouts": {
+  "eu": {
+   "nome": "Eu em destaque (tablet em miniatura)",
+   "top": "tab",
+   "cam": {
+    "box": [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   },
+   "tab": {
+    "box": [
+     1468,
+     628,
+     400,
+     300
+    ],
+    "r": 16
+   }
+  },
+  "split": {
+   "nome": "Tela dividida",
+   "cam": {
+    "box": [
+     64,
+     150,
+     880,
+     780
+    ],
+    "r": 28,
+    "cz": 1.35
+   },
+   "tab": {
+    "box": [
+     976,
+     150,
+     880,
+     780
+    ],
+    "r": 28
+   }
+  },
+  "lousa": {
+   "nome": "Lousa em destaque + câmera pequena",
+   "cam": {
+    "box": [
+     1578,
+     700,
+     300,
+     300
+    ],
+    "r": 150,
+    "cz": 1.45,
+    "ring": 1
+   },
+   "tab": {
+    "box": [
+     48,
+     48,
+     1500,
+     984
+    ],
+    "r": 24
+   }
+  },
+  "detalhe": {
+   "nome": "Lousa em detalhe (zoom)",
+   "cam": {
+    "box": [
+     1612,
+     772,
+     256,
+     256
+    ],
+    "r": 128,
+    "cz": 1.45,
+    "ring": 1
+   },
+   "tab": {
+    "box": [
+     0,
+     0,
+     1920,
+     1080
+    ],
+    "src": "detalhe"
+   }
+  },
+  "vertical": {
+   "nome": "Rosto na vertical (celular) + tablet",
+   "cam": {
+    "box": [
+     104,
+     84,
+     512,
+     910
+    ],
+    "r": 40,
+    "phone": 1
+   },
+   "tab": {
+    "box": [
+     700,
+     166,
+     1150,
+     748
+    ],
+    "r": 22
+   }
+  },
+  "cena": {
+   "nome": "Tablet encaixado na cena",
+   "top": "tab",
+   "cam": {
+    "box": [
+     0,
+     0,
+     1920,
+     1080
+    ],
+    "cz": 1.18,
+    "fx": 0.3
+   },
+   "tab": {
+    "box": [
+     948,
+     196,
+     880,
+     660
+    ],
+    "r": 22,
+    "dev": 1
+   }
+  },
+  "persp": {
+   "nome": "Tablet em perspectiva 3D",
+   "cam": {
+    "box": [
+     96,
+     250,
+     600,
+     580
+    ],
+    "r": 28,
+    "cz": 1.5
+   },
+   "tab": {
+    "box": [
+     740,
+     140,
+     1100,
+     825
+    ],
+    "r": 22,
+    "dev": 1,
+    "tilt": 14
+   }
+  },
+  "moldura": {
+   "nome": "Moldura com título",
+   "brand": 1,
+   "cam": {
+    "box": [
+     1270,
+     150,
+     592,
+     885
+    ],
+    "r": 18,
+    "cz": 1.25
+   },
+   "tab": {
+    "box": [
+     58,
+     150,
+     1180,
+     885
+    ],
+    "r": 18
+   }
+  },
+  "cheia": {
+   "nome": "Tablet em tela cheia + bolha",
+   "cam": {
+    "box": [
+     1628,
+     790,
+     250,
+     250
+    ],
+    "r": 125,
+    "cz": 1.45,
+    "ring": 1
+   },
+   "tab": {
+    "box": [
+     240,
+     0,
+     1440,
+     1080
+    ]
+   }
+  },
+  "cinema": {
+   "nome": "Vídeo em detalhe (cinema)",
+   "cam": {
+    "box": [
+     1628,
+     790,
+     250,
+     250
+    ],
+    "r": 125,
+    "cz": 1.45,
+    "ring": 1
+   },
+   "tab": {
+    "box": [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   }
+  }
+ },
+ "timeline": [
+  [
+   61.7,
+   "eu"
+  ],
+  [
+   66.5,
+   "split"
+  ],
+  [
+   79.0,
+   "lousa"
+  ],
+  [
+   92.0,
+   "detalhe"
+  ],
+  [
+   106.0,
+   "vertical"
+  ],
+  [
+   115.4,
+   "cena"
+  ],
+  [
+   133.0,
+   "persp"
+  ],
+  [
+   160.6,
+   "moldura"
+  ],
+  [
+   215.0,
+   "cheia"
+  ],
+  [
+   229.5,
+   "cinema"
+  ],
+  [
+   248.0,
+   "eu"
+  ],
+  [
+   318.15,
+   "cheia"
+  ],
+  [
+   323.0,
+   "cinema"
+  ],
+  [
+   340.0,
+   "eu"
+  ]
+ ],
+ "lower_third": {
+  "t": [
+   62.4,
+   66.2
+  ],
+  "nome": "Manoel Gonçalves",
+  "sub": "teste: câmera + tela do tablet"
+ },
+ "brand_kicker": "Manoel Gonçalves · teste de tela",
+ "brand_title": "Navegando no tablet",
+ "brand_tag": "TELA DO TABLET",
+ "anchor_left": [
+  "papel",
+  "detalhe"
+ ],
+ "final": true,
+ "final_dur": 7.0,
+ "final_title": "Qual layout você quer usar?",
+ "voice_eq": "aexciter=amount=1.5:drive=6:blend=0:freq=2200:ceil=12000,equalizer=f=3200:t=q:w=1.2:g=4,highshelf=f=4500:g=6,equalizer=f=350:t=q:w=1:g=-3",
+ "tab_sys_track": 0,
+ "sys_gain": 0.5
+}

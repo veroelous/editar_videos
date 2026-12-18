@@ -1,0 +1,96 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/alianca4/plano.json",
+ "kicker": "Manoel Gonçalves · Aliança de Fé",
+ "music_db": -12,
+ "channel": "Seu Missias",
+ "cover_src": 805.5,
+ "srcfx": [
+  [
+   352.0,
+   99999.0,
+   "delogo=x=1448:y=644:w=170:h=27,crop=480:266:1440:406,scale=1920:1064:flags=lanczos,pad=1920:1080:0:8"
+  ]
+ ],
+ "framed": true,
+ "layout": "mid",
+ "card_w": 900,
+ "card_y": 545,
+ "caption_y": 1550,
+ "title_y": 230,
+ "blks": [
+  "volta7",
+  "inalc",
+  "is557",
+  "impio",
+  "filho"
+ ],
+ "from": "Para quem Deus está falando isso?",
+ "to": "É isso que ele tem para nós.",
+ "skip": [
+  [
+   "Olha o 7, tá? Isaías 55, o 7.",
+   "Isaías 55, o 7."
+  ],
+  [
+   "Deixa esse caminho. Por quê?",
+   "esse caminho? Por quê?"
+  ]
+ ],
+ "title_stack": [
+  [
+   "Para quem Deus",
+   "s"
+  ],
+  [
+   "está falando",
+   "i"
+  ],
+  [
+   "isso?",
+   "b"
+  ]
+ ],
+ "title_until": "falando isso?",
+ "stacks": [
+  {
+   "lines": [
+    [
+     "para quem",
+     "s",
+     "Para quem é filho,"
+    ],
+    [
+     "é filho,",
+     "i",
+     "é filho,"
+    ],
+    [
+     "presta atenção.",
+     "b",
+     "presta atenção."
+    ]
+   ],
+   "hold": 1.2
+  }
+ ],
+ "flash": [
+  [
+   "Está falando com um homem ímpio,",
+   "white"
+  ]
+ ],
+ "emph": [
+  "ímpio,",
+  "mau.",
+  "filho,",
+  "inalcançável.",
+  "converteu,",
+  "Jesus.",
+  "Alto"
+ ],
+ "cta": [
+  "Você já tinha lido Isaías 55 assim?",
+  "Comenta *FILHO*."
+ ],
+ "out": "/home/user/editar_videos/brutos/alianca4/entrega/curtos/01_para_quem_deus_esta_falando.mp4"
+}

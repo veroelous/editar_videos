@@ -1,0 +1,20 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1901/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Por que eu não fui",
+  "*evangelizar no carnaval.*"
+ ],
+ "cover_at": 0.5,
+ "cta": [
+  "Você está forte para ir?",
+  "Comenta *FORTE*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_1901/entrega/reels/08_evangelizar_no_carnaval.mp4",
+ "blks": [
+  "carnaval",
+  "necessidade"
+ ],
+ "from": "Uma vez me chamaram para evangelizar",
+ "to": "Então fica bem logo."
+}

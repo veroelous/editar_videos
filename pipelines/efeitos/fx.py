@@ -482,3 +482,194 @@ def orbit_recap(layer, sprites, t, t0, cx, cy, W, H, rx=460, ry=170, speed=0.7, 
         im = sp.resize((max(1, int(sp.width * s)), max(1, int(sp.height * s))), Image.BICUBIC)
         tgt = front_layer if (front_layer is not None and z >= 0) else layer   # metade da frente passa NA FRENTE da pessoa
         tgt.alpha_composite(with_alpha(im, k * (0.6 + 0.4 * (z + 1) / 2)), (int(x - im.width / 2), int(y - im.height / 2)))
+
+# ================================================================ referência snapgram (11/12/2026), ver referencias/snapgram_2026_12/ANALISE.md
+SERIF_D = "/home/user/editar_videos/pipelines/efeitos/fonts/"
+def FS_(name, size):
+    """Fonte serifada (Instrument Serif) pelo mesmo cache de F."""
+    k = ("serif:" + name, int(size))
+    if k not in _fc: _fc[k] = ImageFont.truetype(SERIF_D + name + ".ttf", int(size))
+    return _fc[k]
+
+_lens_cache = {}
+def lens_edge_blur(img, cx, cy, rx, ry, blur=16, feather=0.55, strength=1.0):
+    """Desfoque de lente nas bordas (ref. A): centro nítido (elipse em cx,cy com raios rx,ry), bordas e base
+    desfocadas como primeiro plano fora de foco. img: PIL RGB. Rápido: desfoca em 1/4 e amplia."""
+    W, H = img.size
+    key = (W, H, int(cx) // 8, int(cy) // 8, int(rx) // 8, int(ry) // 8, round(feather, 2))
+    if key not in _lens_cache:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        r = np.sqrt(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2)
+        m = np.clip((r - 1.0) / feather, 0, 1); m = m * m * (3 - 2 * m)
+        if len(_lens_cache) > 64: _lens_cache.clear()
+        _lens_cache[key] = Image.fromarray((m * 255 * strength).astype(np.uint8), "L")
+    small = img.resize((W // 4, H // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(blur / 4))
+    return Image.composite(small.resize((W, H), Image.BICUBIC), img, _lens_cache[key])
+
+def flash(img, t, t0, kind="white", d=0.16):
+    """Transição por flash (ref. A): 'white' = superexposição que sobe rápido e decai; 'invert' = 2–3 quadros
+    de cor invertida com meio-tom (glitch). Aplique no quadro já composto. Retorna PIL RGB."""
+    if not (t0 - 0.04 <= t < t0 + d): return img
+    x = (t - (t0 - 0.04)) / (d + 0.04); k = (x / 0.25) if x < 0.25 else (1 - x) / 0.75; k = cl(k)
+    if kind == "white":
+        return Image.blend(img, Image.new("RGB", img.size, (255, 250, 240)), 0.85 * k)
+    from PIL import ImageOps
+    inv = ImageOps.posterize(ImageOps.invert(img.convert("RGB")), 3)
+    return Image.blend(img, inv, 1.0 if k > 0.35 else k / 0.35)
+
+def stack_phrase(layer, items, t, cx, y, ink=(255, 255, 255), accent=None, small=54, big=150, t_end=None, lead=0.1, shadow=(0, 0, 0, 150), maxw=980):
+    """Frase de efeito empilhada (ref. A): cada item [t_fala, texto, estilo, dx] vira uma linha que entra na palavra.
+    estilo: 's' sans negrito pequeno · 'i' serifa itálica gigante (accent, se dado) · 'b' sans black gigante.
+    dx desloca a linha (escada). Saída desfocando em t_end."""
+    fonts = {"s": (F("InterDisplay-Bold", small), ink), "i": (FS_("InstrumentSerif-Italic", big * 1.12), accent or ink),
+             "b": (F("InterDisplay-Black", big * 0.78), ink)}
+    if t_end and t >= t_end: return   # já saiu: não deixa resto desfocado por baixo do que vem depois
+    ko = pr(t, t_end - 0.2, 0.2) if t_end else 0; yy = y
+    for it in items:
+        ts, txt, sty = it[0], it[1], it[2]; dx = it[3] if len(it) > 3 else 0
+        f, col = fonts[sty]; asc, desc = f.getmetrics(); hh = (asc + desc) * (0.78 if sty != "s" else 0.95)
+        if t >= ts - lead:
+            k = eo(pr(t, ts - lead, 0.18))
+            spr, pad = text_sprite(txt, f, col + (255,), shadow=shadow, pad=30)
+            spr = blur_reveal(spr, k * (1 - ko), 14)
+            s = 1.12 - 0.12 * k if sty != "s" else 1.0
+            fit = min(1.0, maxw / max(1, spr.width - 2 * pad)); s *= fit   # linha longa: reduz para caber
+            if s != 1.0: spr = spr.resize((int(spr.width * s), int(spr.height * s)), Image.BICUBIC)
+            layer.alpha_composite(spr, (int(cx + dx - spr.width / 2), int(yy - pad * s)))
+        yy += hh * (min(1.0, maxw / max(1, tw(txt, f))) if sty != "s" else 1.0)
+
+def follow_card(layer, handle, t, t0, cx, cy, avatar=None, scale=2.2, verified=True, btn=(0, 149, 246)):
+    """Cartão de perfil com cursor clicando em 'Seguir' (ref. A, final). avatar: PIL RGB/RGBA (recortado em círculo).
+    Linha do tempo (a partir de t0): entra 0–0,3 s · cursor chega 0,5–1,0 · clique 1,1 · 'Seguindo' · ícones 1,4."""
+    if t < t0: return
+    s = scale; k = eo(pr(t, t0, 0.3)); w, h = int(300 * s), int(150 * s)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    ar = int(26 * s); ax, ay = int(20 * s), int(14 * s)
+    if avatar is not None:
+        a = avatar.convert("RGB").resize((2 * ar, 2 * ar), Image.LANCZOS); mk = Image.new("L", (2 * ar, 2 * ar), 0)
+        ImageDraw.Draw(mk).ellipse([0, 0, 2 * ar - 1, 2 * ar - 1], fill=255); im.paste(a, (ax, ay), mk)
+    else: d.ellipse([ax, ay, ax + 2 * ar, ay + 2 * ar], fill=(60, 60, 70, 255))
+    d.ellipse([ax - 3, ay - 3, ax + 2 * ar + 3, ay + 2 * ar + 3], outline=(225, 48, 108, 255), width=max(2, int(1.6 * s)))
+    fh = F("Inter-Bold", int(15 * s)); tx = ax + 2 * ar + int(12 * s)
+    d.text((tx, ay + int(2 * s)), handle, font=fh, fill=(245, 245, 245, 255))
+    if verified:
+        vx = tx + tw(handle, fh) + int(6 * s); vy = ay + int(5 * s); r = int(7 * s)
+        d.ellipse([vx, vy, vx + 2 * r, vy + 2 * r], fill=(0, 149, 246, 255))
+        d.line([(vx + r * 0.55, vy + r * 1.0), (vx + r * 0.9, vy + r * 1.35), (vx + r * 1.5, vy + r * 0.65)], fill=(255, 255, 255, 255), width=max(2, int(1.5 * s)))
+    clicked = t >= t0 + 1.1; by = ay + int(26 * s); bw, bh = int(70 * s), int(22 * s)
+    pk = back(pr(t, t0 + 1.1, 0.18), 3) if clicked else 1.0
+    bcol = (54, 54, 58, 255) if clicked else btn + (255,)
+    bx0 = tx; bb = [bx0, by, bx0 + bw * pk, by + bh * pk]
+    d.rounded_rectangle(bb, radius=int(6 * s), fill=bcol); fb = F("Inter-Bold", int(11 * s)); lab = "Seguindo" if clicked else "Seguir"
+    d.text((bx0 + (bw - tw(lab, fb)) / 2, by + int(4.5 * s)), lab, font=fb, fill=(255, 255, 255, 255))
+    mx = bx0 + bw + int(8 * s); d.rounded_rectangle([mx, by, mx + int(100 * s), by + bh], radius=int(6 * s), fill=(54, 54, 58, 255))
+    d.text((mx + int(8 * s), by + int(4.5 * s)), "Enviar mensagem", font=fb, fill=(255, 255, 255, 255))
+    ik = eo(pr(t, t0 + 1.4, 0.3))
+    if ik > 0:   # ícones: curtir, comentar, enviar, salvar (traço fino)
+        iy = by + bh + int(18 * s); c = (240, 240, 240, int(255 * ik)); lw = max(2, int(1.6 * s)); u = 9 * s
+        for j in range(4):
+            x0 = tx - int(28 * s) + j * int(40 * s)
+            if j == 0:
+                d.arc([x0, iy, x0 + u, iy + u], 150, 360, fill=c, width=lw); d.arc([x0 + u, iy, x0 + 2 * u, iy + u], 180, 30, fill=c, width=lw)
+                d.line([(x0 + 0.3, iy + u * 0.7), (x0 + u, iy + u * 1.75), (x0 + 2 * u - 0.3, iy + u * 0.7)], fill=c, width=lw)
+            elif j == 1: d.ellipse([x0, iy, x0 + 2 * u, iy + 2 * u], outline=c, width=lw)
+            elif j == 2: d.polygon([(x0, iy), (x0 + 2 * u, iy + u * 0.2), (x0 + u * 0.8, iy + 2 * u)], outline=c, width=lw)
+            else: d.line([(x0 + u * 0.3, iy), (x0 + u * 0.3, iy + 2 * u), (x0 + u, iy + 1.3 * u), (x0 + u * 1.7, iy + 2 * u), (x0 + u * 1.7, iy), (x0 + u * 0.3, iy)], fill=c, width=lw)
+    if t0 + 0.4 <= t < t0 + 2.4:   # cursor
+        cu = eio(pr(t, t0 + 0.4, 0.6)); px = bx0 + bw * 0.62 + (1 - cu) * 120 * s; py = by + bh * 0.7 + (1 - cu) * 60 * s
+        if t0 + 1.05 <= t < t0 + 1.2: px += 1; py += 2
+        z = s * 1.1; pts = [(0, 0), (0, 17), (4.5, 13), (7.5, 20), (10, 19), (7, 12.5), (12.5, 12.5)]
+        d.polygon([(px + a * z, py + b * z) for a, b in pts], fill=(255, 255, 255, 255), outline=(0, 0, 0, 255))
+    layer.alpha_composite(with_alpha(im, k), (int(cx - w / 2), int(cy - h / 2 + 30 * (1 - k))))
+
+def flip_cards(layer, cards, t, cx, y, w=180, h=240, gap=22, back_col=(22, 26, 58), edge=(132, 96, 255), front_col=(250, 250, 252),
+               ink=(20, 20, 30), sub_col=(110, 80, 230), t1=None):
+    """Cartas '?' que viram e revelam (ref. B). cards: [(t_entra, t_vira, título, subtítulo)].
+    Entram de baixo com leve rotação; giram no eixo Y (escala horizontal = |cos|) e mostram a frente."""
+    n = len(cards); total = n * w + (n - 1) * gap; ko = pr(t, t1, 0.25) if t1 else 0
+    for i, (ti, tf, title, sub) in enumerate(cards):
+        if t < ti: continue
+        ke = back(pr(t, ti, 0.3), 1.6); x = cx - total / 2 + i * (w + gap) + w / 2
+        fl = eio(pr(t, tf, 0.35)) if tf is not None else 0; ang = fl * math.pi; sx = abs(math.cos(ang)); front = ang > math.pi / 2
+        im = Image.new("RGBA", (w + 40, h + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle([20, 28, w + 20, h + 28], radius=18, fill=(0, 0, 0, 120)); im = im.filter(ImageFilter.GaussianBlur(10)); d = ImageDraw.Draw(im)
+        if front:
+            d.rounded_rectangle([20, 20, w + 20, h + 20], radius=18, fill=front_col + (255,), outline=(255, 255, 255, 255), width=2)
+            ft = F("InterDisplay-ExtraBold", int(w * 0.17)); fs = F("Inter-SemiBold", int(w * 0.095))
+            d.text((20 + (w - tw(title, ft)) / 2, 20 + h * 0.36), title, font=ft, fill=ink + (255,))
+            d.text((20 + (w - tw(sub, fs)) / 2, 20 + h * 0.36 + w * 0.22), sub, font=fs, fill=sub_col + (255,))
+        else:
+            d.rounded_rectangle([20, 20, w + 20, h + 20], radius=18, fill=back_col + (235,), outline=edge + (255,), width=3)
+            fq = F("InterDisplay-Black", int(w * 0.42)); d.text((20 + (w - tw("?", fq)) / 2, 20 + h * 0.27), "?", font=fq, fill=(255, 255, 255, 255))
+        if sx < 0.999: im = im.resize((max(1, int(im.width * sx)), im.height), Image.BICUBIC)
+        rot = (1 - ke) * (12 if i % 2 else -12) + (3 if i % 2 else -3) * (1 - fl)
+        im = im.rotate(rot, resample=Image.BICUBIC, expand=True)
+        layer.alpha_composite(with_alpha(im, cl(ke) * (1 - ko)), (int(x - im.width / 2), int(y - im.height / 2 + 80 * (1 - cl(ke)))))
+
+def check_pill(layer, text, t, t0, cx, y, size=30, t1=None, check=(94, 230, 160), fill=(70, 70, 80, 170)):
+    """Pílula translúcida com ✓ (ref. B): benefício curto ("✓ para o currículo"). Entra com pop leve."""
+    if t < t0 or (t1 and t > t1 + 0.25): return
+    k = back(pr(t, t0, 0.22), 1.8); ko = pr(t, t1, 0.25) if t1 else 0
+    f = F("Inter-SemiBold", size); w = tw(text, f) + int(size * 2.6); h = int(size * 1.7)
+    im = Image.new("RGBA", (w + 30, h + 30), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([15, 15, w + 15, h + 15], radius=h / 2, fill=fill, outline=(255, 255, 255, 60), width=2)
+    cx0, cy0 = 15 + size * 0.95, 15 + h / 2; u = size * 0.32
+    d.line([(cx0 - u, cy0), (cx0 - u * 0.2, cy0 + u * 0.8), (cx0 + u * 1.1, cy0 - u * 0.9)], fill=check + (255,), width=max(3, int(size * 0.12)))
+    d.text((15 + size * 1.7, 15 + (h - size) / 2 - size * 0.12), text, font=f, fill=(255, 255, 255, 255))
+    s = cl(k) * 0.3 + 0.7 if k < 1 else 1.0
+    if s < 1: im = im.resize((int(im.width * s), int(im.height * s)), Image.BICUBIC)
+    layer.alpha_composite(with_alpha(im, cl(k) * (1 - ko)), (int(cx - im.width / 2), int(y - im.height / 2)))
+
+def highlight_box(layer, boxes, t, color=(132, 96, 255), width=5, radius=10, fill_a=40, d=0.35):
+    """Caixa de destaque que anda sobre um print (ref. B). boxes: [(t, (x0,y0,x1,y1))]; entre dois tempos a caixa
+    desliza e muda de tamanho com eio; antes do 1º tempo não aparece (entra desenhando)."""
+    if not boxes or t < boxes[0][0]: return
+    cur = boxes[0][1]
+    for (ta, ba), (tb, bb) in zip(boxes, boxes[1:]):
+        if t >= tb: cur = bb; continue
+        if t >= ta: k = eio(pr(t, tb - d, d)); cur = tuple(a + (b - a) * k for a, b in zip(ba, bb)); break
+    k0 = eo(pr(t, boxes[0][0], 0.25)); x0, y0, x1, y1 = cur
+    cxm, cym = (x0 + x1) / 2, (y0 + y1) / 2; x0, x1 = cxm - (cxm - x0) * k0, cxm + (x1 - cxm) * k0
+    ov = Image.new("RGBA", layer.size, (0, 0, 0, 0)); dr = ImageDraw.Draw(ov)
+    dr.rounded_rectangle([x0, y0, x1, y1], radius=radius, fill=color + (int(fill_a * k0),), outline=color + (int(255 * k0),), width=width)
+    layer.alpha_composite(ov)
+
+# ---------------------------------------------------------------- legenda estilo Nelmo (11/12/2026)
+_REF = "ÁÇgjpqy|"
+def caption_nelmo(layer, words, t, cx, y, small=62, big=84, ink=(255, 255, 255), strong=(255, 255, 255), emph=(232, 196, 120),
+                  t_in=None, t_out=None, gap=10):
+    """Legenda em 2 linhas centradas (ref. Nelmo): linha 1 pequena (ligação), linha 2 maior em negrito (o que importa).
+    words: [(t_ini, texto, linha 0|1, enfase:bool)] de UM bloco. Cada palavra entra na hora em que é dita, de desfocada
+    para nítida; palavra de ênfase em dourado, um pouco maior e com 'pop'. O bloco sai desfocando em t_out.
+    Todas as palavras de uma linha usam o mesmo bbox vertical (_REF), então ficam na mesma linha de base.
+    y = linha de base da linha 1 (a linha 2 vem logo abaixo; se só houver linha 2, ela ocupa o lugar)."""
+    fs, fb, fe = F("InterDisplay-SemiBold", small), F("InterDisplay-ExtraBold", big), F("InterDisplay-Black", int(big * 1.1))
+    ko = pr(t, t_out - 0.05, 0.16) if t_out else 0
+    if ko >= 1: return
+    has0 = any(w[2] == 0 for w in words)
+    vis = [w for w in words if t >= w[0] - 0.05]   # a linha cresce centralizada conforme as palavras são ditas
+    rows = [[w for w in vis if w[2] == 0], [w for w in vis if w[2] == 1]]
+    ys = [y, y + 0.80 * big + 0.22 * small + gap] if has0 else [None, y + 0.5 * big]
+    for r, row in enumerate(rows):
+        if not row: continue
+        fonts = [(fe if w[3] else fb) if r == 1 else (fe if w[3] else fs) for w in row]
+        sp = tw(" ", fonts[0]); widths = [tw(w[1], f) for w, f in zip(row, fonts)]
+        x = cx - (sum(widths) + sp * (len(row) - 1)) / 2
+        for (ts, txt, _, em), f, wd in zip(row, fonts, widths):
+            if t >= ts - 0.05:
+                k = eo(pr(t, ts - 0.05, 0.14))
+                col = emph if em else (strong if r == 1 else ink)
+                spr, pad = text_sprite(txt, f, col + (255,), shadow=True, pad=28, ref=_REF)
+                h0 = spr.height; top = ys[r] - (pad - f.getbbox(_REF)[1] + f.getmetrics()[0])   # linha de base comum
+                if em:   # brilho dourado suave atrás da palavra
+                    gl = Image.new("RGBA", spr.size, (0, 0, 0, 0)); bb = f.getbbox(_REF)
+                    ImageDraw.Draw(gl).text((pad - f.getbbox(txt)[0], pad - bb[1]), txt, font=f, fill=emph + (110,))
+                    spr = Image.alpha_composite(gl.filter(ImageFilter.GaussianBlur(14)), spr)
+                    s = 1 + 0.16 * (1 - back(pr(t, ts - 0.05, 0.22), 2.0)) if t < ts + 0.2 else 1.0
+                    if abs(s - 1) > 0.005: spr = spr.resize((int(spr.width * s), int(spr.height * s)), Image.BICUBIC)
+                else: s = 1.0
+                spr = blur_reveal(spr, k * (1 - ko), 10)
+                a_ = 1.0 if r == 1 or em else 0.92
+                yy = top + h0 / 2 - spr.height / 2
+                layer.alpha_composite(with_alpha(spr, a_), (int(x + wd / 2 - spr.width / 2), int(yy + 8 * (1 - k))))
+            x += wd + sp

@@ -1,0 +1,31 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1901/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "title": [
+  "Adoração",
+  "*não é só música.*"
+ ],
+ "cover_at": 0.5,
+ "cta": [
+  "Onde você adora a Deus?",
+  "Comenta *ADORAÇÃO*."
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_1901/entrega/reels/01_adoracao_nao_e_so_musica.mp4",
+ "blks": [
+  "c11",
+  "engano",
+  "c12"
+ ],
+ "from": "Adoração é igual à música, o que é uma mentira,",
+ "to": "E os levitas não são o grupo de louvor.",
+ "skip": [
+  [
+   "Me ajuda aí, você que está naquela outra,",
+   "Fala alto."
+  ],
+  [
+   "Deixa essa estação para lá,",
+   "Só para me ajudar aqui."
+  ]
+ ]
+}

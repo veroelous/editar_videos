@@ -1,0 +1,3 @@
+{"gap": 0.7, "fontes": [
+ {"src": "dl/fonte_fix.mov", "tr": "fonte", "keep": [[306,317],[338,345]], "hook": true},
+ {"src": "dl/fonte_fix.mov", "tr": "fonte", "keep": [[205,1286],[1304,1584]]}]}

@@ -1,0 +1,83 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/alianca4/plano.json",
+ "kicker": "Manoel Gonçalves · Aliança de Fé",
+ "music_db": -12,
+ "channel": "Seu Missias",
+ "cover_src": 805.75,
+ "srcfx": [
+  [
+   352.0,
+   99999.0,
+   "delogo=x=1448:y=644:w=170:h=27,crop=480:266:1440:406,scale=1920:1064:flags=lanczos,pad=1920:1080:0:8"
+  ]
+ ],
+ "framed": true,
+ "layout": "mid",
+ "card_w": 900,
+ "card_y": 545,
+ "caption_y": 1550,
+ "title_y": 230,
+ "blks": [
+  "forca",
+  "ap320",
+  "jr2913",
+  "palavra"
+ ],
+ "from": "Ele não nos forçará,",
+ "to": "quando me buscarem de todo coração.",
+ "skip": [
+  [
+   "E, para encerrar, Jeremias.",
+   "Vinte e nove, treze,"
+  ]
+ ],
+ "title_stack": [
+  [
+   "Ele não",
+   "s"
+  ],
+  [
+   "força",
+   "i"
+  ],
+  [
+   "a porta.",
+   "b"
+  ]
+ ],
+ "title_until": "nos guiar.",
+ "stacks": [
+  {
+   "lines": [
+    [
+     "estou",
+     "s",
+     "Eis que estou"
+    ],
+    [
+     "à porta",
+     "i",
+     "à porta e bato."
+    ],
+    [
+     "e bato.",
+     "b",
+     "e bato."
+    ]
+   ],
+   "hold": 1.2
+  }
+ ],
+ "emph": [
+  "forçará,",
+  "portas.",
+  "porta",
+  "coração.",
+  "palavra"
+ ],
+ "cta": [
+  "Você já abriu a porta para Ele?",
+  "Comenta *PORTA*."
+ ],
+ "out": "/home/user/editar_videos/brutos/alianca4/entrega/curtos/07_ele_nao_forca_a_porta.mp4"
+}

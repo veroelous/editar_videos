@@ -1,0 +1,511 @@
+{
+ "cam": "/home/user/editar_videos/brutos/telas_demo/dl_cam/src.mp4",
+ "tab": "/home/user/editar_videos/brutos/telas_demo/dl_tab/src.mp4",
+ "off": 13.68,
+ "face": "/home/user/editar_videos/brutos/telas_demo/edit/face.json",
+ "words": "/home/user/editar_videos/brutos/telas_demo/edit/cam_words.json",
+ "work": "/home/user/editar_videos/brutos/telas_demo/edit/work_curto2",
+ "speed": 1.1,
+ "morph": 0.5,
+ "segs": [
+  [
+   242.45,
+   244.3
+  ],
+  [
+   86.1,
+   90.2
+  ],
+  [
+   91.9,
+   97.3
+  ],
+  [
+   99.2,
+   102.75
+  ],
+  [
+   106.8,
+   112.2
+  ],
+  [
+   113.9,
+   119.3
+  ],
+  [
+   124.6,
+   131.9
+  ],
+  [
+   133.4,
+   137.7
+  ],
+  [
+   140.8,
+   144.8
+  ],
+  [
+   145.9,
+   153.3
+  ],
+  [
+   158.6,
+   161.4
+  ],
+  [
+   229.8,
+   235.0
+  ],
+  [
+   236.5,
+   240.5
+  ],
+  [
+   254.6,
+   256.5
+  ]
+ ],
+ "regions": {
+  "full": [
+   0,
+   0,
+   1440,
+   1080
+  ],
+  "papel": [
+   66,
+   196,
+   1440,
+   1080
+  ],
+  "visual": [
+   170,
+   500,
+   850,
+   922
+  ],
+  "topo": [
+   66,
+   196,
+   1066,
+   916
+  ],
+  "lousa": [
+   66,
+   196,
+   1166,
+   951
+  ],
+  "player": [
+   0,
+   80,
+   990,
+   600
+  ],
+  "cinema": [
+   0,
+   235,
+   1440,
+   860
+  ]
+ },
+ "auto": [
+  [
+   64.0,
+   115.6,
+   "papel"
+  ],
+  [
+   229.5,
+   257,
+   "player"
+  ],
+  [
+   322.8,
+   345,
+   "cinema"
+  ]
+ ],
+ "anchor_left": [
+  "papel"
+ ],
+ "layouts": {
+  "mid": {
+   "nome": "Título fixo + eu no meio",
+   "curto": "Título + eu",
+   "title": 1,
+   "top": "tab",
+   "cap_y": 1600,
+   "cam": {
+    "box": [
+     90,
+     470,
+     900,
+     900
+    ],
+    "r": 36,
+    "cz": 1.3
+   },
+   "tab": {
+    "box": [
+     660,
+     1230,
+     360,
+     270
+    ],
+    "r": 18
+   }
+  },
+  "midtela": {
+   "nome": "Título fixo + tela no meio",
+   "curto": "Título + tela",
+   "title": 1,
+   "cap_y": 1640,
+   "cam": {
+    "box": [
+     740,
+     1110,
+     290,
+     290
+    ],
+    "r": 145.0,
+    "cz": 1.45,
+    "ring": 1
+   },
+   "tab": {
+    "box": [
+     40,
+     470,
+     1000,
+     720
+    ],
+    "r": 28,
+    "src": "topo"
+   }
+  },
+  "pilha": {
+   "nome": "Tela em cima, eu embaixo",
+   "curto": "Empilhado",
+   "cap_y": 1760,
+   "cam": {
+    "box": [
+     0,
+     810,
+     1080,
+     1110
+    ],
+    "cz": 1.0
+   },
+   "tab": {
+    "box": [
+     0,
+     0,
+     1080,
+     810
+    ]
+   }
+  },
+  "lousa": {
+   "nome": "Lousa em destaque + bolha",
+   "curto": "Lousa",
+   "cap_y": 1640,
+   "bgtab": 0.6,
+   "cam": {
+    "box": [
+     690,
+     1060,
+     340,
+     340
+    ],
+    "r": 170.0,
+    "cz": 1.45,
+    "ring": 1
+   },
+   "tab": {
+    "box": [
+     30,
+     300,
+     1020,
+     700
+    ],
+    "r": 24,
+    "src": "lousa"
+   }
+  },
+  "zoom": {
+   "nome": "Zoom no detalhe + destaque",
+   "curto": "Zoom + destaque",
+   "cap_y": 1640,
+   "bgtab": 0.6,
+   "cam": {
+    "box": [
+     720,
+     1150,
+     300,
+     300
+    ],
+    "r": 150.0,
+    "cz": 1.45,
+    "ring": 1
+   },
+   "tab": {
+    "box": [
+     30,
+     420,
+     1020,
+     633
+    ],
+    "r": 24,
+    "src": "visual"
+   }
+  },
+  "cena": {
+   "nome": "Eu em tela cheia + tablet",
+   "curto": "Eu + tablet",
+   "top": "tab",
+   "cap_y": 1800,
+   "cam": {
+    "box": [
+     0,
+     0,
+     1080,
+     1920
+    ],
+    "cz": 1.0
+   },
+   "tab": {
+    "box": [
+     70,
+     150,
+     940,
+     705
+    ],
+    "r": 22,
+    "dev": 1
+   }
+  },
+  "persp": {
+   "nome": "Tablet em 3D + bolha",
+   "curto": "Tablet 3D",
+   "cap_y": 1660,
+   "cam": {
+    "box": [
+     330,
+     170,
+     420,
+     420
+    ],
+    "r": 210.0,
+    "cz": 1.45,
+    "ring": 1
+   },
+   "tab": {
+    "box": [
+     80,
+     700,
+     920,
+     690
+    ],
+    "r": 22,
+    "dev": 1,
+    "tilt": 12
+   }
+  },
+  "reacao": {
+   "nome": "Reação: eu em cima, tela embaixo",
+   "curto": "Reação",
+   "cap_y": 960,
+   "cam": {
+    "box": [
+     0,
+     0,
+     1080,
+     1010
+    ],
+    "cz": 1.5
+   },
+   "tab": {
+    "box": [
+     40,
+     1070,
+     1000,
+     750
+    ],
+    "r": 28
+   }
+  },
+  "recorte": {
+   "nome": "Eu recortado na frente da tela",
+   "curto": "Recorte",
+   "cut": 1,
+   "cut_box": [
+    0,
+    640,
+    1300
+   ],
+   "bgtab": 1,
+   "cap_y": 1840,
+   "cam": {
+    "box": [
+     0,
+     640,
+     1080,
+     1280
+    ]
+   },
+   "tab": {
+    "box": [
+     0,
+     300,
+     1080,
+     810
+    ]
+   }
+  },
+  "cinema": {
+   "nome": "Vídeo em faixa (cinema)",
+   "curto": "Cinema",
+   "bgtab": 1,
+   "cap_y": 1660,
+   "cam": {
+    "box": [
+     395,
+     1220,
+     290,
+     290
+    ],
+    "r": 145.0,
+    "cz": 1.45,
+    "ring": 1
+   },
+   "tab": {
+    "box": [
+     0,
+     600,
+     1080,
+     540
+    ]
+   }
+  }
+ },
+ "timeline": [
+  [
+   242.45,
+   "mid"
+  ],
+  [
+   86.1,
+   "midtela"
+  ],
+  [
+   91.9,
+   "pilha"
+  ],
+  [
+   99.2,
+   "lousa"
+  ],
+  [
+   106.8,
+   "zoom"
+  ],
+  [
+   113.9,
+   "cena"
+  ],
+  [
+   124.6,
+   "persp"
+  ],
+  [
+   133.4,
+   "reacao"
+  ],
+  [
+   145.9,
+   "recorte"
+  ],
+  [
+   229.8,
+   "cinema"
+  ]
+ ],
+ "title": {
+  "kicker": "Câmera + tablet",
+  "l1": "Grava a tela e você:",
+  "l2": "10 FORMATOS"
+ },
+ "highlight": [
+  {
+   "t": [
+    110.0,
+    112.2
+   ],
+   "box": [
+    496,
+    688,
+    770,
+    812
+   ],
+   "style": "circle"
+  }
+ ],
+ "grid": {
+  "dur": 6.0,
+  "title": "Qual formato você quer?",
+  "sub": [
+   "Comenta o",
+   "NÚMERO"
+  ]
+ },
+ "end": {
+  "dur": 3.6,
+  "kicker": "Desenvolve Mais · YouTube",
+  "handle": "@CanalDesenvolveMais"
+ },
+ "accent": [
+  43,
+  107,
+  251
+ ],
+ "yellow": [
+  255,
+  211,
+  77
+ ],
+ "voice_eq": "aexciter=amount=1.5:drive=6:blend=0:freq=2200:ceil=12000,equalizer=f=3200:t=q:w=1.2:g=4,highshelf=f=4500:g=6,equalizer=f=350:t=q:w=1:g=-3",
+ "tab_sys_track": 0,
+ "sys_gain": 0.5,
+ "v2": true,
+ "grain": 4.5,
+ "crf": 21,
+ "trans": {
+  "2": {
+   "type": "wipe",
+   "d": 0.55
+  },
+  "3": {
+   "type": "pullback",
+   "d": 0.9,
+   "focus": [
+    540,
+    650
+   ],
+   "z0": 2.0
+  },
+  "8": {
+   "type": "pullback",
+   "d": 0.9,
+   "focus": [
+    540,
+    1000
+   ],
+   "z0": 1.8
+  },
+  "9": {
+   "type": "wipe",
+   "d": 0.55,
+   "angle": 18
+  }
+ }
+}

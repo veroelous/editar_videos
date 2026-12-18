@@ -1,0 +1,78 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_2104/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "music_db": -10,
+ "handle": "seumissias",
+ "title": [
+  "A parte menos honrosa",
+  "*é a mais importante.*"
+ ],
+ "cta": [
+  "Qual ministério ninguém vê na sua igreja?",
+  "Comenta *HONRA*."
+ ],
+ "blks": [
+  "honra"
+ ],
+ "from": "Não é você que honra.",
+ "to": "É ele que tem que ver.",
+ "skip": [
+  [
+   "Tem ministério na igreja que é mais,",
+   "tem ministério que é o anos da igreja."
+  ]
+ ],
+ "title_stack": [
+  [
+   "A parte",
+   "s"
+  ],
+  [
+   "menos honrosa",
+   "i"
+  ],
+  [
+   "é a mais importante.",
+   "b"
+  ]
+ ],
+ "title_until": "mais honrosa no corpo.",
+ "stacks": [
+  {
+   "lines": [
+    [
+     "quem tem",
+     "s",
+     "mas quem tem que ver"
+    ],
+    [
+     "que ver",
+     "i",
+     "tem que ver"
+    ],
+    [
+     "vai ver.",
+     "b",
+     "vai ver."
+    ]
+   ],
+   "hold": 1.4
+  }
+ ],
+ "flash": [
+  [
+   "A parte da igreja menos honrosa",
+   "white"
+  ]
+ ],
+ "emph": [
+  "honrosa",
+  "importante.",
+  "intestinal",
+  "ver.",
+  "ver"
+ ],
+ "out": "/home/user/editar_videos/brutos/culto_2104/entrega/reels/06_a_parte_menos_honrosa.mp4",
+ "cover_at": 0.5,
+ "cover_src": 2509
+}
