@@ -60,11 +60,13 @@ REWRITE = [(702.9, 708.2, "Colocando esse espinafre, porque a minha abóbora já
 WSUB = {"gritem": "refoguei", "esfinafre": "espinafre", "Filhezinho,": "filezinho,", "pequeno": "pepino", "porquê,": "porque,",
         "bola": "abóbora"}
 # visão por trecho de FALA: "win" (rosto na moldura; fade = dissolve do topo) | "mesa" | (cx,cy,z) detalhe fixo
-SPEECH_VIEW = [(INTRO_START, 13.0, "win", 0.06), (13.0, 22.0, (0.745, 0.78, 2.6), 0), (22.0, 31.0, "win", 0.06),
-               (31.0, 40.0, (0.60, 0.74, 2.0), 0), (40.0, 47.0, "win", 0.06),
+# Regra (feedback do usuário): close só onde a cabeça some. Com ela inteira (ou com pouco corte), cena completa na moldura.
+SPEECH_VIEW = [(INTRO_START, 13.0, "win", 0.06), (13.0, 22.0, (0.745, 0.78, 2.6), 0), (22.0, 47.0, "win", 0.06),
                (49.0, 60.0, (0.42, 0.42, 1.7), 0),
-               (158.0, 168.0, "win", 0.05), (168.0, 176.0, (0.745, 0.78, 2.4), 0), (176.0, 190.0, "win", 0.05),
-               (764.0, 785.0, "mesa", 0), (968.0, 978.0, "mesa", 0), (1351.0, 1373.0, "mesa", 0)]
+               (158.0, 190.0, "win", 0.05), (764.0, 785.0, "win", 0.07), (968.0, 978.0, "mesa", 0)]
+# trechos SEM fala em que a cabeça está fora do quadro (só aí o plano fecha na mesa)
+HEADLESS = [(59.0, 158.0), (190.0, 246.0), (346.0, 356.0), (391.0, 404.0), (600.0, 622.0), (741.0, 764.0), (945.0, 1003.0)]
+FADE_RANGES = [(391.0, 420.0, 0.05), (764.0, 790.0, 0.07), (1760.0, 1800.0, 0.04)]
 # planos fechados prontos (panela vista de cima, tampa): sem recorte de mesa
 CLOSE = [(246.0, 346.0), (622.0, 741.0), (1228.0, 1336.0), (1908.0, 1922.0)]
 CROP_OVR = [(889.0, 900.0, (0.5, 0.84, 2.0))]      # frango temperado: panela e tigela (ela está à esquerda, de torso)
@@ -73,6 +75,8 @@ GAP_MIN_SPEED, SPEED_MAX = 2.0, 12.0
 
 
 def in_close(t): return any(a <= t < b for a, b in CLOSE)
+def in_headless(t): return any(a <= t < b for a, b in HEADLESS)
+def fade_for(t): return next((f for a, b, f in FADE_RANGES if a <= t < b), 0.0)
 def in_junk(t): return any(a <= t <= b for a, b in JUNK)
 
 
@@ -121,10 +125,10 @@ def snap(words, t, rad=2.2):
 
 
 # ---------------------------------------------------------------- foco da câmera (segue a Ester)
-def foco(t, win=8.0):
+def foco(t, win=8.0, lo=0.34, hi=0.66):
     i0, i1 = int(max(t - win / 2, 0)), int(min(t + win / 2, len(FOCO) - 1))
     v = sum(FOCO[i0:i1 + 1]) / max(i1 - i0 + 1, 1)
-    return min(max(v, 0.34), 0.66)
+    return min(max(v, lo), hi)
 
 
 # ---------------------------------------------------------------- plano
@@ -177,7 +181,7 @@ def build_plan(a):
     # pontos de corte: etapas, visões da fala (encaixados em pausas), planos fechados
     cuts = [s for s, _ in STEPS]
     for x, y, v, f in SV: cuts += [x, y]
-    for x, y in CLOSE: cuts += [x, y]
+    for x, y in CLOSE + HEADLESS + [(a_, b_) for a_, b_, _ in FADE_RANGES]: cuts += [x, y]
     clips = []
     for s, e, sp, kind, boost in raw:
         pts = sorted({s, e} | {c for c in cuts if s + 0.4 < c < e - 0.4})
@@ -212,11 +216,12 @@ def build_plan(a):
             if v == "win": c.update(lay="win", fade=fade, crop=None)
             else: c.update(lay="full", fade=0, crop=v, vo=True)
         else:
-            ov = next((v for a_, b_, v in CROP_OVR if a_ <= t0 < b_), None)
-            c.update(lay="full", fade=0, crop=ov or ("pan" if in_close(t0 + 0.2) else "mesa"))
-        c["chip"] = step if c["lay"] == "full" else None
+            if in_close(t0 + 0.2): c.update(lay="full", fade=0, crop="pan")
+            elif in_headless(t0 + 0.2): c.update(lay="full", fade=0, crop="mesa")
+            else: c.update(lay="win", fade=fade_for(t0 + 0.2), crop=None)
+        c["chip"] = step if (c["au"] != "speech" or c["lay"] == "full") else None
         c["chip_new"] = bool(c["chip"] and c["chip"] != last_step)
-        if c["lay"] == "full": last_step = c["chip"]
+        if c["chip"]: last_step = c["chip"]
         seq.append(c)
     seq.append(dict(kind="final", t0=FINAL_SPEECH[0], t1=FINAL_SPEECH[1], at0=FINAL_SPEECH[0], at1=FINAL_SPEECH[1],
                     vt0=FINAL_VIDEO[0], vfreeze=FINAL_VIDEO[1], sp=1.0, au="speech", lay="full", theme="A", crop="pan", vo=True,
@@ -233,11 +238,12 @@ def build_plan(a):
         if prev and prev["kind"] in ("v1", "cold", "final") and c["kind"] in ("v1", "final") and {lay, prev["lay"]} == {"win", "full"}:
             c["p0"] = 1.0 - tgt
         if lay == "win":
-            c["theme"] = "A" if (c["t0"] < 200 or 800 < c["t0"] < 1200) else "B"
+            if not (prev and prev["lay"] == "win" and prev["au"] == c["au"]): th_i += 1      # alterna A/B a cada corte de cena
+            c["theme"] = "A" if th_i % 2 else "B"
         else: c.setdefault("theme", "A")
         c["badge"] = ("%gx" % round(c["sp"], 1)) if (c["kind"] == "v1" and c["sp"] > 1.0) else None
         c["asmr_chip"] = c["au"] == "asmr" and c.get("boost") and c["n"] >= 75
-        c["chapter"] = bool(c["lay"] == "full" and c.get("chip_new") and c["au"] != "speech" and c["kind"] == "v1" and c["n"] >= 2.4 * FPS)
+        c["chapter"] = bool(c.get("chip_new") and c["au"] != "speech" and c["kind"] == "v1" and c["n"] >= 2.4 * FPS)
         if c["au"] == "speech":
             c["caps"] = chunks_for(w if c["kind"] != "cold" and c["kind"] != "final" else
                                    fix_words(json.load(open(a.trans))["words"]), c.get("at0", c["t0"]), c.get("at1", c["t1"]), c["sp"])
@@ -323,25 +329,27 @@ def compose(c, fr, tl, ctx):
             roi = cv[H - int(170 * k):H].astype(np.float32)
             cv[H - int(170 * k):H] = (roi * (1 - g * a) + np.array(CAF[::-1], np.float32) * g * a).astype(np.uint8)
             blit(cv, sp_, (W - w_) / 2, H - 34 * k - h_, a)
-    if c.get("chip") and caps_mode != "win":
-        s_ = cached(("chip", W, c["chip"]), lambda: to_bgra(pill_sprite(c["chip"], 24 * k, TER, CRE)))
+    wm = caps_mode == "win"
+    if c.get("chip"):
+        s_ = cached(("chip", W, c["chip"], wm), lambda: to_bgra(pill_sprite(c["chip"], (19 if wm else 24) * k, TER, CRE)))
         sc = ease_back(tl / 0.4) if c["chip_new"] else 1.0
-        blit(cv, scaled(s_, max(sc, 0.05)), 24 * k, 20 * k, min(1.0, sc * 2) if c["chip_new"] else 1.0)
+        blit(cv, scaled(s_, max(sc, 0.05)), (176 if wm else 24) * k, (19 if wm else 20) * k, min(1.0, sc * 2) if c["chip_new"] else 1.0)
     if c.get("vo") and caps_mode == "full":
         s_ = cached(("vo", W), lambda: to_bgra(pill_sprite("VOZ DA ESTER", 22 * k, CAF, CRE)))
         sc = ease_back(tl / 0.4)
         x = W - s_.shape[1] - 18 * k
         blit(cv, scaled(s_, max(sc, 0.05)), x, 20 * k, min(1.0, sc * 2))
         draw_bars(cv, int(x - 34 * k), int(24 * k), int(30 * k), tl, CLA)
-    if c.get("badge") and caps_mode == "full":
-        s_ = cached(("bd", W, c["badge"]), lambda: to_bgra(pill_sprite(c["badge"] + "  ACELERADO", 22 * k, CAF, CRE)))
+    rx = (1104 if wm else W - 18) * k
+    if c.get("badge"):
+        s_ = cached(("bd", W, c["badge"], wm), lambda: to_bgra(pill_sprite(c["badge"] + "  ACELERADO", (18 if wm else 22) * k, CAF, CRE)))
         sc = ease_back(tl / 0.4)
-        blit(cv, scaled(s_, max(sc, 0.05)), W - s_.shape[1] - 18 * k, 20 * k, min(1.0, sc * 2))
-    if c.get("asmr_chip") and caps_mode == "full":
-        s_ = cached(("as", W), lambda: to_bgra(pill_sprite("SOM ORIGINAL · 1x", 22 * k, CAF, CLA)))
-        sc = ease_back(tl / 0.4); x = W - s_.shape[1] - 18 * k
+        blit(cv, scaled(s_, max(sc, 0.05)), rx - s_.shape[1], (20 if wm else 20) * k, min(1.0, sc * 2))
+    if c.get("asmr_chip"):
+        s_ = cached(("as", W, wm), lambda: to_bgra(pill_sprite("SOM ORIGINAL · 1x", (18 if wm else 22) * k, CAF, CLA)))
+        sc = ease_back(tl / 0.4); x = rx - s_.shape[1]
         blit(cv, scaled(s_, max(sc, 0.05)), x, 20 * k, min(1.0, sc * 2))
-        draw_bars(cv, int(x - 34 * k), int(24 * k), int(30 * k), tl, CLA)
+        if not wm: draw_bars(cv, int(x - 34 * k), int(24 * k), int(30 * k), tl, CLA)
     # painel de etapa: varre (wipe) e revela o plano
     if c.get("chapter") and tl < 1.15:
         thc = theme("A")
@@ -435,7 +443,7 @@ def compose_short(c, fr, tl, ctx):
     punch = 1.0 + 0.05 * (1 - ease_out(tl / 0.22)) if tl < 0.22 else 1.0
     view = c["view"]; tsrc = ctx["tsrc"]
     if view == "face":
-        img = crop_to(fr, ww, wh, 1.0, foco(tsrc, 4.0), 0.5)
+        img = crop_to(fr, ww, wh, 1.0, foco(tsrc, 4.0, lo=0.0, hi=1.0), 0.5)
         if c.get("fade", 0) > 0: img = top_fade(img, th["bg"], c["fade"])
     elif view == "mesa":
         img = crop_to(fr, ww, wh, lerp(1.7, 1.78, prog) * punch, foco(tsrc), 0.72)
@@ -479,7 +487,7 @@ SHORTS = {
     (152.0, 157.5, 1.0, "asmr", "A", "2 · Fio de azeite", "pan"), (205.0, 246.0, 14.0, "mute", "B", "3 · Abóbora e água", "mesa"),
     (276.0, 281.0, 1.0, "asmr", "B", "3 · Abóbora e água", "pan"), (283.0, 328.0, 12.0, "mute", "B", "3 · Abóbora e água", "pan"),
     (392.0, 700.0, 40.0, "mute", "A", "4 · Espinafre sem talo", "mesa"), (700.0, 741.0, 14.0, "mute", "A", "5 · Espinafre na panela", "pan"),
-    (893.0, 898.0, 1.0, "asmr", "B", "6 · Filé de frango", (0.5, 0.86, 2.2)), (1230.0, 1284.0, 20.0, "mute", "B", "8 · Abóbora pronta", "pan")]),
+    (893.0, 898.0, 1.0, "asmr", "B", "6 · Filé de frango", "mesa"), (1230.0, 1284.0, 20.0, "mute", "B", "8 · Abóbora pronta", "pan")]),
  "B": dict(slug="pouquissimo-oleo", title="Pouquíssimo *óleo*", clips=[
     (35.7, 46.0, 1.0, "speech", "A", None, "face"), (150.0, 152.0, 1.0, "asmr", "A", "Fio de azeite", "pan"),
     (152.0, 157.5, 1.0, "asmr", "A", "Fio de azeite", "pan"), (276.0, 284.0, 1.0, "asmr", "B", "Abóbora na panela", "pan"),
@@ -492,24 +500,39 @@ SHORTS = {
     (276.0, 283.0, 1.0, "asmr", "B", "Abóbora", "pan"), (283.0, 329.0, 30.0, "mute", "B", "Abóbora", "pan"),
     (329.0, 336.0, 1.0, "asmr", "A", "Água", "pan"), (392.0, 666.0, 45.0, "mute", "A", "Espinafre", "mesa"),
     (666.0, 673.0, 1.0, "asmr", "B", "Panela", "pan"), (700.0, 740.0, 30.0, "mute", "B", "Espinafre", "pan"),
-    (893.0, 899.0, 1.0, "asmr", "A", "Frango", (0.5, 0.86, 2.2)), (1284.0, 1290.0, 1.0, "asmr", "B", "Tampa", "pan")
+    (893.0, 899.0, 1.0, "asmr", "A", "Frango", "mesa"), (1284.0, 1290.0, 1.0, "asmr", "B", "Tampa", "pan")
     ]),
  "E": dict(slug="guarde-os-talinhos", title="Guarde os *talinhos*", clips=[
-    (763.6, 783.6, 1.0, "speech", "A", None, "mesa")]),
+    (763.6, 783.6, 1.0, "speech", "A", None, "face")]),
 }
+
+
+def expand_short_clips(clips):
+    """Close só onde a cabeça some: o trecho é partido nas fronteiras de HEADLESS/CLOSE e cada pedaço escolhe a visão
+    (pan = panela de cima, mesa = cabeça fora, face = ela inteira, cena completa)."""
+    out = []
+    for t0, t1, sp, au, th, chip, view in clips:
+        if view not in ("mesa", "pan"): out.append((t0, t1, sp, au, th, chip, view)); continue
+        pts = sorted({t0, t1} | {x for a_, b_ in CLOSE + HEADLESS for x in (a_, b_) if t0 < x < t1})
+        for x, y in zip(pts[:-1], pts[1:]):
+            if (y - x) / sp < 0.5: continue
+            m = (x + y) / 2
+            v = "pan" if in_close(m) else "mesa" if in_headless(m) else "face"
+            out.append((x, y, sp, au, th, chip, v))
+    return out
 
 
 def build_short_plan(a, key):
     sh = SHORTS[key]
     allw = fix_words(json.load(open(a.trans))["words"])
     seq, t_out, last_chip = [], 0, None
-    for i, (t0, t1, sp, au, th, chip, view) in enumerate(sh["clips"]):
+    for i, (t0, t1, sp, au, th, chip, view) in enumerate(expand_short_clips(sh["clips"])):
         c = dict(kind="v1", src=1, t0=t0, t1=t1, sp=float(sp), au=au, lay="short", theme=th, title=sh["title"], view=view)
         c["wr"] = SHORT_V1
         c["i"] = i; c["n"] = max(2, int(round((t1 - t0) / sp * FPS))); c["out0"] = t_out; t_out += c["n"]
         c["chip"] = chip; c["chip_new"] = bool(chip and chip != last_chip); last_chip = chip
         c["p"] = c["p0"] = 1.0
-        c["fade"] = 0.06 if (view == "face") else 0
+        c["fade"] = 0.06 if (view == "face" and t0 < 60) else 0.07 if (view == "face" and 764 <= t0 < 790) else 0
         c["vo"] = au == "speech" and view != "face"
         c["asmr_chip"] = au == "asmr" and c["n"] >= 75
         c["badge"] = ("%gx" % round(sp, 1)) if (sp > 1.0 and au == "mute") else None
