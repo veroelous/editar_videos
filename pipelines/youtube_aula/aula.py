@@ -531,6 +531,56 @@ def draw_broll(frame, t, e):
         out.alpha_composite(with_alpha(pill, kl), (70, H - 64 - 70 + int(20 * (1 - kl))))
     return out
 
+# ------------------------------------------------------------------ lousa do tablet (ev "tela"): lousa grande + rosto pequeno no canto
+# TAB = master da lousa alinhado quadro a quadro ao BASE (mesma duração; ver dmais_2112/masters_aux.py).
+# ev("tela", t0, t1, label="LOUSA 01/03", title="De onde eu estou partindo?")
+TAB = os.environ.get("TAB", "")
+TB_BOX = (56, 84, 1496, 1006)        # lousa (1264x810 → 1440x922)
+PIP_BOX = (1536, 556, 1866, 1006)    # rosto (retrato)
+_tela_bg = None
+def tela_bg():
+    global _tela_bg
+    if _tela_bg is None:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        d = np.sqrt(((xx - W * 0.5) / W) ** 2 + ((yy - H * 0.45) / H) ** 2); k = np.clip(d / 0.8, 0, 1)[..., None]
+        img = np.array(PAL["bg"], np.float32) * (1 - k * 0.45)
+        glow = np.exp(-(((xx - W * 0.86) / (W * 0.25)) ** 2 + ((yy - H * 0.2) / (H * 0.5)) ** 2))[..., None]
+        img = img + glow * np.array(BLUE, np.float32) * 0.22
+        im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).convert("RGBA"); gd = ImageDraw.Draw(im)
+        for gx in range(0, W, 96): gd.line([(gx, 0), (gx, H)], fill=(255, 255, 255, 10))
+        for gy in range(0, H, 96): gd.line([(0, gy), (W, gy)], fill=(255, 255, 255, 10))
+        _tela_bg = im
+    return _tela_bg.copy()
+def rounded(im, r):
+    m = Image.new("L", im.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, im.width - 1, im.height - 1], radius=r, fill=255)
+    o = im.convert("RGBA"); o.putalpha(m); return o
+def compose_tela(src, t, e, cam_full):
+    k = eio(pr(t, e["t0"], 0.45)) * (1 - eio(pr(t, e["t1"] - 0.45, 0.45)))
+    out = tela_bg()
+    x0, y0, x1, y1 = TB_BOX; bw, bh = x1 - x0, y1 - y0
+    board = vid_frame(("tela", e["t0"]), TAB, e["t0"], int(round((t - e["t0"]) * FPS)), "scale=1264:810", (1264, 810)).resize((bw, bh), Image.LANCZOS)
+    s = 0.94 + 0.06 * k; bw2, bh2 = int(bw * s), int(bh * s); bx, by = int(x0 + (bw - bw2) / 2), int(y0 + (bh - bh2) / 2 + 30 * (1 - k))
+    out.alpha_composite(shadow_box((bw2, bh2), 26, alpha=150, blur=22), (bx - 40, by - 40))
+    out.alpha_composite(rounded(board.resize((bw2, bh2), Image.BICUBIC), 26), (bx, by))
+    # rosto no canto (retrato), segue o rosto
+    px0, py0, px1, py1 = PIP_BOX; pw, ph = px1 - px0, py1 - py0
+    cb = crop_box(t, 1.9, aspect=pw / ph, extra_y=-0.08)
+    pip = src.resize((pw, ph), Image.BICUBIC, box=cb); kp = eo(pr(t, e["t0"] + 0.15, 0.45)) * (1 - eo(pr(t, e["t1"] - 0.5, 0.4)))
+    pipr = rounded(pip, 28); ImageDraw.Draw(pipr).rounded_rectangle([0, 0, pw - 1, ph - 1], radius=28, outline=BLUE + (255,), width=5)
+    out.alpha_composite(shadow_box((pw, ph), 28, alpha=160), (px0 - 40, py0 - 40 + int(40 * (1 - kp))))
+    out.alpha_composite(with_alpha(pipr, kp), (px0, py0 + int(40 * (1 - kp))))
+    # coluna direita: rótulo + título
+    d = ImageDraw.Draw(out); kl = eo(pr(t, e["t0"] + 0.3, 0.45)) * (1 - eo(pr(t, e["t1"] - 0.5, 0.4)))
+    if e.get("label"):
+        fl = F("Inter-Bold", 26); lw = tw(e["label"], fl) + 44
+        d.rounded_rectangle([px0, 110, px0 + lw, 158], radius=24, fill=BLUE + (int(255 * kl),)); d.text((px0 + 22, 119), e["label"], font=fl, fill=INK + (int(255 * kl),))
+    if e.get("title"):
+        ft = F("InterDisplay-Bold", 44); y = 190
+        for ln in wrap(e["title"], ft, pw + 10):
+            spr, pad = text_sprite(ln, ft, INK + (255,)); out.alpha_composite(with_alpha(blur_reveal(spr, kl), kl), (px0 - pad, y - pad)); y += 56
+    if k < 1: out = Image.blend(cam_full.convert("RGBA"), out, k)
+    return out
+
 # ------------------------------------------------------------------ render
 def render(src, t):
     if t >= BASE_DUR: return end_card(t)
@@ -539,12 +589,14 @@ def render(src, t):
     if PRO and BGDIM > 0: src = bg_dim(src, t)
     pan = next((e for e in act if e["kind"] == "panel"), None)
     frame = compose_panel(src, t, pan) if pan else full_frame(src, t)
+    tl_ = next((e for e in act if e["kind"] == "tela"), None)
+    if tl_: frame = compose_tela(src, t, tl_, frame)
     dep = next((e for e in act if e["kind"] == "depth"), None)
-    if dep and not pan: frame = depth_compose(frame, t, dep)
+    if dep and not pan and not tl_: frame = depth_compose(frame, t, dep)
     br = next((e for e in act if e["kind"] == "broll"), None)
     if br: frame = draw_broll(frame, t, br)
     ui = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    busy = pan is not None or br is not None or dep is not None or any(e["kind"] in ("chapter", "kinetic") for e in act)
+    busy = pan is not None or br is not None or dep is not None or tl_ is not None or any(e["kind"] in ("chapter", "kinetic") for e in act)
     sec = section_at(t)
     if sec and not busy: fx.section_tag(ui, sec[1].upper(), t, sec[0] + 2.4, 1e9, 50, 44, PAL, size=26)
     for e in act:

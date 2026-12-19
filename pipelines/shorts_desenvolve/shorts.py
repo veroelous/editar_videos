@@ -2,7 +2,10 @@
 Uso: shorts.py <id_do_short>   (lê brutos/desenvolve/edit/shorts_plan.json)
 Etapas: corte por palavras (pausas comprimidas) com recorte 9:16 centrado no rosto → áudio −14 LUFS →
 compositor com fx.py (legenda em 2 camadas com mãos na frente, título cinético, etiqueta do mecanismo,
-card de vidro com a frase-chave, badges numéricos, CTA final)."""
+card de vidro com a frase-chave, badges numéricos, CTA final).
+Encerramento (regra de 14/12/2026): "assista o vídeo COMPLETO" + card com o título do vídeo + botão Inscreva-se (≥ 2,5 s).
+Lousa (19/12/2026): "telas": [[at, ate], ...] (índices de palavra) mostra a gravação de tela alinhada ao bruto
+(TAB=<master da tela>, mesmo tempo do bruto.mp4, ex.: edit/tab_master.mp4) num cartão grande, com o rosto num círculo em cima."""
 import json, subprocess, sys, os, statistics, math
 import numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFilter
@@ -19,7 +22,8 @@ PAL = dict(bg=(12, 12, 20), ink=(255, 255, 255), accent=(43, 107, 251), cream=(2
 P = json.load(open(f"{E}/shorts_plan.json"))[SID]
 WS = json.load(open(f"{E}/transcripts/bruto.json"))["words"]
 FACES = json.load(open(f"{E}/faces.json"))
-GAP, PRE, POST, TAIL = 0.35, 0.06, 0.10, 2.4
+GAP, PRE, POST = 0.35, 0.06, 0.10; TAIL = P.get("tail", 3.6)
+TAB = os.environ.get("TAB", ""); TELAS = P.get("telas", []) if TAB else []
 # correções de transcrição (nomes próprios que o ASR erra) — acrescente aqui ou no plano em "fixes"
 FIXES = {"Dweig": "Duhigg", "Sialdini": "Cialdini", "Cloud": "Claude", **P.get("fixes", {})}
 HANDLE = P.get("handle", "CanalDesenvolveMais")
@@ -55,9 +59,15 @@ for k, r in enumerate(ranges):
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-c:a", "pcm_s16le", "-ac", "2", out], check=True)
     for i in range(r["a"], r["b"] + 1):
         words.append({"i": i, "text": FIXES.get(WS[i]["text"].strip(".,?!"), WS[i]["text"].strip(".,?!")) + WS[i]["text"][len(WS[i]["text"].rstrip(".,?!")):] if WS[i]["text"].strip(".,?!") in FIXES else WS[i]["text"], "start": WS[i]["start"] - r["s"] + off, "end": WS[i]["end"] - r["s"] + off})
+    if TELAS:   # mesma janela da lousa (o master da tela tem o tempo do bruto)
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{r['s']:.3f}", "-t", f"{d:.3f}", "-i", TAB, "-frames:v", str(NF),
+                        "-vf", f"fps={FPS},tpad=stop_mode=clone:stop_duration=5,format=yuv420p", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", f"{WK}/tab_{k:03d}.mov"], check=True)
     r["o"] = off; off += od; lst.write(f"file 'seg_{k:03d}.mov'\n")
 lst.close(); TOTAL = off; T_SPEECH = words[-1]["end"]
 subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{WK}/list.txt", "-c", "copy", f"{WK}/base.mov"], check=True)
+if TELAS:
+    open(f"{WK}/list_tab.txt", "w").write("".join(f"file 'tab_{k:03d}.mov'\n" for k in range(len(ranges))))
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{WK}/list_tab.txt", "-c", "copy", f"{WK}/tabbase.mov"], check=True)
 WD = {w["i"]: w for w in words}
 def S(i): return WD[i]["start"]
 print(SID, "duração", round(TOTAL, 2), "s,", len(ranges), "segmentos", flush=True)
@@ -90,6 +100,49 @@ for k, ph in enumerate(phrases):
 CARDS = [(S(c["at"]) - 0.1, min(T_SPEECH - 0.15, (S(c["ate"]) if "ate" in c else S(c["at"]) + c.get("dur", 4.0))), c["linhas"]) for c in P.get("cards", []) if c["at"] in WD]
 BADGES = [(S(b["at"]) - 0.05, min(T_SPEECH - 0.15, (S(b["ate"]) if "ate" in b else T_SPEECH)), b["n"]) for b in P.get("badges", []) if b["at"] in WD]
 T_TITLE_OUT = min(2.6, S(phrases[min(2, len(phrases) - 1)][0]["i"]) + 0.5)
+TEL = [(S(a) - 0.15, WD[b]["end"] + 0.25) for a, b in TELAS if a in WD and b in WD]
+
+def range_of(t): return next((r for r in reversed(ranges) if t >= r["o"]), ranges[0])
+_tela_bg = {}
+def compose_tela(src, tab, t, t0, t1):
+    """Lousa grande no meio, fundo dele desfocado e escuro, rosto num círculo em cima."""
+    k = eo(pr(t, t0, 0.4)) * (1 - eo(pr(t, t1 - 0.4, 0.4)))
+    bg = src.resize((270, 480), Image.BILINEAR).filter(ImageFilter.GaussianBlur(6)).resize((W, H), Image.BICUBIC)
+    bg = Image.blend(bg, Image.new("RGB", (W, H), PAL["bg"]), 0.62).convert("RGBA")
+    bw, bh = 1000, 641; s = 0.92 + 0.08 * k
+    card = tab.resize((int(bw * s), int(bh * s)), Image.LANCZOS)
+    m = Image.new("L", card.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, card.width - 1, card.height - 1], radius=28, fill=255)
+    sh = Image.new("RGBA", (card.width + 80, card.height + 80), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle([40, 52, card.width + 40, card.height + 52], radius=30, fill=(0, 0, 0, 150))
+    sh = sh.filter(ImageFilter.GaussianBlur(18)); cx, cy = W // 2, 930
+    bg.alpha_composite(sh, (cx - sh.width // 2, cy - sh.height // 2)); bg.paste(card, (cx - card.width // 2, cy - card.height // 2), m)
+    ImageDraw.Draw(bg).rounded_rectangle([cx - card.width // 2 - 3, cy - card.height // 2 - 3, cx + card.width // 2 + 2, cy + card.height // 2 + 2], radius=30, outline=PAL["accent"] + (255,), width=4)
+    # rosto: círculo em cima (o quadro 9:16 já é centrado no rosto)
+    r = range_of(t); tsrc = r["s"] + (t - r["o"])
+    f = min(FACES, key=lambda q: abs(q[0] - tsrc)); sc = W / 608
+    fx_, fy_ = (f[1] * 1920 - r["x"]) * sc, f[2] * 1080 * sc; side = int(max(260, f[3] * 1920 * sc * 2.3))
+    face = src.crop((int(fx_ - side / 2), int(fy_ - side * 0.48), int(fx_ + side / 2), int(fy_ + side * 0.52))).resize((300, 300), Image.LANCZOS)
+    cm = Image.new("L", (300, 300), 0); ImageDraw.Draw(cm).ellipse([0, 0, 299, 299], fill=255)
+    ImageDraw.Draw(bg).ellipse([W // 2 - 156, 236 - 156, W // 2 + 156, 236 + 156], fill=PAL["accent"] + (255,))
+    bg.paste(face, (W // 2 - 150, 236 - 150), cm)
+    return bg, k
+
+def sub_button(L, t, t0, cx, cy):
+    """Botão Inscreva-se que é clicado e vira Inscrito (cursor entrando)."""
+    if t < t0: return
+    k = eo(pr(t, t0, 0.3)); clicked = t >= t0 + 1.0; pk = 1.0 + 0.08 * math.sin(math.pi * pr(t, t0 + 1.0, 0.25)) if clicked else 1.0
+    lab = "Inscrito" if clicked else "Inscreva-se"; f = F("Inter-Bold", 54); bw, bh = (fx.tw(lab, f) + 150) * pk, 124 * pk
+    d = ImageDraw.Draw(L); a = int(255 * k); y = cy + 30 * (1 - k)
+    d.rounded_rectangle([cx - bw / 2, y - bh / 2, cx + bw / 2, y + bh / 2], radius=int(bh / 2), fill=(58, 58, 62, a) if clicked else (196, 22, 28, a))
+    ix = cx - bw / 2 + 52 * pk
+    if clicked:
+        d.pieslice([ix - 18, y - 24, ix + 18, y + 16], 180, 360, fill=(255, 255, 255, a)); d.rectangle([ix - 18, y - 5, ix + 18, y + 12], fill=(255, 255, 255, a))
+        d.ellipse([ix - 6, y + 12, ix + 6, y + 22], fill=(255, 255, 255, a))
+    else: d.polygon([(ix - 14, y - 20), (ix - 14, y + 20), (ix + 20, y)], fill=(255, 255, 255, a))
+    d.text((ix + 40 * pk, y - 33), lab, font=f, fill=(255, 255, 255, a))
+    if t0 + 0.35 <= t < t0 + 2.2:
+        cu = fx.eio(pr(t, t0 + 0.35, 0.6)); mx = cx + bw * 0.18 + (1 - cu) * 220; my = y + 20 + (1 - cu) * 160
+        z = 3.2; pts = [(0, 0), (0, 17), (4.5, 13), (7.5, 20), (10, 19), (7, 12.5), (12.5, 12.5)]
+        d.polygon([(mx + x * z, my + y_ * z) for x, y_ in pts], fill=(255, 255, 255, 255), outline=(20, 20, 20, 255))
 
 def draw_card(frame, layer, t, t0, t1, lines):
     """Card de vidro na parte de baixo com a frase-chave (linhas: [(texto, estilo)])."""
@@ -119,6 +172,8 @@ def bg_dim(src, fi):
     b = Image.blend(b, Image.new("RGB", (W, H), PAL["bg"]), BGDIM)
     b.paste(src, (0, 0), Image.fromarray((m * 255).astype(np.uint8))); return b
 dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", f"{WK}/base.mov", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+TBW, TBH = 1264, 810
+dtab = subprocess.Popen(["ffmpeg", "-v", "error", "-i", f"{WK}/tabbase.mov", "-vf", f"scale={TBW}:{TBH}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE) if TELAS else None
 F0 = int((T_SPEECH - 0.6) * FPS) if TAIL_ONLY else 0
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", f"{WK}/{'tail' if TAIL_ONLY else 'video'}.mp4"], stdin=subprocess.PIPE)
@@ -126,6 +181,7 @@ NFR = int(round(TOTAL * FPS))
 for fi in range(NFR):
     b = dec.stdout.read(W * H * 3)
     if len(b) < W * H * 3: break
+    tb_ = dtab.stdout.read(TBW * TBH * 3) if dtab else None
     if fi < F0: continue
     t = fi / FPS; src = Image.frombytes("RGB", (W, H), b)
     if BGDIM > 0: src = bg_dim(src, fi)
@@ -139,6 +195,10 @@ for fi in range(NFR):
     frame.alpha_composite(space)
     hm = HM(src.resize((540, 960), Image.BILINEAR), t).resize((W, H), Image.BILINEAR)
     frame = Image.composite(src.convert("RGBA"), frame, hm)
+    tw_ = next(((a, b) for a, b in TEL if a <= t < b), None)
+    if tw_ and tb_ and len(tb_) == TBW * TBH * 3:   # lousa: legenda por cima, sem as mãos
+        tl, kt = compose_tela(src, Image.frombytes("RGB", (TBW, TBH), tb_), t, *tw_)
+        tl.alpha_composite(space); frame = Image.blend(frame, tl, kt) if kt < 1 else tl
     ui = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     # gancho: título cinético no topo
     if t < T_TITLE_OUT + 0.6: fx.kinetic_title(ui, P["kicker"], P["hero"], t, 0.05, W / 2, 150, PAL, size=118 if len(P["hero"]) < 10 else 96, exit_t=T_TITLE_OUT, kicker_scale=0.34)
@@ -149,7 +209,8 @@ for fi in range(NFR):
     # CTA final
     if t >= T_SPEECH - 0.1:
         fx.kinetic_title(ui, "assista o vídeo", "COMPLETO", t, T_SPEECH - 0.1, W / 2, 170, PAL, size=120, color=PAL["cream"], kicker_scale=0.34)
-        fx.comment_card(ui, HANDLE, [(T_SPEECH + 0.5, P.get("video_titulo", "Por que você diz SIM quando queria dizer NÃO?"), None)], t, T_SPEECH + 0.3, 110, 1480, PAL, w=860, avatar_col=PAL["accent"])
+        fx.comment_card(ui, HANDLE, [(T_SPEECH + 0.5, P.get("video_titulo", "Por que você diz SIM quando queria dizer NÃO?"), None)], t, T_SPEECH + 0.3, 110, 1500, PAL, w=860, avatar_col=PAL["accent"])
+        sub_button(ui, t, T_SPEECH + 0.9, W / 2, 1290)
     frame.alpha_composite(ui)
     enc.stdin.write(frame.convert("RGB").tobytes())
 enc.stdin.close(); enc.wait(); dec.terminate()
@@ -169,6 +230,7 @@ def add(sig, at, db):
 for c0, _, _ in CARDS: add(fx.chime(sr), c0 + 0.1, -27)
 for b0, _, _ in BADGES: add(fx.chime(sr, f=988), b0, -27)
 add(fx.chime(sr, f=1568), T_SPEECH, -25)
+add(fx.chime(sr, f=1175), T_SPEECH + 1.9, -27)   # clique no Inscreva-se
 sf.write(f"{WK}/mix.wav", v, sr)
 final = f"{OUTD}/{SID}_{P['slug']}.mp4"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{WK}/video.mp4", "-i", f"{WK}/mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", final], check=True)
