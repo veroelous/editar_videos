@@ -19,7 +19,7 @@
 | `mokka_inspiring_corporate_stares_to_the_sky.mp3` | inspirador, corporativo | 16,85 s | Repost instalação de vidro (2026-11-30); EP.03 concretagem (2026-12-14) |
 | `mokka_corporate_official.mp3` | corporativo animado, constante | desde ~2 s | Paredão de vidro industrial (2026-12-07) |
 | `mokka_future_technologies_pray_for_u.mp3` | tecnológico, forte | 1,70 s | Divisórias em vidro corporativo (2026-12-02); Porta camarão (2026-12-16) |
-| `mokka_ambient_cinematic_soft_light.mp3` | ambiente/cinemático, calmo | 14,2 s | Janelas alumínio preto (2026-12-07) |
+| `mokka_ambient_cinematic_soft_light.mp3` | ambiente/cinemático, calmo | 14,2 s | Janelas alumínio preto (2026-12-07); Reel box de banheiro 23/12 (2026-12-20) |
 
 ## G2B (vidros, esquadrias e reformas) — recursos compartilhados (juntados em 18/12/2026)
 - Os vídeos da G2B usam `pipelines/reels_obra/` (Diário da Reforma, portfólio, logo da G2B, paleta azul da marca) e `pipelines/carrossel/`.

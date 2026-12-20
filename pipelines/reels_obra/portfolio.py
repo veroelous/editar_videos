@@ -124,7 +124,7 @@ def spec_card(L, t):
     for gx in range(20 + 30, w + 20, 30): d.line([(gx, 22), (gx, h + 18)], fill=(125, 184, 255, 22), width=1)   # grade
     for gy in range(20 + 30, h + 20, 30): d.line([(22, gy), (w + 18, gy)], fill=(125, 184, 255, 22), width=1)
     d.text((56, 50), "FICHA TÉCNICA", font=F("InterDisplay-Black", 46), fill=(255, 255, 255, 255))
-    d.text((56 + tw("FICHA TÉCNICA", F("InterDisplay-Black", 46)) + 20, 66), "OBRA ENTREGUE", font=F("Inter-Bold", 22), fill=SKY + (255,))
+    d.text((56 + tw("FICHA TÉCNICA", F("InterDisplay-Black", 46)) + 20, 66), globals().get("SPEC_SUB", "OBRA ENTREGUE"), font=F("Inter-Bold", 22), fill=SKY + (255,))
     d.line([(56, 122), (w - 16, 122)], fill=SKY + (200,), width=3)
     for j, (lab, val) in enumerate(rows):
         kj = eo(pr(t, t0 + 0.35 + 0.22 * j, 0.3)); y = 146 + j * 92
