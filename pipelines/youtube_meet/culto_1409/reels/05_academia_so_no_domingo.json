@@ -14,6 +14,7 @@
  "card_src": 190,
  "src_h": 720,
  "sr": true,
+ "sr_mix": 0.5,
  "sr_threads": 2,
  "grain": 5.0,
  "blks": [
@@ -47,6 +48,6 @@
   "Quantos dias você abre a Bíblia na semana?",
   "Comenta *BÍBLIA*."
  ],
- "cover_at": 25.0,
+ "cover_src": 1290,
  "out": "/home/user/editar_videos/brutos/missias_1220/entrega/curtos/05_academia_so_no_domingo.mp4"
 }

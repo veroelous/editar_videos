@@ -14,6 +14,7 @@
  "card_src": 190,
  "src_h": 720,
  "sr": true,
+ "sr_mix": 0.5,
  "sr_threads": 2,
  "grain": 5.0,
  "blks": [
@@ -50,6 +51,6 @@
   "Quem precisa beber dessa água hoje?",
   "Comenta *ÁGUA*."
  ],
- "cover_at": 55.0,
+ "cover_src": 2340,
  "out": "/home/user/editar_videos/brutos/missias_1220/entrega/curtos/06_jesus_nao_faz_mal_a_ninguem.mp4"
 }

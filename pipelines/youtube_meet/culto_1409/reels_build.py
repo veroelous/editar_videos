@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 P = f"{HERE}/plano.json"
 O = "/home/user/editar_videos/brutos/missias_1220/entrega/curtos"
 BASE = dict(plan=P, kicker="Manoel Gonçalves · pregação", music_db=-13, channel="Seu Missias", end_line="Assista a pregação", end_word="completa")
-MID = dict(layout="mid", card_w=900, card_y=560, caption_y=1560, title_y=235, card_src=190, src_h=720, sr=True, sr_threads=2, grain=5.0)
+MID = dict(layout="mid", card_w=900, card_y=560, caption_y=1560, title_y=235, card_src=190, src_h=720, sr=True, sr_mix=0.5, sr_threads=2, grain=5.0)
 R = [
  dict(slug="01_a_vida_virou_um_scroll_infinito", **MID, blks=["virou", "solo"],
       **{"from": "Você está num scroll infinito aí,", "to": "receber a semente."},
@@ -49,8 +49,10 @@ R = [
       cta=["O que você lembra do último culto?", "Comenta *RUMINAR*."]),
 ]
 os.makedirs(O, exist_ok=True); os.makedirs(f"{HERE}/reels", exist_ok=True)
-COVER = {"01": 24.5, "02": 34.0, "03": 46.0, "04": 28.5, "05": 25.0, "06": 55.0, "07": 24.0}   # capa_palco.py (capas.jpg), escolhidos a olho
+# capa = quadro-chave da live (a cada 5 s; muito mais nítido que os quadros do meio, a 440 kbps), de frente, olhos abertos,
+# boca fechada; escolhidos a olho em edit/capas_key.jpg (03 com o celular na mão, 06 com a garrafa de água: combinam com o tema)
+COVER = {"01": 1745, "02": 605, "03": 2760, "04": 3135, "05": 1290, "06": 2340, "07": 1100}
 for r in R:
-    d = dict(BASE, **r); d["cover_at"] = COVER[r["slug"][:2]]; d["out"] = f"{O}/{r['slug']}.mp4"
+    d = dict(BASE, **r); d["cover_src"] = COVER[r["slug"][:2]]; d["out"] = f"{O}/{r['slug']}.mp4"
     json.dump(d, open(f"{HERE}/reels/{r['slug']}.json", "w"), ensure_ascii=False, indent=1)
 print(len(R), "reels")

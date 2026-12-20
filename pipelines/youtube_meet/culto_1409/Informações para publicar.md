@@ -97,7 +97,21 @@ Crie uma thumbnail de YouTube 16:9 (1280x720) para uma pregação, no estilo do 
 A descrição é uma só para as três versões. Copie tudo o que está dentro da caixa:
 
 ```
-CAPITULOS_AQUI
+Você vai ao culto no domingo e na quinta-feira já não lembra do que foi pregado? A vida virou um scroll infinito: excesso de informação, algoritmo, dopamina, e a palavra de Deus cai num solo cheio de pedra e de espinho. Nesta pregação, com a Bíblia aberta no Salmo 1, em Josué 1:8 e na parábola do semeador (Mateus 13), a gente vê o que é meditar de verdade: no hebraico, "hagah", sussurrar a palavra, ruminar como a vaca rumina.
+
+Falamos do que é ser bem-sucedido para a Bíblia (não é a teologia da prosperidade), de por que só o domingo não basta (academia só no domingo?), do inimigo em comum que tem roubado a gente de Deus, de Jesus como a água viva que não faz mal a ninguém (João 4:14), da pressa por resultados, das bets e do tigrinho, e do arado que prepara a terra: o Espírito Santo. O problema não está na semente. A terra sou eu.
+
+💬 Comenta aqui: quanto tempo por dia você dá para a palavra?
+
+Pregação de Manoel Gonçalves · culto de domingo · 14 de setembro.
+
+Versículos citados (ARA):
+Salmo 1:1-3 · Josué 1:8 · Mateus 13:3-5 · João 4:14 · Hebreus 13:8 · Hebreus 4:12
+
+Capítulos:
+CAPS
+
+#pregação #meditarnapalavra #salmo1 #scrollinfinito #vidacristã
 ```
 
 Os "Capítulos" no fim da descrição viram marcadores na barra do vídeo. Não apague e não mude os horários.
@@ -163,4 +177,108 @@ No Studio:
 
 **No Instagram:** a capa já está no primeiro quadro. Se o Instagram oferecer escolher a capa, deixe o primeiro quadro.
 
-SHORTS_AQUI
+### 01 · `curtos/01_a_vida_virou_um_scroll_infinito.mp4`
+Título:
+```
+A vida virou um scroll infinito | Seu Missias
+```
+Descrição:
+```
+Excesso de informação, algoritmo, dopamina… a mente cheia de pedra e de espinho. Aí vem a palavra de Deus no domingo e cai nesse solo. Não é só vir ao culto: o solo se prepara na semana, ruminando a palavra (Salmo 1, Josué 1:8).
+
+💬 Quanto tempo você rola a tela por dia? Comenta SCROLL.
+▶ Pregação completa no canal Seu Missias.
+
+#scrollinfinito #salmo1 #vidacristã #shorts
+```
+
+### 02 · `curtos/02_jesus_nao_subiu_ao_ceu_de_land_rover.mp4`
+Título:
+```
+Jesus não subiu ao céu de Land Rover | Seu Missias
+```
+Descrição:
+```
+Bem-sucedido na Bíblia não é ter dinheiro. O herói da palavra foi morto na cruz, e nenhum apóstolo chegou na ilha de Patmos de helicóptero. A promessa para quem segue Jesus é outra.
+
+💬 O que te prometeram por seguir Jesus? Comenta CRUZ.
+▶ Pregação completa no canal Seu Missias.
+
+#teologiadaprosperidade #jesus #fé #shorts
+```
+
+### 03 · `curtos/03_deus_nao_esta_nem_ai_com_o_algoritmo.mp4`
+Título:
+```
+Deus não está nem aí com o algoritmo | Seu Missias
+```
+Descrição:
+```
+A gente foi condicionado a querer resultado rápido: se demorar três segundos, pula para o próximo vídeo. Mas a vida com Deus não é um scroll infinito. Crescer na palavra é processo. Jesus Cristo é o mesmo ontem, hoje e para sempre (Hebreus 13:8).
+
+💬 Você pula o vídeo se demorar 3 segundos? Comenta PACIÊNCIA.
+▶ Pregação completa no canal Seu Missias.
+
+#hebreus13 #algoritmo #fé #shorts
+```
+
+### 04 · `curtos/04_comecou_com_20_reais.mp4`
+Título:
+```
+Começou com 20 reais e virou 300 mil de dívida | Seu Missias
+```
+Descrição:
+```
+Joguinho do tigrinho, uma apostinha para ganhar um dinheirinho rápido. Uma empresa perdeu 250 mil reais no jogo de um sócio. Um gerente de muitos anos chegou a 300 mil de dívida com agiotas. Começou com "só 20 reais". A saída é estar blindado pela palavra, dia e noite.
+
+💬 Você conhece alguém preso nas bets? Comenta LIVRE.
+▶ Pregação completa no canal Seu Missias.
+
+#bets #tigrinho #liberdade #shorts
+```
+
+### 05 · `curtos/05_academia_so_no_domingo.mp4`
+Título:
+```
+Academia só no domingo? | Seu Missias
+```
+Descrição:
+```
+Se eu for na academia só no domingo, das 10 ao meio-dia, em quanto tempo eu fico do tamanho do leão? Nunca. Com a palavra de Deus é igual: só o culto de domingo não basta.
+
+💬 Quantos dias por semana você abre a Bíblia? Comenta BÍBLIA.
+▶ Pregação completa no canal Seu Missias.
+
+#bíblia #meditarnapalavra #vidacristã #shorts
+```
+
+### 06 · `curtos/06_jesus_nao_faz_mal_a_ninguem.mp4`
+Título:
+```
+Jesus não faz mal a ninguém | Seu Missias
+```
+Descrição:
+```
+Fui pesquisar se existe alguma doença em que tomar água faz mal. Não existe. Tem gente que não pode tomar refrigerante, cerveja… mas água não faz mal a ninguém. Jesus é a água viva (João 4:14).
+
+💬 Quem precisa beber dessa água hoje? Comenta ÁGUA.
+▶ Pregação completa no canal Seu Missias.
+
+#joão4 #águaviva #jesus #shorts
+```
+
+### 07 · `curtos/07_voce_lembra_da_pregacao_de_domingo.mp4`
+Título:
+```
+Você lembra da pregação de domingo? | Seu Missias
+```
+Descrição:
+```
+Quinta-feira, no mercado, alguém da igreja pergunta: "O que a gente falou mesmo domingo?" E você não lembra. Sabe por quê? Porque não está ruminando a palavra. E a lógica do Salmo 1 é simples: quem medita dia e noite será bem-sucedido. E quem não medita?
+
+💬 O que você lembra do último culto? Comenta RUMINAR.
+▶ Pregação completa no canal Seu Missias.
+
+#salmo1 #pregação #igreja #shorts
+```
+

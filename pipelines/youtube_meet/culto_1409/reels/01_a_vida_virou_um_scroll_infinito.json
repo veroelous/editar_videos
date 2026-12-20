@@ -14,6 +14,7 @@
  "card_src": 190,
  "src_h": 720,
  "sr": true,
+ "sr_mix": 0.5,
  "sr_threads": 2,
  "grain": 5.0,
  "blks": [
@@ -48,6 +49,6 @@
   "Quanto tempo você rola a tela por dia?",
   "Comenta *SCROLL*."
  ],
- "cover_at": 24.5,
+ "cover_src": 1745,
  "out": "/home/user/editar_videos/brutos/missias_1220/entrega/curtos/01_a_vida_virou_um_scroll_infinito.mp4"
 }

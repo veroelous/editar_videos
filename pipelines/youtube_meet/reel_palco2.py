@@ -13,7 +13,8 @@ O 1º quadro é a capa (título empilhado já completo). Mesmo reel.json do reel
   srcfx: [[t0, t1, filtro]] filtro ffmpeg na fonte por trecho (ex.: miniatura do Meet ampliada para 1920x1080)
   framed: true → rosto num cartão (câmera fraca, ex.: Meet) em vez de tela cheia; fundo = o próprio quadro desfocado
   card_src / src_h / sr / grain (20/12/2026, fonte 720p de palco largo): cartão fechado com card_src px da fonte original,
-          ampliado por super-resolução x4 (Real-ESRGAN, ../reels_meet/sr.py); grain = grão de filme (motion.grain).
+          ampliado por super-resolução x4 (Real-ESRGAN, ../reels_meet/sr.py); sr_mix = peso (0–1) da ampliação comum misturada
+          à super-resolução (0,5 fica natural em rosto pequeno); grain = grão de filme (motion.grain).
   layout: "mid" (pedido do Manoel, 14/12/2026) → vídeo no meio (cartão), título FIXO em cima o tempo todo, legenda embaixo
           do cartão (sem frases empilhadas por cima do rosto). card_w/card_y/caption_y/title_y ajustam as posições.
 Uso: reel_palco2.py <reel.json> [cover | sheet]"""
@@ -279,6 +280,8 @@ def framed_img(im, ts, z):
         n_ = max(16, int(round(S * SRC_H / SH)))
         small = im.resize((n_, n_), Image.BOX, box=(x0, y0, x0 + S, y0 + S))
         card = Image.fromarray(UPS(np.asarray(small))).resize((CW, CW), Image.LANCZOS)
+        if R.get("sr_mix"):   # mistura com ampliação comum: tira o aspecto de pintura da super-resolução em rosto muito pequeno
+            card = Image.blend(card, small.resize((CW, CW), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2)), R["sr_mix"])
     else: card = im.resize((CW, CW), Image.LANCZOS, box=(x0, y0, x0 + S, y0 + S)).filter(ImageFilter.UnsharpMask(radius=2, percent=50, threshold=2))
     bw = SH * W / H; bx = min(max(px - bw / 2, 0), SW - bw)
     bg = im.resize((54, 96), Image.BILINEAR, box=(bx, 0, bx + bw, SH)).filter(ImageFilter.GaussianBlur(3)).resize((W, H), Image.BICUBIC)
@@ -411,7 +414,7 @@ COVER = still(COVER_TS)
 
 _px, _py = person(COVER_TS); AVATAR = COVER.crop((int(_px - 65), int(_py), int(_px + 65), int(_py + 130)))
 if MODE == "cover":
-    render(0).save(OUT.replace(".mp4", "_capa.jpg"), quality=92); print("capa ok"); sys.exit()
+    render(0).save(OUT.replace(".mp4", "_capa.jpg"), quality=92); print("capa ok", round(COVER_TS, 2), person(COVER_TS)); sys.exit()
 if MODE == "sheet":   # folha de conferência: 12 quadros espalhados
     NS = int(sys.argv[3]) if len(sys.argv) > 3 else 12   # "sheet 48": folha densa para conferir se a câmera acompanha
     ts_ = [0.0] + [float(x) for x in np.linspace(HOLD + 0.5, TOTAL - 0.6, NS - 1)]

@@ -14,6 +14,7 @@
  "card_src": 190,
  "src_h": 720,
  "sr": true,
+ "sr_mix": 0.5,
  "sr_threads": 2,
  "grain": 5.0,
  "blks": [
@@ -50,6 +51,6 @@
   "Você pula o vídeo se demorar 3 segundos?",
   "Comenta *PACIÊNCIA*."
  ],
- "cover_at": 46.0,
+ "cover_src": 2760,
  "out": "/home/user/editar_videos/brutos/missias_1220/entrega/curtos/03_deus_nao_esta_nem_ai_com_o_algoritmo.mp4"
 }

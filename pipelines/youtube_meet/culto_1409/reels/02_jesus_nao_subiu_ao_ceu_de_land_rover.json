@@ -14,6 +14,7 @@
  "card_src": 190,
  "src_h": 720,
  "sr": true,
+ "sr_mix": 0.5,
  "sr_threads": 2,
  "grain": 5.0,
  "blks": [
@@ -50,6 +51,6 @@
   "O que te prometeram por seguir Jesus?",
   "Comenta *CRUZ*."
  ],
- "cover_at": 34.0,
+ "cover_src": 605,
  "out": "/home/user/editar_videos/brutos/missias_1220/entrega/curtos/02_jesus_nao_subiu_ao_ceu_de_land_rover.mp4"
 }

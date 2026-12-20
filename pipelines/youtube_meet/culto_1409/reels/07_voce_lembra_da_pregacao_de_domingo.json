@@ -14,6 +14,7 @@
  "card_src": 190,
  "src_h": 720,
  "sr": true,
+ "sr_mix": 0.5,
  "sr_threads": 2,
  "grain": 5.0,
  "blks": [
@@ -47,6 +48,6 @@
   "O que você lembra do último culto?",
   "Comenta *RUMINAR*."
  ],
- "cover_at": 24.0,
+ "cover_src": 1100,
  "out": "/home/user/editar_videos/brutos/missias_1220/entrega/curtos/07_voce_lembra_da_pregacao_de_domingo.mp4"
 }
