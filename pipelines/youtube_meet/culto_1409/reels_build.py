@@ -50,7 +50,7 @@ R = [
       **{"from": "Se alguém. Você está aí no", "to": "vai acontecer o quê?"},
       title_stack=[["Você lembra", "s"], ["da pregação", "i"], ["de domingo?", "b"]],
       emph=["domingo?", "ruminando,", "lógica,", "sucedido.", "quê?"],
-      cta=["O que você lembra do último culto?", "Comenta *RUMINAR*."]),
+      cta=["O que você lembra do último culto?", "Comenta *RUMINAR*."], fixw=[["hoje eu tenho", "eu comi"]]),
 ]
 os.makedirs(O, exist_ok=True); os.makedirs(f"{HERE}/reels", exist_ok=True)
 # capa = quadro-chave da live (a cada 5 s; muito mais nítido que os quadros do meio, a 440 kbps), de frente, olhos abertos,

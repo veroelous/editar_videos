@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"ISerif";src:url("../../efeitos/fonts/InstrumentSerif-Italic.ttf");font-style:italic}
+html,body{margin:0;padding:0;background:#111;overflow:hidden}
+svg{display:block}
+.cap{font-family:"Inter";font-weight:600;font-size:66px;fill:#fff;stroke:#16120f;stroke-width:13px;paint-order:stroke;stroke-linejoin:round}
+.em{font-family:"ISerif";font-style:italic;font-weight:400;font-size:92px;fill:#F2C766}
+.blk{font-family:"Inter Display";font-weight:900}
+.bold{font-family:"Inter";font-weight:700}
+.med{font-family:"Inter";font-weight:500}
+</style></head>
+<body>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <filter id="boil" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="1"/>
+  <feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+ </filter>
+ <radialGradient id="vig" cx="50%" cy="45%" r="70%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".55"/></radialGradient>
+ <radialGradient id="lamp" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffcf7a" stop-opacity=".85"/><stop offset="45%" stop-color="#c98a3a" stop-opacity=".35"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>
+ <radialGradient id="spot" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#0b0a0a" stop-opacity="0"/><stop offset="50%" stop-color="#0b0a0a" stop-opacity="0"/><stop offset="85%" stop-color="#0b0a0a" stop-opacity=".8"/><stop offset="100%" stop-color="#0b0a0a" stop-opacity=".95"/></radialGradient>
+ <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2340"/><stop offset=".45" stop-color="#9c3b2f"/><stop offset=".8" stop-color="#e98a4a"/><stop offset="1" stop-color="#f6c26b"/></linearGradient>
+ <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d86b5"/><stop offset=".5" stop-color="#f3c79a"/><stop offset="1" stop-color="#ffe6b0"/></linearGradient>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb1e0"/><stop offset="1" stop-color="#e3f3fb"/></linearGradient>
+ <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9dde4"/><stop offset="1" stop-color="#f1e6e0"/></linearGradient>
+ <linearGradient id="prosp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1240"/><stop offset="1" stop-color="#5b2a6e"/></linearGradient>
+ <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3e86a8"/><stop offset="1" stop-color="#1f4f6b"/></linearGradient>
+ <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1430"/><stop offset="1" stop-color="#2a2f5a"/></linearGradient>
+ <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="60%" stop-color="#ffe7a0" stop-opacity=".35"/><stop offset="100%" stop-color="#ffe7a0" stop-opacity="0"/></radialGradient>
+ <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d0" stop-opacity=".95"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="art" filter="url(#boil)"></g>
+<g id="ui"></g>
+</svg>
+<script src="base.js"></script>
+<script>document.write('<script src="../' + new URLSearchParams(location.search).get("d") + '/cenas.js"><\/script>');</script>
+<script>boot();</script>
+</body></html>

@@ -52,6 +52,12 @@
   "O que você lembra do último culto?",
   "Comenta *RUMINAR*."
  ],
+ "fixw": [
+  [
+   "hoje eu tenho",
+   "eu comi"
+  ]
+ ],
  "cover_src": 1100,
  "out": "/home/user/editar_videos/brutos/missias_1220/entrega/curtos/07_voce_lembra_da_pregacao_de_domingo.mp4"
 }

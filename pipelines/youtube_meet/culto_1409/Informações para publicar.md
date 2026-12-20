@@ -298,11 +298,18 @@ Quinta-feira, no mercado, alguém da igreja pergunta: "O que a gente falou mesmo
 ```
 
 
-## 10. Versão em desenho animado (extra)
+## 10. Versões em desenho animado (extra)
 
-Arquivo: `animado/jesus_nao_subiu_ao_ceu_de_land_rover_desenho.mp4` (1 min 24 s).
+São 4 vídeos em desenho, todos na pasta `animado/`. Cada um usa o mesmo trecho de um curto normal, com a voz do Manoel, mas todo desenhado. Regra para todos: publicar o desenho **uns 3 dias depois** do curto normal do mesmo trecho, para um não competir com o outro. Vale testar também no TikTok, onde desenho costuma ir bem.
 
-É o mesmo trecho do curto 02, com a voz do Manoel, mas todo em desenho. Sugestão: publicar **uns 3 dias depois** do curto 02 normal, para não competir com ele. Vale testar também no TikTok, onde desenho costuma ir bem.
+| Desenho | Arquivo | Duração | Mesmo trecho do curto |
+|---|---|---|---|
+| Land Rover | `jesus_nao_subiu_ao_ceu_de_land_rover_desenho.mp4` | 1 min 24 s | 02 |
+| Academia | `academia_so_no_domingo_desenho.mp4` | 59 s | 05 |
+| Lembra da pregação | `voce_lembra_da_pregacao_desenho.mp4` | 56 s | 07 |
+| Água | `jesus_nao_faz_mal_a_ninguem_desenho.mp4` | 1 min 21 s | 06 |
+
+### 10.1 Land Rover
 
 Título:
 ```
@@ -317,3 +324,52 @@ E se a teologia da prosperidade fosse verdade? Jesus teria subido ao céu de Lan
 
 #teologiadaprosperidade #jesus #animação #shorts
 ```
+
+### 10.2 Academia só no domingo
+
+Título:
+```
+Academia só no domingo? (versão desenho) | Seu Missias
+```
+Descrição:
+```
+Se eu for na academia só no domingo, das 10 ao meio-dia, em quanto tempo eu fico do tamanho do leão? Nunca. Com a Palavra é igual: vir ao culto, prestar atenção e ir embora não faz ninguém crescer.
+
+💬 Quantos dias você abre a Bíblia na semana? Comenta BÍBLIA.
+▶ Pregação completa no canal Seu Missias.
+
+#biblia #fé #animação #shorts
+```
+
+### 10.3 Você lembra da pregação de domingo?
+
+Título:
+```
+Você lembra da pregação de domingo? (versão desenho) | Seu Missias
+```
+Descrição:
+```
+Alguém da igreja te encontra no mercado na quinta-feira e pergunta: o que a gente falou domingo? E você não lembra nem o que comeu ontem. Por quê? Porque não está ruminando a Palavra. Quem medita dia e noite… vai acontecer o quê?
+
+💬 O que você lembra do último culto? Comenta RUMINAR.
+▶ Pregação completa no canal Seu Missias.
+
+#meditação #biblia #animação #shorts
+```
+
+### 10.4 Jesus não faz mal a ninguém
+
+Título:
+```
+Jesus não faz mal a ninguém (versão desenho) | Seu Missias
+```
+Descrição:
+```
+Fui pesquisar se existe alguma doença em que tomar água faz mal. Não existe. Água não mata, não faz mal, não engorda. E quem é a água da vida? Jesus não faz mal para ninguém.
+
+💬 Quem precisa beber dessa água hoje? Comenta ÁGUA.
+▶ Pregação completa no canal Seu Missias.
+
+#aguadavida #jesus #animação #shorts
+```
+

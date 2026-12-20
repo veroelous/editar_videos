@@ -12,6 +12,7 @@ O 1º quadro é a capa (título empilhado já completo). Mesmo reel.json do reel
            "Assista o estudo completo no canal" + botão Inscreva-se (≥ 2,5 s); end_line: troca "Assista o estudo"
   srcfx: [[t0, t1, filtro]] filtro ffmpeg na fonte por trecho (ex.: miniatura do Meet ampliada para 1920x1080)
   framed: true → rosto num cartão (câmera fraca, ex.: Meet) em vez de tela cheia; fundo = o próprio quadro desfocado
+  fixw (20/12/2026): [["de", "para"], …] troca palavras mal transcritas na legenda (ex.: "hoje eu tenho" → "eu comi").
   card_wide / lev / walk_px (20/12/2026, pedido do Manoel: zoom forte numa live fraca fica borrado): cartão com
           card_wide px da fonte no plano aberto (720 = altura toda de uma fonte 720p) e card_wide/LEV["M"] no médio;
           ex.: lev={"W":1,"M":1.5,"C":1.5}, cycle="M", walk_px=140 → médio da cintura para cima, abre quando ele anda.
@@ -65,6 +66,14 @@ for s0, s1, lst, _ in segs:
     s0 -= 0.12; s1 += 0.25; SEG.append((s0, s1, o))
     for w, a_, b_ in lst: WR.append(dict(text=w["text"], start=o + a_ - s0, end=o + b_ - s0, seg=len(SEG) - 1))
     o += s1 - s0
+for fa, fb in R.get("fixw", []):   # palavras mal transcritas (só a legenda): ["hoje eu tenho", "eu comi"] = o que ele falou de fato
+    aw, bw = fa.split(), fb.split()
+    for i in range(len(WR) - len(aw) + 1):
+        if [norm(WR[i + k]["text"]) for k in range(len(aw))] == [norm(x) for x in aw]:
+            for k in range(len(aw)): WR[i + k]["text"] = bw[k] if k < len(bw) else None
+            if len(bw) > len(aw): WR[i + len(aw) - 1]["text"] = " ".join(bw[len(aw) - 1:])
+            last = WR[i + len(aw) - 1]["end"]; keep = [w for w in WR[i:i + len(aw)] if w["text"]]; keep[-1]["end"] = last
+            WR[i:i + len(aw)] = keep; break
 HOLD = R.get("cover_hold", 0.35); TAIL = R.get("tail", 6.6 if CHN else 4.8 if R.get("handle") else 3.4); SPEECH = o; TOTAL = HOLD + o + TAIL
 print("reel", round(TOTAL / SPEED, 1), "s finais;", len(SEG), "trechos", flush=True)
 if MODE == "words":

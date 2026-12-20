@@ -132,6 +132,10 @@ Demo com tudo: `pipelines/efeitos/demo_motion.py` (9:16, D+). Os nomes são os t
 - Pipeline `pipelines/animacao/land_rover/` (exemplo: curto "Jesus não subiu ao céu de Land Rover"): cenas em SVG desenhadas em código
   (`anim.html`), renderizadas no Chromium a 15 desenhos/s (`render.js`), voz do próprio curto como narração (`voz.wav` do `reel_palco2`),
   efeitos sonoros sintetizados nos cortes (`sfx.py`). Personagem do Manoel: cabelo curto escuro, óculos, camiseta verde-acinzentada, microfone.
+- **Biblioteca comum (20/12, para os próximos):** `pipelines/animacao/lib/` — `base.js` (personagem com poses e objetos na mão: copo, comprimido,
+  Bíblia, cesta, halter; versão "maromba" com juba; sentado; irmã da igreja; leão, vaca, grilo, academia, mercado, quadro-negro, igreja, água, maionese),
+  `page.html`, `render.js <pasta> sheet|frames|cues`, `sfx.py` (sons marcados com `cue()` nas cenas). Cada desenho é só uma pasta com `dados.json`
+  (de `land_rover/prep.py`) e `cenas.js`. Exemplos: `academia/` (curto 05), `lembra/` (07), `agua/` (06).
 - Quando usar: trecho com **ilustração, contraste ou humor** que dá para "mostrar" (carro, helicóptero, igreja da prosperidade); fonte com imagem
   fraca (live de baixa resolução) ganha muito com o desenho.
 - Regras: traço tremido + cores chapadas; troca de plano a cada 2–4 s; sobrancelhas contam a emoção; cenas sérias em silhueta/luz;
