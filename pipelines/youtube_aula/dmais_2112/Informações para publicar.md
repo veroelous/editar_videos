@@ -104,7 +104,7 @@ Capítulos:
 4:34 De onde eu estou partindo?
 7:09 Uma página que vira pergunta
 8:56 O que eu já tenho?
-11:51 E se fosse você?
+11:52 E se fosse você?
 15:01 Ensine em 3 passos
 17:19 O que você leva daqui
 

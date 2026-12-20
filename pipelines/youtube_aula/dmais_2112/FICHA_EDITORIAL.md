@@ -38,7 +38,7 @@ Volume de busca: não foi consultado. O vidIQ está com 1 crédito e a pesquisa 
 | 4:34 | Cap. 2 · De onde eu estou partindo? (lousa 01) | lousa grande + rosto no canto; "+40 +50 +60 NÃO É DO ZERO" |
 | 7:09 | Cap. 3 · Uma página que vira pergunta | painel de 3 perguntas, "FUI CHAMADO / MAS EU NÃO FUI." (resposta ao hook), inscreva-se grande |
 | 8:56 | Cap. 4 · O que eu já tenho? (lousa 02) | painel "quem te procurou", "procurou você", lousa 02, like |
-| 11:51 | Cap. 5 · E se fosse você? (moça do caixa) | "eu SÓ trabalho no caixa", painel, "ENSINAR" e depois "ENCONTRAR ERROS", guia em 4 passos, compartilhar |
+| 11:52 | Cap. 5 · E se fosse você? (moça do caixa) | "eu SÓ trabalho no caixa", painel, "ENSINAR" e depois "ENCONTRAR ERROS", guia em 4 passos, compartilhar |
 | 15:01 | Cap. 6 · Ensine em 3 passos (lousa 03) | "pega papel e caneta", lousa 03 |
 | 17:19 | Cap. 7 · O que você leva daqui | recapitulação, **CTA principal de comentário**, "ZERO INSCRITOS / TODA A BAGAGEM", assinatura |
 | 19:10 | Card final (20 s) | "Você não começa do zero." + tela final |
