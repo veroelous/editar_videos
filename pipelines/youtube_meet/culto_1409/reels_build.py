@@ -1,13 +1,16 @@
 """Gera os reel.json (reel_palco2.py) dos curtos do culto 14/09/2025 ("A vida virou um scroll infinito", Seu Missias).
 Antes: longo_meet.py culto_1409/plano.json dump. Fonte 720p com o palco inteiro e o pregador pequeno: layout "mid"
-(título fixo em cima, cartão no meio, legenda embaixo) com o cartão bem fechado nele (card_src) e super-resolução x4.
+(título fixo em cima, cartão no meio, legenda embaixo) com o cartão em plano médio que abre quando ele anda (card_wide), sem super-resolução.
 Todos terminam com "Comenta PALAVRA" e "Assista a pregação completa no canal" + Inscreva-se (regra de 14/12/2026)."""
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = f"{HERE}/plano.json"
 O = "/home/user/editar_videos/brutos/missias_1220/entrega/curtos"
 BASE = dict(plan=P, kicker="Manoel Gonçalves · pregação", music_db=-13, channel="Seu Missias", end_line="Assista a pregação", end_word="completa")
-MID = dict(layout="mid", card_w=900, card_y=560, caption_y=1560, title_y=235, card_src=190, src_h=720, sr=True, sr_mix=0.5, sr_threads=2, grain=5.0)
+# 20/12/2026 (Manoel): o cartão fechado (card_src=190 + super-resolução) ficou borrado/"pintura". Agora plano médio
+# (cintura para cima, ~310 px da fonte) que abre para o corpo inteiro (~470 px) quando ele anda; sem super-resolução.
+MID = dict(layout="mid", card_w=900, card_y=560, caption_y=1560, title_y=235, src_h=720, card_wide=470,
+           lev={"W": 1.0, "M": 1.5, "C": 1.5}, cycle="M", walk_px=140, grain=2.5)
 R = [
  dict(slug="01_a_vida_virou_um_scroll_infinito", **MID, blks=["virou", "solo"],
       **{"from": "Você está num scroll infinito aí,", "to": "receber a semente."},

@@ -11,12 +11,16 @@
  "card_y": 560,
  "caption_y": 1560,
  "title_y": 235,
- "card_src": 190,
  "src_h": 720,
- "sr": true,
- "sr_mix": 0.5,
- "sr_threads": 2,
- "grain": 5.0,
+ "card_wide": 470,
+ "lev": {
+  "W": 1.0,
+  "M": 1.5,
+  "C": 1.5
+ },
+ "cycle": "M",
+ "walk_px": 140,
+ "grain": 2.5,
  "blks": [
   "teologia",
   "heroi",

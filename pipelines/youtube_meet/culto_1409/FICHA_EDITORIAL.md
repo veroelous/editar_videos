@@ -12,7 +12,7 @@ Método: `referencias/DOCUMENTO_MESTRE_EDITORIAL_Dmais_V2.md` (material gravado)
 - **Imagem:**
   - Fonte limpa e ampliada: `hqdn3d`, lanczos para 1080p e nitidez `cas`.
   - Zoom do palco acompanhando o pregador. O rastreio usa um detector de pessoa em ladrilhos (`person_det.py`), porque o segmentador comum não enxerga uma pessoa tão pequena.
-  - Nos curtos, o close passa pela super-resolução Real-ESRGAN.
+  - Nos curtos (refeitos em 20/12 a pedido do Manoel): plano médio da cintura para cima, que abre para o corpo inteiro quando ele anda. Sem close nem super-resolução, que deixavam a imagem borrada.
 - **Pregação:**
   - Começa em 5:16 ("Abrir a sua Bíblia ou abrir o seu aplicativo") e termina em 57:54 ("Você quer que isso aconteça com você, sim ou não?").
   - Ficam de fora os avisos de antes e a oração e os avisos do fim. Na oração, o áudio está ruim demais para legendar.
@@ -86,7 +86,7 @@ O texto da thumb é diferente do título em todas e mais forte que ele. Não faz
   - "Pull back" na abertura (o plano abre).
   - Vazamento de luz nos capítulos.
   - Versus, contador e lista animados.
-  - Nos curtos: grão de filme e close com super-resolução.
+  - Nos curtos: grão de filme leve e plano médio que abre quando ele anda.
 
 ## CTA (um principal)
 "Quanto tempo por dia *você medita na palavra?*"

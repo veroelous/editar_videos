@@ -12,6 +12,9 @@ O 1º quadro é a capa (título empilhado já completo). Mesmo reel.json do reel
            "Assista o estudo completo no canal" + botão Inscreva-se (≥ 2,5 s); end_line: troca "Assista o estudo"
   srcfx: [[t0, t1, filtro]] filtro ffmpeg na fonte por trecho (ex.: miniatura do Meet ampliada para 1920x1080)
   framed: true → rosto num cartão (câmera fraca, ex.: Meet) em vez de tela cheia; fundo = o próprio quadro desfocado
+  card_wide / lev / walk_px (20/12/2026, pedido do Manoel: zoom forte numa live fraca fica borrado): cartão com
+          card_wide px da fonte no plano aberto (720 = altura toda de uma fonte 720p) e card_wide/LEV["M"] no médio;
+          ex.: lev={"W":1,"M":1.5,"C":1.5}, cycle="M", walk_px=140 → médio da cintura para cima, abre quando ele anda.
   card_src / src_h / sr / grain (20/12/2026, fonte 720p de palco largo): cartão fechado com card_src px da fonte original,
           ampliado por super-resolução x4 (Real-ESRGAN, ../reels_meet/sr.py); sr_mix = peso (0–1) da ampliação comum misturada
           à super-resolução (0,5 fica natural em rosto pequeno); grain = grão de filme (motion.grain).
@@ -117,7 +120,7 @@ T_CTA = HOLD + SPEECH + 0.15
 T_CH = T_CTA + (2.9 if R.get("cta", True) else 0.0)   # canal + inscreva-se depois do "Comenta"
 
 # ------------------------------------------------------------------ enquadramento por frase
-LEV = {"W": 1.0, "M": 1.32, "C": 1.62}
+LEV = {"W": 1.0, "M": 1.32, "C": 1.62}; LEV.update(R.get("lev", {}))
 CYCLE = R.get("cycle", "MCWCMC")
 SHOTS = [(0.0, "C")]   # (t no reel, nível); capa e gancho fechados
 lastcut = 0.0; ci = 0
@@ -219,10 +222,10 @@ if FT:   # plano que acompanha o movimento: andando rápido → aberto; andando 
     for k, (t0, lv) in enumerate(SHOTS):
         t1 = SHOTS[k + 1][0] if k + 1 < len(SHOTS) else T_CTA
         sp = max([speed(src_at(t)) for t in np.arange(max(t0, HOLD), max(t1, HOLD + 0.01), 0.2) if src_at(t) is not None] or [0.0])
-        if sp > 260: lv = "W"
+        if sp > 260 or (R.get("walk_px") and sp > R["walk_px"]): lv = "W"
         elif sp > 140 and lv == "C": lv = "M"
         _new.append((t0, lv))
-    SHOTS[:] = _new
+    SHOTS[:] = _new; print('planos:', {k: sum(1 for _, l in SHOTS if l == k) for k in 'WMC'}, flush=True)
     for s in FT:   # aviso: pregador fora do quadro por mais de 1 s (cortar o trecho)
         run = 0
         for j, m_ in enumerate(s["miss"] + [0]):
@@ -274,7 +277,8 @@ _csh = _csh.filter(ImageFilter.GaussianBlur(28))
 def framed_img(im, ts, z):
     """Câmera fraca: rosto num cartão quadrado de cantos suaves, fundo = o mesmo quadro desfocado e escuro."""
     px, py = person(ts); zf = 1 + (z - 1) * 0.35; S = SH / zf
-    if CSRC: S = CSRC * SH / SRC_H / (1 + (z - 1) * 0.3)   # palco largo: cartão bem mais fechado (card_src = lado em px da fonte original)
+    if R.get("card_wide"): S = min(SH, R["card_wide"] * SH / SRC_H / z)   # plano aberto = card_wide px da fonte; médio = card_wide / LEV["M"]
+    elif CSRC: S = CSRC * SH / SRC_H / (1 + (z - 1) * 0.3)   # palco largo: cartão bem mais fechado (card_src = lado em px da fonte original)
     x0 = min(max(px - S / 2, 0), SW - S); y0 = min(max(py - 0.12 * S, 0), SH - S)
     if UPS is not None:   # super-resolução x4 (Real-ESRGAN) do recorte na resolução original da fonte
         n_ = max(16, int(round(S * SRC_H / SH)))
