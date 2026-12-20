@@ -300,7 +300,7 @@ Quinta-feira, no mercado, alguém da igreja pergunta: "O que a gente falou mesmo
 
 ## 10. Versões em desenho animado (extra)
 
-São 4 vídeos em desenho, todos na pasta `animado/`. Cada um usa o mesmo trecho de um curto normal, com a voz do Manoel, mas todo desenhado. Regra para todos: publicar o desenho **uns 3 dias depois** do curto normal do mesmo trecho, para um não competir com o outro. Vale testar também no TikTok, onde desenho costuma ir bem.
+São 4 vídeos em desenho, todos na pasta `animado/`. Cada um usa o mesmo trecho de um curto normal, com a voz do Manoel, mas todo desenhado. Regra para todos: publicar o desenho **uns 3 dias depois** do curto normal do mesmo trecho, para um não competir com o outro.
 
 | Desenho | Arquivo | Duração | Mesmo trecho do curto |
 |---|---|---|---|
@@ -325,7 +325,17 @@ E se a teologia da prosperidade fosse verdade? Jesus teria subido ao céu de Lan
 #teologiadaprosperidade #jesus #animação #shorts
 ```
 
-### 10.2 Academia só no domingo
+**O Land Rover (10.1) o Manoel já publicou.** Os desenhos 2, 3 e 4 têm texto pronto para as três redes:
+
+- **YouTube Shorts:** copie o **título** e a **descrição**. Depois que o vídeo longo estiver no ar, marque ele como **"Vídeo relacionado"**.
+- **Instagram (Reels):** não tem título; copie só a **legenda**. A capa já é o primeiro quadro: se o Instagram oferecer escolher a capa, deixe o primeiro quadro.
+- **TikTok:** não tem título; copie só a **legenda** (é mais curta de propósito). A capa também é o primeiro quadro.
+
+Ordem sugerida: **Academia → Água → Lembra**, cada um uns 3 dias depois do curto normal dele (05, 06 e 07). Pode postar o mesmo vídeo nas três redes no mesmo dia.
+
+### 10.2 Academia só no domingo · `animado/academia_so_no_domingo_desenho.mp4`
+
+**YouTube Shorts**
 
 Título:
 ```
@@ -341,7 +351,26 @@ Se eu for na academia só no domingo, das 10 ao meio-dia, em quanto tempo eu fic
 #biblia #fé #animação #shorts
 ```
 
-### 10.3 Você lembra da pregação de domingo?
+**Instagram (legenda)**
+```
+Academia só no domingo, das 10 ao meio-dia… em quanto tempo você fica do tamanho do leão? 🦁
+
+Nunca. Com a Palavra é a mesma coisa: vir ao culto no domingo, prestar atenção e ir embora não faz ninguém crescer.
+
+💬 Quantos dias você abre a Bíblia na semana? Comenta BÍBLIA.
+▶ Pregação completa no YouTube, no canal Seu Missias.
+
+#biblia #fé #igreja #vidacristã #humorcristão #animação #reels
+```
+
+**TikTok (legenda)**
+```
+Academia só no domingo deixa alguém do tamanho do leão? 🦁 Com a Bíblia é igual. Quantos dias você abre a Bíblia na semana? Comenta BÍBLIA. Pregação completa no YouTube: Seu Missias #biblia #fé #cristão #humorcristão #animação
+```
+
+### 10.3 Você lembra da pregação de domingo? · `animado/voce_lembra_da_pregacao_desenho.mp4`
+
+**YouTube Shorts**
 
 Título:
 ```
@@ -357,7 +386,26 @@ Alguém da igreja te encontra no mercado na quinta-feira e pergunta: o que a gen
 #meditação #biblia #animação #shorts
 ```
 
-### 10.4 Jesus não faz mal a ninguém
+**Instagram (legenda)**
+```
+Quinta-feira, no mercado, alguém da igreja pergunta: “o que a gente falou domingo?” 😅
+
+E eu não lembro nem o que eu comi ontem… Por que a gente esquece? Porque não rumina a Palavra. Ruminar é mastigar de novo, várias vezes. Quem medita na Palavra de dia e de noite… o que acontece?
+
+💬 O que você lembra do último culto? Comenta RUMINAR.
+▶ Pregação completa no YouTube, no canal Seu Missias.
+
+#meditação #biblia #salmo1 #igreja #humorcristão #animação #reels
+```
+
+**TikTok (legenda)**
+```
+Você lembra da pregação de domingo? 😅 Eu não lembro nem o que eu comi ontem. O que você lembra do último culto? Comenta RUMINAR. Pregação completa no YouTube: Seu Missias #biblia #igreja #cristão #humorcristão #animação
+```
+
+### 10.4 Jesus não faz mal a ninguém · `animado/jesus_nao_faz_mal_a_ninguem_desenho.mp4`
+
+**YouTube Shorts**
 
 Título:
 ```
@@ -373,3 +421,19 @@ Fui pesquisar se existe alguma doença em que tomar água faz mal. Não existe. 
 #aguadavida #jesus #animação #shorts
 ```
 
+**Instagram (legenda)**
+```
+Existe alguma doença em que tomar água faz mal? 💧 Eu fui pesquisar.
+
+Não existe. Água não mata, não faz mal e não engorda. Só faz mal no lugar errado: no pulmão. 😅 E quem é a água da vida? Jesus. E Jesus não faz mal a ninguém.
+
+💬 Quem precisa beber dessa água hoje? Comenta ÁGUA.
+▶ Pregação completa no YouTube, no canal Seu Missias.
+
+#aguadavida #jesus #biblia #fé #humorcristão #animação #reels
+```
+
+**TikTok (legenda)**
+```
+Pesquisei: existe doença em que tomar água faz mal? 💧 Não existe. E Jesus, a água da vida, não faz mal a ninguém. Quem precisa beber dessa água hoje? Comenta ÁGUA. Pregação completa no YouTube: Seu Missias #jesus #aguadavida #cristão #humorcristão #animação
+```
