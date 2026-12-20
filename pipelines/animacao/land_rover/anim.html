@@ -1,0 +1,420 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"ISerif";src:url("../../efeitos/fonts/InstrumentSerif-Italic.ttf");font-style:italic}
+html,body{margin:0;padding:0;background:#111;overflow:hidden}
+svg{display:block}
+.cap{font-family:"Inter";font-weight:600;font-size:66px;fill:#fff;stroke:#16120f;stroke-width:13px;paint-order:stroke;stroke-linejoin:round}
+.em{font-family:"ISerif";font-style:italic;font-weight:400;font-size:92px;fill:#F2C766}
+.blk{font-family:"Inter Display";font-weight:900}
+.bold{font-family:"Inter";font-weight:700}
+.med{font-family:"Inter";font-weight:500}
+</style></head>
+<body>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <filter id="boil" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="1"/>
+  <feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+ </filter>
+ <radialGradient id="vig" cx="50%" cy="45%" r="70%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".55"/></radialGradient>
+ <radialGradient id="lamp" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffcf7a" stop-opacity=".85"/><stop offset="45%" stop-color="#c98a3a" stop-opacity=".35"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>
+ <radialGradient id="spot" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#0b0a0a" stop-opacity="0"/><stop offset="50%" stop-color="#0b0a0a" stop-opacity="0"/><stop offset="85%" stop-color="#0b0a0a" stop-opacity=".8"/><stop offset="100%" stop-color="#0b0a0a" stop-opacity=".95"/></radialGradient>
+ <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2340"/><stop offset=".45" stop-color="#9c3b2f"/><stop offset=".8" stop-color="#e98a4a"/><stop offset="1" stop-color="#f6c26b"/></linearGradient>
+ <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d86b5"/><stop offset=".5" stop-color="#f3c79a"/><stop offset="1" stop-color="#ffe6b0"/></linearGradient>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb1e0"/><stop offset="1" stop-color="#e3f3fb"/></linearGradient>
+ <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9dde4"/><stop offset="1" stop-color="#f1e6e0"/></linearGradient>
+ <linearGradient id="prosp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1240"/><stop offset="1" stop-color="#5b2a6e"/></linearGradient>
+ <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3e86a8"/><stop offset="1" stop-color="#1f4f6b"/></linearGradient>
+ <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d0" stop-opacity=".95"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="art" filter="url(#boil)"></g>
+<g id="ui"></g>
+</svg>
+<script>
+const D = window.DATA || {words:[],mouth:[],dur:84};
+const W = D.words;
+const INK = "#1d1a17", SKIN = "#f1c9a5", HAIR = "#2b2420", SHIRT = "#a8b4a2", PANTS = "#3b3d44", GOLD = "#F2C766";
+const FPS = 15;
+let T = 0;
+// ------------------------------------------------------------ util
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = k => { k = clamp(k, 0, 1); return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; };
+const back = k => { k = clamp(k, 0, 1); const c = 1.7; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const pr = (t, a, d) => clamp((t - a) / d, 0, 1);
+function wt(i) { return W[i] ? W[i].t : 0; }
+function mouthAt(t) { const i = Math.floor(t * FPS); return D.mouth[i] || 0; }
+function rnd(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function P(d, fill = "none", sw = 7, extra = "") { return `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`; }
+function C(x, y, r, fill, sw = 7, extra = "") { return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" ${extra}/>`; }
+function E(x, y, rx, ry, fill, sw = 7, extra = "") { return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" ${extra}/>`; }
+function R(x, y, w, h, fill, rx = 0, sw = 7, extra = "") { return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" ${extra}/>`; }
+function G(tr, inner) { return `<g transform="${tr}">${inner}</g>`; }
+function cam(x, y, s, inner) { return G(`translate(540 900) scale(${s}) translate(${-x} ${-y})`, inner); }
+function txt(x, y, s, cls, size, fill, extra = "") { return `<text x="${x}" y="${y}" class="${cls}" font-size="${size}" fill="${fill}" text-anchor="middle" ${extra}>${s}</text>`; }
+function limb(pts, w, fill) { const d = "M" + pts.map(p => p.join(" ")).join(" L"); return `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 14}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${fill}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`; }
+
+// ------------------------------------------------------------ personagem genérico (pés em 0,0; ~1000 de altura)
+const POSE = {
+  down: [[-132, -545], [-122, -425]], open: [[-195, -600], [-285, -655]], point: [[-205, -665], [-320, -700]],
+  up: [[-170, -820], [-185, -975]], wave: [[-180, -800], [-215, -950]], chest: [[-150, -560], [-45, -620]],
+  shrug: [[-180, -560], [-265, -585]], phone: [[-170, -580], [-120, -720]], pat: [[-190, -560], [-300, -470]],
+};
+function armPose(a, b, k) { const A = POSE[a], B = POSE[b]; return [[lerp(A[0][0], B[0][0], k), lerp(A[0][1], B[0][1], k)], [lerp(A[1][0], B[1][0], k), lerp(A[1][1], B[1][1], k)]]; }
+function face(o) {
+  let s = "";
+  const hx = 0, hy = -860, m = o.m || 0, br = o.brow || 0, sad = o.sad || 0, look = o.look || [0, 0];
+  s += C(hx - 106, hy + 6, 22, o.skin || SKIN) + C(hx + 106, hy + 6, 22, o.skin || SKIN);
+  s += E(hx, hy, 108, 122, o.skin || SKIN);
+  // cabelo
+  if (o.hair === "slick") {
+    s += P(`M${hx - 112} ${hy - 10} Q${hx - 125} ${hy - 135} ${hx} ${hy - 138} Q${hx + 120} ${hy - 135} ${hx + 114} ${hy - 20} Q${hx + 90} ${hy - 95} ${hx - 20} ${hy - 92} Q${hx - 90} ${hy - 90} ${hx - 112} ${hy - 10} Z`, "#141214");
+    s += P(`M${hx - 40} ${hy - 120} Q${hx + 20} ${hy - 130} ${hx + 70} ${hy - 105}`, "none", 6, `stroke="#fff" opacity=".7"`);
+  } else if (o.hair === "curly") {
+    for (let i = 0; i < 9; i++) { const a = Math.PI * (0.95 + i * 0.14); s += C(hx + Math.cos(a) * 105, hy - 30 + Math.sin(a) * 105, 42, "#5b3f2a"); }
+    s += E(hx, hy - 70, 100, 60, "#5b3f2a", 0);
+  } else {
+    s += P(`M${hx - 112} ${hy - 20} Q${hx - 122} ${hy - 130} ${hx - 10} ${hy - 136} Q${hx + 104} ${hy - 140} ${hx + 116} ${hy - 40} Q${hx + 118} ${hy - 12} ${hx + 108} ${hy + 8} Q${hx + 100} ${hy - 70} ${hx + 30} ${hy - 76} Q${hx - 40} ${hy - 86} ${hx - 62} ${hy - 56} Q${hx - 96} ${hy - 46} ${hx - 104} ${hy + 14} Z`, HAIR);
+    s += P(`M${hx - 70} ${hy - 118} l-14 -22 M${hx - 20} ${hy - 132} l-6 -24 M${hx + 34} ${hy - 130} l8 -22`, "none", 9);
+  }
+  if (o.beard) s += P(`M${hx - 104} ${hy + 10} Q${hx - 100} ${hy + 150} ${hx} ${hy + 160} Q${hx + 100} ${hy + 150} ${hx + 104} ${hy + 10} Q${hx + 70} ${hy + 60} ${hx + 40} ${hy + 50} Q${hx} ${hy + 40} ${hx - 40} ${hy + 50} Q${hx - 70} ${hy + 60} ${hx - 104} ${hy + 10} Z`, "#4a3322");
+  // sobrancelhas
+  const by = hy - 48 - br * 14;
+  s += P(`M${hx - 86} ${by + 4 + sad * 10} Q${hx - 56} ${by - 10 - sad * 4} ${hx - 22} ${by + 2 - sad * 12 + (o.frown || 0) * 14}`, "none", 15);
+  s += P(`M${hx + 22} ${by + 2 - sad * 12 + (o.frown || 0) * 14} Q${hx + 56} ${by - 10 - sad * 4} ${hx + 86} ${by + 4 + sad * 10 - (o.wink ? 8 : 0)}`, "none", 15);
+  // olhos
+  const ey = hy - 6;
+  const eye = (x, closed) => closed ? P(`M${x - 12} ${ey} Q${x} ${ey + 8} ${x + 12} ${ey}`, "none", 7) : E(x + look[0], ey + look[1], 8, 11, INK, 0);
+  s += eye(hx - 50, o.blink) + eye(hx + 50, o.blink || o.wink);
+  if (o.glasses !== false) {
+    s += R(hx - 90, hy - 36, 80, 58, "rgba(255,255,255,.18)", 16, 7) + R(hx + 10, hy - 36, 80, 58, "rgba(255,255,255,.18)", 16, 7);
+    s += P(`M${hx - 10} ${hy - 12} L${hx + 10} ${hy - 12} M${hx - 90} ${hy - 14} L${hx - 104} ${hy - 4} M${hx + 90} ${hy - 14} L${hx + 104} ${hy - 4}`, "none", 7);
+  }
+  s += P(`M${hx - 2} ${hy + 14} Q${hx + 14} ${hy + 42} ${hx - 8} ${hy + 48}`, "none", 6);
+  // boca
+  const my = hy + 74, sm = o.smile || 0;
+  if (o.grin) {
+    s += P(`M${hx - 52} ${my - 8} Q${hx} ${my + 60} ${hx + 52} ${my - 8} Z`, "#fff", 6);
+    s += P(`M${hx - 46} ${my + 6} L${hx + 46} ${my + 6}`, "none", 4) + C(hx + 26, my + 14, 7, GOLD, 3);
+  } else if (m < .16) s += P(`M${hx - 30} ${my} Q${hx} ${my + sm * 16} ${hx + 30} ${my - (o.smirk || 0) * 10}`, "none", 7);
+  else {
+    const rx = 18 + 12 * m, ry = 6 + 24 * m;
+    s += E(hx, my + ry * .3, rx, ry, "#5b1d1d", 6) + E(hx, my + ry * .9, rx * .55, ry * .35, "#d9737a", 0);
+  }
+  return s;
+}
+function person(o) {
+  // o: x,y,s, arm, arm2, k, m, mic, shirt, suit, robe, flip
+  let s = "";
+  const shirt = o.shirt || SHIRT;
+  const [el, ha] = o.armPts || POSE[o.arm || "down"];
+  // braço livre atrás do tronco? não: desenhado por cima (gesto)
+  if (o.robe) {
+    s += P(`M-120 -700 Q-150 -350 -170 -10 L170 -10 Q150 -350 120 -700 Q0 -745 -120 -700 Z`, o.robe);
+    s += E(-50, -8, 42, 18, "#3b2a20") + E(50, -8, 42, 18, "#3b2a20");
+  } else {
+    s += R(-64, -430, 54, 400, o.pants || PANTS, 10) + R(10, -430, 54, 400, o.pants || PANTS, 10);
+    s += E(-44, -20, 52, 24, "#222") + E(44, -20, 52, 24, "#222");
+    s += P(`M-120 -700 Q-130 -560 -106 -405 L106 -405 Q130 -560 120 -700 Q0 -748 -120 -700 Z`, o.suit || shirt);
+    if (o.suit) s += P(`M-30 -730 L0 -560 L30 -730`, "#fff", 6) + P(`M-8 -690 L8 -690 L14 -580 L0 -560 L-14 -580 Z`, "#b02a2a", 5);
+  }
+  s += R(-26, -770, 52, 52, o.skin || SKIN, 8, 6);
+  s += face(o);
+  // braço do microfone (lado direito da tela)
+  if (o.mic) {
+    s += limb([[102, -690], [160, -560], [122, -712]], 44, o.skin || SKIN) + limb([[102, -690], [122, -640]], 58, o.suit || shirt);
+    s += P(`M122 -712 L96 -768`, "none", 26) + P(`M122 -712 L96 -768`, "none", 14, `stroke="#2a2a2e"`) + C(92, -776, 18, "#3a3a40", 6);
+    s += C(122, -710, 25, o.skin || SKIN, 6);
+  } else if (o.arm2) {
+    const [e2, h2] = POSE[o.arm2]; const e = [-e2[0], e2[1]], h = [-h2[0], h2[1]];
+    s += limb([[102, -690], e, h], 44, o.skin || SKIN) + limb([[102, -690], [lerp(102, e[0], .35), lerp(-690, e[1], .35)]], 58, o.suit || o.robe || shirt) + C(h[0], h[1], 26, o.skin || SKIN, 6);
+  } else {
+    s += limb([[104, -690], [128, -545], [118, -425]], 44, o.skin || SKIN) + limb([[104, -690], [114, -630]], 58, o.suit || o.robe || shirt) + C(118, -425, 26, o.skin || SKIN, 6);
+  }
+  // braço livre
+  s += limb([[-102, -690], el, ha], 44, o.skin || SKIN) + limb([[-102, -690], [lerp(-102, el[0], .35), lerp(-690, el[1], .35)]], 58, o.suit || o.robe || shirt);
+  s += C(ha[0], ha[1], 26, o.skin || SKIN, 6);
+  if ((o.arm || "") === "point") s += P(`M${ha[0] - 18} ${ha[1] - 4} l-48 -10`, "none", 16) + P(`M${ha[0] - 18} ${ha[1] - 4} l-48 -10`, "none", 6, `stroke="${o.skin || SKIN}"`);
+  if (o.phone) s += R(ha[0] - 30, ha[1] - 95, 60, 110, "#1f2430", 12, 6) + R(ha[0] - 22, ha[1] - 86, 44, 84, "#7fb6e6", 6, 0);
+  return G(`translate(${o.x || 0} ${o.y || 0}) scale(${(o.flip ? -1 : 1) * (o.s || 1)} ${o.s || 1})`, s);
+}
+function blinkAt(t, off = 0) { const p = (t + off) % 3.3; return p > 3.15; }
+function bob(t) { return Math.sin(t * 7) * 4 * mouthAt(t); }
+function manoel(t, o) {
+  const m = mouthAt(t);
+  return person(Object.assign({ m, mic: true, blink: blinkAt(t), y: (o.y || 0) + bob(t) }, o, { y: (o.y || 0) + bob(t) }));
+}
+// ------------------------------------------------------------ cenários
+function lectern(x, y, s) { return G(`translate(${x} ${y}) scale(${s})`, P(`M0 -540 L0 -30`, "none", 16) + P(`M0 -30 L-70 0 M0 -30 L70 0 M0 -30 L0 0`, "none", 10) + P(`M-130 -600 L130 -618 L118 -538 L-118 -522 Z`, "#2a2a2e")); }
+function guitar(x, y, s) { return G(`translate(${x} ${y}) scale(${s})`, P("M-6 -330 L6 -330 L6 -150 L-6 -150 Z", "#5a3a22") + P("M0 -160 C-60 -160 -70 -110 -45 -85 C-85 -55 -75 0 0 0 C75 0 85 -55 45 -85 C70 -110 60 -160 0 -160 Z", "#d9a45a") + C(0, -80, 18, "#3a2618") + R(-14, -360, 28, 34, "#3a2618", 4)); }
+function stage(t, o = {}) {
+  let s = `<rect x="-600" y="-400" width="2280" height="2800" fill="#2b2829"/>`;
+  s += R(110, -300, 860, 1570, "url(#screen)", 6, 7);
+  s += `<rect x="-600" y="1240" width="2280" height="380" fill="#c4b6a5"/>` + P("M-600 1240 L1680 1240", "none", 7);
+  s += P("M80 1420 Q300 1395 520 1430 T980 1410", "none", 4, `opacity=".5"`);
+  s += `<rect x="-600" y="1610" width="2280" height="70" fill="#6b3f2a" stroke="${INK}" stroke-width="7"/>` + `<rect x="-600" y="1680" width="2280" height="900" fill="#1e1b1c"/>`;
+  s += guitar(240, 1320, 1.0) + P("M760 1330 L760 1050 M720 1060 L800 1060", "none", 8) + P("M740 1330 L720 1350 M780 1330 L800 1350", "none", 6);
+  s += P("M-40 1560 L80 1470 L210 1520 L200 1600 Z", "#232224") + P("M900 1590 L1020 1500 L1120 1540 L1110 1620 Z", "#232224");
+  return s;
+}
+function audienceRow(y, n, s, seed, dark) {
+  let r = "";
+  for (let i = 0; i < n; i++) {
+    const x = (i + .5) * 1080 / n + (rnd(seed + i) - .5) * 30;
+    const hc = ["#2b2420", "#4a3526", "#151313", "#6b5a4a", "#8a7a6a"][Math.floor(rnd(seed + i * 3) * 5)];
+    const sc = ["#3e4a5c", "#6b4a4a", "#55605a", "#2e2e34", "#7a6a5a"][Math.floor(rnd(seed + i * 7) * 5)];
+    r += P(`M${x - 85 * s} ${y + 140 * s} Q${x - 80 * s} ${y + 40 * s} ${x} ${y + 30 * s} Q${x + 80 * s} ${y + 40 * s} ${x + 85 * s} ${y + 140 * s} Z`, sc, 6);
+    r += C(x, y - 20 * s, 52 * s, hc, 6);
+  }
+  return r + (dark ? `<rect x="0" y="${y - 90 * s}" width="1080" height="${400 * s}" fill="#000" opacity="${dark}"/>` : "");
+}
+function money(t, n, seed) {
+  let s = "";
+  for (let i = 0; i < n; i++) {
+    const x = rnd(seed + i) * 1080, sp = 180 + rnd(seed + i * 2) * 160, y = ((t * sp + rnd(seed + i * 5) * 1900) % 2100) - 120, a = Math.sin(t * 3 + i) * 35;
+    s += G(`translate(${x} ${y}) rotate(${a})`, R(-46, -24, 92, 48, "#7fbf6a", 6, 5) + C(0, 0, 13, "#5a9a4a", 4) + `<text x="0" y="9" font-size="24" text-anchor="middle" class="bold" fill="#2d5a22">$</text>`);
+  }
+  return s;
+}
+function prosperityChurch(t) {
+  let s = `<rect x="-600" y="-400" width="2280" height="2800" fill="url(#prosp)"/>`;
+  for (let i = 0; i < 5; i++) { const a = -30 + i * 15 + Math.sin(t * 1.5 + i) * 8; s += G(`translate(${140 + i * 200} -80) rotate(${a})`, `<path d="M-40 0 L40 0 L200 1500 L-200 1500 Z" fill="#ffe9a8" opacity=".13"/>`); }
+  s += R(120, 260, 840, 190, "#1b0b28", 30, 8) + txt(540, 395, "PROSPERIDADE", "blk", 120, GOLD, `stroke="#7a4a00" stroke-width="3" style="filter:drop-shadow(0 0 18px #ffcc55)"`);
+  s += `<rect x="-600" y="1260" width="2280" height="400" fill="#c9a04a"/>` + P("M-600 1260 L1680 1260", "none", 7) + `<rect x="-600" y="1650" width="2280" height="900" fill="#1a0d22"/>`;
+  s += P("M-600 1650 L1680 1650", "none", 7);
+  for (let i = 0; i < 6; i++) s += G(`translate(${120 + i * 170} 1300)`, P("M-30 0 L30 0 L22 70 L-22 70 Z", GOLD, 6) + C(0, -10, 26, "#ffd76a", 6));
+  const k = Math.sin(t * 6) * .5 + .5;
+  s += person({ x: 540, y: 1480, s: .95, suit: "#e0b23c", hair: "slick", glasses: false, grin: true, arm: "up", arm2: "up", armPts: armPose("up", "wave", k), skin: "#e9b98f", blink: blinkAt(t, 1.2) });
+  s += money(t, 22, 5);
+  return s;
+}
+function palio(x, y, s, t, shake) {
+  const j = shake ? Math.sin(t * 40) * 3 : 0;
+  let c = P("M-330 -40 L-330 -150 Q-325 -175 -290 -180 L-180 -185 Q-120 -290 -20 -295 L120 -295 Q190 -290 250 -190 L320 -170 Q345 -160 345 -120 L345 -40 Z", "#ece7dc");
+  c += P("M-160 -190 Q-110 -272 -30 -275 L-30 -190 Z", "#a9cbe0", 6) + P("M-10 -275 L110 -275 Q170 -270 220 -192 L-10 -190 Z", "#a9cbe0", 6);
+  c += P("M-20 -190 L-20 -60", "none", 6) + C(-250, -130, 14, "#b9863a", 0, `opacity=".8"`) + C(180, -90, 20, "#a8743a", 0, `opacity=".7"`) + C(60, -150, 10, "#a8743a", 0, `opacity=".7"`);
+  c += P("M290 -120 l40 22 M290 -98 l40 -22", "none", 10, `stroke="#9aa0a6"`) + P("M290 -120 l40 22 M290 -98 l40 -22", "none", 3);
+  c += R(-345, -70, 80, 26, "#9aa0a6", 6, 5) + R(-80, -110, 120, 44, "#fff", 6, 5) + txt(-20, -78, "2005", "blk", 30, INK);
+  c += C(-200, -40, 62, "#222") + C(-200, -40, 26, "#9aa0a6", 6) + C(210, -40, 62, "#222") + C(210, -40, 26, "#9aa0a6", 6);
+  return G(`translate(${x + j} ${y}) scale(${s})`, c);
+}
+function smoke(x, y, t, n) { let s = ""; for (let i = 0; i < n; i++) { const p = ((t * .9 + i / n) % 1); s += C(x - p * 160, y - p * 90 - Math.sin(p * 9) * 10, 20 + p * 46, "#9a9a9a", 5, `opacity="${(1 - p) * .9}"`); } return s; }
+function crosses(t) {
+  let s = `<rect x="-600" y="-400" width="2280" height="2800" fill="url(#sunset)"/>` + C(540, 1080, 170, "#ffd38a", 0, `opacity=".9"`);
+  for (let i = 0; i < 6; i++) s += P(`M${200 + i * 120 + Math.sin(t + i) * 20} ${360 + (i % 3) * 50} q14 -12 28 0 q14 -12 28 0`, "none", 5);
+  s += P("M-600 1500 Q100 1080 540 1040 Q980 1080 1680 1500 L1680 2400 L-600 2400 Z", "#2a1d22");
+  const cr = (x, y, h) => R(x - 14, y - h, 28, h, "#1a1214", 3, 4) + R(x - h * .32, y - h * .78, h * .64, 26, "#1a1214", 3, 4);
+  s += cr(540, 1060, 420) + cr(330, 1130, 300) + cr(750, 1130, 300);
+  return s;
+}
+function cloud(x, y, s) { return G(`translate(${x} ${y}) scale(${s})`, P("M-150 40 Q-190 40 -185 0 Q-180 -45 -120 -40 Q-110 -100 -40 -95 Q0 -140 60 -100 Q130 -110 135 -45 Q190 -40 185 5 Q180 40 140 40 Z", "#fff", 7)); }
+function landRover(x, y, s, a) {
+  let c = P("M-330 -50 L-330 -270 Q-330 -300 -300 -300 L230 -300 Q270 -300 280 -260 L300 -170 L340 -160 Q360 -155 360 -120 L360 -50 Z", "#2f4a3a");
+  c += P("M-310 -290 L-310 -330 L250 -330 L250 -300", "none", 9) + P("M-250 -330 L-250 -300 M-100 -330 L-100 -300 M50 -330 L50 -300 M200 -330 L200 -300", "none", 6);
+  c += R(-300, -275, 160, 90, "#a9cbe0", 6, 6) + R(-120, -275, 160, 90, "#a9cbe0", 6, 6) + P("M60 -275 L220 -275 L255 -185 L60 -185 Z", "#a9cbe0", 6);
+  c += R(330, -150, 40, 26, "#f6e28a", 6, 5) + P("M-330 -110 L360 -110", "none", 6, `stroke="#d8d8d8"`) + P("M-330 -110 L360 -110", "none", 2);
+  c += C(-200, -50, 70, "#1c1c1c") + C(-200, -50, 30, "#cfcfcf", 6) + C(220, -50, 70, "#1c1c1c") + C(220, -50, 30, "#cfcfcf", 6);
+  c += txt(-20, -140, "LAND ROVER", "blk", 34, "#e8e3d6");
+  return G(`translate(${x} ${y}) rotate(${a}) scale(${s})`, c);
+}
+function stamp(x, y, t0, t, word = "NÃO") {
+  if (t < t0) return "";
+  const k = pr(t, t0, .18), sc = lerp(2.4, 1, back(k)), op = clamp(k * 3, 0, 1);
+  return G(`translate(${x} ${y}) rotate(-12) scale(${sc})`, `<g opacity="${op}">` + R(-230, -95, 460, 190, "none", 22, 16, `stroke="#d22d2d"`) + `<text x="0" y="52" text-anchor="middle" class="blk" font-size="150" fill="#d22d2d">${word}</text></g>`);
+}
+function disciple(x, y, s, t, i) {
+  const b = Math.abs(Math.sin(t * 4 + i)) * 10;
+  return G(`translate(${x} ${y - b}) scale(${s})`, P("M-60 0 Q-70 -200 -40 -300 L40 -300 Q70 -200 60 0 Z", "#2a1d22", 5) + C(0, -340, 46, "#2a1d22", 5) + P(`M70 10 L95 -360`, "none", 9));
+}
+function sea(t) {
+  let s = `<rect x="-600" y="-400" width="2280" height="1500" fill="url(#sky)"/><rect x="-600" y="1100" width="2280" height="1400" fill="url(#sea)"/>` + P("M-600 1100 L1680 1100", "none", 6);
+  for (let i = 0; i < 9; i++) { const y = 1180 + i * 90, x = ((i * 237 + t * 60) % 1300) - 150; s += P(`M${x} ${y} q30 -20 60 0 q30 -20 60 0`, "none", 6, `stroke="#cfe8f2"`); }
+  return s;
+}
+function island(x, y) { return G(`translate(${x} ${y})`, P("M-360 0 Q-300 -180 -160 -220 Q-40 -330 80 -250 Q220 -240 330 -80 Q360 -20 380 0 Z", "#9a8566") + P("M-360 0 L380 0", "none", 6) + P("M120 -250 L120 -330", "none", 10) + R(30, -400, 190, 80, "#e8dcc2", 8, 6) + txt(125, -347, "PATMOS", "blk", 40, INK)); }
+function heli(x, y, t, s) {
+  const r = Math.sin(t * 40) * 160;
+  return G(`translate(${x} ${y}) scale(${s})`, P("M-150 -30 Q-150 -120 -40 -120 L60 -120 Q140 -110 150 -40 Q150 20 60 30 L-90 30 Q-150 25 -150 -30 Z", "#e7b93a") + P("M140 -60 L360 -80 L360 -50 L150 -20 Z", "#e7b93a") + R(340, -120, 26, 80, "#e7b93a", 8, 6) + P("M-100 -70 Q-100 -105 -50 -105 L20 -105 L20 -40 L-100 -40 Z", "#a9cbe0", 6) + P("M0 -120 L0 -150", "none", 10) + P(`M${-r} -155 L${r} -155`, "none", 10) + P("M-110 30 L-110 60 M70 30 L70 60 M-150 62 L120 62", "none", 8));
+}
+function john(o) { return person(Object.assign({ robe: "#7a5a3a", hair: "curly", beard: true, glasses: false, skin: "#d9a57e" }, o)); }
+function lampScene(t, lt) {
+  let s = `<rect x="-600" y="-400" width="2280" height="2800" fill="#141110"/>`;
+  s += C(380, 1150, 520, "url(#lamp)", 0);
+  const look = lt > .35 ? [6, 4] : [-5, 8], shake = lt > .55 ? Math.sin(lt * 18) * 18 : 0;
+  s += G(`translate(${shake} 0)`, john({ x: 600, y: 1640, s: .9, arm: "chest", arm2: "down", look, brow: lt > .4 ? .3 : 0, frown: lt > .4 ? .6 : 0, blink: blinkAt(lt, .4) }));
+  s += P("M120 1320 L1000 1300 L1020 1420 L100 1440 Z", "#4a3322") + P("M330 1300 L690 1290 L700 1340 L320 1350 Z", "#efe3c4", 5);
+  s += P("M380 1316 q30 -10 60 0 q30 10 60 0 M380 1330 q40 -8 90 0", "none", 3);
+  s += E(250, 1300, 60, 20, "#8a5a2a") + P(`M300 1290 Q320 ${1240 + Math.sin(lt * 20) * 6} 312 1222 Q302 1260 300 1290 Z`, "#ffcf55", 4);
+  s += `<rect x="-600" y="-400" width="2280" height="2800" fill="url(#vig)"/>`;
+  return s;
+}
+function dawn(t, lt) {
+  let s = `<rect x="-600" y="-400" width="2280" height="2800" fill="url(#dawn)"/>`;
+  const rot = t * 6;
+  for (let i = 0; i < 14; i++) s += G(`translate(540 1000) rotate(${rot + i * 360 / 14})`, `<path d="M-30 0 L30 0 L80 -1400 L-80 -1400 Z" fill="#fff3c8" opacity=".35"/>`);
+  s += C(540, 1010, 200, "#fff3c8", 0) + C(540, 1010, 150, "#ffe7a0", 0);
+  s += P("M-600 1500 Q100 1100 540 1060 Q980 1100 1680 1500 L1680 2400 L-600 2400 Z", "#5d6b46");
+  s += R(526, 650, 28, 420, "#6b4a2f", 3, 6) + R(426, 760, 228, 28, "#6b4a2f", 3, 6);
+  s += P("M-600 1700 Q300 1600 1680 1720 L1680 2400 L-600 2400 Z", "#4a5638");
+  return s;
+}
+function bubble(x, y, w, h, inner, k) {
+  const sc = back(k);
+  return G(`translate(${x} ${y}) scale(${sc})`, `<clipPath id="bc"><ellipse cx="0" cy="0" rx="${w}" ry="${h}"/></clipPath>` + E(0, 0, w, h, "#fff", 9) + `<g clip-path="url(#bc)">${inner}</g>` + E(0, 0, w, h, "none", 9) + C(w * .25, h + 60, 30, "#fff", 7) + C(w * .38, h + 120, 18, "#fff", 7));
+}
+function burst(x, y, k) { let s = ""; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, r0 = 80 + k * 200, r1 = r0 + 70; s += P(`M${x + Math.cos(a) * r0} ${y + Math.sin(a) * r0} L${x + Math.cos(a) * r1} ${y + Math.sin(a) * r1}`, "none", 12, `opacity="${1 - k}"`); } return s + txt(x, y + 40, "POP!", "blk", 130, "#fff", `stroke="${INK}" stroke-width="10" paint-order="stroke" opacity="${1 - k * .6}"`); }
+function label(x, y, s, a, k) { return G(`translate(${x} ${y}) rotate(${a}) scale(${back(k)})`, R(-s.length * 26 - 30, -62, s.length * 52 + 60, 100, GOLD, 18, 8) + txt(0, 12, s, "blk", 72, INK)); }
+
+// ------------------------------------------------------------ cenas (tempo final, já em 1,15x)
+const SC = [];
+function scene(t0, t1, fn) { SC.push({ t0, t1, fn }); }
+const WIDE = [540, 960, 1.0], MED = [540, 760, 1.75], CLOSE = [540, 600, 3.1];
+function camLerp(a, b, k) { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
+function stageShot(t, c, mo) { return cam(c[0], c[1], c[2], stage(t) + manoel(t, Object.assign({ x: 540, y: 1480, s: .95 }, mo)) + (c[2] < 1.3 ? lectern(540, 1480, .95) : "")); }
+function stageShotNoLect(t, c, mo) { return cam(c[0], c[1], c[2], stage(t) + manoel(t, Object.assign({ x: 540, y: 1480, s: .95 }, mo))); }
+
+scene(0, wt(8), (t, lt) => { const k = ease(pr(t, 1.2, 2.2)); const c = camLerp([540, 700, 1.45], [540, 760, 1.7], k); return stageShot(t, c, { arm: t < 1.2 ? "down" : "open", armPts: armPose("down", "open", ease(pr(t, 1.2, .5))), m: t < .4 ? 0 : undefined, blink: t < .4 ? false : blinkAt(t) }); });
+scene(wt(8), wt(16), (t, lt) => { const k = ease(pr(lt, 0, 5)); return cam(540, lerp(980, 880, k), lerp(1.0, 1.2, k), prosperityChurch(t)); });
+scene(wt(16), wt(19), (t, lt) => stageShot(t, MED, { brow: .9, armPts: armPose("down", "open", ease(pr(lt, 0, .4))), look: [-4, 0] }));
+scene(wt(19), wt(22), (t, lt) => { const happy = t >= wt(21); return stageShotNoLect(t, [540, 640, 2.7], { sad: happy ? 0 : 1, brow: happy ? .6 : 0, smile: happy ? 1 : -1, look: happy ? [0, 0] : [0, 6], arm: "down" }); });
+scene(wt(22), wt(25), (t, lt) => stageShot(t, [540, 760, 1.6], { arm: "up", armPts: armPose("down", "up", ease(pr(lt, 0, .4))), look: [0, -9], brow: .8, smile: 1 }));
+scene(wt(25), wt(38), (t, lt) => {
+  const k = ease(pr(lt, 0, 6));
+  let s = cam(540, 1100, lerp(.62, .7, k), stage(t) + manoel(t, { x: 540, y: 1480, s: .95, arm: "open" }) + lectern(540, 1480, .95));
+  s += audienceRow(1430, 6, .95, 11, 0) + audienceRow(1640, 5, 1.25, 31, 0) + audienceRow(1870, 4, 1.6, 51, 0);
+  return s;
+});
+scene(wt(38), wt(43), (t, lt) => stageShot(t, [520, 760, 1.6], { arm: "point", armPts: armPose("open", "point", ease(pr(lt, 0, .3))), brow: .3, look: [-6, 0] }));
+scene(wt(43), wt(60), (t, lt) => {
+  const kIn = pr(lt, .1, .5), pop = wt(59) + .25, popped = t >= pop;
+  const wave = t >= wt(50) ? Math.sin(t * 9) * .5 + .5 : 0;
+  let s = cam(540, 760, 1.25, stage(t) + manoel(t, { x: 640, y: 1480, s: .95, look: [-8, -8], brow: popped ? .5 : .2, smile: popped ? 1 : 0, armPts: popped ? armPose("shrug", "shrug", 0) : (t >= wt(50) ? armPose("up", "wave", wave) : POSE.down) }) );
+  if (!popped) s += bubble(360, 520, 300, 230, G("translate(-300 -230) scale(.56)", cam(540, 900, 1, prosperityChurch(t))), kIn);
+  else s += burst(360, 520, pr(t, pop, .6));
+  return s;
+});
+scene(wt(60), wt(89), (t, lt) => {
+  const shown = t >= wt(73) - .15, k = pr(t, wt(73) - .15, .35);
+  const pat = t >= wt(77) && t < wt(89);
+  let s = `<rect x="-600" y="-400" width="2280" height="2800" fill="#9fc6dd"/>` + R(-100, 300, 1280, 700, "#e9e2d2", 0, 7) + R(160, 420, 320, 420, "#b9a98f", 0, 7) + R(600, 420, 320, 420, "#b9a98f", 0, 7) + P("M-100 300 L540 120 L1180 300", "#a5473a", 7);
+  s += `<rect x="-600" y="1000" width="2280" height="1400" fill="#7c7c80"/>` + P("M-600 1000 L1680 1000", "none", 7);
+  for (let i = 0; i < 4; i++) s += P(`M${-40 + i * 360} 1260 L${60 + i * 360} 1260`, "none", 14, `stroke="#f3efe6"`);
+  const cx = lerp(1500, 620, ease(k));
+  s += palio(cx, 1500, 1.1, t, shown) + (shown ? smoke(cx - 380, 1450, t, 5) : "");
+  if (t >= wt(86)) s += G(`translate(${cx - 360} ${1460 + pr(t, wt(86), .3) * 120}) rotate(${pr(t, wt(86), .3) * 40})`, R(-10, -20, 90, 28, "#9aa0a6", 6, 5));
+  s += person({ x: 230, y: 1560, s: .9, m: mouthAt(t), mic: true, blink: blinkAt(t), arm: pat ? "pat" : "open", smile: 1, brow: .4, look: [8, 0] });
+  if (shown) s += label(620, 900, "PALIO 2005", -6, pr(t, wt(74), .3));
+  return s;
+});
+scene(wt(89), wt(96), (t, lt) => stageShotNoLect(t, [540, 640, 2.6], { wink: t > wt(93), smirk: 1, brow: .5, arm: "shrug" }));
+scene(wt(96), wt(101), (t, lt) => {
+  const k = ease(pr(lt, 0, 1.4));
+  let s = `<rect x="-600" y="-400" width="2280" height="2800" fill="#2b2829"/>`;
+  for (let i = 0; i < 10; i++) s += G(`translate(540 1050) rotate(${i * 36 + t * 10})`, `<path d="M-20 0 L20 0 L60 -900 L-60 -900 Z" fill="#ffe9a8" opacity="${.25 * k}"/>`);
+  s += P("M120 1300 L960 1260 L1000 1500 L80 1540 Z", "#2a2a2e");
+  const open = lerp(0, 1, k);
+  s += P(`M540 1150 L${540 - 400 * open - 40} ${1120 + 40 * (1 - open)} L${540 - 380 * open - 40} ${1420} L540 1440 Z`, "#f3ead6", 7) + P(`M540 1150 L${540 + 400 * open + 40} ${1120 + 40 * (1 - open)} L${540 + 380 * open + 40} 1420 L540 1440 Z`, "#f3ead6", 7);
+  for (let i = 0; i < 6; i++) s += P(`M${200 + 0} ${1200 + i * 36} L${490} ${1210 + i * 36} M${590} ${1210 + i * 36} L${880} ${1200 + i * 36}`, "none", 4, `opacity="${open}"`);
+  s += txt(540, 1000, "A PALAVRA", "blk", 96, GOLD, `stroke="${INK}" stroke-width="9" paint-order="stroke" opacity="${pr(lt, .6, .4)}"`);
+  return s;
+});
+scene(wt(101), wt(112), (t, lt) => { const k = ease(pr(lt, 0, 4.6)); return cam(540, lerp(1000, 860, k), lerp(1.0, 1.3, k), crosses(t)); });
+scene(wt(112), wt(121), (t, lt) => {
+  const st = wt(120) + .45, fall = pr(t, st + .5, .7);
+  let s = `<rect x="-600" y="-400" width="2280" height="2800" fill="url(#sky)"/>` + `<path d="M380 -200 L700 -200 L940 1900 L140 1900 Z" fill="url(#beam)" opacity=".7"/>`;
+  s += cloud(200, 1500 - lt * 30, 1.4) + cloud(900, 1300 - lt * 40, 1.1) + cloud(150, 600, .9) + cloud(950, 420, 1.2) + cloud(540, 180, 1.6);
+  const y = lerp(1650, 950, ease(pr(lt, 0, 2.6))) + fall * fall * 1400;
+  s += landRover(540, y, .95, fall * 25 + Math.sin(t * 3) * 3);
+  for (let i = 0; i < 7; i++) { const a = t * 2 + i; s += P(`M${540 + Math.cos(a) * 420} ${y - 200 + Math.sin(a * 1.3) * 260} l0 -26 M${527 + Math.cos(a) * 420} ${y - 213 + Math.sin(a * 1.3) * 260} l26 0`, "none", 6, `stroke="#fff6c0" opacity="${1 - fall}"`); }
+  s += stamp(540, 620, st, t);
+  return s;
+});
+scene(wt(121), wt(124), (t, lt) => stageShotNoLect(t, [540 + Math.sin(lt * 14) * 10, 640, 2.6], { frown: .7, brow: .2, arm: "down", look: [0, 2] }));
+scene(wt(124), wt(136), (t, lt) => {
+  let s = `<rect x="-600" y="-400" width="2280" height="2800" fill="url(#sunset)"/>` + C(860, 1050, 130, "#ffd38a", 0);
+  s += P("M-600 1200 L1680 1150 L1680 2400 L-600 2400 Z", "#3a2a26") + P("M-600 1200 L1680 1150", "none", 7);
+  s += P("M-600 1420 Q540 1330 1680 1380", "none", 60, `stroke="#5a4236"`);
+  const pan = lt * 40;
+  for (let i = 0; i < 8; i++) s += disciple(60 + i * 270 - pan * 3, 1440 + (i % 2) * 40, 1.0, t, i);
+  return s;
+});
+scene(wt(136), wt(150), (t, lt) => {
+  const hs = wt(140) + .4, stT = wt(149) + .55;
+  let s = sea(t) + island(380, 1180);
+  if (t >= hs) { const k = ease(pr(t, hs, 4.5)); const fall = pr(t, stT + .5, .8); s += heli(lerp(1500, 640, k), lerp(380, 640, k) + fall * fall * 900, t, .9); }
+  s += stamp(560, 450, stT, t);
+  return s;
+});
+scene(wt(150), wt(151), (t, lt) => lampScene(t, lt / (wt(151) - wt(150))));
+scene(wt(151), wt(166), (t, lt) => {
+  const k = ease(pr(lt, 0, 4.5));
+  let s = cam(540, lerp(700, 640, k), lerp(2.2, 2.75, k), stage(t) + manoel(t, { x: 540, y: 1480, s: .95, frown: .5, brow: 0, arm: "down" }));
+  s += `<rect x="0" y="0" width="1080" height="1920" fill="url(#spot)"/>`;
+  if (t >= wt(162)) s += label(540, 330, "CERTEZA Nº 1", -4, pr(t, wt(162), .3));
+  return s;
+});
+scene(wt(166), 78.45, (t, lt) => { const k = ease(pr(lt, 0, 4.5)); let s = cam(540, lerp(1050, 950, k), lerp(1.0, 1.15, k), dawn(t, lt)); if (t >= wt(167)) s += label(540, 330, "CERTEZA Nº 2", 4, pr(t, wt(167), .3)); if (t >= wt(179)) s += txt(540, 640, "vida eterna", "em", 170, GOLD, `stroke="${INK}" stroke-width="10" paint-order="stroke" transform="translate(540 640) scale(${back(pr(t, wt(179), .35))}) translate(-540 -640)"`); return s; });
+scene(78.45, 81.35, (t, lt) => {
+  let s = `<rect x="-600" y="-400" width="2280" height="2800" fill="#efe7d8"/>` + C(540, 1100, 620, "#e4d7c0", 0);
+  s += person({ x: 300, y: 1760, s: .95, m: 0, smile: 1, brow: .5, mic: false, arm: "phone", phone: true, blink: blinkAt(t), look: [8, -4] });
+  const k = pr(lt, .15, .35);
+  s += G(`translate(690 980) scale(${back(k)})`, R(-300, -150, 600, 300, "#fff", 34, 8) + C(-205, -50, 50, "#a8b4a2", 6) + `<text x="-130" y="-60" class="bold" font-size="36" fill="#555">você</text>` + `<text x="-130" y="30" class="blk" font-size="92" fill="${INK}">CRUZ${(lt * 2 % 1) < .5 ? "|" : ""}</text>` + P("M-60 150 L-110 230 L20 150", "#fff", 8));
+  s += txt(540, 470, "Comenta", "blk", 110, INK) + txt(540, 610, "CRUZ.", "em", 170, "#b9842c", `stroke="${INK}" stroke-width="4" paint-order="stroke"`);
+  return s;
+});
+scene(81.35, 99, (t, lt) => {
+  let s = `<rect x="-600" y="-400" width="2280" height="2800" fill="#1A1C1B"/>`;
+  s += txt(540, 560, "SEU MISSIAS · YOUTUBE", "med", 34, "#cdbf9f", `letter-spacing="8"`);
+  s += txt(540, 720, "Assista a pregação", "blk", 92, "#F3EFE6") + txt(540, 880, "completa", "em", 190, GOLD) + txt(540, 1010, "no canal.", "blk", 92, "#F3EFE6");
+  const clicked = lt > 1.5;
+  s += G(`translate(540 1250) scale(${clicked ? 1 : 1 + Math.sin(lt * 8) * .03})`, R(-250, -70, 500, 140, clicked ? "#3a3d3b" : "#d23b2f", 70, 8) + `<text x="0" y="22" text-anchor="middle" class="bold" font-size="58" fill="#fff">${clicked ? "✓ Inscrito" : "Inscreva-se"}</text>`);
+  const ck = ease(pr(lt, .4, 1.0));
+  s += G(`translate(${lerp(900, 640, ck)} ${lerp(1650, 1290, ck)}) scale(${clicked && lt < 1.7 ? .85 : 1})`, P("M0 0 L0 90 L24 68 L42 108 L60 100 L42 62 L76 60 Z", "#fff", 7));
+  return s;
+});
+
+// ------------------------------------------------------------ legenda (2–4 palavras, ênfase em serifa dourada)
+const EMPH = new Set(["prosperidade.", "felizmente,", "palio", "2005,", "palavra.", "cruz.", "rover.", "land", "helicóptero.", "nenhum.", "morrer.", "certeza.", "eterna", "jesus."]);
+const BL = [];
+(function () {
+  let cur = [];
+  for (let i = 0; i < W.length; i++) {
+    const w = W[i], prev = W[i - 1];
+    if (cur.length && (cur.length >= 4 || /[.?!]$/.test(prev.w) || (/,$/.test(prev.w) && cur.length >= 2) || w.t - prev.e > .35)) { BL.push(cur); cur = []; }
+    cur.push(w);
+  }
+  if (cur.length) BL.push(cur);
+})();
+function captions(t) {
+  if (t > 78.4) return "";
+  for (let b = 0; b < BL.length; b++) {
+    const a = BL[b][0].t - .05, z = b + 1 < BL.length ? Math.min(BL[b + 1][0].t - .05, BL[b][BL[b].length - 1].e + .6) : BL[b][BL[b].length - 1].e + .6;
+    if (t >= a && t < z) {
+      const k = back(pr(t, a, .16));
+      const parts = BL[b].map(w => EMPH.has(w.w.toLowerCase()) ? `<tspan class="em">${w.w}</tspan>` : `<tspan>${w.w}</tspan>`).join(" ");
+      return G(`translate(540 1610) scale(${.85 + .15 * k})`, `<text x="0" y="0" text-anchor="middle" class="cap">${parts}</text>`);
+    }
+  }
+  return "";
+}
+function title(t) {
+  if (t > wt(8)) return "";
+  const op = 1 - pr(t, wt(8) - .3, .3);
+  return `<g opacity="${op}">` + `<rect x="0" y="0" width="1080" height="520" fill="#000" opacity=".0"/>` +
+    txt(540, 205, "Jesus não subiu", "blk", 96, "#fff", `stroke="${INK}" stroke-width="14" paint-order="stroke"`) +
+    txt(540, 320, "ao céu de", "blk", 96, "#fff", `stroke="${INK}" stroke-width="14" paint-order="stroke"`) +
+    txt(540, 460, "Land Rover.", "em", 160, GOLD, `stroke="${INK}" stroke-width="12" paint-order="stroke"`) + `</g>`;
+}
+function render(t) {
+  T = t;
+  const sc = SC.find(s => t >= s.t0 && t < s.t1) || SC[SC.length - 1];
+  let art = sc.fn(t, t - sc.t0);
+  for (const st of [wt(120) + .45, wt(149) + .55]) if (t >= st && t < st + .3) { const a = (1 - (t - st) / .3) * 22; art = G(`translate(${(rnd(t * 99) - .5) * a} ${(rnd(t * 57) - .5) * a})`, art); }
+  document.getElementById("art").innerHTML = art;
+  document.getElementById("turb").setAttribute("seed", String(1 + Math.floor(t * FPS) % 7));
+  document.getElementById("ui").innerHTML = title(t) + captions(t);
+}
+window.render = render;
+render(0);
+</script></body></html>

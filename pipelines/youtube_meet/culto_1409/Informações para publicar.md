@@ -297,3 +297,23 @@ Quinta-feira, no mercado, alguém da igreja pergunta: "O que a gente falou mesmo
 #salmo1 #pregação #igreja #shorts
 ```
 
+
+## 10. Versão em desenho animado (extra)
+
+Arquivo: `animado/jesus_nao_subiu_ao_ceu_de_land_rover_desenho.mp4` (1 min 24 s).
+
+É o mesmo trecho do curto 02, com a voz do Manoel, mas todo em desenho. Sugestão: publicar **uns 3 dias depois** do curto 02 normal, para não competir com ele. Vale testar também no TikTok, onde desenho costuma ir bem.
+
+Título:
+```
+Jesus não subiu ao céu de Land Rover (versão desenho) | Seu Missias
+```
+Descrição:
+```
+E se a teologia da prosperidade fosse verdade? Jesus teria subido ao céu de Land Rover e os apóstolos chegado em Patmos de helicóptero. Mas o herói da palavra foi morto na cruz. A promessa para quem segue Jesus é outra: você vai morrer… e vai ter a vida eterna com Ele.
+
+💬 O que te prometeram por seguir Jesus? Comenta CRUZ.
+▶ Pregação completa no canal Seu Missias.
+
+#teologiadaprosperidade #jesus #animação #shorts
+```

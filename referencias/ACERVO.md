@@ -127,3 +127,12 @@ Demo com tudo: `pipelines/efeitos/demo_motion.py` (9:16, D+). Os nomes são os t
 | Destacar UMA palavra na tela | Círculo desenhado à mão | ✅ `motion.hand_circle` |
 | Recap de termos/passos | Card de prompt digitando + chips acendendo | ✅ `motion.prompt_card` |
 | CTA "salva pra depois" | Mockup de post com o ícone de salvar mudando de estado | ✅ `motion.post_save` (antes do encerramento canal + inscrição) |
+
+## 8. Desenho animado a partir da pregação (20/12/2026, `referencias/animacao_biblica/ANALISE.md`), status: **em teste**
+- Pipeline `pipelines/animacao/land_rover/` (exemplo: curto "Jesus não subiu ao céu de Land Rover"): cenas em SVG desenhadas em código
+  (`anim.html`), renderizadas no Chromium a 15 desenhos/s (`render.js`), voz do próprio curto como narração (`voz.wav` do `reel_palco2`),
+  efeitos sonoros sintetizados nos cortes (`sfx.py`). Personagem do Manoel: cabelo curto escuro, óculos, camiseta verde-acinzentada, microfone.
+- Quando usar: trecho com **ilustração, contraste ou humor** que dá para "mostrar" (carro, helicóptero, igreja da prosperidade); fonte com imagem
+  fraca (live de baixa resolução) ganha muito com o desenho.
+- Regras: traço tremido + cores chapadas; troca de plano a cada 2–4 s; sobrancelhas contam a emoção; cenas sérias em silhueta/luz;
+  nada de caricatura de Jesus; legenda e encerramento na identidade do canal (Comenta PALAVRA → canal completo + Inscreva-se).
