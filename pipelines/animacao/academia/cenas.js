@@ -5,10 +5,12 @@ CFG = { title: [["Academia", "blk"], ["só no", "blk"], ["domingo?", "em"]], tit
 const fiel = o => person(Object.assign({ shirt: "#c9785a", hair: "curly", glasses: false, skin: "#c98f6a", pants: "#2f3a4a" }, o));
 const stand = t => Math.abs(Math.sin(t * 8)) * 14;   // passo de quem anda
 
-// 0 — capa: ele olhando para a câmera, boca fechada, título completo
+// 0 — capa: na academia, leão no espelho, ele sério olhando para a câmera, título completo
 scene(0, wt(8), (t, lt) => {
-  const k = ease(pr(t, 1.0, 1.4)), c = camLerp([540, 700, 1.45], [540, 760, 1.62], k);
-  return stageShot(t, c, { arm: "open", armPts: armPose("down", "point", ease(pr(t, wt(2), .4))), m: t < .4 ? 0 : undefined, blink: t < .5 ? false : blinkAt(t), smile: 1, brow: .4 });
+  const lk = 1 + Math.sin(t * 2) * .02, lift = t > wt(6) ? Math.abs(Math.sin((t - wt(6)) * 3.2)) : 0;
+  let w = gymBg(t) + mirror(800, 1090, 360, 600, R(-180, -300, 360, 600, "#e6f0f4", 0, 0) + G(`scale(${lk})`, lion(0, 290, .5, t)));
+  w += manoel(t, Object.assign({ x: 370, y: 1720, s: .95, mic: false, shirt: "#a8b4a2", armPts: [[-185, -640], [-200, -720 - lift * 110]], hold: "dumbbell", brow: .35, look: [0, 0] }, coverFace(t)));
+  return cam(540, 1110, 1.2, w) + scrim(.5);
 });
 // 1 — "a galera que gosta de academia, né?": dois marombeiros no meio do povo
 scene(wt(8), wt(9), (t, lt) => {

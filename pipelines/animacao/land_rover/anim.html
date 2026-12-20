@@ -274,7 +274,18 @@ function camLerp(a, b, k) { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), le
 function stageShot(t, c, mo) { return cam(c[0], c[1], c[2], stage(t) + manoel(t, Object.assign({ x: 540, y: 1480, s: .95 }, mo)) + (c[2] < 1.3 ? lectern(540, 1480, .95) : "")); }
 function stageShotNoLect(t, c, mo) { return cam(c[0], c[1], c[2], stage(t) + manoel(t, Object.assign({ x: 540, y: 1480, s: .95 }, mo))); }
 
-scene(0, wt(8), (t, lt) => { const k = ease(pr(t, 1.2, 2.2)); const c = camLerp([540, 700, 1.45], [540, 760, 1.7], k); return stageShot(t, c, { arm: t < 1.2 ? "down" : "open", armPts: armPose("down", "open", ease(pr(t, 1.2, .5))), m: t < .4 ? 0 : undefined, blink: t < .4 ? false : blinkAt(t) }); });
+scene(0, wt(8), (t, lt) => {
+  // capa: céu, o Land Rover subindo atrás dele; ele sério olhando para a câmera, boca fechada no 1º quadro
+  let s = `<rect x="-600" y="-400" width="2280" height="2800" fill="url(#sky)"/>` + `<path d="M560 -200 L900 -200 L1080 1900 L380 1900 Z" fill="url(#beam)" opacity=".6"/>`;
+  s += cloud(150, 760, .8) + cloud(980, 560, .7) + cloud(860, 1250, 1.0);
+  const y = 980 - lt * 40;
+  s += landRover(770, y, .68, -6 + Math.sin(t * 2.5) * 2);
+  for (let i = 0; i < 6; i++) { const a = t * 2 + i; s += P(`M${790 + Math.cos(a) * 230} ${y - 90 + Math.sin(a * 1.3) * 150} l0 -22 M${779 + Math.cos(a) * 230} ${y - 101 + Math.sin(a * 1.3) * 150} l22 0`, "none", 6, `stroke="#fff6c0"`); }
+  const c0 = t < .45;
+  s += manoel(t, { x: 330, y: 1870, s: 1.12, arm: "down", brow: .35, m: c0 ? 0 : undefined, blink: c0 ? false : blinkAt(t), look: [0, 0] });
+  s += cloud(80, 1800, 1.6) + cloud(520, 1840, 1.4) + cloud(980, 1800, 1.6);
+  return s + `<linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient><rect x="0" y="0" width="1080" height="640" fill="url(#scr)"/>`;
+});
 scene(wt(8), wt(16), (t, lt) => { const k = ease(pr(lt, 0, 5)); return cam(540, lerp(980, 880, k), lerp(1.0, 1.2, k), prosperityChurch(t)); });
 scene(wt(16), wt(19), (t, lt) => stageShot(t, MED, { brow: .9, armPts: armPose("down", "open", ease(pr(lt, 0, .4))), look: [-4, 0] }));
 scene(wt(19), wt(22), (t, lt) => { const happy = t >= wt(21); return stageShotNoLect(t, [540, 640, 2.7], { sad: happy ? 0 : 1, brow: happy ? .6 : 0, smile: happy ? 1 : -1, look: happy ? [0, 0] : [0, 6], arm: "down" }); });

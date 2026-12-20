@@ -5,11 +5,13 @@ CFG = { title: [["Você lembra", "blk"], ["da pregação", "blk"], ["de domingo?
 const walk = t => Math.abs(Math.sin(t * 8)) * 12;
 const me = (t, o) => manoel(t, Object.assign({ mic: false, shirt: "#a8b4a2" }, o));
 
-// 0 — capa: ele olhando para a câmera, boca fechada, título completo ("Se alguém.")
+// 0 — capa: no mercado, a irmã da igreja chegando com a pergunta; ele sério olhando para a câmera
 scene(0, wt(7), (t, lt) => {
-  let s = stageShot(t, camLerp([540, 700, 1.45], [540, 720, 1.55], ease(pr(t, .6, .9))), { arm: "open", armPts: armPose("down", "open", ease(pr(t, wt(2), .4))), m: t < .4 ? 0 : undefined, blink: t < .5 ? false : blinkAt(t), brow: .5, look: t > wt(5) ? [-6, -4] : [0, 0] });
-  if (t >= wt(5)) s += bubble(285, 1130, 230, 165, G("scale(.36) translate(-540 -900)", store(t, "OXXO", "#d23b2f", "shelf")), pr(t, wt(5), .3));
-  return s;
+  let w = store(t, "OXXO", "#d23b2f", "shelf");
+  w += lady({ x: 900, y: 1700, s: .82, armPts: POSE.chest, hold: "bible", m: 0, smile: 0, brow: .7, flip: true, look: [-9, 0], blink: blinkAt(t, 1.1) });
+  w += G(`translate(900 760) scale(${1 + Math.sin(t * 4) * .04})`, R(-70, -80, 140, 140, "#fff", 40, 7) + P("M-20 60 L-40 110 L20 60", "#fff", 7) + txt(0, 30, "?", "blk", 110, "#b9842c"));
+  w += manoel(t, Object.assign({ x: 460, y: 1700, s: .95, mic: false, shirt: "#a8b4a2", armPts: POSE.hold, hold: "basket", brow: .45, look: t > wt(2) ? [-3, 0] : [0, 0] }, coverFace(t)));
+  return cam(540, 1050, 1.2, w) + scrim(.6);
 });
 // 1 — Oxxo / hortifruti / Chibata: ele fazendo compras
 scene(wt(7), wt(11), (t, lt) => store(t, "HORTIFRUTI", "#3f8a3a", "fruit") + me(t, { x: 560, y: 1700, s: .9, armPts: POSE.chest, hold: "melon", look: [-8, -2], smile: 1, brow: .4 }));

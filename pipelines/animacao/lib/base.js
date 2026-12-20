@@ -483,3 +483,8 @@ function render(t) {
   document.getElementById("ui").innerHTML = title(t) + captions(t);
 }
 function boot() { buildBlocks(); window.render = render; window.getCues = () => ({ cues: CUES, cuts: SC.map(s => s.t0).filter(x => x > .5), dur: SC[SC.length - 1].t1 }); render(0); }
+
+// faixa escura no alto, para o título da capa ler bem sobre cenário cheio
+function scrim(op = .55) { return `<linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="${op}"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient><rect x="0" y="0" width="1080" height="640" fill="url(#scr)"/>`; }
+// boca fechada e olhos abertos no 1º quadro (capa)
+function coverFace(t) { return t < .45 ? { m: 0, blink: false, look: [0, 0] } : {}; }

@@ -6,8 +6,12 @@ const me = (t, o) => manoel(t, Object.assign({ mic: false, shirt: "#a8b4a2" }, o
 const fulano = o => person(Object.assign({ shirt: "#e8b04a", glasses: false, skin: "#e9b98f", pants: "#2f3a4a" }, o));
 const room = () => `<rect x="-600" y="-400" width="2280" height="2800" fill="#e9e2d2"/>` + `<rect x="-600" y="1380" width="2280" height="1200" fill="#b98a56"/>` + P("M-600 1380 L1680 1380", "none", 7);
 
-// 0 — capa ("Eu fui pesquisar se tinha")
-scene(0, wt(5), (t, lt) => stageShot(t, camLerp([540, 700, 1.45], [540, 740, 1.6], ease(pr(t, 1.0, 1.6))), { arm: "down", armPts: armPose("down", "chin", ease(pr(t, wt(2), .4))), m: t < .4 ? 0 : undefined, blink: t < .5 ? false : blinkAt(t), brow: .5, look: t > wt(2) ? [4, -6] : [0, 0] }));
+// 0 — capa: ele erguendo um copo d'água, computador da pesquisa atrás, sério olhando para a câmera
+scene(0, wt(5), (t, lt) => {
+  let w = room() + R(-100, 1180, 1280, 40, "#8a5a3a", 8, 7) + computer(720, 1160, 1.0, (t * 2 % 1) < .5 ? "|" : "");
+  w += manoel(t, Object.assign({ x: 400, y: 1740, s: 1.0, mic: false, shirt: "#a8b4a2", armPts: POSE.show, hold: "glass", brow: .35, look: [0, 0] }, coverFace(t)));
+  return cam(540, 1050, 1.12, w) + scrim(.5);
+});
 // 1 — no computador: "alguma doença no planeta que faz mal a pessoa tomar água"
 const Q1 = "doença que faz mal tomar água?";
 scene(wt(5), wt(16), (t, lt) => {
