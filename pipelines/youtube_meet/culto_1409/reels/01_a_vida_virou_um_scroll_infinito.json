@@ -1,0 +1,53 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1409/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "music_db": -13,
+ "channel": "Seu Missias",
+ "end_line": "Assista a pregação",
+ "end_word": "completa",
+ "slug": "01_a_vida_virou_um_scroll_infinito",
+ "layout": "mid",
+ "card_w": 900,
+ "card_y": 560,
+ "caption_y": 1560,
+ "title_y": 235,
+ "card_src": 190,
+ "src_h": 720,
+ "sr": true,
+ "sr_threads": 2,
+ "grain": 5.0,
+ "blks": [
+  "virou",
+  "solo"
+ ],
+ "from": "Você está num scroll infinito aí,",
+ "to": "receber a semente.",
+ "title_stack": [
+  [
+   "A vida virou",
+   "s"
+  ],
+  [
+   "um scroll",
+   "i"
+  ],
+  [
+   "infinito.",
+   "b"
+  ]
+ ],
+ "emph": [
+  "infinito.",
+  "dopamina,",
+  "espinho.",
+  "solo?",
+  "semente.",
+  "solo"
+ ],
+ "cta": [
+  "Quanto tempo você rola a tela por dia?",
+  "Comenta *SCROLL*."
+ ],
+ "cover_at": 24.5,
+ "out": "/home/user/editar_videos/brutos/missias_1220/entrega/curtos/01_a_vida_virou_um_scroll_infinito.mp4"
+}

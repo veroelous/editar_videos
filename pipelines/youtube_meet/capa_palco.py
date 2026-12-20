@@ -44,13 +44,16 @@ def score(img):
 
 rows = []
 for f in sys.argv[2:]:
-    R = json.load(open(f)); SRC, TRK, SEG, SPEECH = segs_of(R); cands = []
+    R = json.load(open(f)); SRC, TRK, SEG, SPEECH = segs_of(R); cands = []; PLAN_ = json.load(open(R["plan"]))
+    SW, SH_ = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", SRC],
+                                       capture_output=True, text=True).stdout.strip().split(",")[:2]); KS = SW / 1920
     for u in np.arange(0.5, min(SPEECH - 0.5, 60.0), 0.5):
         ts = next((s0 + (u - oo) for s0, s1, oo in SEG if u < oo + (s1 - s0)), None)
         if ts is None: continue
         i = ts / TRK["dt"]; n = np.arange(len(TRK["x"])); x = float(np.interp(i, n, TRK["x"])); y = float(np.interp(i, n, TRK["y"]))
-        cx, cy, s = int(x), int(y + 90), 300
-        b = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{ts:.3f}", "-i", SRC, "-frames:v", "1", "-vf", f"crop={s}:{s}:{max(0, min(1920 - s, cx - s // 2))}:{max(0, min(1080 - s, cy - s // 2))}",
+        # cover_crop (plano): [dy, lado] em px da fonte real; o track está em coordenadas 1920x1080
+        dy, s = PLAN_.get("cover_crop", [90 * KS, 300 * KS]); cx, cy, s = int(x * KS), int(y * KS + dy), int(s)
+        b = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{ts:.3f}", "-i", SRC, "-frames:v", "1", "-vf", f"crop={s}:{s}:{max(0, min(SW - s, cx - s // 2))}:{max(0, min(SH_ - s, cy - s // 2))}",
                             "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
         if len(b) < s * s * 3: continue
         im = Image.frombytes("RGB", (s, s), b[:s * s * 3]); sc = score(im.resize((600, 600)))

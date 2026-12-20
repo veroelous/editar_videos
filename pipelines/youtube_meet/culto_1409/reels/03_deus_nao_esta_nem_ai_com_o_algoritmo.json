@@ -1,0 +1,55 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1409/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "music_db": -13,
+ "channel": "Seu Missias",
+ "end_line": "Assista a pregação",
+ "end_word": "completa",
+ "slug": "03_deus_nao_esta_nem_ai_com_o_algoritmo",
+ "layout": "mid",
+ "card_w": 900,
+ "card_y": 560,
+ "caption_y": 1560,
+ "title_y": 235,
+ "card_src": 190,
+ "src_h": 720,
+ "sr": true,
+ "sr_threads": 2,
+ "grain": 5.0,
+ "blks": [
+  "substitui",
+  "rapido",
+  "algoritmo",
+  "hb138"
+ ],
+ "from": "É um processo, assim como é um processo para o exercício,",
+ "to": "vai continuar sendo.",
+ "title_stack": [
+  [
+   "Deus não está",
+   "s"
+  ],
+  [
+   "nem aí com",
+   "i"
+  ],
+  [
+   "o algoritmo.",
+   "b"
+  ]
+ ],
+ "emph": [
+  "processo",
+  "rápidos.",
+  "segundos,",
+  "infinito.",
+  "algoritmo.",
+  "mesmo."
+ ],
+ "cta": [
+  "Você pula o vídeo se demorar 3 segundos?",
+  "Comenta *PACIÊNCIA*."
+ ],
+ "cover_at": 46.0,
+ "out": "/home/user/editar_videos/brutos/missias_1220/entrega/curtos/03_deus_nao_esta_nem_ai_com_o_algoritmo.mp4"
+}

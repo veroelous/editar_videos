@@ -198,6 +198,22 @@ def stage_track():
     from scipy.ndimage import median_filter, gaussian_filter1d
     seg = vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(
         base_options=BaseOptions(model_asset_path=f"{MODELS}/selfie_multiclass.tflite"), output_category_mask=True))
+    if PLAN.get("track_mode") == "det":   # plano geral, pregador pequeno: detector em ladrilhos (person_det.py)
+        from person_det import PersonDet
+        D = PersonDet(MODELS, band=tuple(PLAN.get("track_band", (0.19, 0.72))))
+        p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", SRC, "-vf", "fps=0.5,scale=1280:720", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        xs, ys, px = [], [], None
+        while True:
+            b = p.stdout.read(1280 * 720 * 3)
+            if len(b) < 1280 * 720 * 3: break
+            r = D(np.frombuffer(b, np.uint8).reshape(720, 1280, 3), px)
+            if r: px = r[0]; xs.append(1.5 * r[0]); ys.append(1.5 * r[1])
+            else: xs.append(np.nan); ys.append(np.nan)
+            if len(xs) % 200 == 0: print("track", len(xs), flush=True)
+        xs, ys = np.array(xs), np.array(ys); ok = ~np.isnan(xs); idx = np.arange(len(xs)); print("detectado", int(ok.sum()), "/", len(xs))
+        xs = np.interp(idx, idx[ok], xs[ok]); ys = np.interp(idx, idx[ok], ys[ok])
+        xs = gaussian_filter1d(median_filter(xs, 5), 1.5); ys = gaussian_filter1d(median_filter(ys, 5), 1.5)
+        json.dump({"dt": 2.0, "x": xs.round(1).tolist(), "y": ys.round(1).tolist()}, open(f"{WK}/track.json", "w")); print("track", len(xs)); return
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", SRC, "-vf", "fps=0.5,scale=960:540", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     xs, ys = [], []
     while True:
@@ -230,6 +246,7 @@ if MODE == "prep":
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{WK}/cams.txt", "-c", "copy", f"{WK}/cam.mp4"], check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{WK}/auds.txt", "-c", "copy", f"{WK}/aud_raw.wav"], check=True)
     chain = "highpass=f=90,afftdn=nf=-28:nr=10,acompressor=threshold=-22dB:ratio=3:attack=6:release=120:makeup=2"
+    if PLAN.get("voice_pre"): chain = PLAN["voice_pre"] + "," + chain   # ex.: adeclip (áudio de live saturado)
     if PLAN.get("voice_eq"): chain += "," + PLAN["voice_eq"]   # ex.: clarear voz abafada (aexciter + highshelf)
     m = subprocess.run(["ffmpeg", "-hide_banner", "-i", f"{WK}/aud_raw.wav", "-af", chain + ",loudnorm=I=-16:TP=-1.5:LRA=7:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
     js = json.loads(m[m.rfind("{"):m.rfind("}") + 1])
@@ -365,6 +382,7 @@ def wide_frame(t):
 # ------------------------------------------------------------------ layout "palco": tela cheia + gráficos por cima
 if STAGE:
     st.FX = 960
+    if PLAN.get("grain") or PLAN.get("light_leak"): import motion as MO, pro as PRO
     TRK = json.load(open(f"{WK}/track.json")) if os.path.exists(f"{WK}/track.json") else None
     def frac(t, f, dur=0.9):
         import bisect
@@ -404,7 +422,7 @@ if STAGE:
         if _sd["k"] != k or _sd["f"] != fi:
             if _sd["p"]: _sd["p"].kill()
             if _sd["k"] is not None and _sd["k"] != k and _sd["img"] is not None: _sd["prev"] = (_sd["img"], r["o"])
-            _sd["p"] = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{r['s'] + fi / FPS:.3f}", "-i", SRC, "-vf", f"fps={FPS},scale=1920:1080:flags=bicubic",
+            _sd["p"] = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{r['s'] + fi / FPS:.3f}", "-i", SRC, "-vf", f"fps={FPS}," + PLAN.get("src_vf", "scale=1920:1080:flags=bicubic"),
                                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE); _sd["k"] = k
         b = _sd["p"].stdout.read(W * H * 3); _sd["f"] = fi + 1
         im = Image.frombytes("RGB", (W, H), b) if len(b) == W * H * 3 else (_sd["img"] or Image.new("RGB", (W, H)))
@@ -417,6 +435,7 @@ if STAGE:
         tb = int(t // ZP); u = eio(pr(t, tb * ZP, 2.4)); z = ZT[(tb - 1) % len(ZT)] + (ZT[tb % len(ZT)] - ZT[(tb - 1) % len(ZT)]) * u
         for s0, s1 in PUNCH:
             if s0 - 0.8 <= t <= s1 + 1.6: z *= 1 + 0.07 * eio(pr(t, s0 - 0.8, 0.9)) * (1 - eio(pr(t, s1 + 0.4, 1.2)))
+        if PLAN.get("pull_open") and t < 2.2: z *= 1 + (PLAN["pull_open"] - 1) * (1 - eio(pr(t, 0.15, 2.0)))   # pull back na abertura
         return z
     def render_stage(t):
         box, alpha, s1 = layout(t)
@@ -434,6 +453,10 @@ if STAGE:
             bl = im.resize((384, 216), Image.BILINEAR).filter(ImageFilter.GaussianBlur(4)).resize((W, H), Image.BILINEAR)
             im = Image.blend(im, Image.blend(bl, Image.new("RGB", (W, H)), 0.55), df)
         out = im.convert("RGBA"); out.alpha_composite(VIG)
+        if PLAN.get("grain"): out = MO.grain(out, t, PLAN["grain"], fps=FPS)   # grão de filme (disfarça a compressão da live)
+        if PLAN.get("light_leak"):   # vazamento de luz quente atravessando o quadro na entrada de cada capítulo
+            for e in EV:
+                if e["k"] == "chapter" and e["t0"] - 0.3 <= t <= e["t0"] + 0.7: out = PRO.light_leak(out, t, e["t0"] - 0.3, 1.0)
         if cf > 0.01:
             st.CX0, st.CX1 = (1030, 1810) if sd == "R" else (110, 890); st.CMID = (st.CX0 + st.CX1) / 2
             from PIL import ImageFilter   # vidro: desfoque + sombra do lado do painel

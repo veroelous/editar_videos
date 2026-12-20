@@ -12,6 +12,8 @@ O 1º quadro é a capa (título empilhado já completo). Mesmo reel.json do reel
            "Assista o estudo completo no canal" + botão Inscreva-se (≥ 2,5 s); end_line: troca "Assista o estudo"
   srcfx: [[t0, t1, filtro]] filtro ffmpeg na fonte por trecho (ex.: miniatura do Meet ampliada para 1920x1080)
   framed: true → rosto num cartão (câmera fraca, ex.: Meet) em vez de tela cheia; fundo = o próprio quadro desfocado
+  card_src / src_h / sr / grain (20/12/2026, fonte 720p de palco largo): cartão fechado com card_src px da fonte original,
+          ampliado por super-resolução x4 (Real-ESRGAN, ../reels_meet/sr.py); grain = grão de filme (motion.grain).
   layout: "mid" (pedido do Manoel, 14/12/2026) → vídeo no meio (cartão), título FIXO em cima o tempo todo, legenda embaixo
           do cartão (sem frases empilhadas por cima do rosto). card_w/card_y/caption_y/title_y ajustam as posições.
 Uso: reel_palco2.py <reel.json> [cover | sheet]"""
@@ -154,6 +156,25 @@ def fine_track():
         model_asset_path="/tmp/claude-0/-home-user-editar-videos/0ca601e2-5ead-5526-97c2-0a2240f4e1d5/scratchpad/models/selfie_multiclass.tflite"),
         output_category_mask=True))
     segs = []
+    if PLAN.get("track_mode") == "det":   # plano geral (pregador pequeno): detector em ladrilhos, ver person_det.py
+        from person_det import PersonDet
+        D = PersonDet("/tmp/claude-0/-home-user-editar-videos/0ca601e2-5ead-5526-97c2-0a2240f4e1d5/scratchpad/models", band=tuple(PLAN.get("track_band", (0.19, 0.72))))
+        for s0, s1, _ in SEG:
+            p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{s0:.3f}", "-t", f"{s1 - s0 + 0.4:.3f}", "-i", SRC, "-vf", f"{pre(s0)}fps={1 / FDT},scale=1280:720",
+                                  "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+            xs, ys, px = [], [], person_coarse(s0)[0] / 1.5
+            while True:
+                b = p.stdout.read(1280 * 720 * 3)
+                if len(b) < 1280 * 720 * 3: break
+                r = D(np.frombuffer(b, np.uint8).reshape(720, 1280, 3), px)
+                if r: px = r[0]; xs.append(1.5 * r[0]); ys.append(1.5 * r[1])
+                else: xs.append(np.nan); ys.append(np.nan)
+            xs, ys = np.array(xs), np.array(ys); ok = ~np.isnan(xs); idx = np.arange(len(xs)); miss = (~ok).astype(int).tolist()
+            if ok.sum() == 0: cx, cy = person_coarse((s0 + s1) / 2); xs[:] = cx; ys[:] = cy
+            else: xs = np.interp(idx, idx[ok], xs[ok]); ys = np.interp(idx, idx[ok], ys[ok])
+            if len(xs) > 4: xs = gaussian_filter1d(median_filter(xs, 3), 2.0); ys = gaussian_filter1d(median_filter(ys, 5), 3.0)
+            segs.append(dict(s0=s0, x=xs.round(1).tolist(), y=ys.round(1).tolist(), miss=miss))
+        json.dump({"key": key, "segs": segs}, open(cache, "w")); return segs
     for s0, s1, _ in SEG:
         p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{s0:.3f}", "-t", f"{s1 - s0 + 0.4:.3f}", "-i", SRC, "-vf", f"{pre(s0)}fps={1 / FDT},scale=960:540",
                               "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
@@ -241,14 +262,24 @@ def frame_crop(im, ts, z):
     return out, hx, hy
 
 CW, CY = R.get("card_w", 940), R.get("card_y", 250)   # cartão do rosto (modo framed)
+CSRC = R.get("card_src"); SRC_H = R.get("src_h", 1080)   # fonte 720p: src_h=720
+UPS = None
+if R.get("sr") and MODE in ("render", "sheet", "cover"):
+    sys.path.insert(0, "/home/user/editar_videos/pipelines/reels_meet"); from sr import Upscaler
+    UPS = Upscaler("/tmp/claude-0/-home-user-editar-videos/0ca601e2-5ead-5526-97c2-0a2240f4e1d5/scratchpad/models", threads=R.get("sr_threads", 2))
 _cmask = Image.new("L", (CW, CW), 0); ImageDraw.Draw(_cmask).rounded_rectangle([0, 0, CW - 1, CW - 1], radius=34, fill=255)
 _csh = Image.new("L", (W, H), 0); ImageDraw.Draw(_csh).rounded_rectangle([(W - CW) // 2 - 6, CY + 18, (W + CW) // 2 + 6, CY + CW + 30], radius=40, fill=170)
 _csh = _csh.filter(ImageFilter.GaussianBlur(28))
 def framed_img(im, ts, z):
     """Câmera fraca: rosto num cartão quadrado de cantos suaves, fundo = o mesmo quadro desfocado e escuro."""
     px, py = person(ts); zf = 1 + (z - 1) * 0.35; S = SH / zf
-    x0 = min(max(px - S / 2, 0), SW - S); y0 = min(max(py - 0.10 * S, 0), SH - S)
-    card = im.resize((CW, CW), Image.LANCZOS, box=(x0, y0, x0 + S, y0 + S)).filter(ImageFilter.UnsharpMask(radius=2, percent=50, threshold=2))
+    if CSRC: S = CSRC * SH / SRC_H / (1 + (z - 1) * 0.3)   # palco largo: cartão bem mais fechado (card_src = lado em px da fonte original)
+    x0 = min(max(px - S / 2, 0), SW - S); y0 = min(max(py - 0.12 * S, 0), SH - S)
+    if UPS is not None:   # super-resolução x4 (Real-ESRGAN) do recorte na resolução original da fonte
+        n_ = max(16, int(round(S * SRC_H / SH)))
+        small = im.resize((n_, n_), Image.BOX, box=(x0, y0, x0 + S, y0 + S))
+        card = Image.fromarray(UPS(np.asarray(small))).resize((CW, CW), Image.LANCZOS)
+    else: card = im.resize((CW, CW), Image.LANCZOS, box=(x0, y0, x0 + S, y0 + S)).filter(ImageFilter.UnsharpMask(radius=2, percent=50, threshold=2))
     bw = SH * W / H; bx = min(max(px - bw / 2, 0), SW - bw)
     bg = im.resize((54, 96), Image.BILINEAR, box=(bx, 0, bx + bw, SH)).filter(ImageFilter.GaussianBlur(3)).resize((W, H), Image.BICUBIC)
     bg = Image.blend(bg, Image.new("RGB", (W, H), (16, 16, 18)), 0.62)
@@ -335,7 +366,7 @@ def sub_button(L, t, t0, cx, cy):
 
 def channel_end(L, t):
     if not CHN or t < T_CH: return
-    items = [(T_CH, R.get("end_line", "Assista o estudo"), "s", 0), (T_CH + 0.3, "completo", "i", -40), (T_CH + 0.6, "no canal.", "b", 30)]
+    items = [(T_CH, R.get("end_line", "Assista o estudo"), "s", 0), (T_CH + 0.3, R.get("end_word", "completo"), "i", -40), (T_CH + 0.6, "no canal.", "b", 30)]
     stack_phrase(L, items, t, W / 2, 930, ink=INK, accent=GOLD, small=58, big=150)
     kk = " ".join(f"{CHN.upper()} · YOUTUBE"); f = F("Inter-SemiBold", 28); d = ImageDraw.Draw(L); al = int(225 * eo(pr(t, T_CH, 0.4)))
     d.text((W / 2 - tw(kk, f) / 2, 820), kk, font=f, fill=(235, 225, 205, al)); d.line([(W / 2 - 40, 868), (W / 2 + 40, 868)], fill=GOLD + (al,), width=3)
@@ -367,6 +398,8 @@ def render(t):
         elif C.getbbox():
             hm = hands(base, t); capd = img.copy(); capd.alpha_composite(C)
             img = Image.composite(img, capd, hm)
+    if R.get("grain"):   # grão de filme (motion.grain): disfarça a compressão da live
+        import motion as MO; img = MO.grain(img, t, R["grain"], fps=FPS)
     out = img.convert("RGB")
     for tf, kind in FLASH: out = flash(out, t, tf, kind)
     if t > TOTAL - 0.45: out = Image.blend(BLACK, out, max(0.0, (TOTAL - t) / 0.45))
@@ -392,7 +425,7 @@ for j, (s0, s1, _) in enumerate(SEG):
     inp += ["-ss", f"{s0:.3f}", "-t", f"{s1 - s0:.3f}", "-i", SRC]
     fl.append(f"[{j}:a]aresample=48000,afade=t=in:d=0.03,afade=t=out:st={s1 - s0 - 0.04:.3f}:d=0.04[a{j}]")
 chain = (";".join(fl) + ";" + "".join(f"[a{j}]" for j in range(len(SEG))) + f"concat=n={len(SEG)}:v=0:a=1,adelay={int(HOLD * 1000)}|{int(HOLD * 1000)},apad=pad_dur={TAIL},"
-         "highpass=f=90,afftdn=nf=-28:nr=10,acompressor=threshold=-22dB:ratio=3:attack=6:release=120:makeup=2," + (PLAN["voice_eq"] + "," if PLAN.get("voice_eq") else "") + "loudnorm=I=-14:TP=-1.5:LRA=7,"
+         + (PLAN["voice_pre"] + "," if PLAN.get("voice_pre") else "") + "highpass=f=90,afftdn=nf=-28:nr=10,acompressor=threshold=-22dB:ratio=3:attack=6:release=120:makeup=2," + (PLAN["voice_eq"] + "," if PLAN.get("voice_eq") else "") + "loudnorm=I=-14:TP=-1.5:LRA=7,"
          f"atempo={SPEED}[out]")
 subprocess.run(["ffmpeg", "-v", "error", "-y"] + inp + ["-filter_complex", chain, "-map", "[out]", "-ac", "2", "-ar", "48000", f"{TMP}/voz.wav"], check=True)
 import soundfile as sf

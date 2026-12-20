@@ -1,0 +1,55 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1409/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "music_db": -13,
+ "channel": "Seu Missias",
+ "end_line": "Assista a pregação",
+ "end_word": "completa",
+ "slug": "02_jesus_nao_subiu_ao_ceu_de_land_rover",
+ "layout": "mid",
+ "card_w": 900,
+ "card_y": 560,
+ "caption_y": 1560,
+ "title_y": 235,
+ "card_src": 190,
+ "src_h": 720,
+ "sr": true,
+ "sr_threads": 2,
+ "grain": 5.0,
+ "blks": [
+  "teologia",
+  "heroi",
+  "morrer"
+ ],
+ "from": "E aí tem gente que gosta da prosperidade.",
+ "to": "vida eterna com Jesus.",
+ "title_stack": [
+  [
+   "Jesus não subiu",
+   "s"
+  ],
+  [
+   "ao céu de",
+   "i"
+  ],
+  [
+   "Land Rover.",
+   "b"
+  ]
+ ],
+ "emph": [
+  "prosperidade.",
+  "palavra.",
+  "cruz.",
+  "Rover.",
+  "helicóptero.",
+  "morrer.",
+  "eterna"
+ ],
+ "cta": [
+  "O que te prometeram por seguir Jesus?",
+  "Comenta *CRUZ*."
+ ],
+ "cover_at": 34.0,
+ "out": "/home/user/editar_videos/brutos/missias_1220/entrega/curtos/02_jesus_nao_subiu_ao_ceu_de_land_rover.mp4"
+}

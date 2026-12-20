@@ -1,0 +1,70 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1409/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "music_db": -13,
+ "channel": "Seu Missias",
+ "end_line": "Assista a pregação",
+ "end_word": "completa",
+ "slug": "04_comecou_com_20_reais",
+ "layout": "mid",
+ "card_w": 900,
+ "card_y": 560,
+ "caption_y": 1560,
+ "title_y": 235,
+ "card_src": 190,
+ "src_h": 720,
+ "sr": true,
+ "sr_threads": 2,
+ "grain": 5.0,
+ "blks": [
+  "tigrinho",
+  "empresa",
+  "gerente",
+  "blindado"
+ ],
+ "from": "Joguinho do Tigrinho.",
+ "to": "com meditação da palavra, dia e noite.",
+ "skip": [
+  [
+   "Abre um parênteses aqui para.",
+   "do jeito que ela vive hoje te roubando do evangelho."
+  ],
+  [
+   "eu atendo",
+   "Um outro caso:"
+  ],
+  [
+   "E o salto que ele vai pegar",
+   "já viu um caso assim também."
+  ]
+ ],
+ "title_stack": [
+  [
+   "Começou com",
+   "s"
+  ],
+  [
+   "20 reais.",
+   "i"
+  ],
+  [
+   "Virou 300 mil.",
+   "b"
+  ]
+ ],
+ "emph": [
+  "Tigrinho.",
+  "dinheiro,",
+  "jogo.",
+  "reais.",
+  "assim.",
+  "cuidado,",
+  "blindado,"
+ ],
+ "cta": [
+  "Você conhece alguém preso nas bets?",
+  "Comenta *LIVRE*."
+ ],
+ "cover_at": 28.5,
+ "out": "/home/user/editar_videos/brutos/missias_1220/entrega/curtos/04_comecou_com_20_reais.mp4"
+}

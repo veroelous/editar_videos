@@ -1,0 +1,52 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1409/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "music_db": -13,
+ "channel": "Seu Missias",
+ "end_line": "Assista a pregação",
+ "end_word": "completa",
+ "slug": "05_academia_so_no_domingo",
+ "layout": "mid",
+ "card_w": 900,
+ "card_y": 560,
+ "caption_y": 1560,
+ "title_y": 235,
+ "card_src": 190,
+ "src_h": 720,
+ "sr": true,
+ "sr_threads": 2,
+ "grain": 5.0,
+ "blks": [
+  "c6",
+  "academia"
+ ],
+ "from": "tem uma galera aqui que gosta de academia,",
+ "to": "E vai embora.",
+ "title_stack": [
+  [
+   "Academia",
+   "s"
+  ],
+  [
+   "só no",
+   "i"
+  ],
+  [
+   "domingo?",
+   "b"
+  ]
+ ],
+ "emph": [
+  "academia,",
+  "leão,",
+  "Nunca,",
+  "domingo,",
+  "embora."
+ ],
+ "cta": [
+  "Quantos dias você abre a Bíblia na semana?",
+  "Comenta *BÍBLIA*."
+ ],
+ "cover_at": 25.0,
+ "out": "/home/user/editar_videos/brutos/missias_1220/entrega/curtos/05_academia_so_no_domingo.mp4"
+}

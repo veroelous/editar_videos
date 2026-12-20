@@ -1,0 +1,55 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1409/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "music_db": -13,
+ "channel": "Seu Missias",
+ "end_line": "Assista a pregação",
+ "end_word": "completa",
+ "slug": "06_jesus_nao_faz_mal_a_ninguem",
+ "layout": "mid",
+ "card_w": 900,
+ "card_y": 560,
+ "caption_y": 1560,
+ "title_y": 235,
+ "card_src": 190,
+ "src_h": 720,
+ "sr": true,
+ "sr_threads": 2,
+ "grain": 5.0,
+ "blks": [
+  "jo414",
+  "agua",
+  "naofaz",
+  "coca"
+ ],
+ "from": "Eu fui pesquisar se tinha",
+ "to": "Era o certo.",
+ "title_stack": [
+  [
+   "Jesus",
+   "s"
+  ],
+  [
+   "não faz mal",
+   "i"
+  ],
+  [
+   "a ninguém.",
+   "b"
+  ]
+ ],
+ "emph": [
+  "água.",
+  "água",
+  "ninguém.",
+  "ninguém,",
+  "vida?",
+  "mal."
+ ],
+ "cta": [
+  "Quem precisa beber dessa água hoje?",
+  "Comenta *ÁGUA*."
+ ],
+ "cover_at": 55.0,
+ "out": "/home/user/editar_videos/brutos/missias_1220/entrega/curtos/06_jesus_nao_faz_mal_a_ninguem.mp4"
+}

@@ -1,0 +1,1526 @@
+{
+ "id": "culto1409",
+ "proj": "/home/user/editar_videos/brutos/missias_1220",
+ "src": "/home/user/editar_videos/brutos/missias_1220/src/culto.mp4",
+ "audio_only": false,
+ "segs": {
+  "1": 0.0
+ },
+ "layout": "stage",
+ "max_dur": {
+  "c_": 13.0,
+  "c_flow": 22.0,
+  "c_list": 22.0,
+  "c_versus": 16.0,
+  "c_verse": 18.0,
+  "c_counter": 16.0,
+  "f_": 6.5,
+  "f_verse": 10.0
+ },
+ "fps": 26.08695652173913,
+ "speed": 1.15,
+ "gap": 999.0,
+ "fade_in": 1.0,
+ "fade_out": 2.5,
+ "part_crf": 21,
+ "tfile": {
+  "1": "fonte_fix.json"
+ },
+ "tag": "Pregação · meditar na palavra",
+ "cold_title": "Quem não medita na palavra…?",
+ "src_w": 1920,
+ "src_h": 1080,
+ "stage_ymax": 0.93,
+ "hook_maxword": 0.7,
+ "hook_gap": 0.45,
+ "stage_zooms": [
+  1.55,
+  1.75,
+  1.55,
+  1.95
+ ],
+ "track_mode": "det",
+ "track_band": [
+  0.19,
+  0.72
+ ],
+ "cover_crop": [
+  38,
+  110
+ ],
+ "src_vf": "hqdn3d=2:1.5:6:6,scale=1920:1080:flags=lanczos,cas=0.55,eq=contrast=1.06:saturation=1.08:gamma=0.98",
+ "grain": 0,
+ "light_leak": true,
+ "pull_open": 1.35,
+ "voice_pre": "adeclip=window=55:overlap=75:arorder=8:threshold=10",
+ "voice_eq": "aexciter=amount=1.5:drive=6:blend=0:freq=2200:ceil=12000,equalizer=f=3200:t=q:w=1.2:g=4,highshelf=f=4500:g=6,equalizer=f=350:t=q:w=1:g=-3",
+ "fix": {
+  "Manuel,": "Manoel,",
+  "ruinando,": "ruminando,",
+  "Pátimos": "Patmos",
+  "paliho": "Palio",
+  "Enchada.": "Enxada.",
+  "Aar": "Arar",
+  "Ssurre": "Sussurre",
+  "ragar?": "hagah?",
+  "sonâmbolo.": "sonâmbulo.",
+  "Ardouta": "Outra",
+  "cinos.": "cinco.",
+  "incomum?": "em comum?",
+  "matéria.": "matada.",
+  "salvo": "Salmo",
+  "oxo,": "Oxxo,",
+  "dinheirin": "dinheirinho",
+  "topem": "entopem",
+  "Vol": "Volta"
+ },
+ "punch": [],
+ "spans": [
+  [
+   1,
+   3240,
+   3252,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   2054,
+   2110,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   3697,
+   3706,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   3735,
+   3754,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   5268,
+   5307,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   2147,
+   2176,
+   "hook",
+   "stage"
+  ],
+  [
+   "card",
+   4.2,
+   "intro"
+  ],
+  [
+   1,
+   644,
+   660,
+   "c1",
+   "stage"
+  ],
+  [
+   1,
+   661,
+   758,
+   "sl1",
+   "stage"
+  ],
+  [
+   1,
+   759,
+   779,
+   "js18",
+   "stage"
+  ],
+  [
+   1,
+   811,
+   811,
+   "js18",
+   "stage"
+  ],
+  [
+   1,
+   812,
+   894,
+   "cta",
+   "stage"
+  ],
+  [
+   1,
+   950,
+   1014,
+   "c2",
+   "stage"
+  ],
+  [
+   1,
+   1015,
+   1063,
+   "coach",
+   "stage"
+  ],
+  [
+   1,
+   1064,
+   1164,
+   "teologia",
+   "stage"
+  ],
+  [
+   1,
+   1165,
+   1214,
+   "heroi",
+   "stage"
+  ],
+  [
+   1,
+   1215,
+   1276,
+   "morrer",
+   "stage"
+  ],
+  [
+   1,
+   1277,
+   1277,
+   "c3",
+   "stage"
+  ],
+  [
+   1,
+   1278,
+   1375,
+   "hagah",
+   "stage"
+  ],
+  [
+   1,
+   1376,
+   1478,
+   "rumina",
+   "stage"
+  ],
+  [
+   1,
+   1479,
+   1567,
+   "segunda",
+   "stage"
+  ],
+  [
+   1,
+   1568,
+   1584,
+   "ruminar",
+   "stage"
+  ],
+  [
+   1,
+   1585,
+   1635,
+   "c4",
+   "stage"
+  ],
+  [
+   1,
+   1636,
+   1685,
+   "mt13",
+   "stage"
+  ],
+  [
+   1,
+   1695,
+   1757,
+   "terra",
+   "stage"
+  ],
+  [
+   1,
+   1758,
+   1892,
+   "c5",
+   "stage"
+  ],
+  [
+   1,
+   1900,
+   1946,
+   "c5",
+   "stage"
+  ],
+  [
+   1,
+   1947,
+   1978,
+   "semente",
+   "stage"
+  ],
+  [
+   1,
+   1979,
+   2037,
+   "fundo",
+   "stage"
+  ],
+  [
+   1,
+   2038,
+   2140,
+   "lembra",
+   "stage"
+  ],
+  [
+   1,
+   2141,
+   2176,
+   "logica",
+   "stage"
+  ],
+  [
+   1,
+   2177,
+   2366,
+   "vida",
+   "stage"
+  ],
+  [
+   1,
+   2367,
+   2403,
+   "c6",
+   "stage"
+  ],
+  [
+   1,
+   2404,
+   2534,
+   "academia",
+   "stage"
+  ],
+  [
+   1,
+   2535,
+   2546,
+   "c7",
+   "stage"
+  ],
+  [
+   1,
+   2547,
+   2644,
+   "info",
+   "stage"
+  ],
+  [
+   1,
+   2645,
+   2785,
+   "dopamina",
+   "stage"
+  ],
+  [
+   1,
+   2786,
+   2818,
+   "inimigo",
+   "stage"
+  ],
+  [
+   1,
+   2819,
+   2936,
+   "scroll",
+   "stage"
+  ],
+  [
+   1,
+   2937,
+   3040,
+   "netflix",
+   "stage"
+  ],
+  [
+   1,
+   3041,
+   3092,
+   "presenca",
+   "stage"
+  ],
+  [
+   1,
+   3093,
+   3147,
+   "js18b",
+   "stage"
+  ],
+  [
+   1,
+   3148,
+   3227,
+   "tiktok",
+   "stage"
+  ],
+  [
+   1,
+   3228,
+   3335,
+   "virou",
+   "stage"
+  ],
+  [
+   1,
+   3336,
+   3439,
+   "solo",
+   "stage"
+  ],
+  [
+   1,
+   3440,
+   3453,
+   "c8",
+   "stage"
+  ],
+  [
+   1,
+   3454,
+   3515,
+   "intencional",
+   "stage"
+  ],
+  [
+   1,
+   3516,
+   3679,
+   "agenda",
+   "stage"
+  ],
+  [
+   1,
+   3680,
+   3809,
+   "perdendo",
+   "stage"
+  ],
+  [
+   1,
+   3810,
+   3898,
+   "vencedor",
+   "stage"
+  ],
+  [
+   1,
+   3899,
+   3946,
+   "ressuscitou",
+   "stage"
+  ],
+  [
+   1,
+   3947,
+   4240,
+   "c9",
+   "stage"
+  ],
+  [
+   1,
+   4241,
+   4291,
+   "veio",
+   "stage"
+  ],
+  [
+   1,
+   4292,
+   4377,
+   "jo414",
+   "stage"
+  ],
+  [
+   1,
+   4378,
+   4443,
+   "agua",
+   "stage"
+  ],
+  [
+   1,
+   4444,
+   4457,
+   "naofaz",
+   "stage"
+  ],
+  [
+   1,
+   4458,
+   4669,
+   "coca",
+   "stage"
+  ],
+  [
+   1,
+   4670,
+   4742,
+   "expor",
+   "stage"
+  ],
+  [
+   1,
+   4743,
+   4822,
+   "arado",
+   "stage"
+  ],
+  [
+   1,
+   4823,
+   4903,
+   "sl13",
+   "stage"
+  ],
+  [
+   1,
+   4904,
+   4904,
+   "c10",
+   "stage"
+  ],
+  [
+   1,
+   4905,
+   4971,
+   "encher",
+   "stage"
+  ],
+  [
+   1,
+   4972,
+   5103,
+   "atividade",
+   "stage"
+  ],
+  [
+   1,
+   5104,
+   5254,
+   "substitui",
+   "stage"
+  ],
+  [
+   1,
+   5255,
+   5255,
+   "c11",
+   "stage"
+  ],
+  [
+   1,
+   5256,
+   5286,
+   "rapido",
+   "stage"
+  ],
+  [
+   1,
+   5287,
+   5307,
+   "algoritmo",
+   "stage"
+  ],
+  [
+   1,
+   5308,
+   5325,
+   "hb138",
+   "stage"
+  ],
+  [
+   1,
+   5326,
+   5393,
+   "cantar",
+   "stage"
+  ],
+  [
+   1,
+   5426,
+   5540,
+   "cantar",
+   "stage"
+  ],
+  [
+   1,
+   5541,
+   5541,
+   "c12",
+   "stage"
+  ],
+  [
+   1,
+   5542,
+   5589,
+   "maus",
+   "stage"
+  ],
+  [
+   1,
+   5590,
+   5692,
+   "pandemia",
+   "stage"
+  ],
+  [
+   1,
+   5769,
+   5802,
+   "c13",
+   "stage"
+  ],
+  [
+   1,
+   5803,
+   5889,
+   "tigrinho",
+   "stage"
+  ],
+  [
+   1,
+   5890,
+   5960,
+   "empresa",
+   "stage"
+  ],
+  [
+   1,
+   5961,
+   6181,
+   "gerente",
+   "stage"
+  ],
+  [
+   1,
+   6182,
+   6247,
+   "blindado",
+   "stage"
+  ],
+  [
+   1,
+   6248,
+   6248,
+   "c14",
+   "stage"
+  ],
+  [
+   1,
+   6249,
+   6299,
+   "livres",
+   "stage"
+  ],
+  [
+   1,
+   6300,
+   6324,
+   "proposito",
+   "stage"
+  ],
+  [
+   1,
+   6325,
+   6424,
+   "pg",
+   "stage"
+  ],
+  [
+   1,
+   6425,
+   6425,
+   "c15",
+   "stage"
+  ],
+  [
+   1,
+   6426,
+   6552,
+   "arado2",
+   "stage"
+  ],
+  [
+   1,
+   6553,
+   6601,
+   "problema",
+   "stage"
+  ],
+  [
+   1,
+   6615,
+   6667,
+   "hb412",
+   "stage"
+  ],
+  [
+   "card",
+   18.0,
+   "fim"
+  ]
+ ],
+ "events": [
+  {
+   "k": "intro",
+   "t0": "b:intro",
+   "t1": "B:intro",
+   "kicker": "Manoel Gonçalves · pregação",
+   "title": "A vida virou *um scroll infinito*",
+   "sub": "Salmo 1 · Josué 1:8 · Mateus 13"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c1+0.6",
+   "t1": "b:c1+3.4",
+   "n": 1,
+   "title": "Meditar *dia e noite*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c2+0.3",
+   "t1": "b:c2+3.4",
+   "n": 2,
+   "title": "Bem-sucedido *para quê?*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c3+0.3",
+   "t1": "b:c3+3.4",
+   "n": 3,
+   "title": "Sussurrar *e ruminar*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c4+0.3",
+   "t1": "b:c4+3.4",
+   "n": 4,
+   "title": "O semeador *e o solo*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c5+0.3",
+   "t1": "b:c5+3.4",
+   "n": 5,
+   "title": "Arar *a terra*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c6+0.3",
+   "t1": "b:c6+3.4",
+   "n": 6,
+   "title": "Só domingo *não basta*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c7+0.3",
+   "t1": "b:c7+3.4",
+   "n": 7,
+   "title": "A vida virou *um scroll infinito*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c8+0.3",
+   "t1": "b:c8+3.4",
+   "n": 8,
+   "title": "Ser *intencional*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c9+0.3",
+   "t1": "b:c9+3.4",
+   "n": 9,
+   "title": "Jesus *não faz mal a ninguém*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c10+0.3",
+   "t1": "b:c10+3.4",
+   "n": 10,
+   "title": "Encher-se *da palavra*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c11+0.3",
+   "t1": "b:c11+3.4",
+   "n": 11,
+   "title": "A pressa *por resultados*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c12+0.3",
+   "t1": "b:c12+3.4",
+   "n": 12,
+   "title": "Quando vierem *os maus dias*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c13+0.3",
+   "t1": "b:c13+3.4",
+   "n": 13,
+   "title": "Dinheiro *rápido*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c14+0.3",
+   "t1": "b:c14+3.4",
+   "n": 14,
+   "title": "Livres *do algoritmo*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c15+0.3",
+   "t1": "b:c15+3.4",
+   "n": 15,
+   "title": "O Espírito Santo *é o arado*"
+  },
+  {
+   "k": "lower3",
+   "t0": "b:c1+4.0",
+   "t1": "b:c1+10",
+   "name": "Manoel Gonçalves",
+   "role": "pregação · culto de domingo",
+   "x": 1430,
+   "y": 860
+  },
+  {
+   "t0": "b:sl1-0.1",
+   "t1": "B:sl1+0.2",
+   "k": "c_verse",
+   "ref": "Salmo 1:1-2",
+   "text": "Bem-aventurado o homem que não anda no conselho dos ímpios, não se detém no caminho dos pecadores, nem se assenta na roda dos escarnecedores. Antes, o seu prazer está na lei do Senhor, e na sua lei medita de dia e de noite."
+  },
+  {
+   "t0": "b:js18-0.1",
+   "t1": "B:js18+0.2",
+   "k": "c_verse",
+   "ref": "Josué 1:8",
+   "text": "Não cesses de falar deste Livro da Lei; antes, medita nele dia e noite, para que tenhas cuidado de fazer segundo tudo quanto nele está escrito; então, farás prosperar o teu caminho e serás bem-sucedido."
+  },
+  {
+   "t0": "b:cta-0.1",
+   "t1": "B:cta+0.2",
+   "k": "c_title",
+   "kicker": "comenta aqui embaixo",
+   "lines": [
+    "Quanto tempo por dia",
+    "*você medita na palavra?*"
+   ],
+   "size": 80
+  },
+  {
+   "t0": "b:coach-0.1",
+   "t1": "B:coach+0.2",
+   "k": "c_versus",
+   "left": [
+    "na linguagem de coach",
+    "bem-sucedido|= dinheiro",
+    "b:coach"
+   ],
+   "right": [
+    "na Bíblia",
+    "prosperar|a vida inteira",
+    "f:Prosperar.@coach"
+   ]
+  },
+  {
+   "t0": "b:teologia-0.1",
+   "t1": "B:teologia+0.2",
+   "k": "c_title",
+   "kicker": "aqui não",
+   "lines": [
+    "Teologia",
+    "*da prosperidade.*"
+   ],
+   "size": 96
+  },
+  {
+   "t0": "b:heroi-0.1",
+   "t1": "B:heroi+0.2",
+   "k": "f_word",
+   "lines": [
+    "O herói da palavra",
+    "*foi morto na cruz.*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:morrer-0.1",
+   "t1": "B:morrer+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "Certeza 1: você vai morrer.",
+     "b:morrer"
+    ],
+    [
+     "Certeza 2: vida eterna com Jesus.",
+     "f:outra@morrer"
+    ],
+    [
+     "*E o que acontece no meio?*",
+     "f:Agora@morrer"
+    ]
+   ],
+   "size": 60
+  },
+  {
+   "t0": "b:hagah-0.1",
+   "t1": "B:hagah+0.2",
+   "k": "c_title",
+   "kicker": "no hebraico: hagah",
+   "lines": [
+    "Meditar é",
+    "*sussurrar a palavra.*"
+   ],
+   "size": 92
+  },
+  {
+   "t0": "b:rumina-0.1",
+   "t1": "B:rumina+0.2",
+   "k": "c_flow",
+   "title": "ruminar",
+   "steps": [
+    [
+     "b:rumina",
+     "come a graminha"
+    ],
+    [
+     "f:engole.@rumina",
+     "engole"
+    ],
+    [
+     "f:volta@rumina",
+     "volta para a boca"
+    ],
+    [
+     "f:mastiga@rumina",
+     "mastiga de novo"
+    ],
+    [
+     "f:Tira@rumina",
+     "tira mais nutriente"
+    ]
+   ]
+  },
+  {
+   "t0": "b:segunda-0.1",
+   "t1": "B:segunda+0.2",
+   "k": "c_title",
+   "kicker": "segunda-feira",
+   "lines": [
+    "Só você, Deus",
+    "*e a Bíblia.*"
+   ],
+   "size": 96
+  },
+  {
+   "t0": "b:ruminar-0.1",
+   "t1": "B:ruminar+0.2",
+   "k": "f_word",
+   "lines": [
+    "Depois do culto,",
+    "*o que você vai ruminar?*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:mt13-0.1",
+   "t1": "B:mt13+0.2",
+   "k": "c_verse",
+   "ref": "Mateus 13:3-5",
+   "text": "Eis que o semeador saiu a semear. E, ao semear, uma parte caiu à beira do caminho, e, vindo as aves, a comeram. Outra parte caiu em solo rochoso, onde a terra era pouca, e logo nasceu, visto não ser profunda a terra."
+  },
+  {
+   "t0": "b:terra-0.1",
+   "t1": "B:terra+0.2",
+   "k": "f_word",
+   "lines": [
+    "A terra era boa.",
+    "*Faltou a semente ir fundo.*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:semente-0.1",
+   "t1": "B:semente+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "A semente: *a palavra.*",
+     "b:semente"
+    ],
+    [
+     "O solo: *você.*",
+     "f:Quem@semente"
+    ]
+   ],
+   "size": 76
+  },
+  {
+   "t0": "b:fundo-0.1",
+   "t1": "B:fundo+0.2",
+   "k": "f_word",
+   "lines": [
+    "Ela está indo",
+    "*fundo aí?*"
+   ],
+   "size": 140
+  },
+  {
+   "t0": "b:lembra-0.1",
+   "t1": "B:lembra+0.2",
+   "k": "c_title",
+   "kicker": "quinta-feira, no mercado",
+   "lines": [
+    "“O que a gente falou",
+    "*mesmo domingo?”*"
+   ],
+   "size": 84
+  },
+  {
+   "t0": "b:logica-0.1",
+   "t1": "B:logica+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "Quem medita dia e noite",
+     "b:logica+1.5"
+    ],
+    [
+     "→ será bem-sucedido.",
+     "f:Vai@logica"
+    ],
+    [
+     "*Quem não medita…?*",
+     "f:Logo,@logica"
+    ]
+   ],
+   "size": 68
+  },
+  {
+   "t0": "b:vida-0.1",
+   "t1": "B:vida+0.2",
+   "k": "c_list",
+   "title": "está bem-sucedido?",
+   "numbered": false,
+   "items": [
+    [
+     "f:emocional?@vida",
+     "a vida emocional"
+    ],
+    [
+     "f:conjugal@vida",
+     "o casamento"
+    ],
+    [
+     "f:saúde?@vida",
+     "a saúde"
+    ],
+    [
+     "f:mente?@vida",
+     "a mente, o sono"
+    ],
+    [
+     "f:família?@vida",
+     "a família, os filhos"
+    ]
+   ]
+  },
+  {
+   "t0": "b:academia-0.1",
+   "t1": "B:academia+0.2",
+   "k": "f_word",
+   "lines": [
+    "Academia só no domingo?",
+    "*Nunca vai crescer.*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:info-0.1",
+   "t1": "B:info+0.2",
+   "k": "c_title",
+   "kicker": "infoxicação",
+   "lines": [
+    "Intoxicar-se",
+    "*de informação.*"
+   ],
+   "size": 100
+  },
+  {
+   "t0": "b:dopamina-0.1",
+   "t1": "B:dopamina+0.2",
+   "k": "c_counter",
+   "rows": [
+    [
+     "f:Quinze@dopamina",
+     "15",
+     "minutos"
+    ],
+    [
+     "f:1@dopamina",
+     "1",
+     "hora"
+    ],
+    [
+     "f:Três@dopamina",
+     "3",
+     "horas"
+    ],
+    [
+     "f:Quatro@dopamina",
+     "4h",
+     "da manhã"
+    ]
+   ]
+  },
+  {
+   "t0": "b:inimigo-0.1",
+   "t1": "B:inimigo+0.2",
+   "k": "f_word",
+   "lines": [
+    "Um inimigo em comum",
+    "*tem roubado você de Deus.*"
+   ],
+   "size": 100
+  },
+  {
+   "t0": "b:scroll-0.1",
+   "t1": "B:scroll+0.2",
+   "k": "c_title",
+   "kicker": "o scroll infinito",
+   "lines": [
+    "Ele não acaba.",
+    "*É de propósito.*"
+   ],
+   "size": 96
+  },
+  {
+   "t0": "b:presenca-0.1",
+   "t1": "B:presenca+0.2",
+   "k": "c_title",
+   "kicker": "netflix",
+   "lines": [
+    "“Você ainda",
+    "*está aí?”*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:js18b-0.1",
+   "t1": "B:js18b+0.2",
+   "k": "f_verse",
+   "ref": "Josué 1:8",
+   "text": "Antes, medita nele dia e noite… então, farás prosperar o teu caminho.",
+   "size": 84
+  },
+  {
+   "t0": "b:tiktok-0.1",
+   "t1": "B:tiktok+0.2",
+   "k": "f_word",
+   "lines": [
+    "Não é o TikTok",
+    "*que vai prosperar o seu caminho.*"
+   ],
+   "size": 96
+  },
+  {
+   "t0": "b:virou-0.1",
+   "t1": "B:virou+0.2",
+   "k": "f_word",
+   "lines": [
+    "A vida virou",
+    "*um scroll infinito.*"
+   ],
+   "size": 140
+  },
+  {
+   "t0": "b:solo-0.1",
+   "t1": "B:solo+0.2",
+   "k": "f_word",
+   "lines": [
+    "Não é só vir aqui.",
+    "*É preparar o solo.*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:intencional-0.1",
+   "t1": "B:intencional+0.2",
+   "k": "c_title",
+   "kicker": "criar espaço",
+   "lines": [
+    "Para a palavra,",
+    "*seja intencional.*"
+   ],
+   "size": 96
+  },
+  {
+   "t0": "b:agenda-0.1",
+   "t1": "B:agenda+0.2",
+   "k": "c_list",
+   "title": "como ruminar",
+   "numbered": true,
+   "items": [
+    [
+     "f:cinco@agenda",
+     "5 minutos na agenda"
+    ],
+    [
+     "f:Volte@agenda",
+     "volte ao mesmo texto"
+    ],
+    [
+     "f:esgotar.@agenda",
+     "até esgotar"
+    ]
+   ]
+  },
+  {
+   "t0": "b:perdendo-0.1",
+   "t1": "B:perdendo+0.2",
+   "k": "c_list",
+   "title": "o que estamos perdendo",
+   "numbered": false,
+   "items": [
+    [
+     "f:casamentos@perdendo",
+     "casamentos"
+    ],
+    [
+     "f:psicológicos.@perdendo",
+     "a saúde da mente"
+    ],
+    [
+     "f:filhos@perdendo",
+     "filhos e filhas"
+    ],
+    [
+     "f:depressão@perdendo",
+     "pessoas para a depressão"
+    ]
+   ]
+  },
+  {
+   "t0": "b:vencedor-0.1",
+   "t1": "B:vencedor+0.2",
+   "k": "f_word",
+   "lines": [
+    "Mesmo com algo ruim,",
+    "*você sai vencedor.*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:ressuscitou-0.1",
+   "t1": "B:ressuscitou+0.2",
+   "k": "f_word",
+   "lines": [
+    "Crucificado.",
+    "*E ressuscitou.*"
+   ],
+   "size": 150
+  },
+  {
+   "t0": "b:veio-0.1",
+   "t1": "B:veio+0.2",
+   "k": "c_title",
+   "kicker": "ruminar é isso",
+   "lines": [
+    "O texto veio",
+    "*porque antes eu comi ele.*"
+   ],
+   "size": 84
+  },
+  {
+   "t0": "b:jo414-0.1",
+   "t1": "B:jo414+0.2",
+   "k": "c_verse",
+   "ref": "João 4:14",
+   "text": "Aquele, porém, que beber da água que eu lhe der nunca mais terá sede; pelo contrário, a água que eu lhe der será nele uma fonte a jorrar para a vida eterna."
+  },
+  {
+   "t0": "b:naofaz-0.1",
+   "t1": "B:naofaz+0.2",
+   "k": "f_word",
+   "lines": [
+    "Jesus é água.",
+    "*Não faz mal a ninguém.*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:coca-0.1",
+   "t1": "B:coca+0.2",
+   "k": "c_versus",
+   "left": [
+    "pode fazer mal",
+    "refrigerante|bebida",
+    "b:coca"
+   ],
+   "right": [
+    "não faz mal",
+    "água|viva",
+    "f:água@coca"
+   ]
+  },
+  {
+   "t0": "b:expor-0.1",
+   "t1": "B:expor+0.2",
+   "k": "c_versus",
+   "left": [
+    "no culto",
+    "a palavra|exposta",
+    "b:expor"
+   ],
+   "right": [
+    "na semana",
+    "a palavra|ruminada",
+    "f:meditar@expor"
+   ]
+  },
+  {
+   "t0": "b:arado-0.1",
+   "t1": "B:arado+0.2",
+   "k": "c_title",
+   "kicker": "o arado é o esforço",
+   "lines": [
+    "Cinco minutinhos",
+    "*por dia.*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:sl13-0.1",
+   "t1": "B:sl13+0.2",
+   "k": "f_verse",
+   "ref": "Salmo 1:3",
+   "text": "Ele é como árvore plantada junto a corrente de águas, que, no devido tempo, dá o seu fruto, e cuja folhagem não murcha; e tudo quanto ele faz será bem-sucedido.",
+   "size": 64
+  },
+  {
+   "t0": "b:encher-0.1",
+   "t1": "B:encher+0.2",
+   "k": "f_word",
+   "lines": [
+    "Meditar não é se esvaziar.",
+    "*É se encher da palavra.*"
+   ],
+   "size": 104
+  },
+  {
+   "t0": "b:substitui-0.1",
+   "t1": "B:substitui+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "Atividade na igreja é bom,",
+     "b:substitui"
+    ],
+    [
+     "*mas não substitui*",
+     "f:substitui@substitui"
+    ],
+    [
+     "*meditar na palavra.*",
+     "f:meditar@substitui"
+    ]
+   ],
+   "size": 68
+  },
+  {
+   "t0": "b:rapido-0.1",
+   "t1": "B:rapido+0.2",
+   "k": "c_title",
+   "kicker": "três segundos",
+   "lines": [
+    "Se demorar,",
+    "*eu pulo pro próximo.*"
+   ],
+   "size": 92
+  },
+  {
+   "t0": "b:algoritmo-0.1",
+   "t1": "B:algoritmo+0.2",
+   "k": "f_word",
+   "lines": [
+    "Deus não está nem aí",
+    "*com o algoritmo.*"
+   ],
+   "size": 130
+  },
+  {
+   "t0": "b:hb138-0.1",
+   "t1": "B:hb138+0.2",
+   "k": "f_verse",
+   "ref": "Hebreus 13:8",
+   "text": "Jesus Cristo, ontem e hoje, é o mesmo e o será para sempre.",
+   "size": 96
+  },
+  {
+   "t0": "b:cantar-0.1",
+   "t1": "B:cantar+0.2",
+   "k": "f_word",
+   "lines": [
+    "Cantar",
+    "*não é meditar.*"
+   ],
+   "size": 150
+  },
+  {
+   "t0": "b:maus-0.1",
+   "t1": "B:maus+0.2",
+   "k": "c_title",
+   "kicker": "quando vierem os maus dias",
+   "lines": [
+    "Fica de pé quem está",
+    "*enraizado na palavra.*"
+   ],
+   "size": 80
+  },
+  {
+   "t0": "b:tigrinho-0.1",
+   "t1": "B:tigrinho+0.2",
+   "k": "c_title",
+   "kicker": "dinheiro rápido",
+   "lines": [
+    "O tigrinho",
+    "*e as bets.*"
+   ],
+   "size": 100
+  },
+  {
+   "t0": "b:empresa-0.1",
+   "t1": "B:empresa+0.2",
+   "k": "c_counter",
+   "rows": [
+    [
+     "f:250@empresa",
+     "R$ 250 mil",
+     "saíram da empresa"
+    ]
+   ]
+  },
+  {
+   "t0": "b:gerente-0.1",
+   "t1": "B:gerente+0.2",
+   "k": "c_versus",
+   "left": [
+    "começou com",
+    "R$ 20|“só isso”",
+    "f:20@gerente"
+   ],
+   "right": [
+    "virou",
+    "R$ 300 mil|de dívida",
+    "f:300@gerente"
+   ]
+  },
+  {
+   "t0": "b:blindado-0.1",
+   "t1": "B:blindado+0.2",
+   "k": "f_word",
+   "lines": [
+    "Blindado",
+    "*pela palavra, dia e noite.*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:livres-0.1",
+   "t1": "B:livres+0.2",
+   "k": "f_word",
+   "lines": [
+    "Você não precisa ser",
+    "*escravo do algoritmo.*"
+   ],
+   "size": 116
+  },
+  {
+   "t0": "b:proposito-0.1",
+   "t1": "B:proposito+0.2",
+   "k": "c_title",
+   "kicker": "nesta semana",
+   "lines": [
+    "Crie de propósito",
+    "*um espaço na agenda.*"
+   ],
+   "size": 86
+  },
+  {
+   "t0": "b:arado2-0.1",
+   "t1": "B:arado2+0.2",
+   "k": "f_word",
+   "lines": [
+    "O Espírito Santo",
+    "*é o arado.*"
+   ],
+   "size": 140
+  },
+  {
+   "t0": "b:problema-0.1",
+   "t1": "B:problema+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "O problema",
+     "b:problema"
+    ],
+    [
+     "não está na semente.",
+     "b:problema+0.8"
+    ],
+    [
+     "*A terra sou eu.*",
+     "f:terra.@problema"
+    ]
+   ],
+   "size": 76
+  },
+  {
+   "t0": "b:hb412-0.1",
+   "t1": "B:hb412+0.2",
+   "k": "f_verse",
+   "ref": "Hebreus 4:12",
+   "text": "Porque a palavra de Deus é viva, e eficaz, e mais cortante do que qualquer espada de dois gumes.",
+   "size": 84
+  },
+  {
+   "k": "endcard",
+   "t0": "b:fim",
+   "t1": "B:fim",
+   "kicker": "pregação",
+   "lines": [
+    "Você está ruminando",
+    "*ou só rolando a tela?*"
+   ],
+   "sub": "Comenta: quanto tempo por dia você dá para a palavra? E inscreva-se no canal."
+  }
+ ],
+ "music": {
+  "off": true
+ }
+}

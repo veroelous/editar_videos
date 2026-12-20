@@ -1,0 +1,52 @@
+{
+ "plan": "/home/user/editar_videos/pipelines/youtube_meet/culto_1409/plano.json",
+ "kicker": "Manoel Gonçalves · pregação",
+ "music_db": -13,
+ "channel": "Seu Missias",
+ "end_line": "Assista a pregação",
+ "end_word": "completa",
+ "slug": "07_voce_lembra_da_pregacao_de_domingo",
+ "layout": "mid",
+ "card_w": 900,
+ "card_y": 560,
+ "caption_y": 1560,
+ "title_y": 235,
+ "card_src": 190,
+ "src_h": 720,
+ "sr": true,
+ "sr_threads": 2,
+ "grain": 5.0,
+ "blks": [
+  "lembra",
+  "logica"
+ ],
+ "from": "Se alguém. Você está aí no",
+ "to": "vai acontecer o quê?",
+ "title_stack": [
+  [
+   "Você lembra",
+   "s"
+  ],
+  [
+   "da pregação",
+   "i"
+  ],
+  [
+   "de domingo?",
+   "b"
+  ]
+ ],
+ "emph": [
+  "domingo?",
+  "ruminando,",
+  "lógica,",
+  "sucedido.",
+  "quê?"
+ ],
+ "cta": [
+  "O que você lembra do último culto?",
+  "Comenta *RUMINAR*."
+ ],
+ "cover_at": 24.0,
+ "out": "/home/user/editar_videos/brutos/missias_1220/entrega/curtos/07_voce_lembra_da_pregacao_de_domingo.mp4"
+}
