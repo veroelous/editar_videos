@@ -185,6 +185,9 @@ for fi in range(NFR):
     if fi < F0: continue
     t = fi / FPS; src = Image.frombytes("RGB", (W, H), b)
     if BGDIM > 0: src = bg_dim(src, fi)
+    if t >= T_SPEECH:   # encerramento: fundo escurecido e desfocado para o convite ficar limpo
+        ke = eo(pr(t, T_SPEECH, 0.45)); bl = src.resize((270, 480), Image.BILINEAR).filter(ImageFilter.GaussianBlur(5)).resize((W, H), Image.BICUBIC)
+        src = Image.blend(src, Image.blend(bl, Image.new("RGB", (W, H), PAL["bg"]), 0.55), ke)
     frame = src.convert("RGBA")
     # camada no espaço: legenda em 2 camadas no peito (as mãos passam na frente)
     in_card = any(c0 <= t < c1 + 0.3 for c0, c1, _ in CARDS)

@@ -56,7 +56,21 @@ O que você sabe fazer pode virar o seu próximo trabalho
 
 Para o Manoel: anexe ao GPT um print seu do vídeo (a sugestão de quadro está em cada prompt) e cole o texto. As 3 têm conceitos diferentes.
 
-THUMB_PROMPTS
+Thumb A (principal), com um print de 15:27 do vídeo (olhando para a câmera, sério, braços na mesa) e, se quiser, a imagem da lousa `01_Partida.png` (está no zip da gravação):
+```
+Crie uma thumbnail de YouTube 16:9 (1920x1080) usando a pessoa da foto anexada, mantendo o rosto, os óculos e a camisa azul-clara fiéis à foto. Ele ocupa o lado direito, do peito para cima, olhando sério para a câmera, com um leve sorriso de canto de quem sabe uma coisa que você ainda não percebeu. Fundo: a sala da foto, visível e sem desfoque forte, com um degradê escuro só do lado esquerdo. À esquerda, texto enorme empilhado em fonte sans-serif extra-bold: "VOCÊ NÃO" e "COMEÇA DO" em branco, e "ZERO" em preto dentro de uma caixa amarela (#FFD34D) com cantos arredondados, com um risco azul feito à mão (como caneta de lousa) cortando a palavra "ZERO". Visual limpo, contraste alto, sem setas, emojis ou contornos brilhantes.
+```
+
+Thumb B, com um print de 13:05 do vídeo (mão erguida, falando com ênfase):
+```
+Crie uma thumbnail de YouTube 16:9 (1920x1080) usando a pessoa da foto anexada, mantendo o rosto, os óculos e a camisa azul-clara fiéis à foto. Ele no lado direito, sobrancelhas erguidas e mão aberta no ar, expressão de "sério que você acha isso?". Fundo: a sala da foto, visível, com um degradê escuro do lado esquerdo. À esquerda, texto enorme empilhado em fonte sans-serif extra-bold: "TARDE" e "DEMAIS PRA" em branco, e "MUDAR?" em preto dentro de uma caixa amarela (#FFD34D). Contraste alto, visual limpo, sem setas nem emojis.
+```
+
+Thumb C, com um print de 7:50 do vídeo (segurando o diário vermelho):
+```
+Crie uma thumbnail de YouTube 16:9 (1920x1080) usando a pessoa da foto anexada, mantendo o rosto, os óculos, a camisa azul-clara e o caderno vermelho fiéis à foto. Ele no lado direito, segurando o diário vermelho aberto, olhando para a câmera com expressão de quem acabou de descobrir algo. Fundo: a sala da foto, visível, com um degradê escuro do lado esquerdo. À esquerda, texto enorme empilhado em fonte sans-serif extra-bold, entre aspas: "“EU" em branco, "SÓ" em preto dentro de uma caixa amarela (#FFD34D) e "SEI FAZER ISSO”" em branco. Contraste alto, visual limpo, sem setas nem emojis.
+```
+
 ---
 
 ## 3. Descrição
