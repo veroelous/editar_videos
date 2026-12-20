@@ -28,7 +28,8 @@ R = [
       **{"from": "Joguinho do Tigrinho.", "to": "com meditação da palavra, dia e noite."},
       skip=[["Abre um parênteses aqui para.", "do jeito que ela vive hoje te roubando do evangelho."],
             ["eu atendo", "Um outro caso:"],
-            ["E o salto que ele vai pegar", "já viu um caso assim também."]],
+            ["E o salto que ele vai pegar", "já viu um caso assim também."],
+            ["Alcoolismo começa assim.", "Prostituição começa assim."]],   # ≤ 90 s
       title_stack=[["Começou com", "s"], ["20 reais.", "i"], ["Virou 300 mil.", "b"]],
       emph=["Tigrinho.", "dinheiro,", "jogo.", "reais.", "assim.", "cuidado,", "blindado,"],
       cta=["Você conhece alguém preso nas bets?", "Comenta *LIVRE*."]),

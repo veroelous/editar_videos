@@ -16,7 +16,7 @@ Método: `referencias/DOCUMENTO_MESTRE_EDITORIAL_Dmais_V2.md` (material gravado)
 - **Pregação:**
   - Começa em 5:16 ("Abrir a sua Bíblia ou abrir o seu aplicativo") e termina em 57:54 ("Você quer que isso aconteça com você, sim ou não?").
   - Ficam de fora os avisos de antes e a oração e os avisos do fim. Na oração, o áudio está ruim demais para legendar.
-- **Duração final:** ~50 min (1,15x, sem cortar silêncios).
+- **Duração final:** ~43:45 (1,15x, sem cortar silêncios).
 - **Textos:** Salmo 1 · Josué 1:8 · Mateus 13 · João 4:14 · Hebreus 13:8 · Hebreus 4:12.
 
 ## Público, dor e promessa
@@ -52,7 +52,7 @@ O texto da thumb é diferente do título em todas e mais forte que ele. Não faz
 | C | ilustração | 35:21 a história da escola ("Papai do Céu") → "Jesus não faz mal para ninguém" | 1 | 2 | 1 | 2 | 1 | 7 |
 
 - **Escolhido: A.** É a única montagem que já entrega a dor ("não lembro"), a denúncia e a pergunta da pregação.
-- **Duração e fim:** dura 0:00–1:15 no vídeo final e termina em suspense na pergunta "…vai acontecer o quê?". A resposta só vem dentro da pregação.
+- **Duração e fim:** dura 0:00–1:09 no vídeo final e termina em suspense na pergunta "…vai acontecer o quê?". A resposta só vem dentro da pregação.
 - **Depois do hook:** entra o título cinético "A vida virou *um scroll infinito*" (Salmo 1 · Josué 1:8 · Mateus 13) e logo em seguida a pregação. Não há ponte/avatar.
 
 ## Mapa de edição (IN/OUT do original)
@@ -97,7 +97,7 @@ O texto da thumb é diferente do título em todas e mais forte que ele. Não faz
 1. **Scroll infinito:** "Você está num scroll infinito aí, ó." → "Não é só vir aqui. Prepara o solo."
 2. **Land Rover:** "O herói da palavra foi morto na cruz. Ele não subiu para o céu de Land Rover."
 3. **Algoritmo:** "Eu quero rir agora. Se demorar três segundos, eu pulo." → "Deus não está nem aí com o algoritmo."
-4. **Começou com 20 reais:** o tigrinho, a empresa que perdeu R$ 250 mil e o gerente com R$ 300 mil de dívida → blindado pela palavra.
+4. **Começou com 20 reais:** o tigrinho e o gerente com R$ 300 mil de dívida → blindado pela palavra. O caso da empresa (R$ 250 mil) ficou só no longo, para o curto caber em 90 s.
 5. **Academia só no domingo:** "Se eu for na academia só domingo… vou ficar do tamanho do leão?"
 6. **Jesus não faz mal a ninguém:** a água viva × a Coca-Cola.
 7. **A pregação de domingo:** "O que a gente falou mesmo domingo?" → a lógica do Salmo 1.
@@ -116,5 +116,5 @@ O texto da thumb é diferente do título em todas e mais forte que ele. Não faz
 - **Hipótese:** o tema "scroll infinito" (vício em tela) aproxima a pregação de quem não costuma ver culto, e assim aumenta o CTR em relação aos títulos só bíblicos.
 - **Revisão:** D+7 e D+28.
   - Impressões e CTR de A × B × C.
-  - Retenção aos 30 s e a 1:15 (fim do hook).
+  - Retenção aos 30 s e a 1:09 (fim do hook).
   - Comentários na pergunta do CTA.

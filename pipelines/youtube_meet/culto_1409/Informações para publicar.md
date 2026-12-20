@@ -14,7 +14,7 @@ Cada texto que vai para o YouTube ou para o Instagram está dentro de uma **caix
 
 | Arquivo | O que é |
 |---|---|
-| `culto_1409_longo.mp4` | O vídeo longo (cerca de 50 min) |
+| `culto_1409_longo.mp4` | O vídeo longo (cerca de 44 min) |
 | `culto_1409_longo.srt` | Arquivo de legendas do vídeo longo |
 | `curtos/01_…mp4` até `curtos/07_…mp4` | Os 7 vídeos curtos (seção 9) |
 
@@ -109,7 +109,22 @@ Versículos citados (ARA):
 Salmo 1:1-3 · Josué 1:8 · Mateus 13:3-5 · João 4:14 · Hebreus 13:8 · Hebreus 4:12
 
 Capítulos:
-CAPS
+0:00 Quem não medita na palavra…?
+1:09 Meditar dia e noite
+3:11 Bem-sucedido para quê?
+5:31 Sussurrar e ruminar
+7:41 O semeador e o solo
+8:42 Arar a terra
+13:15 Só domingo não basta
+14:35 A vida virou um scroll infinito
+21:24 Ser intencional
+25:13 Jesus não faz mal a ninguém
+31:44 Encher-se da palavra
+34:06 A pressa por resultados
+36:06 Quando vierem os maus dias
+37:13 Dinheiro rápido
+40:40 Livres do algoritmo
+41:58 O Espírito Santo é o arado
 
 #pregação #meditarnapalavra #salmo1 #scrollinfinito #vidacristã
 ```
@@ -229,7 +244,7 @@ Começou com 20 reais e virou 300 mil de dívida | Seu Missias
 ```
 Descrição:
 ```
-Joguinho do tigrinho, uma apostinha para ganhar um dinheirinho rápido. Uma empresa perdeu 250 mil reais no jogo de um sócio. Um gerente de muitos anos chegou a 300 mil de dívida com agiotas. Começou com "só 20 reais". A saída é estar blindado pela palavra, dia e noite.
+Joguinho do tigrinho, uma apostinha para ganhar um dinheirinho rápido. Um gerente de muitos anos de loja chegou a 300 mil reais de dívida com agiotas. Começou com "eu não gasto mais do que 20 reais". A saída é estar blindado pela palavra, dia e noite.
 
 💬 Você conhece alguém preso nas bets? Comenta LIVRE.
 ▶ Pregação completa no canal Seu Missias.
