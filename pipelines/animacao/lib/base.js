@@ -12,10 +12,12 @@ const pr = (t, a, d) => clamp((t - a) / d, 0, 1);
 function wt(i) { return W[i] ? W[i].t : 0; }
 function mouthAt(t) { const i = Math.floor(t * FPS); return D.mouth[i] || 0; }
 function rnd(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
-function P(d, fill = "none", sw = 7, extra = "") { return `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`; }
-function C(x, y, r, fill, sw = 7, extra = "") { return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" ${extra}/>`; }
-function E(x, y, rx, ry, fill, sw = 7, extra = "") { return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" ${extra}/>`; }
-function R(x, y, w, h, fill, rx = 0, sw = 7, extra = "") { return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" ${extra}/>`; }
+// contorno preto padrão, só quando o "extra" não traz a própria cor (atributo repetido no SVG: vale o primeiro, e a cor se perdia)
+const SK = ex => /(^|\s)stroke=/.test(ex) ? "" : `stroke="${INK}"`;
+function P(d, fill = "none", sw = 7, extra = "") { return `<path d="${d}" fill="${fill}" ${SK(extra)} stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`; }
+function C(x, y, r, fill, sw = 7, extra = "") { return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${SK(extra)} stroke-width="${sw}" ${extra}/>`; }
+function E(x, y, rx, ry, fill, sw = 7, extra = "") { return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" ${SK(extra)} stroke-width="${sw}" ${extra}/>`; }
+function R(x, y, w, h, fill, rx = 0, sw = 7, extra = "") { return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" ${SK(extra)} stroke-width="${sw}" ${extra}/>`; }
 function G(tr, inner) { return `<g transform="${tr}">${inner}</g>`; }
 function cam(x, y, s, inner) { return G(`translate(540 900) scale(${s}) translate(${-x} ${-y})`, inner); }
 function txt(x, y, s, cls, size, fill, extra = "") { return `<text x="${x}" y="${y}" class="${cls}" font-size="${size}" fill="${fill}" text-anchor="middle" ${extra}>${s}</text>`; }
@@ -47,7 +49,7 @@ function face(o) {
   } else if (o.hair === "none") {
   } else if (o.hair === "curly") {
     for (let i = 0; i < 9; i++) { const a = Math.PI * (0.95 + i * 0.14); s += C(hx + Math.cos(a) * 105, hy - 30 + Math.sin(a) * 105, 42, "#5b3f2a"); }
-    s += E(hx, hy - 70, 100, 60, "#5b3f2a", 0);
+    s += E(hx, hy - 96, 100, 46, "#5b3f2a", 0);   // franja acima dos olhos
   } else {
     s += P(`M${hx - 112} ${hy - 20} Q${hx - 122} ${hy - 130} ${hx - 10} ${hy - 136} Q${hx + 104} ${hy - 140} ${hx + 116} ${hy - 40} Q${hx + 118} ${hy - 12} ${hx + 108} ${hy + 8} Q${hx + 100} ${hy - 70} ${hx + 30} ${hy - 76} Q${hx - 40} ${hy - 86} ${hx - 62} ${hy - 56} Q${hx - 96} ${hy - 46} ${hx - 104} ${hy + 14} Z`, HAIR);
     s += P(`M${hx - 70} ${hy - 118} l-14 -22 M${hx - 20} ${hy - 132} l-6 -24 M${hx + 34} ${hy - 130} l8 -22`, "none", 9);
@@ -69,6 +71,7 @@ function face(o) {
   if (o.sweat) s += P(`M${hx + 120} ${hy - 70} Q${hx + 100} ${hy - 30} ${hx + 120} ${hy - 20} Q${hx + 140} ${hy - 30} ${hx + 120} ${hy - 70} Z`, "#9fd6f2", 5);
   if (o.blush) s += E(hx - 70, hy + 40, 22, 12, "#e88a8a", 0, `opacity=".6"`) + E(hx + 70, hy + 40, 22, 12, "#e88a8a", 0, `opacity=".6"`);
   if (o.cheeks) s += E(hx, hy + 80, 70 * o.cheeks + 30, 40 * o.cheeks + 10, o.skin || SKIN, 6);
+  if (o.puff) for (const d of [-1, 1]) s += C(hx + d * 74, hy + 58, 26 + 22 * o.puff, o.skin || SKIN, 6) + E(hx + d * 80, hy + 60, 20, 12, "#e88a8a", 0, `opacity=".55"`);   // bochechas cheias de ar
   // boca
   const my = hy + 74, sm = o.smile || 0;
   if (o.grin) {
@@ -410,6 +413,123 @@ function stars(t, n = 40) { let s = ""; for (let i = 0; i < n; i++) { const x = 
 function qmark(x, y, s, a = 0) { return txt(x, y, "?", "blk", 200 * s, GOLD, `stroke="${INK}" stroke-width="10" paint-order="stroke" transform="rotate(${a} ${x} ${y})"`); }
 function spot() { return `<rect x="0" y="0" width="1080" height="1920" fill="url(#spot)"/>`; }
 function sticker(x, y, str, a, k, fill = GOLD, size = 72) { return G(`translate(${x} ${y}) rotate(${a}) scale(${back(k)})`, R(-str.length * size * .36 - 30, -size * .86, str.length * size * .72 + 60, size * 1.4, fill, 18, 8) + txt(0, size * .17, str, "blk", size, INK)); }
+
+// ------------------------------------------------------------ tanque de Betesda, a gente de hoje, luz (vieram do desenho "sistema")
+const PAR = { robe: "#b9925e", shirt: "#b9925e", pants: "#9a7448", hair: "curly", beard: true, glasses: false, skin: "#c98f6a" };
+const paral = (t, o) => person(Object.assign({ blink: blinkAt(t, .4) }, PAR, o));
+const cara = (t, o) => person(Object.assign({ shirt: "#2b6bfb", hair: "slick", glasses: false, skin: "#e9b98f", pants: "#2f3a4a", blink: blinkAt(t, 1.1) }, o));
+const talk = t => (Math.sin(t * 15) > .2 ? .45 : 0);   // boca mexendo (sem a voz dele)
+const pray = { armPts: POSE.chest, arm2: "chest" };
+function mat(x, y, s = 1) { return G(`translate(${x} ${y}) scale(${s})`, R(-270, -30, 540, 56, "#d9c08a", 14, 6) + P("M-200 -30 L-200 26 M-120 -30 L-120 26 M120 -30 L120 26 M200 -30 L200 26", "none", 4, `stroke="#a8763a"`)); }
+
+// ------------------------------------------------------------ cenários
+function colonnade(t) {
+  let s = `<rect x="-600" y="-400" width="2280" height="1500" fill="url(#dawn)"/>` + cloud(820, 120, .6);
+  s += R(-120, 150, 1320, 100, "#d8c39a", 0, 7);
+  for (let i = 0; i < 6; i++) { const x = 40 + i * 200; s += R(x - 34, 270, 68, 650, "#efe3c8", 4, 6) + R(x - 52, 240, 104, 34, "#e2d2ad", 6, 6) + R(x - 52, 905, 104, 30, "#e2d2ad", 6, 6); }
+  return s;
+}
+function pool(t, stir = 0) {
+  let s = `<rect x="-600" y="935" width="2280" height="70" fill="#cdb48a"/>` + P("M-600 935 L1680 935", "none", 6);
+  s += `<rect x="-600" y="1005" width="2280" height="290" fill="url(#sea)"/>` + P("M-600 1005 L1680 1005", "none", 7);
+  for (let i = 0; i < 6; i++) { const y = 1040 + i * 42, x = ((i * 237 + t * 40) % 1300) - 150; s += P(`M${x} ${y} q30 -14 60 0 q30 -14 60 0`, "none", 5, `stroke="#cfe8f2"`); }
+  if (stir > 0) for (let i = 0; i < 4; i++) { const r = 60 + i * 70, a = t * 420 * (i % 2 ? -1 : 1); s += G(`translate(540 1150) rotate(${a}) scale(1 .32)`, P(`M${-r} 0 A${r} ${r} 0 1 1 ${r * .7} ${r * .7}`, "none", 9, `stroke="#e8f6fb" opacity="${stir}"`)); }
+  s += `<rect x="-600" y="1295" width="2280" height="1200" fill="#d9c49c"/>` + P("M-600 1295 L1680 1295", "none", 7);
+  for (let i = 0; i < 7; i++) s += P(`M${-40 + i * 190} 1295 L${-160 + i * 230} 2400`, "none", 3, `opacity=".35"`);
+  return s;
+}
+const betesda = (t, stir = 0) => colonnade(t) + pool(t, stir);
+function presence(x, y, k, t) {   // a luz de Jesus (sem figura)
+  if (k <= 0) return "";
+  let s = "";
+  for (let i = 0; i < 12; i++) s += G(`translate(${x} ${y}) rotate(${t * 8 + i * 30})`, `<path d="M-26 0 L26 0 L70 -1100 L-70 -1100 Z" fill="#fff3c8" opacity="${.22 * k}"/>`);
+  return s + `<circle cx="${x}" cy="${y}" r="${520 * k}" fill="url(#glow)"/>` + C(x, y, 120 * k, "#fffaf0", 0, `opacity="${k}"`);
+}
+function poster(x, y, s, k, xs = []) {   // a "regra" do tanque: 3 passos (k = quantos já apareceram)
+  let c = R(-400, -330, 800, 660, "#fbf6e8", 24, 8) + R(-400, -330, 800, 130, "#2b2829", 24, 8) + txt(0, -245, "SISTEMA DE CURA", "blk", 60, GOLD);
+  ["Ficar perto do poço", "Esperar o anjo agitar", "Pular primeiro na água"].forEach((l, i) => {
+    const kk = clamp(k - i, 0, 1), yy = -110 + i * 160; if (kk <= 0) return;
+    c += G(`translate(-310 ${yy}) scale(${back(kk)})`, C(0, 0, 50, GOLD, 7) + txt(0, 22, String(i + 1), "blk", 62, INK));
+    c += `<text x="-230" y="${yy + 17}" class="bold" font-size="47" fill="${INK}" opacity="${clamp(kk * 2, 0, 1)}">${l}</text>`;
+    if (xs[i] > 0) c += P(`M-380 ${yy} L${-380 + 760 * ease(xs[i])} ${yy + 8}`, "none", 30) + P(`M-380 ${yy} L${-380 + 760 * ease(xs[i])} ${yy + 8}`, "none", 16, `stroke="#d22d2d"`);
+  });
+  return G(`translate(${x} ${y}) scale(${s})`, c);
+}
+function stepTag(n, str, k) { return G(`translate(540 330) scale(${back(k)})`, R(-470, -80, 940, 160, "#2b2829", 80, 8) + C(-385, 0, 58, GOLD, 7) + txt(-385, 24, String(n), "blk", 70, INK) + txt(50, 26, str, "blk", 64, "#fff")); }
+function office(t) {
+  let s = `<rect x="-600" y="-400" width="2280" height="2800" fill="#e4e7ec"/>` + `<rect x="-600" y="1380" width="2280" height="1200" fill="#aab3bf"/>` + P("M-600 1380 L1680 1380", "none", 7);
+  for (let i = 0; i < 8; i++) s += P(`M${-100 + i * 180} 1380 L${-300 + i * 240} 2400`, "none", 3, `opacity=".3"`);
+  s += R(560, 230, 440, 230, "#1d1a17", 18, 8) + txt(780, 315, "SENHA", "bold", 44, "#ff6a5a") + txt(780, 420, "001", "blk", 110, "#ff6a5a");
+  s += R(700, 900, 420, 480, "#2b6bfb", 10, 8) + R(700, 860, 420, 60, "#1f4fc0", 6, 8) + txt(910, 1080, "SISTEMA", "blk", 62, "#fff");
+  return s;
+}
+function chain(x0, y0, x1, y1, n = 12) {
+  let s = ""; const a = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI;
+  for (let i = 0; i <= n; i++) { const k = i / n; s += G(`translate(${lerp(x0, x1, k)} ${lerp(y0, y1, k)}) rotate(${a + (i % 2) * 90})`, E(0, 0, 26, 14, "none", 9, `stroke="#8a8f96"`)); }
+  return s;
+}
+function angel(x, y, s, t, stir) {
+  const fl = Math.sin(t * 9) * 12;
+  let w = G(`rotate(${-20 + fl})`, E(-200, -700, 170, 70, "#fff", 7)) + G(`rotate(${20 - fl})`, E(200, -700, 170, 70, "#fff", 7));
+  w += person({ robe: "#f6f2e8", hair: "bun", glasses: false, skin: "#f1c9a5", smile: 1, brow: .4, blink: blinkAt(t, .9), armPts: [[-150, -560], [-120, -430]], look: [0, 6] });
+  // batedeira de bolo na mão (agitar a água)
+  const sp = stir ? Math.sin(t * 30) * 40 : 0;
+  w += P(`M-120 -430 L${-120 + sp * .2} -120`, "none", 26) + P(`M-120 -430 L${-120 + sp * .2} -120`, "none", 12, `stroke="#d23b2f"`);
+  w += G(`translate(${-120 + sp * .2} -10)`, E(0, 0, 80 + sp * .4, 120, "none", 9, `stroke="#9aa0a6"`) + E(0, 0, 34, 120, "none", 9, `stroke="#9aa0a6"`) + E(0, 0, 80 + sp * .4, 120, "none", 3) );
+  w += E(0, -1000, 90, 24, "none", 10, `stroke="${GOLD}"`);
+  return G(`translate(${x} ${y}) scale(${s})`, w);
+}
+function slingshot(x, y, s, pull, inner) {
+  const arm = (dx) => P(`M0 -260 Q${dx * .4} -420 ${dx} -640`, "none", 58) + P(`M0 -260 Q${dx * .4} -420 ${dx} -640`, "none", 40, `stroke="#a8743a"`);
+  let c = P("M-28 0 L-28 -280 L28 -280 L28 0 Z", "#8a5a2a", 7) + arm(-260) + arm(260);
+  const py = -470 + pull * 170;
+  c += G(`translate(0 ${py})`, inner);
+  c += P(`M-260 -640 L-120 ${py + 10} M260 -640 L120 ${py + 10}`, "none", 22) + P(`M-260 -640 L-120 ${py + 10} M260 -640 L120 ${py + 10}`, "none", 12, `stroke="#d23b2f"`);
+  c += P(`M-140 ${py - 10} Q0 ${py + 70} 140 ${py - 10} L140 ${py + 20} Q0 ${py + 100} -140 ${py + 20} Z`, "#6b4a2f", 6);
+  return G(`translate(${x} ${y}) scale(${s})`, c);
+}
+function exitSign(x, y, k) {
+  return G(`translate(${x} ${y}) scale(${back(k)})`, R(-250, -80, 500, 160, "#1f9a4a", 16, 8) + txt(-15, 28, "SAÍDA", "blk", 80, "#fff") + P("M150 0 L220 0 M190 -30 L222 0 L190 30", "none", 14, `stroke="#fff"`) +
+    C(-185, -36, 14, "#fff", 0) + P("M-185 -18 L-195 20 M-195 0 L-165 -6 M-190 -10 L-215 8 M-195 20 L-175 44 M-195 20 L-215 46", "none", 9, `stroke="#fff"`));
+}
+function flash(t, t0) { const k = pr(t, t0, .6); return k > 0 && k < 1 ? `<rect x="-600" y="-400" width="2280" height="2800" fill="#fffbe8" opacity="${1 - k}"/>` : ""; }
+function confetti(t, t0) {
+  if (t < t0) return ""; let s = "";
+  for (let i = 0; i < 26; i++) { const lt = t - t0, x = rnd(i) * 1080, y = -50 + lt * (300 + rnd(i * 3) * 300) + rnd(i * 5) * 200, a = lt * 300 + i * 40;
+    s += G(`translate(${x} ${y}) rotate(${a})`, R(-14, -8, 28, 16, ["#F2C766", "#2b6bfb", "#d23b2f", "#5aa05a"][i % 4], 3, 3)); }
+  return s;
+}
+
+
+// ------------------------------------------------------------ Lote 1: galhinho, céu/campo simples, objetos
+const BG = (sky, floor, y = 1380) => `<rect x="-600" y="-400" width="2280" height="2800" fill="${sky}"/><rect x="-600" y="${y}" width="2280" height="1400" fill="${floor}"/>` + P(`M-600 ${y} L1680 ${y}`, "none", 7);
+const out = (x, y, s, size, fill = "#fff", cls = "blk", extra = "") => txt(x, y, s, cls, size, fill, `stroke="${INK}" stroke-width="${Math.max(6, size * .1)}" paint-order="stroke" ${extra}`);
+function leaf(x, y, s, a, fill = "#6fae4a") { return G(`translate(${x} ${y}) rotate(${a}) scale(${s})`, P("M0 0 Q30 -60 100 -50 Q90 10 0 0 Z", fill, 6) + P("M10 -6 Q50 -30 84 -42", "none", 4)); }
+function avocado(x, y, s) { return G(`translate(${x} ${y}) scale(${s})`, P("M0 -70 L0 -20", "none", 8) + P("M0 -30 Q34 -20 44 40 Q62 130 0 134 Q-62 130 -44 40 Q-34 -20 0 -30 Z", "#3f7a35") + P("M-20 20 Q-34 60 -26 96", "none", 7, `stroke="#8fc46a"`)); }
+function grapes(x, y, s, n = 10) { let c = P("M0 -60 L0 -10", "none", 8); const R4 = [4, 3, 2, 1]; let k = 0; R4.forEach((m, r) => { for (let i = 0; i < m; i++) if (k++ < n) c += C((i - (m - 1) / 2) * 44, r * 38, 25, "#7a3f98", 6) + C((i - (m - 1) / 2) * 44 - 8, r * 38 - 8, 5, "#d9b8ea", 0); }); return G(`translate(${x} ${y}) scale(${s})`, c); }
+function galho(x, y, s, t, o = {}) {   // personagem galho: ponta que se liga à árvore em (0,0), cresce para a direita
+  const dry = o.dry || 0, col = dry > .5 ? "#7d6a58" : "#a8703c", lf = dry > .5 ? "#a8904a" : "#6fae4a", look = o.look || [0, 0], m = o.m || 0, bl = o.blink ?? blinkAt(t, .6), br = o.brow || 0, sad = o.sad || 0;
+  let c = leaf(120, -70, 1, -40, lf) + leaf(400, -40, 1.1, -10, lf);
+  if (o.arms) c += limb([[110, 40], [70, 120], o.arms === "up" ? [30, 20] : [110, 170]], 20, col) + limb([[350, 40], [420, 90], o.arms === "up" ? [450, -20] : [360, 160]], 20, col);
+  c += P("M-10 -52 Q200 -110 420 -62 Q470 0 420 58 Q200 100 -10 56 Q-24 0 -10 -52 Z", col, 8) + P("M20 -30 Q60 -40 90 -34 M14 24 Q50 34 84 28 M400 10 Q420 4 436 10", "none", 5);
+  const ex = [190, 290];
+  for (const e of ex) c += bl ? P(`M${e - 24} -14 Q${e} 2 ${e + 24} -14`, "none", 8) : C(e, -18, 34, "#fff", 6) + C(e + look[0], -18 + look[1], 14, INK, 0);
+  c += P(`M158 ${-64 - br * 12 + sad * 8} L214 ${-64 - br * 12 - sad * 10} M266 ${-64 - br * 12 - sad * 10} L322 ${-64 - br * 12 + sad * 8}`, "none", 11);
+  c += m > .16 ? E(240, 42, 24, 8 + 18 * m, "#5b1d1d", 6) : P(`M212 ${40 + (sad ? 10 : 0)} Q240 ${40 + (o.smile ? 24 : sad ? -12 : 2)} 268 ${40 + (sad ? 10 : 0)}`, "none", 8);
+  if (o.fruit) c += o.kind === "uva" ? grapes(380, 130, o.fruit, 10) : avocado(380, 130, o.fruit);
+  if (o.band) c += G("translate(60 0) rotate(8)", R(-30, -66, 60, 128, "#f7e3c4", 10, 6) + P("M-14 -14 L14 14 M14 -14 L-14 14", "none", 7));
+  if (o.sweat) c += drop(455, -110, .3);
+  return G(`translate(${x} ${y}) rotate(${o.rot || 0}) scale(${(o.flip ? -1 : 1) * s} ${s})`, c);
+}
+function wifi(x, y, s, k, col = INK) { let c = C(0, 0, 16, col, 0); for (let i = 1; i <= 3; i++) c += `<path d="M${-34 * i} ${-34 * i} Q0 ${-62 * i} ${34 * i} ${-34 * i}" fill="none" stroke="${col}" stroke-width="20" stroke-linecap="round" opacity="${k >= i ? 1 : .2}"/>`; return G(`translate(${x} ${y}) scale(${s})`, c); }
+function tree(x, y, s, fr = 1) { let c = P("M-70 0 Q-40 -300 -80 -560 L90 -560 Q50 -300 90 0 Q130 30 160 40 L-150 40 Q-100 30 -70 0 Z", "#8a5a2f", 8); for (const [a, b, r] of [[-220, -660, 170], [220, -680, 180], [0, -820, 220], [-120, -760, 170], [130, -800, 170], [0, -640, 170]]) c += C(a, b, r, "#5f9a45", 8); for (const [a, b, r] of [[-220, -660, 160], [220, -680, 170], [0, -780, 210], [0, -660, 170]]) c += C(a, b, r, "#5f9a45", 0); if (fr) for (const [a, b] of [[-240, -600], [-60, -560], [210, -600], [60, -760]]) c += avocado(a, b, .6); return G(`translate(${x} ${y}) scale(${s})`, c); }
+function park(t) { let s = `<rect x="-600" y="-400" width="2280" height="2800" fill="url(#sky)"/>` + cloud(220 + Math.sin(t * .4) * 20, 640, .7) + cloud(900, 560, .6) + P("M-600 1230 Q300 1130 1680 1230 L1680 2400 L-600 2400 Z", "#9cc873") + P("M-600 1480 Q400 1400 1680 1520 L1680 1800 Q400 1660 -600 1760 Z", "#e6d5ac"); s += R(60, 860, 22, 420, "#3a3d44", 4, 6) + C(71, 830, 44, "#ffe9a8", 7); return s; }
+function bench(x, y, s) { return G(`translate(${x} ${y}) scale(${s})`, R(-240, -150, 480, 34, "#a8703c", 8, 7) + R(-240, -270, 480, 34, "#a8703c", 8, 7) + R(-240, -220, 480, 34, "#a8703c", 8, 7) + P("M-190 -116 L-190 0 M190 -116 L190 0 M-190 -260 L-190 -140 M190 -260 L190 -140", "none", 16)); }
+function sciss(x, y, s, a, open) { return G(`translate(${x} ${y}) rotate(${a}) scale(${s})`, G(`rotate(${open * 24})`, P("M0 0 L-26 -260 Q0 -290 16 -250 L22 0 Z", "#cfd6dc", 7) + P("M0 0 Q30 120 60 210", "none", 48) + P("M0 0 Q30 120 60 210", "none", 32, `stroke="#d23b2f"`)) + G(`rotate(${-open * 24})`, P("M0 0 L26 -260 Q0 -290 -16 -250 L-22 0 Z", "#e6ebef", 7) + P("M0 0 Q-30 120 -60 210", "none", 48) + P("M0 0 Q-30 120 -60 210", "none", 32, `stroke="#d23b2f"`)) + C(0, 0, 18, "#8a8f96", 6)); }
+function rope(pts, w = 16) { const d = "M" + pts[0].join(" ") + pts.slice(1).map(p => ` Q${p[0]} ${p[1]} ${p[2]} ${p[3]}`).join(""); return P(d, "none", w + 10) + P(d, "none", w, `stroke="#d9b36a"`) + P(d, "none", 4, `stroke="#8a6a2a" stroke-dasharray="6 16"`); }
+function balloonText(x, y, w, h, lines, k, size = 54) { return G(`translate(${x} ${y}) scale(${back(k)})`, R(-w / 2, -h / 2, w, h, "#fff", 44, 8) + lines.map((l, i) => txt(0, (i - (lines.length - 1) / 2) * size * 1.2 + size * .36, l, "blk", size, INK)).join("")); }
+const mulher = (t, o) => person(Object.assign({ shirt: "#c9587a", hair: "bun", glasses: false, skin: "#d9a57e", pants: "#4a3f5c", blink: blinkAt(t, .7) }, o));
+const mix = (a, b, k) => { const h = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)); const A = h(a), B = h(b); return "#" + A.map((v, i) => Math.round(lerp(v, B[i], clamp(k, 0, 1))).toString(16).padStart(2, "0")).join(""); };
 
 // ------------------------------------------------------------ fecho padrão: Comenta PALAVRA → canal + inscreva-se
 function ctaScene(t0, t1, word, q) {

@@ -7,92 +7,6 @@ CFG = { title: [["Deus pode estar", "blk"], ["te tirando do", "blk"], ["sistema.
         emph: ["sistema.", "sistema,", "sistema", "dependência", "curado.", "curado?", "anjo", "primeiro", "sensibilidade", "filho,", "poder", "assim", "milagre?"],
         shakes: [56.5], capY: 1640, noCap: [] };
 
-// ------------------------------------------------------------ personagens
-const PAR = { robe: "#b9925e", pants: "#9a7448", hair: "curly", beard: true, glasses: false, skin: "#c98f6a" };
-const paral = (t, o) => person(Object.assign({ blink: blinkAt(t, .4) }, PAR, o));
-const cara = (t, o) => person(Object.assign({ shirt: "#2b6bfb", hair: "slick", glasses: false, skin: "#e9b98f", pants: "#2f3a4a", blink: blinkAt(t, 1.1) }, o));
-const talk = t => (Math.sin(t * 15) > .2 ? .45 : 0);   // boca mexendo (sem a voz dele)
-const pray = { armPts: POSE.chest, arm2: "chest" };
-function mat(x, y, s = 1) { return G(`translate(${x} ${y}) scale(${s})`, R(-270, -30, 540, 56, "#d9c08a", 14, 6) + P("M-200 -30 L-200 26 M-120 -30 L-120 26 M120 -30 L120 26 M200 -30 L200 26", "none", 4, `stroke="#a8763a"`)); }
-
-// ------------------------------------------------------------ cenários
-function colonnade(t) {
-  let s = `<rect x="-600" y="-400" width="2280" height="1500" fill="url(#dawn)"/>` + cloud(820, 120, .6);
-  s += R(-120, 150, 1320, 100, "#d8c39a", 0, 7);
-  for (let i = 0; i < 6; i++) { const x = 40 + i * 200; s += R(x - 34, 270, 68, 650, "#efe3c8", 4, 6) + R(x - 52, 240, 104, 34, "#e2d2ad", 6, 6) + R(x - 52, 905, 104, 30, "#e2d2ad", 6, 6); }
-  return s;
-}
-function pool(t, stir = 0) {
-  let s = `<rect x="-600" y="935" width="2280" height="70" fill="#cdb48a"/>` + P("M-600 935 L1680 935", "none", 6);
-  s += `<rect x="-600" y="1005" width="2280" height="290" fill="url(#sea)"/>` + P("M-600 1005 L1680 1005", "none", 7);
-  for (let i = 0; i < 6; i++) { const y = 1040 + i * 42, x = ((i * 237 + t * 40) % 1300) - 150; s += P(`M${x} ${y} q30 -14 60 0 q30 -14 60 0`, "none", 5, `stroke="#cfe8f2"`); }
-  if (stir > 0) for (let i = 0; i < 4; i++) { const r = 60 + i * 70, a = t * 420 * (i % 2 ? -1 : 1); s += G(`translate(540 1150) rotate(${a}) scale(1 .32)`, P(`M${-r} 0 A${r} ${r} 0 1 1 ${r * .7} ${r * .7}`, "none", 9, `stroke="#e8f6fb" opacity="${stir}"`)); }
-  s += `<rect x="-600" y="1295" width="2280" height="1200" fill="#d9c49c"/>` + P("M-600 1295 L1680 1295", "none", 7);
-  for (let i = 0; i < 7; i++) s += P(`M${-40 + i * 190} 1295 L${-160 + i * 230} 2400`, "none", 3, `opacity=".35"`);
-  return s;
-}
-const betesda = (t, stir = 0) => colonnade(t) + pool(t, stir);
-function presence(x, y, k, t) {   // a luz de Jesus (sem figura)
-  if (k <= 0) return "";
-  let s = "";
-  for (let i = 0; i < 12; i++) s += G(`translate(${x} ${y}) rotate(${t * 8 + i * 30})`, `<path d="M-26 0 L26 0 L70 -1100 L-70 -1100 Z" fill="#fff3c8" opacity="${.22 * k}"/>`);
-  return s + `<circle cx="${x}" cy="${y}" r="${520 * k}" fill="url(#glow)"/>` + C(x, y, 120 * k, "#fffaf0", 0, `opacity="${k}"`);
-}
-function poster(x, y, s, k, xs = []) {   // a "regra" do tanque: 3 passos (k = quantos já apareceram)
-  let c = R(-400, -330, 800, 660, "#fbf6e8", 24, 8) + R(-400, -330, 800, 130, "#2b2829", 24, 8) + txt(0, -245, "SISTEMA DE CURA", "blk", 60, GOLD);
-  ["Ficar perto do poço", "Esperar o anjo agitar", "Pular primeiro na água"].forEach((l, i) => {
-    const kk = clamp(k - i, 0, 1), yy = -110 + i * 160; if (kk <= 0) return;
-    c += G(`translate(-310 ${yy}) scale(${back(kk)})`, C(0, 0, 50, GOLD, 7) + txt(0, 22, String(i + 1), "blk", 62, INK));
-    c += `<text x="-230" y="${yy + 17}" class="bold" font-size="47" fill="${INK}" opacity="${clamp(kk * 2, 0, 1)}">${l}</text>`;
-    if (xs[i] > 0) c += P(`M-380 ${yy} L${-380 + 760 * ease(xs[i])} ${yy + 8}`, "none", 30) + P(`M-380 ${yy} L${-380 + 760 * ease(xs[i])} ${yy + 8}`, "none", 16, `stroke="#d22d2d"`);
-  });
-  return G(`translate(${x} ${y}) scale(${s})`, c);
-}
-function stepTag(n, str, k) { return G(`translate(540 330) scale(${back(k)})`, R(-470, -80, 940, 160, "#2b2829", 80, 8) + C(-385, 0, 58, GOLD, 7) + txt(-385, 24, String(n), "blk", 70, INK) + txt(50, 26, str, "blk", 64, "#fff")); }
-function office(t) {
-  let s = `<rect x="-600" y="-400" width="2280" height="2800" fill="#e4e7ec"/>` + `<rect x="-600" y="1380" width="2280" height="1200" fill="#aab3bf"/>` + P("M-600 1380 L1680 1380", "none", 7);
-  for (let i = 0; i < 8; i++) s += P(`M${-100 + i * 180} 1380 L${-300 + i * 240} 2400`, "none", 3, `opacity=".3"`);
-  s += R(560, 230, 440, 230, "#1d1a17", 18, 8) + txt(780, 315, "SENHA", "bold", 44, "#ff6a5a") + txt(780, 420, "001", "blk", 110, "#ff6a5a");
-  s += R(700, 900, 420, 480, "#2b6bfb", 10, 8) + R(700, 860, 420, 60, "#1f4fc0", 6, 8) + txt(910, 1080, "SISTEMA", "blk", 62, "#fff");
-  return s;
-}
-function chain(x0, y0, x1, y1, n = 12) {
-  let s = ""; const a = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI;
-  for (let i = 0; i <= n; i++) { const k = i / n; s += G(`translate(${lerp(x0, x1, k)} ${lerp(y0, y1, k)}) rotate(${a + (i % 2) * 90})`, E(0, 0, 26, 14, "none", 9, `stroke="#8a8f96"`)); }
-  return s;
-}
-function angel(x, y, s, t, stir) {
-  const fl = Math.sin(t * 9) * 12;
-  let w = G(`rotate(${-20 + fl})`, E(-200, -700, 170, 70, "#fff", 7)) + G(`rotate(${20 - fl})`, E(200, -700, 170, 70, "#fff", 7));
-  w += person({ robe: "#f6f2e8", hair: "bun", glasses: false, skin: "#f1c9a5", smile: 1, brow: .4, blink: blinkAt(t, .9), armPts: [[-150, -560], [-120, -430]], look: [0, 6] });
-  // batedeira de bolo na mão (agitar a água)
-  const sp = stir ? Math.sin(t * 30) * 40 : 0;
-  w += P(`M-120 -430 L${-120 + sp * .2} -120`, "none", 26) + P(`M-120 -430 L${-120 + sp * .2} -120`, "none", 12, `stroke="#d23b2f"`);
-  w += G(`translate(${-120 + sp * .2} -10)`, E(0, 0, 80 + sp * .4, 120, "none", 9, `stroke="#9aa0a6"`) + E(0, 0, 34, 120, "none", 9, `stroke="#9aa0a6"`) + E(0, 0, 80 + sp * .4, 120, "none", 3) );
-  w += E(0, -1000, 90, 24, "none", 10, `stroke="${GOLD}"`);
-  return G(`translate(${x} ${y}) scale(${s})`, w);
-}
-function slingshot(x, y, s, pull, inner) {
-  const arm = (dx) => P(`M0 -260 Q${dx * .4} -420 ${dx} -640`, "none", 58) + P(`M0 -260 Q${dx * .4} -420 ${dx} -640`, "none", 40, `stroke="#a8743a"`);
-  let c = P("M-28 0 L-28 -280 L28 -280 L28 0 Z", "#8a5a2a", 7) + arm(-260) + arm(260);
-  const py = -470 + pull * 170;
-  c += G(`translate(0 ${py})`, inner);
-  c += P(`M-260 -640 L-120 ${py + 10} M260 -640 L120 ${py + 10}`, "none", 22) + P(`M-260 -640 L-120 ${py + 10} M260 -640 L120 ${py + 10}`, "none", 12, `stroke="#d23b2f"`);
-  c += P(`M-140 ${py - 10} Q0 ${py + 70} 140 ${py - 10} L140 ${py + 20} Q0 ${py + 100} -140 ${py + 20} Z`, "#6b4a2f", 6);
-  return G(`translate(${x} ${y}) scale(${s})`, c);
-}
-function exitSign(x, y, k) {
-  return G(`translate(${x} ${y}) scale(${back(k)})`, R(-250, -80, 500, 160, "#1f9a4a", 16, 8) + txt(-15, 28, "SAÍDA", "blk", 80, "#fff") + P("M150 0 L220 0 M190 -30 L222 0 L190 30", "none", 14, `stroke="#fff"`) +
-    C(-185, -36, 14, "#fff", 0) + P("M-185 -18 L-195 20 M-195 0 L-165 -6 M-190 -10 L-215 8 M-195 20 L-175 44 M-195 20 L-215 46", "none", 9, `stroke="#fff"`));
-}
-function flash(t, t0) { const k = pr(t, t0, .6); return k > 0 && k < 1 ? `<rect x="-600" y="-400" width="2280" height="2800" fill="#fffbe8" opacity="${1 - k}"/>` : ""; }
-function confetti(t, t0) {
-  if (t < t0) return ""; let s = "";
-  for (let i = 0; i < 26; i++) { const lt = t - t0, x = rnd(i) * 1080, y = -50 + lt * (300 + rnd(i * 3) * 300) + rnd(i * 5) * 200, a = lt * 300 + i * 40;
-    s += G(`translate(${x} ${y}) rotate(${a})`, R(-14, -8, 28, 16, ["#F2C766", "#2b6bfb", "#d23b2f", "#5aa05a"][i % 4], 3, 3)); }
-  return s;
-}
-
 // ------------------------------------------------------------ cenas
 // 0 — capa: o paralítico no tanque de Betesda, sério olhando para a câmera, a "regra" pendurada na coluna, título completo
 scene(0, wt(5), (t, lt) => {
@@ -130,8 +44,8 @@ scene(wt(24), wt(41), (t, lt) => {
   const L = pr(t, wt(35) - .3, 1.0);
   let s = betesda(t) + presence(1000, 520, L, t) + mat(330, 1560, .85);
   const argue = t >= wt(33);
-  s += paral(t, { x: 330, y: 1540, s: .85, sit: true, m: argue ? talk(t) : 0, brow: argue ? .9 : .3, look: argue ? [9, -6] : [0, 0],
-    armPts: argue ? armPose("open", "point", (Math.sin(t * 5) + 1) / 2) : POSE.lap, arm: argue ? "point" : "lap", arm2: "lap", flip: false });
+  s += paral(t, { x: 330, y: 1540, s: .85, sit: true, m: argue ? talk(t) : 0, brow: argue ? .9 : .3, look: argue ? [-9, -6] : [0, 0],
+    armPts: argue ? armPose("open", "point", (Math.sin(t * 5) + 1) / 2) : POSE.lap, arm: argue ? "point" : "lap", arm2: "lap", flip: argue });
   if (argue) s += bubble(640, 640, 280, 210, poster(0, 0, .55, 3), pr(t, wt(33), .35));
   return s;
 });
@@ -177,11 +91,11 @@ scene(wt(76), wt(87), (t, lt) => {
     let p = person({ x: x0, y: jy, s: lerp(.5, .32, k), shirt: c, hair: h, skin: sk, glasses: false, grin: run, brow: 1, arm: "up", armPts: run ? armPose("up", "open", (Math.sin(t * 14 + i) + 1) / 2) : POSE.down, arm2: run ? "up" : null, blink: false });
     if (prop === "crutch") p += P(`M${x0 + 70} ${jy - 280} L${x0 + 100} ${jy}`, "none", 12, `stroke="#8a5a2a"`);
     if (prop === "cast") p += R(x0 - 40, jy - 160 * lerp(.5, .32, k), 60, 130 * lerp(.5, .32, k), "#fff", 10, 5);
-    if (prop === "band") p += R(x0 - 50, jy - 470 * lerp(.5, .32, k) * 1.0, 100, 18, "#fff", 6, 4);
+    if (prop === "band") { const q = lerp(.5, .32, k); p += R(x0 - 112 * q, jy - 945 * q, 224 * q, 46 * q, "#fff", 6, 4); }
     s += p;
   });
   if (t >= go && t < jp + .3) s += txt(540, 820, "JÁ!", "blk", 140, "#fff", `stroke="${INK}" stroke-width="12" paint-order="stroke"`);
-  s += mat(170, 1800, .6) + paral(t, { x: 170, y: 1785, s: .6, sit: true, armPts: POSE.point, arm: "point", arm2: "lap", look: [9, -10], sad: .8, brow: 0, sweat: true });
+  s += mat(170, 1800, .6) + paral(t, { x: 170, y: 1785, s: .6, sit: true, armPts: POSE.point, arm: "point", arm2: "lap", flip: true, look: [-9, -10], sad: .8, brow: 0, sweat: true });
   if (t >= wt(86)) s += G(`translate(600 1080) scale(${back(pr(t, wt(86), .3))})`, C(0, 0, 70, GOLD, 8) + txt(0, 26, "1º", "blk", 70, INK));
   s += stepTag(3, "O PRIMEIRO A PULAR", 1);
   return s;

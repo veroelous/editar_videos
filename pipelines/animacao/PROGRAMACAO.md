@@ -40,15 +40,15 @@ O número é o da lista da curadoria (34 a 36 são os da antiga seção C). Tít
 
 ## 2. Lotes de produção
 
-Cada lote junta desenhos do mesmo assunto, para reaproveitar personagens e cenários. A entrega é no mínimo 3 dias antes da primeira postagem do lote.
+Cada lote junta desenhos do mesmo assunto, para reaproveitar personagens e cenários. **Produção antecipada (pedido do Manoel, 21/12):** todos os lotes prontos até 02/01/2027, para aproveitar a promoção de tokens que vai até 03/01. As datas de postagem não mudam.
 
 | Lote | Desenhos | Origem | De onde vem a voz | Pronto até |
 |---|---|---|---|---|
-| 1 | nº 10, nº 34, nº 36, nº 9, nº 11, nº 12 | Videira + Betesda | Voz do próprio Short (limpa) | 26/12 |
-| 2 | nº 8, nº 6, nº 5, nº 7, nº 21 | Adoração | Culto original de 19/01/2025, no Drive | 02/01 |
-| 3 | nº 17, nº 15, nº 14, nº 16 | Retrospectiva | Voz do próprio Short (limpa) | 09/01 |
-| 4 | nº 26, nº 24, nº 13, nº 25, nº 22 | Zorobabel | Voz do próprio Short (limpa) | 15/01 |
-| 5 | nº 2, nº 4, nº 3, nº 1 | Lucas 11 | Vídeo longo `culto_2104_longo.mp4`, no Drive | 18/01 |
+| 1 | nº 10, nº 34, nº 36, nº 9, nº 11, nº 12 | Videira + Betesda | Voz do próprio Short (limpa) | 22/12 |
+| 2 | nº 8, nº 6, nº 5, nº 7, nº 21 | Adoração | Culto original de 19/01/2025, no Drive | 24/12 |
+| 3 | nº 17, nº 15, nº 14, nº 16 | Retrospectiva | Voz do próprio Short (limpa) | 27/12 |
+| 4 | nº 26, nº 24, nº 13, nº 25, nº 22 | Zorobabel | Voz do próprio Short (limpa) | 30/12 |
+| 5 | nº 2, nº 4, nº 3, nº 1 | Lucas 11 | Vídeo longo `culto_2104_longo.mp4`, no Drive | 02/01 |
 
 **O que sai em cada lote**
 1. Um vídeo `.mp4` por desenho (vertical, capa no 1º quadro, "Comenta PALAVRA" e canal + Inscreva-se no fim).
