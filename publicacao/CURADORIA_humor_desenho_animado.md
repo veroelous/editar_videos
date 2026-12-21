@@ -35,8 +35,8 @@ Como localizar: procure o **nome do arquivo** no Drive ou abra o **link**. A col
 | 18 | `s6_milagre_e_comecar.mp4` | Deus não vai fazer a sua parte | "Tem gente esperando já faz 5 anos para começar uma faculdade e já podia ter terminado." | https://drive.google.com/file/d/1u7wofHUqB4cTjdh_alafl-9Z6fIKSszD/view |
 | 19 | `s4_sem_vontade_de_treinar.mp4` | Três hábitos depois dos 40 | "Vontade de fazer exercício? Aliás, eu acho que nunca… já passei da fase da barriga tanquinho." | https://drive.google.com/file/d/1aT8H2sxgpoSCKQaMY0hJ9aZHlcwVsRJm/view |
 | 20 | `s2_obesidade_intelectual.mp4` | Três hábitos depois dos 40 | "Eu chamo de obesidade intelectual." (acumular curso, livro, vídeo) | https://drive.google.com/file/d/17xy81w2WQRZeJz2xN0GTQfpfcCDyM2xh/view |
-| 21 | `desenvolve-mais_corte03_ressignificar-um-imprevisto.mp4` | A linha da vida | "O carro não ligou… minha bateria velha pifou, que porcaria." | https://drive.google.com/file/d/1dxWfl6WcUUGheb_PnMftcHEpGtAqx1co/view |
-| 22 | `desenvolve-mais_corte01_autossabotagem-no-trabalho.mp4` | A linha da vida | "Tá vendo? Eu sabia que eu ia ser mandado embora." | https://drive.google.com/file/d/1qtPTY7BE9vuUkCFSwFej80ZEtmOGBmq9/view |
+| 21 | `desenvolve-mais_corte03_ressignificar-um-imprevisto.mp4` | um dos primeiros episódios (out/2026) | "O carro não ligou… minha bateria velha pifou, que porcaria." | https://drive.google.com/file/d/1dxWfl6WcUUGheb_PnMftcHEpGtAqx1co/view |
+| 22 | `desenvolve-mais_corte01_autossabotagem-no-trabalho.mp4` | um dos primeiros episódios (out/2026) | "Tá vendo? Eu sabia que eu ia ser mandado embora." | https://drive.google.com/file/d/1qtPTY7BE9vuUkCFSwFej80ZEtmOGBmq9/view |
 
 ## C. A conferir (o Drive não tem transcrição destes)
 
