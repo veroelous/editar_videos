@@ -424,12 +424,12 @@ function ctaScene(t0, t1, word, q) {
     return s;
   });
 }
-function endScene(t0, t1) {
+function endScene(t0, t1, what = "a pregação", adj = "completa") {   // what: "a pregação", "o vídeo", "a aula"…
   cue(t0 + 1.5, "click", 1.5); cue(t0 + 1.55, "chime", .5, 0, 1568);
   scene(t0, t1, (t, lt) => {
     let s = `<rect x="-600" y="-400" width="2280" height="2800" fill="#1A1C1B"/>`;
     s += txt(540, 560, "SEU MISSIAS · YOUTUBE", "med", 34, "#cdbf9f", `letter-spacing="8"`);
-    s += txt(540, 720, "Assista a pregação", "blk", 92, "#F3EFE6") + txt(540, 880, "completa", "em", 190, GOLD) + txt(540, 1010, "no canal.", "blk", 92, "#F3EFE6");
+    s += txt(540, 720, "Assista " + what, "blk", 92, "#F3EFE6") + txt(540, 880, adj, "em", 190, GOLD) + txt(540, 1010, "no canal.", "blk", 92, "#F3EFE6");
     const clicked = lt > 1.5;
     s += G(`translate(540 1250) scale(${clicked ? 1 : 1 + Math.sin(lt * 8) * .03})`, R(-250, -70, 500, 140, clicked ? "#3a3d3b" : "#d23b2f", 70, 8) + `<text x="0" y="22" text-anchor="middle" class="bold" font-size="58" fill="#fff">${clicked ? "✓ Inscrito" : "Inscreva-se"}</text>`);
     const ck = ease(pr(lt, .4, 1.0));
