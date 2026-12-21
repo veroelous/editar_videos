@@ -12,4 +12,4 @@ done
 xargs -P4 -L1 sh -c 'node '"$L"'/render.js '"$A"'/$0 frames '"$S"'/r/$0_$1.mp4 $2 $3 > '"$S"'/r/$0_$1.log 2>&1' < "$J"
 for x in "$@"; do d=${x%%=*}; v=${x#*=}; printf "file '%s'\nfile '%s'\n" "$S/r/${d}_0.mp4" "$S/r/${d}_1.mp4" > "$S/r/$d.txt"
   "$S/wenv/bin/python" "$L/sfx.py" "$S/r/$d.json" "$v" "$S/r/$d.wav" >/dev/null
-  ffmpeg -v error -y -f concat -safe 0 -i "$S/r/$d.txt" -i "$S/r/$d.wav" -map 0:v -map 1:a -c:v copy -af "alimiter=limit=0.89:level=false" -c:a aac -b:a 192k -shortest -movflags +faststart "$O/$d.mp4"; done; echo PRONTO
+  ffmpeg -v error -y -f concat -safe 0 -i "$S/r/$d.txt" -i "$S/r/$d.wav" -map 0:v -map 1:a -c:v copy -af "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=192000,alimiter=limit=0.8:level=false,aresample=48000" -c:a aac -b:a 192k -shortest -movflags +faststart "$O/$d.mp4"; done; echo PRONTO

@@ -539,7 +539,7 @@ function ctaScene(t0, t1, word, q) {
     s += person({ x: 300, y: 1760, s: .95, m: 0, smile: 1, brow: .5, mic: false, arm: "phone", phone: true, blink: blinkAt(t), look: [8, -4] });
     const k = pr(lt, .15, .35), n = Math.min(word.length, Math.floor(clamp(lt - .3, 0, 9) / .11));
     s += G(`translate(690 1000) scale(${back(k)})`, R(-300, -150, 600, 300, "#fff", 34, 8) + C(-205, -50, 50, "#a8b4a2", 6) + `<text x="-130" y="-60" class="bold" font-size="36" fill="#555">você</text>` + `<text x="-130" y="30" class="blk" font-size="${word.length > 6 ? 72 : 92}" fill="${INK}">${word.slice(0, n)}${(lt * 2 % 1) < .5 ? "|" : ""}</text>` + P("M-60 150 L-110 230 L20 150", "#fff", 8));
-    if (q) s += txt(540, 300, q, "med", 46, "#4a4440");
+    if (q) { const w = q.split(" "); let L = [q]; if (q.length > 40) { let i = 1; while (w.slice(0, i).join(" ").length < q.length / 2) i++; L = [w.slice(0, i).join(" "), w.slice(i).join(" ")]; } L.forEach((l, i) => s += txt(540, 300 - (L.length - 1 - i) * 60, l, "med", 46, "#4a4440")); }   // pergunta longa: 2 linhas
     s += txt(540, 470, "Comenta", "blk", 110, INK) + txt(540, 620, word + ".", "em", 170, "#b9842c", `stroke="${INK}" stroke-width="4" paint-order="stroke"`);
     return s;
   });
