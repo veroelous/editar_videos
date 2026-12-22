@@ -31,7 +31,7 @@ Tudo abaixo vem só do que a Ester diz no vídeo. Não inventei quantidade, temp
 2. Abóbora com espinafre e pouquíssimo óleo
 3. Não jogue fora os talinhos do espinafre!
 
-## Descrição (Instagram / TikTok / YouTube Shorts)
+## Descrição para YouTube Shorts (com o vídeo completo referenciado)
 ```
 Abóbora com espinafre, com pouquíssimo óleo, para acompanhar um filé de frango. Estou na minha reeducação alimentar e o espinafre entrou no meu prato.
 
@@ -39,11 +39,39 @@ E uma dica: os talinhos do espinafre eu guardo no saquinho e levo para o freezer
 
 Você já aproveita os talinhos do espinafre?
 
-O vídeo completo da receita está no canal da Ester no YouTube. Vem assistir e se inscreve no canal.
+▶ Vídeo completo da receita no canal da Ester no YouTube: https://youtu.be/E9hJm1W9ehI
+Se inscreve no canal e vem cozinhar comigo. Também tem mais no meu Instagram.
+
+Ester Nunes | Simples Assim — Uma mão. Muitas possibilidades.
+
+#EsterNunes #SimplesAssim #AboboraComEspinafre #ReceitaSimples #Shorts
+```
+**No YouTube Studio:** em "Vídeo relacionado", escolha o vídeo completo da abóbora (https://youtu.be/E9hJm1W9ehI). Assim o Short leva direto para ele.
+
+## Descrição para Instagram (Reels)
+O Instagram não deixa o link clicável na legenda do Reels. Por isso o link vai escrito e o texto manda a pessoa para o YouTube; se o link estiver na bio, é só trocar a última frase por "Link na bio".
+```
+Abóbora com espinafre, com pouquíssimo óleo, para acompanhar um filé de frango. Estou na minha reeducação alimentar e o espinafre entrou no meu prato.
+
+E uma dica: os talinhos do espinafre eu guardo no saquinho e levo para o freezer. Depois uso em uma torta de frango ou em uma sopinha.
+
+Você já aproveita os talinhos do espinafre?
+
+▶ O vídeo completo da receita está no canal da Ester no YouTube: youtu.be/E9hJm1W9ehI
+Se inscreve no canal! Aqui no Instagram eu mostro um pedacinho; no YouTube tem a receita inteira.
 
 Ester Nunes | Simples Assim — Uma mão. Muitas possibilidades.
 
 #EsterNunes #SimplesAssim #AboboraComEspinafre #ReceitaSimples #ReeducacaoAlimentar
+```
+
+## Descrição para TikTok
+```
+Abóbora com espinafre com pouquíssimo óleo, e a dica dos talinhos do espinafre no freezer. Você já aproveita os talinhos?
+
+O vídeo completo está no canal da Ester no YouTube: youtu.be/E9hJm1W9ehI
+
+#EsterNunes #SimplesAssim #AboboraComEspinafre #ReceitaSimples
 ```
 
 ## Texto da capa
@@ -51,7 +79,7 @@ O primeiro quadro já mostra o título completo ("Abóbora com espinafre em pouc
 
 ## Comentário fixado (opcional)
 ```
-Qual é o seu truque para aproveitar o espinafre inteiro? Conta aqui! O vídeo completo está no canal da Ester no YouTube.
+Qual é o seu truque para aproveitar o espinafre inteiro? Conta aqui! O vídeo completo está no canal da Ester no YouTube: https://youtu.be/E9hJm1W9ehI
 ```
 
 ## Para você conferir antes do render final
@@ -62,4 +90,5 @@ Qual é o seu truque para aproveitar o espinafre inteiro? Conta aqui! O vídeo c
 - [ ] **Música**: Stock Waves, "Relaxed Corporate (Copyright Safe)", só nas partes sem fala. Se alguma plataforma reclamar, troco por outra sua.
 - [ ] **Final**: cortei a imagem antes de outra pessoa entrar no quadro, no fim do bruto. Nada dessa pessoa aparece.
 - [ ] Pergunta única no post ("Você já aproveita os talinhos do espinafre?"). Sem WhatsApp, @ ou link inventado.
-- [ ] Link do vídeo completo ainda não existe: depois de publicar o longo, é só colar na descrição.
+- [x] Link do vídeo completo: https://youtu.be/E9hJm1W9ehI (já está nas descrições acima).
+- [ ] "Também tem mais no meu Instagram" não leva @ nem link, porque eu não tenho o @ confirmado. Se quiser o @, me passe e eu coloco.
