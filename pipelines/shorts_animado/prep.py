@@ -5,14 +5,15 @@ import sys, os, json, subprocess, numpy as np, soundfile as sf
 SRC, PAL, N, MOD, OUT, CFG = sys.argv[1:7]; SPEED, SR, FPS = 1.15, 48000, 30
 os.makedirs(f"{OUT}/ele", exist_ok=True)
 d = json.load(open(PAL)); d = d if isinstance(d, list) else d.get("curtos", d); c = d[int(N) - 1] if isinstance(d, list) else list(d.values())[int(N) - 1]
-cfg = json.load(open(CFG))
+cfg = json.load(open(CFG)); LIM = cfg.get('limiar', 24); CORTA = cfg.get('corta', []); SEGURA = cfg.get('segura', [])   # corta/segura: trechos do bruto a tirar / a não encurtar
 AF = "highpass=f=90,afftdn=nf=-30:nr=10,acompressor=threshold=-22dB:ratio=3:attack=6:release=120:makeup=2"
 keep = []; parts = []
 for tr in c["trechos"]:
     a, b = tr["ini"] - 0.03, tr["fim"] + 0.05
     x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{a - 1:.3f}", "-t", f"{b - a + 2:.3f}", "-i", SRC, "-vn", "-ac", "1", "-ar", str(SR), "-af", AF, "-f", "f32le", "-"], capture_output=True).stdout, np.float32)
     x = x[SR:SR + int((b - a) * SR)].copy(); h = SR // 50
-    e = 20 * np.log10(np.sqrt((x[:len(x) // h * h].reshape(-1, h) ** 2).mean(1)) + 1e-9); quiet = e < np.percentile(e, 80) - 24
+    e = 20 * np.log10(np.sqrt((x[:len(x) // h * h].reshape(-1, h) ** 2).mean(1)) + 1e-9); quiet = np.convolve(np.pad(e, 2, mode='edge'), np.ones(5) / 5, 'valid') < np.percentile(e, 80) - LIM; ts = a + np.arange(len(e)) * .02
+    for p, q in SEGURA: quiet[(ts >= p) & (ts < q)] = False
     segs, i, s0 = [], 0, 0
     while i < len(quiet):
         if quiet[i]:
@@ -22,6 +23,8 @@ for tr in c["trechos"]:
             i = j
         else: i += 1
     segs.append((s0, len(x)))
+    for p, q in CORTA:
+        p, q = int((p - a) * SR), int((q - a) * SR); segs = [z for u, v in segs for z in ([(u, v)] if q <= u or p >= v else [(u, p), (q, v)]) if z[1] - z[0] > SR // 50]
     for p, q in segs:
         y = x[p:q].copy(); r = min(int(.012 * SR), len(y) // 2)
         if r < 10: continue
@@ -34,11 +37,11 @@ def out(ts):
     for a, b, p in MAP:
         if a <= ts <= b: return p + (ts - a) / SPEED
     return min(((abs(ts - z), p + (z - a) / SPEED) for a, b, p in MAP for z in (a, b)))[1]
-W = [dict(w=w["w"], a=round(out(w["ini"]), 3), b=round(out(w["fim"]), 3), s=w["ini"]) for t in c["trechos"] for w in t["palavras"]]
+W = [dict(w="" if any(p <= w["ini"] < q for p, q in CORTA) else w["w"], a=round(out(w["ini"]), 3), b=round(out(w["fim"]), 3), s=w["ini"]) for t in c["trechos"] for w in t["palavras"]]
 nf = int(np.ceil(o * FPS)); ele = {}
 def src_t(t): 
     a, b, p = next((m for m in reversed(MAP) if m[2] <= t + 1e-6)); return min(b, a + (t - p) * SPEED)
-want = [(i, src_t(i / FPS)) for i in range(nf)]; want = [(i, t) for i, t in want if any(a <= t < b for a, b in cfg["ele"])]
+want = [(i, src_t(i / FPS)) for i in range(nf)]; want = [(i, t) for i, t in want if (any(a <= t < b for a, b in cfg["ele"]) if "ele" in cfg else any(a <= i / FPS < b for a, b in cfg["ele_out"]))]
 json.dump(dict(dur=o, map=MAP, words=W, ele=[i for i, _ in want]), open(f"{OUT}/dados.json", "w"), ensure_ascii=False)
 print("voz", round(o, 2), "s | bruto", round(sum(t["fim"] - t["ini"] for t in c["trechos"]), 1), "| cortes", len(keep), "| quadros dele", len(want))
 if len(sys.argv) > 7: sys.exit()

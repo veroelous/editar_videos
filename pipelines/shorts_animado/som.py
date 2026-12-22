@@ -19,7 +19,15 @@ def crash():
 def slap(): t = T(.12); return nz(rng.standard_normal(len(t)) * np.exp(-t * 55) + np.sin(2 * np.pi * 190 * t) * np.exp(-t * 40))
 def boing(): t = T(.5); return nz(np.sin(2 * np.pi * (180 * t + 14 * np.sin(2 * np.pi * 9 * t) * np.exp(-t * 5))) * np.exp(-t * 6))
 def tada(): return nz(sum(np.pad(fx.chime(SR, f, .8), (0, 0)) for f in (784, 988, 1175)))
-LIB = {"hit": (S.hit, -15), "thud": (lambda: S.hit(75, .4), -17), "pop": (lambda: S.pop(640), -20), "tick": (lambda: S.tick(1800, .035), -19), "click": (S.click, -14), "chime": (lambda: fx.chime(SR, 1319), -20),
+def moo(): t = T(1.0); f = 150 - 38 * t + 5 * np.sin(2 * np.pi * 5 * t); p = 2 * np.pi * np.cumsum(f) / SR; return nz(sum(np.sin(k * p) / k ** .8 for k in range(1, 8)) * np.minimum(1, t / .12) * np.minimum(1, (1 - t) / .3))
+def thunder(): t = T(1.3); n = np.cumsum(rng.standard_normal(len(t))); n -= np.convolve(n, np.ones(900) / 900, "same"); return nz(n * np.exp(-t * 3.2) * np.minimum(1, t / .01))
+def quebra():
+    t = T(.7); s = rng.standard_normal(len(t)) * np.exp(-t * 26)
+    for i in range(14): f = 1800 + 3600 * rng.random(); d = int(.3 * rng.random() * SR); u = T(.3); s[d:d + len(u)] += .5 * np.sin(2 * np.pi * f * u) * np.exp(-u * 22)
+    return nz(s)
+def ring(): t = T(.5); return nz((np.sin(2 * np.pi * 440 * t) + np.sin(2 * np.pi * 480 * t)) * (np.sin(2 * np.pi * 20 * t) > -.2) * np.minimum(1, (.5 - t) / .05))
+def estouro(): t = T(.09); return nz(rng.standard_normal(len(t)) * np.exp(-t * 70))
+LIB = {"moo": (moo, -23), "thunder": (thunder, -17), "quebra": (quebra, -14), "ring": (ring, -27), "estouro": (estouro, -17), "riser": (lambda: S.riser(.9), -24), "hit": (S.hit, -15), "thud": (lambda: S.hit(75, .4), -17), "pop": (lambda: S.pop(640), -20), "tick": (lambda: S.tick(1800, .035), -19), "click": (S.click, -14), "chime": (lambda: fx.chime(SR, 1319), -20),
        "magic": (magic, -21), "fail": (fail, -22), "crash": (crash, -14), "slap": (slap, -14), "boing": (boing, -19), "coin": (lambda: nz(np.concatenate([fx.chime(SR, 1975, .06), fx.chime(SR, 2637, .3)])), -22), "tada": (tada, -20)}
 for t, k, db in J["cues"]: f, b = LIB[k]; motion.mix(mix, f(), max(0, t), b + db, SR)
 for t in J["cuts"][1:] + [J["dur"]]: motion.mix(mix, S.whoosh(.42, 500, 2200), max(0, t - .1), -21, SR)

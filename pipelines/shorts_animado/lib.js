@@ -22,10 +22,10 @@ const txt=(s,x,y,z,c=C.white,f='black',a='middle',e='')=>`<text x="${x}" y="${y}
 const pop=(t,t0,x,y,s,z,c,f='black',r=0,e='')=>{const k=pr(t,t0,.3);return k<=0?'':at(x,y,txt(s,0,0,z,c,f,'middle',e),back(k),r,cl(k*3))};
 // frase que sobe por trás de uma máscara
 let _id=0;
-const rise=(t,t0,x,y,s,z,c,f='black')=>{const k=eo(pr(t,t0,.38));if(k<=0)return '';const i='m'+(_id++);return `<clipPath id="${i}"><rect x="0" y="${y-z*1.02}" width="${W}" height="${z*1.36}"/></clipPath><g clip-path="url(#${i})">${txt(s,x,y+(1-k)*z*1.3,z,c,f)}</g>`};
+const rise=(t,t0,x,y,s,z,c,f='black')=>{z=fit(s,z,980,f);const k=eo(pr(t,t0,.38));if(k<=0)return '';const i='m'+(_id++);return `<clipPath id="${i}"><rect x="0" y="${y-z*1.02}" width="${W}" height="${z*1.36}"/></clipPath><g clip-path="url(#${i})">${txt(s,x,y+(1-k)*z*1.3,z,c,f)}</g>`};
 // tarja (fundo cheio) com texto
-const slab=(t,t0,x,y,s,z,bg,fg,r=-3)=>{const k=pr(t,t0,.28);if(k<=0)return '';const w=tw(s,z)+z*.72,h=z*1.34;return at(x,y,rect(-w/2,-h/2,w,h,z*.2,bg,SH)+txt(s,0,z*.36,z,fg),back(k)*1,r,cl(k*4))};
-const stamp=(t,t0,x,y,s,z,c,r=-9)=>{const k=pr(t,t0,.2);if(k<=0)return '';const w=tw(s,z)+z*.8,h=z*1.5;return at(x,y,rect(-w/2,-h/2,w,h,z*.18,'#fff',`stroke="${c}" stroke-width="${z*.12}" ${SH}`)+txt(s,0,z*.36,z,c),mix(1.9,1,eo(k)),r,cl(k*3))};
+const slab=(t,t0,x,y,s,z,bg,fg,r=-3)=>{z=fit(s,z,900);const k=pr(t,t0,.28);if(k<=0)return '';const w=tw(s,z)+z*.72,h=z*1.34;return at(x,y,rect(-w/2,-h/2,w,h,z*.2,bg,SH)+txt(s,0,z*.36,z,fg),back(k)*1,r,cl(k*4))};
+const stamp=(t,t0,x,y,s,z,c,r=-9)=>{z=fit(s,z,860);const k=pr(t,t0,.2);if(k<=0)return '';const w=tw(s,z)+z*.8,h=z*1.5;return at(x,y,rect(-w/2,-h/2,w,h,z*.18,'#fff',`stroke="${c}" stroke-width="${z*.12}" ${SH}`)+txt(s,0,z*.36,z,c),mix(1.9,1,eo(k)),r,cl(k*3))};
 const bubble=(t,t0,x,y,s,z,right,bg,fg)=>{const k=pr(t,t0,.28);if(k<=0)return '';const w=tw(s,z,'semi')+z*1.4,h=z*2;const x0=right?-w:0;return at(x,y,rect(x0,-h/2,w,h,z*.8,bg,SH)+path(right?`M-46 ${h/2-14} L-2 ${h/2+22} L-14 ${h/2-50}Z`:`M46 ${h/2-14} L2 ${h/2+22} L14 ${h/2-50}Z`,bg)+txt(s,x0+w/2,z*.35,z,fg,'semi'),back(k),0,cl(k*3))};
 const star=(x,y,r,c,o=1,rot=0)=>`<path transform="translate(${x} ${y}) rotate(${rot})" opacity="${o}" d="M0 ${-r}Q${r*.14} ${-r*.14} ${r} 0Q${r*.14} ${r*.14} 0 ${r}Q${-r*.14} ${r*.14} ${-r} 0Q${-r*.14} ${-r*.14} 0 ${-r}Z" fill="${c}"/>`;
 const burst=(t,t0,x,y,R,n=22,d=.9,cols=[C.yel,'#fff',C.sky],seed=1)=>{const k=pr(t,t0,d);if(k<=0||k>=1)return '';let s='';for(let i=0;i<n;i++){const a=rnd(i+seed)*6.283,q=R*(.35+.75*rnd(i*3+seed))*eo(k);s+=star(x+Math.cos(a)*q,y+Math.sin(a)*q+90*k*k,(12+26*rnd(i*7+seed))*(1-k*.7),cols[i%cols.length],1-k**2,k*120*rnd(i))}return s};
@@ -44,11 +44,11 @@ let NEED=new Set(),IMG={};
 const norm=s=>s.toLowerCase().replace(/[.,!?;:"]/g,'');
 let CAPS=[];
 function buildCaps(){let cur=[];const push=()=>{if(cur.length)CAPS.push(cur);cur=[]};
- D.words.forEach((w,i)=>{const s=FIX[i]!==undefined?FIX[i]:w.w;if(s==='')return;if(cur.length&&(w.a-cur.at(-1).b>.35||tw([...cur.map(q=>q.s),s].join(' '),70,'bold')>800))push();cur.push({s,a:w.a,b:w.b,i});if(/[.!?]$/.test(s)||(/,$/.test(s)&&cur.length>1))push()});push()}
+ D.words.forEach((w,i)=>{const s=FIX[i]!==undefined?FIX[i]:w.w;if(s===''||w.w==='')return;if(cur.length&&(w.a-cur.at(-1).b>.35||tw([...cur.map(q=>q.s),s].join(' '),70,'bold')>800))push();cur.push({s,a:w.a,b:w.b,i});if(/[.!?]$/.test(s)||(/,$/.test(s)&&cur.length>1))push()});push()}
 function caption(t){const n=CAPS.findIndex((c,i)=>t>=c[0].a-.03&&t<(CAPS[i+1]?Math.min(CAPS[i+1][0].a-.03,c.at(-1).b+.7):c.at(-1).b+.3));if(n<0||t>=D.dur)return '';
  const c=CAPS[n],z=70,sp=tw(' ',z,'bold')*1.05,ws=c.map(q=>tw(q.s,z,'bold')),tot=ws.reduce((a,b)=>a+b,0)+sp*(c.length-1),k=eo(pr(t,c[0].a-.03,.14));let x=-tot/2,s=rect(-tot/2-38,-68,tot+76,104,30,C.navy,'opacity=".93"');
  c.forEach((q,i)=>{const on=t>=q.a-.04,em=EMPH.includes(norm(q.s));s+=txt(q.s,x,7,z,em?C.yel:'#fff','bold','start',`opacity="${on?1:.5}"`);x+=ws[i]+sp});return at(W/2,CAPY,s,.92+.08*k,0,k)}
-let CAPY=1500;
+let CAPY=1550;let CFG={};
 // encerramento padrão do canal
 function endcard(t){const o=D.dur,cl_=t>=o+1.9,k=pr(t,o+.55,.35);return bg('blue',t)+rise(t,o+.02,W/2,560,'Assista o vídeo',92,'#fff')+rise(t,o+.16,W/2,745,'COMPLETO',172,C.yel)+rise(t,o+.3,W/2,870,'no canal',118,'#fff','serif')
  +(k>0?at(W/2,1085,rect(-330,-78,660,156,78,cl_?'#0B1540':C.red,SH)+(cl_?txt('Inscrito ✓',0,25,72,'#fff','bold'):path('M-262 -34L-206 0L-262 34Z','#fff')+txt('Inscreva-se',34,25,72,'#fff','bold')),back(k)*(1-.09*Math.sin(Math.PI*pr(t,o+1.82,.22)))):'')
@@ -61,6 +61,6 @@ const DEFS=`<defs><filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><
 <linearGradient id="gmet" x2="0" y2="1"><stop offset="0" stop-color="#F3F6FF"/><stop offset="1" stop-color="#AEBBDD"/></linearGradient><linearGradient id="gcar" x2="0" y2="1"><stop offset="0" stop-color="#5A90FF"/><stop offset="1" stop-color="#1B4FD6"/></linearGradient></defs>`;
 function frame(t){_id=0;NEED=new Set();const S=[...SCENES,{a:D.dur,b:1e9,d:endcard}];let n=S.findIndex((s,i)=>t>=s.a&&t<(S[i+1]?S[i+1].a:1e9));if(n<0)n=0;let s=S[n].d(t);const k=pr(t,S[n].a,.26);
  if(n>0&&k<1&&S[n].cut!==0){const x=mix(-460,W+60,eio(k)),c='wp';s=S[n-1].d(S[n].a-.001)+`<clipPath id="${c}"><path d="M-900 0L${x+400} 0L${x} ${H}L-900 ${H}Z"/></clipPath><g clip-path="url(#${c})">${s}</g>`+line(x+400,-20,x,H+20,C.yel,26)}
- if(t*FPS<11.5)s=COVER();else{s+=caption(t)+rect(0,0,W*t/(D.dur+TAIL),10,0,C.yel)}
+ if(t*FPS<11.5){_id=0;s=COVER()}else{s+=caption(t)+rect(0,0,W*t/(D.dur+TAIL),10,0,C.yel)}
  return s}
 async function draw(t){let s=frame(t),miss=[...NEED].filter(i=>!IMG[i]);if(miss.length){for(const i of miss)IMG[i]=await window.getImg(i);s=frame(t)}const el=document.getElementById('s');el.innerHTML=DEFS+s;await Promise.all([...el.querySelectorAll('image')].map(q=>{const im=new Image();im.src=q.getAttribute('href');return im.decode().catch(()=>0)}));const ks=Object.keys(IMG);if(ks.length>8)delete IMG[ks[0]]}

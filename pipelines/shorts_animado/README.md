@@ -15,3 +15,12 @@ Roteiro: `pipelines/youtube_meet/dmais_1222/CURTOS_ANIMADOS.md` (branch `claude/
 1. `prep.py`: voz tratada em 1,15x sem silêncios, tempos das palavras e quadros dele com a imagem original, sem recortar a silhueta (`cN_ele.json` diz os trechos em que ele aparece).
 2. `cN_cenas.js`: capa, cenas em SVG e sons do curto; `lib.js` tem as peças comuns (textos, varinha, legenda, encerramento).
 3. `render.js ... sheet` gera a folha de quadros para conferir; `fazer.sh` renderiza e junta o som.
+
+## Lote "A linha da vida" (8 curtos)
+
+- `objetos.js`: peças comuns (boi, carro, termômetro, pratos, balança…), carregadas antes das cenas.
+- `linha_da_vida/cN_cenas.js`: cena com `h:1` = ele aparece; `render.js … ele` tira daí os trechos a extrair.
+- `linha_da_vida/cN_ele.json`: `capa` (s no bruto), `limiar` (dB abaixo da fala para cortar pausa; menor = corta mais), `corta` (trechos a tirar), `segura` (pausas a manter).
+- `lote.sh <fonte> <palavras.json> <modelo> <pasta> <acervo> <n>` prepara tudo; depois `fazer.sh` renderiza.
+- `linha_da_vida/textos.py <capas> <saida.html>` gera os textos (.md) e a página com botões.
+- Faixas e títulos encolhem sozinhos para caber na largura (`slab`, `stamp`, `rise`).
