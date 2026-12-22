@@ -12,6 +12,6 @@ Teste de formato (22/12/2026): "Deus guia quem anda", 48 s, 9:16. Voz original, 
 
 ## Motor dos 8 curtos de "A linha da vida" (`linha_da_vida/`)
 Roteiro: `pipelines/youtube_meet/dmais_1222/CURTOS_ANIMADOS.md` (branch `claude/gracious-hamilton-jc8i9z`), com os tempos em `CURTOS_ANIMADOS_palavras.json`.
-1. `prep.py`: voz tratada em 1,15x sem silêncios, tempos das palavras e recorte dele sem fundo (`cN_ele.json` diz os trechos em que ele aparece).
+1. `prep.py`: voz tratada em 1,15x sem silêncios, tempos das palavras e quadros dele com a imagem original, sem recortar a silhueta (`cN_ele.json` diz os trechos em que ele aparece).
 2. `cN_cenas.js`: capa, cenas em SVG e sons do curto; `lib.js` tem as peças comuns (textos, varinha, legenda, encerramento).
 3. `render.js ... sheet` gera a folha de quadros para conferir; `fazer.sh` renderiza e junta o som.

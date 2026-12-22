@@ -1,4 +1,4 @@
-"""Prepara um curto: voz tratada e sem silêncios, tempos das palavras já no vídeo final e recorte dele sem fundo.
+"""Prepara um curto: voz tratada e sem silêncios, tempos das palavras já no vídeo final e quadros dele (imagem original enquadrada).
 Uso: prep.py <fonte.mp4> <palavras.json> <nº do curto, 1..8> <modelo_seg.tflite> <pasta_saida> <ele.json> [so_audio]
 ele.json = {"ele": [[ini, fim], ...] em segundos do BRUTO, "capa": t}"""
 import sys, os, json, subprocess, numpy as np, soundfile as sf
@@ -42,7 +42,7 @@ want = [(i, src_t(i / FPS)) for i in range(nf)]; want = [(i, t) for i, t in want
 json.dump(dict(dur=o, map=MAP, words=W, ele=[i for i, _ in want]), open(f"{OUT}/dados.json", "w"), ensure_ascii=False)
 print("voz", round(o, 2), "s | bruto", round(sum(t["fim"] - t["ini"] for t in c["trechos"]), 1), "| cortes", len(keep), "| quadros dele", len(want))
 if len(sys.argv) > 7: sys.exit()
-# ---------------------------------------------------------------- recorte dele (4 processos)
+# ---------------------------------------------------------------- quadros dele (4 processos); a segmentação só serve para achar onde ele está
 import cv2, mediapipe as mp
 from multiprocessing import Pool
 from mediapipe.tasks import python as P
@@ -53,23 +53,20 @@ def person(s, im): return 1 - np.squeeze(s.segment(mp.Image(image_format=mp.Imag
 def frames(t0, n):
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-threads", "1", "-ss", f"{t0:.3f}", "-i", SRC, "-vf", f"setpts=PTS/{SPEED},fps={FPS}", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     while (b := p.stdout.read(Hs * Ws * 3)) and len(b) == Hs * Ws * 3: yield np.frombuffer(b, np.uint8).reshape(Hs, Ws, 3)
-def cut(s, f, cx, y0, k=K, S=320):
-    x0 = int(np.clip(cx - S / 2, 0, Ws - S)); y0 = int(np.clip(y0, 0, Hs - S))
-    c = cv2.resize(f[y0:y0 + S, x0:x0 + S], None, fx=k, fy=k, interpolation=cv2.INTER_LANCZOS4)
-    br = (np.clip((c / 255.) ** .45, 0, 1) * 255).astype(np.uint8)   # versão clareada: separa o cabelo do fundo preto
-    m = np.clip((np.minimum(person(s, c), person(s, br)) - .4) / .3, 0, 1).astype(np.float32); m = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17))); n, lab, st, _ = cv2.connectedComponentsWithStats((m > .5).astype(np.uint8))
-    if n > 1: m *= cv2.dilate((lab == 1 + np.argmax(st[1:, 4])).astype(np.uint8), np.ones((9, 9), np.uint8))
-    c = np.clip(c * 1.7 - cv2.GaussianBlur(c, (0, 0), 3) * .7, 0, 255).astype(np.uint8); c = cv2.bilateralFilter(c, 5, 16, 5)
-    c = np.clip((c / 255.) ** .85 * 270, 0, 255).astype(np.uint8)
-    return np.dstack([c[..., ::-1], (cv2.GaussianBlur(cv2.erode(m, np.ones((3, 3))), (0, 0), 1.6) * 255).astype(np.uint8)])
+CW, CH = 376, 320   # enquadramento no bruto (sempre com folga acima da cabeça)
+def crop(f, cx, y0, cw=CW, ch=CH, k=2.6):   # imagem original, sem tirar o fundo
+    x0 = min(max(cx - cw / 2, 0), Ws - cw); y0 = min(max(y0, 0), Hs - ch); W2, H2 = round(cw * k), round(ch * k)
+    c = cv2.warpAffine(f, np.float32([[k, 0, -x0 * k], [0, k, -y0 * k]]), (W2, H2), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
+    c = cv2.bilateralFilter(c, 5, 14, 4); c = np.clip(c * 1.6 - cv2.GaussianBlur(c, (0, 0), 2.2) * .6, 0, 255)
+    return np.clip((c / 255.) ** .88 * 262, 0, 255).astype(np.uint8)[..., ::-1]
 def run(job):
     r = job; s = seg(); fs = list(frames(r[0][1], len(r))); pos = []
     for k in range(0, len(fs), 6):
         m = person(s, fs[k]) > .5; ys, xs = np.where(m); pos.append((k, np.median(xs), ys.min()) if len(xs) > 800 else (k, *(pos[-1][1:] if pos else (430, 60))))
-    pos = np.array(pos, float); idx = np.arange(len(fs)); ker = 5
+    pos = np.array(pos, float); idx = np.arange(len(fs)); ker = 9   # câmera virtual lenta
     def sm(v): v = np.pad(v, ker // 2, mode="edge"); return np.convolve(v, np.ones(ker) / ker, "valid")
     X, Y = np.interp(idx, pos[:, 0], sm(pos[:, 1])), np.interp(idx, pos[:, 0], sm(pos[:, 2]))
-    for k, f in enumerate(fs): cv2.imwrite(f"{OUT}/ele/{r[k][0]:05d}.webp", cut(s, f, X[k], Y[k] - 22), [cv2.IMWRITE_WEBP_QUALITY, 90])
+    for k, f in enumerate(fs): cv2.imwrite(f"{OUT}/ele/{r[k][0]:05d}.webp", crop(f, X[k], Y[k] - 34), [cv2.IMWRITE_WEBP_QUALITY, 92])
     return len(fs), len(r)
 runs = []
 for i, t in want:
@@ -79,4 +76,4 @@ if __name__ == "__main__":
     with Pool(4) as p: res = p.map(run, runs, chunksize=1)
     print("recortes", res)
     s = seg(); f = next(frames(cfg["capa"], 1)); m = person(s, f) > .5; ys, xs = np.where(m)
-    cv2.imwrite(f"{OUT}/capa.png", cut(s, f, np.median(xs), ys.min() - 22, 4, 300))
+    cv2.imwrite(f"{OUT}/capa.png", crop(f, np.median(xs), ys.min() - 26, 262, 270, 3))

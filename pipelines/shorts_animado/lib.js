@@ -36,9 +36,9 @@ const bg=(k,t=0)=>({
  blue:rect(0,0,W,H,0,'url(#gblue)')+rays(W/2,900,'#fff',.05,16,t*.12), yel:rect(0,0,W,H,0,'url(#gyel)')+rays(W/2,1000,'#fff',.16,16,t*.12), paper:rect(0,0,W,H,0,'url(#gpap)')}[k]);
 // varinha "DESCULPA": ponta em (0,0), cabo para baixo/direita
 const wand=(x,y,rot,k=1,t=0,label='DESCULPA')=>at(x,y,circ(0,0,70+8*Math.sin(t*9),'url(#glow)')+g('rotate(0)',path('M-15 0L15 0L30 560Q0 584 -30 560Z','url(#gw)',SH)+path('M-15 0L15 0L18.4 66L-18.4 66Z','#fff')+rect(-34,500,68,84,20,C.yel)+`<g transform="translate(0 282) rotate(${((rot%360+360)%360)>180?90:-90})">${txt(label,0,15,43,C.yel)}</g>`)+star(0,0,46+8*Math.sin(t*11),'#fff',1,t*70),k,rot);
-// ele recortado: base = linha em que o corpo some atrás de algo
-const him=(t,cx,base,k,cut=165,flip=false)=>{const i=Math.min(Math.max(...D.ele.filter(f=>f<=Math.round(t*FPS)),D.ele[0]),D.ele.at(-1));const h=cut*3.2*k,w=1024*k,c='m'+(_id++);NEED.add(i);
- return `<clipPath id="${c}"><rect x="-200" y="${base-h}" width="1480" height="${h}"/></clipPath><g clip-path="url(#${c})"><g filter="url(#out)"><image href="${IMG[i]||''}" x="${cx-w/2}" y="${base-h}" width="${w}" height="${w}" ${flip?`transform="translate(${2*cx} 0) scale(-1 1)"`:''}/></g></g>`};
+// ele num quadro com a imagem original (nunca recortar a silhueta)
+const him=(t,t0,y=400)=>{const i=Math.min(Math.max(...D.ele.filter(f=>f<=Math.round(t*FPS)),D.ele[0]),D.ele.at(-1)),w=960,h=817,c='m'+(_id++),k=eo(pr(t,t0,.35)),z=1+.035*pr(t,t0,5);NEED.add(i);
+ return g(`translate(${W/2} ${y+h/2+60*(1-k)}) scale(${.94+.06*k})`,rect(-w/2+16,-h/2+18,w,h,46,C.yel)+rect(-w/2-8,-h/2-8,w+16,h+16,52,'#fff',SH)+`<clipPath id="${c}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="44"/></clipPath><g clip-path="url(#${c})"><image href="${IMG[i]||''}" x="${-w/2*z}" y="${-h/2*z}" width="${w*z}" height="${h*z}" preserveAspectRatio="xMidYMid slice"/></g>`)};
 let NEED=new Set(),IMG={};
 // legendas
 const norm=s=>s.toLowerCase().replace(/[.,!?;:"]/g,'');

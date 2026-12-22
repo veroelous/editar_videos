@@ -1,5 +1,5 @@
 // Curto 1: "A desculpa não lava a louça"
-CAPY=1500;
+CAPY=1550;
 const FIX={19:'Depois',23:'muita',47:'faz.',48:'Parece',108:'Aí',109:'quem',172:'porque',173:'quem'};
 const EMPH=['quer','jeito','desculpas','desculpa','apanhar','varinha','desamassar','louça','secar','fazer','relógio','meta','ganhar','salário','aumentar','atrasado'];
 const CUES=[];const cue=(t,k,db=0)=>CUES.push([t,k,db]);
@@ -27,9 +27,9 @@ const check=(x,y,r,k)=>at(x,y,circ(0,0,r,C.green,SH)+path(`M${-r*.42} 0L${-r*.1}
 const xis=(x,y,r,k)=>at(x,y,circ(0,0,r,C.red,SH)+line(-r*.36,-r*.36,r*.36,r*.36,'#fff',r*.24)+line(r*.36,-r*.36,-r*.36,r*.36,'#fff',r*.24),k);
 
 // ---------- capa
-function COVER(){return kitchen(0)+rect(0,0,W,900,0,'url(#gblue)')+rays(W/2,900,'#fff',.07)+`<g filter="url(#out)"><image href="${CAPA}" x="235" y="545" width="1090" height="1090"/></g>`
+function COVER(){return kitchen(0)+rect(0,0,W,900,0,'url(#gblue)')+rays(W/2,900,'#fff',.07)+''
  +rect(0,1230,W,H-1230,0,'#17308A')+rect(0,1206,W,60,0,'#fff')+rect(0,1266,W,14,0,'#A9B9E4')
- +at(245,1206,pile(17,205))+cup(245,672,C.red)+at(850,1206,pile(5,190))+cup(560,1204,C.yel)+[0,1].map(i=>fly(150+i*240,610+i*70,1.2,i)).join('')
+ +at(245,1206,pile(17,205))+cup(245,672,C.red)+at(745,868,rect(-296,-306,592,610,34,C.yel,'transform="translate(14 16)"')+rect(-306,-316,612,630,40,'#fff',SH)+`<clipPath id="cp"><rect x="-292" y="-302" width="584" height="602" rx="30"/></clipPath><g clip-path="url(#cp)"><image href="${CAPA}" x="-292" y="-302" width="584" height="602" preserveAspectRatio="xMidYMid slice"/></g>`,1,3)+cup(1000,1212,C.yel)+[0,1].map(i=>fly(150+i*240,610+i*70,1.2,i)).join('')
  +txt('A DESCULPA',W/2,330,fit('A DESCULPA',190,960),'#fff','black','middle',SH)+txt('NÃO LAVA A',W/2,505,fit('NÃO LAVA A',190,960),'#fff','black','middle',SH)+at(W/2,1420,rect(-440,-128,880,256,34,C.yel,SH)+txt('LOUÇA',0,84,236,C.ink),1,-3)}
 
 // ---------- cenas
@@ -37,7 +37,7 @@ const A2=wt(9),B=wt(19)-.08,Cc=wt(41)-.05,Dc=wt(56)-.05,E=wt(73)-.05,Eh=wt(100)+
 const SCENES=[
 {a:0,d:t=>{ // quer x jeito
   const k=eio(pr(t,.4,.35));return bg('blue',t)+rise(t,.42,W/2,520,'Quando a gente',110,'#fff','bold')+rise(t,wt(3)-.05,W/2,780,'QUER',300,C.yel)+slab(t,wt(6),W/2,1010,'dá um jeito',130,'#fff',C.blue,-3)+check(850,1160,84,back(pr(t,wt(8)+.08,.3)))}},
-{a:A2-.05,d:t=>bg('deep',t)+rise(t,A2,W/2,300,'Quando NÃO quer…',112,'#fff')+him(t,540,1170,1.6,158)+rect(0,1165,W,H,0,C.blue)+rect(0,1165,W,14,0,C.yel)+slab(t,wt(18)-.05,W/2,1290,'dá DESCULPA',124,C.red,'#fff',-3)},
+{a:A2-.05,d:t=>bg('deep',t)+rise(t,A2,W/2,310,'Quando NÃO quer…',112,'#fff')+him(t,A2-.05)+slab(t,wt(18)-.05,W/2,1335,'dá DESCULPA',124,C.red,'#fff',-3)},
 {a:B,d:t=>{ // chinelo x escudo
   const hit=wt(27),fl=t0=>pr(t,t0,.42);let s=bg('yel',t)+rise(t,B+.1,W/2,300,'Depois que inventaram',88,C.ink,'bold')+rise(t,wt(22)-.05,W/2,460,'a desculpa…',170,C.ink,'serif');
   const sx=360,sy=960,j=[wt(24),wt(25)+.05,hit].reduce((a,q)=>a+(t>q&&t<q+.25?Math.sin((t-q)*50)*14*(1-(t-q)/.25):0),0);
@@ -60,7 +60,7 @@ const SCENES=[
   const L=[['lavar a louça',wt(90)],['aquilo lá',wt(96)]];let s=kitchen(t)+at(0,mix(120,0,eo(pr(t,E,.4))),'',1)+sink(t)+rect(0,1110,W,64,0,'#fff')+rect(0,1174,W,14,0,'#A9B9E4');
   const k=back(pr(t,wt(83)-.2,.35));s+=at(765,430,rect(-230,-230,460,420,18,C.yel,SH)+rect(-70,-256,140,46,8,'#fff','opacity=".85"')+txt('TEM QUE FAZER',0,-130,48,C.ink)+L.map(([q,q0],i)=>t>q0-.05?rect(-180,-78+i*110,52,52,10,'#fff',`stroke="${C.ink}" stroke-width="6"`)+txt(q,-104,-36+i*110,50,C.ink,'bold','start'):'').join(''),k,3);
   return s+rise(t,wt(76),300,330,'Pedi pra',88,C.deep)+rise(t,wt(78),300,430,'alguém',88,C.deep)+rise(t,wt(79),300,540,'em casa',110,C.blue,'serif')}},
-{a:Eh,d:t=>bg('blue',t)+him(t,540,1170,1.55,165)+rect(0,1165,W,H,0,C.deep)+rect(0,1165,W,14,0,C.yel)+slab(t,wt(102)-.1,W/2,300,'E NÃO FAZ.',150,C.yel,C.ink,-3)+bubble(t,wt(103),70,1270,'Poxa vida, não fez?',62,false,'#fff',C.ink)},
+{a:Eh,d:t=>bg('blue',t)+him(t,Eh)+slab(t,wt(102)-.1,W/2,300,'E NÃO FAZ.',150,C.yel,C.ink,-3)+bubble(t,wt(103),90,1330,'Poxa vida, não fez?',62,false,'#fff',C.ink)},
 {a:Ez,d:t=>{ // varinha na louça
   const z=wt(112)+.05,n=wt(115),w=eo(pr(t,Ez+.1,.4)),m=wt(123),out=eio(pr(t,m-.1,.35));
   let s=kitchen(t)+sink(t)+rect(0,1110,W,64,0,'#fff')+rect(0,1174,W,14,0,'#A9B9E4');
@@ -84,13 +84,13 @@ const SCENES=[
 {a:V,d:t=>{ // conversa com o chefe
   let s=bg('blue',t)+rise(t,V+.05,W/2,300,'Fala pro chefe:',120,'#fff')+rect(110,380,860,960,70,C.navy,SH)+rect(136,406,808,908,50,'#EAF0FF')+path('M136 456Q136 406 186 406H894Q944 406 944 456V540H136Z',C.ink)+circ(220,474,42,C.yel)+circ(220,462,15,C.ink)+path('M192 500Q194 480 220 480Q246 480 248 500Q220 520 192 500Z',C.ink)+txt('Chefe',290,491,54,'#fff','bold','start');
   return s+bubble(t,V+.35,170,660,'E a meta do mês?',56,false,'#fff',C.ink)+bubble(t,wt(159)-.05,910,830,'Desculpa…',66,true,C.blue,'#fff')+bubble(t,wt(161)-.05,910,1010,'Não bati a meta.',60,true,C.blue,'#fff')+(t>wt(163)+.1?at(170,1180,rect(0,-55,190,110,50,'#fff',SH)+[0,1,2].map(i=>circ(52+i*42,-8*Math.max(0,Math.sin(t*9-i)),12,C.grey)).join('')):'')}},
-{a:Vh,d:t=>bg('deep',t)+him(t,540,1170,1.55,165)+rect(0,1165,W,H,0,C.yel)+rect(0,1165,W,14,0,'#fff')+rise(t,wt(166),W/2,280,'Sua desculpa',120,'#fff')+slab(t,wt(168)-.05,W/2,1300,'NÃO RESOLVE NADA',94,C.ink,C.yel,-2)},
+{a:Vh,d:t=>bg('deep',t)+him(t,Vh)+rise(t,wt(166),W/2,280,'Sua desculpa',120,'#fff')+slab(t,wt(168)-.05,W/2,1345,'NÃO RESOLVE NADA',94,C.yel,C.ink,-2)},
 {a:Q,d:t=>{ // quem bateu ganha
   let s=bg('yel',t)+rise(t,Q+.03,W/2,310,'Quem bateu',140,C.ink)+rise(t,wt(176)-.1,W/2,450,'ganha mais',150,C.blue,'serif')+rect(0,1240,W,H,0,C.ink);
   const n=10;for(let i=0;i<n;i++){const q=wt(174)-.1+i*.1,k=pr(t,q,.22);if(k>0)s+=coin(310,mix(520,1200-i*46,ei(k)),1.35)}
   s+=txt('bateu a meta',310,1330,58,C.yel,'bold')+txt('deu desculpa',780,1330,58,'#fff','bold')+coin(780,1200,1.35)+check(310,1410,36,0);return s+wand(770,1120,192+3*Math.sin(t*3),.7,t)}},
-{a:Z,d:t=>{const k=eo(pr(t,wt(188)-.15,.35));return bg('blue',t)+him(t,540,1130,1.4,165)+rect(0,1125,W,H,0,C.deep)+rect(0,1125,W,14,0,C.yel)+rise(t,wt(180)-.05,W/2,270,'A desculpa',130,'#fff')+rise(t,wt(182)-.05,W/2,410,'não aumenta',140,C.yel,'serif')
-  +at(W/2,1280,rect(-420,-92,840,184,36,'#fff',SH)+txt('SALÁRIO',-370,22,64,C.ink,'black','start')+line(-10,20,mix(-10,110,eio(pr(t,wt(183),.9))),20,C.red,14)+(k>0?txt('+ R$ 0',385,26,72*1,C.red,'black','end',`opacity="${k}"`):''),back(pr(t,wt(182),.3)))}},
+{a:Z,d:t=>{const k=eo(pr(t,wt(188)-.15,.35));return bg('blue',t)+him(t,Z,440)+rise(t,wt(180)-.05,W/2,240,'A desculpa',120,'#fff')+rise(t,wt(182)-.05,W/2,370,'não aumenta',134,C.yel,'serif')
+  +at(W/2,1370,rect(-420,-92,840,184,36,'#fff',SH)+txt('SALÁRIO',-370,22,64,C.ink,'black','start')+line(-10,20,mix(-10,110,eio(pr(t,wt(183),.9))),20,C.red,14)+(k>0?txt('+ R$ 0',385,26,72*1,C.red,'black','end',`opacity="${k}"`):''),back(pr(t,wt(182),.3)))}},
 ];
 // ---------- sons
 cue(0,'hit',-4);cue(wt(8)+.08,'chime');cue(wt(18)-.05,'thud');[wt(24),wt(25)+.05,wt(27)].forEach(q=>cue(q,'slap'));cue(wt(36)+.35,'magic');cue(wt(46)+.5,'magic');
