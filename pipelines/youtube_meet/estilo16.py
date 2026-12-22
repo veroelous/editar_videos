@@ -13,6 +13,22 @@ BOX = {"center": (480, 80, 1400, 1000), "col": (110, 130, 930, 950), "full": (15
 CX0, CX1 = 1030, 1810            # coluna de texto
 CMID = (CX0 + CX1) / 2
 FX = 860                         # centro dos blocos de tela cheia (960 quando não há câmera)
+GLOW = None
+THEMES = {"dmais": dict(INK=(255, 255, 255), MUTED=(172, 178, 196), GOLD=(255, 211, 77), BG0=(18, 24, 44), BG1=(7, 9, 18),
+                        GLOW=(43, 107, 251), serif="/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf")}
+def set_theme(name):
+    """Troca a identidade (cores + fonte do título) em estilo.py e aqui, inclusive nos valores padrão dos argumentos.
+    "dmais": Desenvolve Mais (fundo azul-marinho, brilho azul #2B6BFB, ênfase em itálico amarelo, títulos em Inter Display Bold)."""
+    import estilo as es, types
+    th = THEMES[name]; g = globals(); old = {k: getattr(es, k) for k in ("INK", "MUTED", "GOLD", "BG0", "BG1")}
+    rep = {old[k]: th[k] for k in old}
+    for mod in (es, sys.modules[__name__]):
+        for k in old: setattr(mod, k, th[k])
+        for v in list(vars(mod).values()):
+            if isinstance(v, types.FunctionType) and v.__defaults__:
+                v.__defaults__ = tuple(rep.get(d, d) if isinstance(d, tuple) else d for d in v.__defaults__)
+    g["GLOW"] = th["GLOW"]; es.OVR["serif"] = th["serif"]; es._f.clear()
+
 def set_audio_only():
     global CX0, CX1, CMID, FX
     CX0, CX1, FX = 360, 1560, 960; CMID = (CX0 + CX1) / 2
@@ -63,7 +79,7 @@ def background(t):
         img = np.repeat(np.array(BG0, np.float32) * (1 - g) + np.array(BG1, np.float32) * g, 96, axis=1)
         yy, xx = np.mgrid[0:54, 0:96].astype(np.float32)
         glow = np.exp(-((xx - 48 - 10 * math.sin(tt * 0.13)) ** 2 / 900 + (yy - 22) ** 2 / 500))[..., None]
-        img = img + glow * np.array(GOLD, np.float32) * (0.05 + 0.02 * math.sin(tt * 0.3))
+        img = img + glow * np.array(GLOW or GOLD, np.float32) * (0.05 + 0.02 * math.sin(tt * 0.3))
         _bgc[key] = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).resize((W, H), Image.BICUBIC).convert("RGBA")
     bg = _bgc[key].copy(); bg.alpha_composite(_grain[int(t * 12) % 3]); return bg
 
@@ -163,7 +179,8 @@ def c_counter(L, t, e):
             f = font("serif_i" if last else "serif", 120 if last else 96); im, pad, b = sprite(shown, f, GOLD if last else INK)
             L.alpha_composite(with_alpha(im, k), (int(CX0 - pad), int(y - pad)))
             im2, p2, b2 = sprite(lab, font("sans", 42), INK if last else MUTED)
-            L.alpha_composite(with_alpha(blur_reveal(im2, k, 6), k), (int(CX0 + 250 - p2), int(y + (b[3] - b[1]) - (b2[3] - b2[1]) - p2 - 6)))
+            nw = tw(num, f) + 36   # rótulo depois do número final (números largos como "R$ 1.500" não encavalam)
+            L.alpha_composite(with_alpha(blur_reveal(im2, k, 6), k), (int(CX0 + max(250, nw) - p2), int(y + (b[3] - b[1]) - (b2[3] - b2[1]) - p2 - 6)))
             if last: d.line([(CX0, y - 24), (CX0 + 600 * eo(k), y - 24)], fill=LINE + (int(60 * k),), width=1)
         y += 150 if not last else 170
 
@@ -294,6 +311,23 @@ def endcard(L, t, e):
         line_rich(L, ln, 160, y, 140, eo(pr(t, e["t0"] + 0.3 * j, 0.8)), maxw=900); y += 150
     im, pad, b = sprite(e["sub"], font("sans", 34), MUTED); L.alpha_composite(with_alpha(im, eo(pr(t, e["t0"] + 1.0, 0.7))), (int(160 - pad), int(y + 30 - pad)))
 
+_photo = {}
+def f_story(L, t, e):
+    """Card de história: desenho quadrado à esquerda (zoom lento) + kicker e frases à direita. e: img, kicker, lines, size."""
+    a = env(t, e["t0"], e["t1"], 0.5, 0.4)
+    if a <= 0: return
+    if e["img"] not in _photo: _photo[e["img"]] = Image.open(e["img"]).convert("RGB")
+    S = 720; z = 1.0 + 0.06 * pr(t, e["t0"], e["t1"] - e["t0"]); src = _photo[e["img"]]; c = src.width / z
+    im = src.crop((int((src.width - c) / 2), int((src.height - c) / 2), int((src.width + c) / 2), int((src.height + c) / 2))).resize((S, S), Image.LANCZOS).convert("RGBA")
+    m = Image.new("L", (S, S), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, S - 1, S - 1], radius=36, fill=255); im.putalpha(m)
+    fr = Image.new("RGBA", (S + 16, S + 16), (0, 0, 0, 0)); ImageDraw.Draw(fr).rounded_rectangle([0, 0, S + 15, S + 15], radius=42, fill=(255, 255, 255, 235))
+    fr.alpha_composite(im, (8, 8)); L.alpha_composite(with_alpha(fr, a), (150, int(172 + 24 * (1 - a))))
+    x = 1010; kicker(L, e.get("kicker", ""), x, 300, a)
+    y = 360
+    for j, ln in enumerate(e["lines"]):
+        k = eo(pr(t, e["t0"] + 0.35 + 0.45 * j, 0.7)) * (1 - eio(pr(t, e["t1"] - 0.4, 0.4)))
+        line_rich(L, ln, x, y, e.get("size", 66), k, maxw=780); y += int(e.get("size", 66) * 1.25)
+
 def lower3(L, t, e):
     k = eo(pr(t, e["t0"], 0.5)) * (1 - eio(pr(t, e["t1"] - 0.5, 0.5)))
     if k <= 0: return
@@ -303,5 +337,5 @@ def lower3(L, t, e):
 
 BLOCKS = dict(c_title=c_title, c_verse=c_verse, c_statement=c_statement, c_list=c_list, c_versus=c_versus, c_counter=c_counter,
               c_flow=c_flow, c_dots=c_dots, c_timeline=c_timeline, c_lanes=c_lanes, f_word=f_word, f_verse=f_verse,
-              chapter=chapter, intro=intro, endcard=endcard, lower3=lower3)
-STATE = {"f_word": "full", "f_verse": "full", "chapter": "card", "intro": "card", "endcard": "card"}
+              chapter=chapter, intro=intro, endcard=endcard, lower3=lower3, f_story=f_story)
+STATE = {"f_story": "card", "f_word": "full", "f_verse": "full", "chapter": "card", "intro": "card", "endcard": "card"}

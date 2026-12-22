@@ -12,10 +12,11 @@ from fx import eo, eio, back, pr, cl, tw, with_alpha, blur_reveal
 FD = "/usr/share/fonts/opentype/inter/"; SERIF = "/home/user/editar_videos/pipelines/efeitos/fonts/"
 _f = {}
 FS = 1.0          # escala global de fonte (layout "pip" usa > 1)
+OVR = {}         # troca de fonte por tema (ex.: D+ usa Inter Display Bold no lugar da serifa reta)
 def font(kind, size):
     size = size * FS; k = (kind, int(size))
     if k not in _f:
-        path = {"sans": FD + "InterDisplay-Medium.otf", "sans_b": FD + "InterDisplay-SemiBold.otf", "sans_x": FD + "InterDisplay-Bold.otf",
+        path = OVR.get(kind) or {"sans": FD + "InterDisplay-Medium.otf", "sans_b": FD + "InterDisplay-SemiBold.otf", "sans_x": FD + "InterDisplay-Bold.otf",
                 "caps": FD + "Inter-Medium.otf", "serif": SERIF + "InstrumentSerif-Regular.ttf", "serif_i": SERIF + "InstrumentSerif-Italic.ttf"}[kind]
         _f[k] = ImageFont.truetype(path, int(size))
     return _f[k]

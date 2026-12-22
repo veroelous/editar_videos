@@ -1,0 +1,1677 @@
+{
+ "id": "dmais1222",
+ "proj": "/home/user/editar_videos/brutos/dmais_1222",
+ "src": "/home/user/editar_videos/brutos/dmais_1222/fonte/fonte.mp4",
+ "theme": "dmais",
+ "audio_only": false,
+ "segs": {
+  "1": 0.0
+ },
+ "layout": "stage",
+ "max_dur": {
+  "c_": 12.0,
+  "c_flow": 18.0,
+  "c_list": 20.0,
+  "c_versus": 14.0,
+  "c_counter": 15.0,
+  "c_statement": 14.0,
+  "f_": 6.0,
+  "f_story": 8.0
+ },
+ "fps": 26.08695652173913,
+ "speed": 1.15,
+ "gap": 999.0,
+ "fade_in": 1.0,
+ "fade_out": 2.5,
+ "part_crf": 21,
+ "tfile": {
+  "1": "fonte_fix.json"
+ },
+ "tag": "Desenvolve Mais · a linha da vida",
+ "cold_title": "Qual é a mentira que você vem contando?",
+ "src_w": 1920,
+ "src_h": 1080,
+ "stage_ymax": 1.0,
+ "hook_maxword": 0.7,
+ "hook_gap": 0.45,
+ "stage_zooms": [
+  1.0,
+  1.14,
+  1.04,
+  1.22
+ ],
+ "src_vf": "hqdn3d=2.5:2:6:6,scale=1920:1080:flags=lanczos,cas=0.6,eq=contrast=1.05:saturation=1.06:gamma=0.98",
+ "grain": 0,
+ "light_leak": true,
+ "pull_open": 1.25,
+ "voice_pre": "highpass=f=80,afftdn=nf=-30:nr=8",
+ "fix": {
+  "Manuel,": "Manoel,",
+  "Hanzinza,": "ranzinza,",
+  "Ranzinza": "ranzinza",
+  "remote": "remoto",
+  "Matadoro.": "matadouro.",
+  "tempestade.": "",
+  "tenguem": "tenha alguém",
+  "J": "Jordão"
+ },
+ "punch": [],
+ "spans": [
+  [
+   1,
+   3128,
+   3142,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   601,
+   609,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   617,
+   626,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   741,
+   747,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   3702,
+   3706,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   3726,
+   3733,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   6313,
+   6337,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   6374,
+   6387,
+   "hook",
+   "stage"
+  ],
+  [
+   1,
+   2765,
+   2781,
+   "hook",
+   "stage"
+  ],
+  [
+   "card",
+   4.6,
+   "intro"
+  ],
+  [
+   1,
+   169,
+   181,
+   "pre",
+   "stage"
+  ],
+  [
+   1,
+   182,
+   197,
+   "linha",
+   "stage"
+  ],
+  [
+   1,
+   236,
+   278,
+   "linha",
+   "stage"
+  ],
+  [
+   1,
+   330,
+   373,
+   "cta1",
+   "stage"
+  ],
+  [
+   1,
+   374,
+   384,
+   "c1",
+   "stage"
+  ],
+  [
+   1,
+   385,
+   389,
+   "desculpas",
+   "stage"
+  ],
+  [
+   1,
+   418,
+   433,
+   "desculpas",
+   "stage"
+  ],
+  [
+   1,
+   434,
+   600,
+   "culpa",
+   "stage"
+  ],
+  [
+   1,
+   601,
+   740,
+   "jeito",
+   "stage"
+  ],
+  [
+   1,
+   741,
+   803,
+   "louca",
+   "stage"
+  ],
+  [
+   1,
+   804,
+   851,
+   "meta",
+   "stage"
+  ],
+  [
+   1,
+   852,
+   855,
+   "negacao",
+   "stage"
+  ],
+  [
+   1,
+   862,
+   887,
+   "negacao",
+   "stage"
+  ],
+  [
+   1,
+   888,
+   975,
+   "mente",
+   "stage"
+  ],
+  [
+   1,
+   984,
+   1074,
+   "mente",
+   "stage"
+  ],
+  [
+   1,
+   1106,
+   1160,
+   "mente",
+   "stage"
+  ],
+  [
+   1,
+   1161,
+   1332,
+   "carro",
+   "stage"
+  ],
+  [
+   1,
+   1333,
+   1371,
+   "orcamento",
+   "stage"
+  ],
+  [
+   1,
+   1372,
+   1398,
+   "inferior",
+   "stage"
+  ],
+  [
+   1,
+   1568,
+   1640,
+   "inferior",
+   "stage"
+  ],
+  [
+   1,
+   1641,
+   1655,
+   "complexo",
+   "stage"
+  ],
+  [
+   1,
+   1656,
+   1694,
+   "c2",
+   "stage"
+  ],
+  [
+   1,
+   1706,
+   1789,
+   "c2",
+   "stage"
+  ],
+  [
+   1,
+   1847,
+   1858,
+   "c2",
+   "stage"
+  ],
+  [
+   1,
+   1863,
+   1880,
+   "c2",
+   "stage"
+  ],
+  [
+   1,
+   1881,
+   1928,
+   "termo",
+   "stage"
+  ],
+  [
+   1,
+   1929,
+   1938,
+   "informa",
+   "stage"
+  ],
+  [
+   1,
+   1939,
+   2024,
+   "lider",
+   "stage"
+  ],
+  [
+   1,
+   2034,
+   2142,
+   "lider",
+   "stage"
+  ],
+  [
+   1,
+   2168,
+   2217,
+   "c3",
+   "stage"
+  ],
+  [
+   1,
+   2240,
+   2253,
+   "resp",
+   "stage"
+  ],
+  [
+   1,
+   2257,
+   2271,
+   "resp",
+   "stage"
+  ],
+  [
+   1,
+   2289,
+   2291,
+   "resp",
+   "stage"
+  ],
+  [
+   1,
+   2292,
+   2371,
+   "auto",
+   "stage"
+  ],
+  [
+   1,
+   2372,
+   2402,
+   "rico",
+   "stage"
+  ],
+  [
+   1,
+   2677,
+   2781,
+   "rico",
+   "stage"
+  ],
+  [
+   1,
+   2782,
+   2792,
+   "ladobom",
+   "stage"
+  ],
+  [
+   1,
+   2803,
+   2847,
+   "ladobom",
+   "stage"
+  ],
+  [
+   1,
+   2848,
+   2867,
+   "facil",
+   "stage"
+  ],
+  [
+   1,
+   2868,
+   2892,
+   "c4",
+   "stage"
+  ],
+  [
+   1,
+   2899,
+   2961,
+   "contas",
+   "stage"
+  ],
+  [
+   1,
+   2962,
+   3070,
+   "idonea",
+   "stage"
+  ],
+  [
+   1,
+   3071,
+   3081,
+   "orelha",
+   "stage"
+  ],
+  [
+   1,
+   3087,
+   3127,
+   "orelha",
+   "stage"
+  ],
+  [
+   1,
+   3128,
+   3255,
+   "mentira",
+   "stage"
+  ],
+  [
+   1,
+   3256,
+   3477,
+   "sentar",
+   "stage"
+  ],
+  [
+   1,
+   3478,
+   3495,
+   "marreta",
+   "stage"
+  ],
+  [
+   1,
+   3496,
+   3528,
+   "c5",
+   "stage"
+  ],
+  [
+   1,
+   3529,
+   3574,
+   "termostato",
+   "stage"
+  ],
+  [
+   1,
+   3658,
+   3697,
+   "graus",
+   "stage"
+  ],
+  [
+   1,
+   3698,
+   3733,
+   "fogo",
+   "stage"
+  ],
+  [
+   1,
+   3734,
+   3835,
+   "familia",
+   "stage"
+  ],
+  [
+   1,
+   3836,
+   3852,
+   "regula",
+   "stage"
+  ],
+  [
+   1,
+   4032,
+   4038,
+   "regula",
+   "stage"
+  ],
+  [
+   1,
+   4039,
+   4138,
+   "interno",
+   "stage"
+  ],
+  [
+   1,
+   4148,
+   4203,
+   "interno",
+   "stage"
+  ],
+  [
+   1,
+   4204,
+   4332,
+   "batman",
+   "stage"
+  ],
+  [
+   1,
+   4336,
+   4355,
+   "c6",
+   "stage"
+  ],
+  [
+   1,
+   4356,
+   4397,
+   "mindset",
+   "stage"
+  ],
+  [
+   1,
+   4402,
+   4483,
+   "mindset",
+   "stage"
+  ],
+  [
+   1,
+   4484,
+   4501,
+   "acoes",
+   "stage"
+  ],
+  [
+   1,
+   4502,
+   4626,
+   "ligacoes",
+   "stage"
+  ],
+  [
+   1,
+   4627,
+   4660,
+   "dentro",
+   "stage"
+  ],
+  [
+   1,
+   4838,
+   4859,
+   "dentro",
+   "stage"
+  ],
+  [
+   1,
+   4860,
+   5027,
+   "trabalho",
+   "stage"
+  ],
+  [
+   1,
+   5028,
+   5047,
+   "padaria",
+   "stage"
+  ],
+  [
+   "card",
+   3.4,
+   "c7"
+  ],
+  [
+   "card",
+   6.2,
+   "cz1"
+  ],
+  [
+   "card",
+   6.8,
+   "cz2"
+  ],
+  [
+   "card",
+   6.4,
+   "cz3"
+  ],
+  [
+   "card",
+   6.8,
+   "cz4"
+  ],
+  [
+   "card",
+   5.0,
+   "cz5"
+  ],
+  [
+   1,
+   5338,
+   5436,
+   "padaria",
+   "stage"
+  ],
+  [
+   1,
+   5437,
+   5456,
+   "mundo",
+   "stage"
+  ],
+  [
+   1,
+   5457,
+   5551,
+   "24h",
+   "stage"
+  ],
+  [
+   1,
+   5552,
+   5682,
+   "novela",
+   "stage"
+  ],
+  [
+   1,
+   5683,
+   5732,
+   "porta",
+   "stage"
+  ],
+  [
+   1,
+   5760,
+   5910,
+   "c8",
+   "stage"
+  ],
+  [
+   1,
+   5971,
+   5982,
+   "c8",
+   "stage"
+  ],
+  [
+   1,
+   5983,
+   6074,
+   "escolhas",
+   "stage"
+  ],
+  [
+   1,
+   6075,
+   6152,
+   "pratos",
+   "stage"
+  ],
+  [
+   1,
+   6164,
+   6171,
+   "pratos",
+   "stage"
+  ],
+  [
+   1,
+   6177,
+   6183,
+   "c9",
+   "stage"
+  ],
+  [
+   1,
+   6201,
+   6301,
+   "c9",
+   "stage"
+  ],
+  [
+   1,
+   6313,
+   6373,
+   "boiada",
+   "stage"
+  ],
+  [
+   1,
+   6374,
+   6515,
+   "velorio",
+   "stage"
+  ],
+  [
+   1,
+   6516,
+   6570,
+   "legado",
+   "stage"
+  ],
+  [
+   1,
+   6571,
+   6582,
+   "boi",
+   "stage"
+  ],
+  [
+   1,
+   6583,
+   6670,
+   "c10",
+   "stage"
+  ],
+  [
+   1,
+   6671,
+   6682,
+   "musica",
+   "stage"
+  ],
+  [
+   1,
+   6797,
+   6859,
+   "musica",
+   "stage"
+  ],
+  [
+   1,
+   7843,
+   7855,
+   "musica",
+   "stage"
+  ],
+  [
+   1,
+   7856,
+   7882,
+   "ciclo",
+   "stage"
+  ],
+  [
+   1,
+   8030,
+   8070,
+   "junto",
+   "stage"
+  ],
+  [
+   "card",
+   23.5,
+   "fim"
+  ]
+ ],
+ "events": [
+  {
+   "k": "intro",
+   "t0": "b:intro",
+   "t1": "B:intro",
+   "kicker": "Manoel Gonçalves · Desenvolve Mais",
+   "title": "A linha *da vida*",
+   "sub": "Termômetro ou termostato: de que lado você vive?"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c1+0.3",
+   "t1": "b:c1+3.4",
+   "n": 1,
+   "title": "Quem vive *abaixo da linha*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c2+0.3",
+   "t1": "b:c2+3.4",
+   "n": 2,
+   "title": "O *termômetro*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c3+0.3",
+   "t1": "b:c3+3.4",
+   "n": 3,
+   "title": "Quem vive *acima da linha*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c4+0.3",
+   "t1": "b:c4+3.4",
+   "n": 4,
+   "title": "Prestar *contas*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c5+0.3",
+   "t1": "b:c5+3.4",
+   "n": 5,
+   "title": "O *termostato*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c6+0.3",
+   "t1": "b:c6+3.4",
+   "n": 6,
+   "title": "*Mindset*: o modelo mental"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c7+0.0",
+   "t1": "B:c7",
+   "n": 7,
+   "title": "A história *do cruzeiro*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c8+0.3",
+   "t1": "b:c8+3.4",
+   "n": 8,
+   "title": "Duas *escolhas*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c9+0.3",
+   "t1": "b:c9+3.4",
+   "n": 9,
+   "title": "Não siga *a boiada*"
+  },
+  {
+   "k": "chapter",
+   "t0": "b:c10+0.3",
+   "t1": "b:c10+3.4",
+   "n": 10,
+   "title": "Como sair *daqui*"
+  },
+  {
+   "k": "lower3",
+   "t0": "b:pre+3.0",
+   "t1": "b:pre+9",
+   "name": "Manoel Gonçalves",
+   "role": "Desenvolve Mais · palestra",
+   "x": 1430,
+   "y": 860
+  },
+  {
+   "t0": "b:linha-0.1",
+   "t1": "B:linha+0.2",
+   "k": "c_versus",
+   "left": [
+    "abaixo da linha",
+    "quem vive|embaixo",
+    "f:abaixo@linha"
+   ],
+   "right": [
+    "acima da linha",
+    "quem vive|em cima",
+    "f:acima@linha"
+   ]
+  },
+  {
+   "t0": "b:cta1-0.1",
+   "t1": "B:cta1+0.2",
+   "k": "c_title",
+   "kicker": "comenta aqui embaixo",
+   "lines": [
+    "Qual é a mentira que",
+    "*você vem contando?*"
+   ],
+   "size": 80
+  },
+  {
+   "t0": "b:desculpas-0.1",
+   "t1": "B:desculpas+0.2",
+   "k": "c_title",
+   "kicker": "abaixo da linha · 1",
+   "lines": [
+    "Vivem dando",
+    "*desculpas.*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:culpa-0.1",
+   "t1": "B:culpa+0.2",
+   "k": "c_list",
+   "title": "a culpa é de quem?",
+   "numbered": false,
+   "items": [
+    [
+     "f:família@culpa",
+     "da família"
+    ],
+    [
+     "f:casamento@culpa",
+     "do casamento"
+    ],
+    [
+     "f:empresa@culpa",
+     "da empresa"
+    ],
+    [
+     "f:escola@culpa",
+     "da escola"
+    ],
+    [
+     "f:vida@culpa",
+     "da vida"
+    ]
+   ]
+  },
+  {
+   "t0": "b:jeito-0.1",
+   "t1": "B:jeito+0.2",
+   "k": "f_word",
+   "lines": [
+    "Quando quer, dá um jeito.",
+    "*Quando não quer, dá desculpa.*"
+   ],
+   "size": 104
+  },
+  {
+   "t0": "b:louca-0.1",
+   "t1": "B:louca+0.2",
+   "k": "f_word",
+   "lines": [
+    "A desculpa",
+    "*não lava a louça.*"
+   ],
+   "size": 150
+  },
+  {
+   "t0": "b:meta-0.1",
+   "t1": "B:meta+0.2",
+   "k": "c_title",
+   "kicker": "não bateu a meta",
+   "lines": [
+    "A desculpa não",
+    "*aumenta o seu salário.*"
+   ],
+   "size": 84
+  },
+  {
+   "t0": "b:negacao-0.1",
+   "t1": "B:negacao+0.2",
+   "k": "c_title",
+   "kicker": "abaixo da linha · 2",
+   "lines": [
+    "Vivem em",
+    "*negação.*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:mente-0.1",
+   "t1": "B:mente+0.2",
+   "k": "f_word",
+   "lines": [
+    "Mente",
+    "*para si mesmo.*"
+   ],
+   "size": 150
+  },
+  {
+   "t0": "b:carro-0.1",
+   "t1": "B:carro+0.2",
+   "k": "c_counter",
+   "rows": [
+    [
+     "f:ganha@carro",
+     "R$ 1.500",
+     "ganha por mês"
+    ],
+    [
+     "f:Gasta@carro",
+     "R$ 1.900",
+     "gasta por mês"
+    ],
+    [
+     "f:599@carro",
+     "+ R$ 599",
+     "“só” a parcela do carro"
+    ]
+   ]
+  },
+  {
+   "t0": "b:orcamento-0.1",
+   "t1": "B:orcamento+0.2",
+   "k": "f_word",
+   "lines": [
+    "O carro é bom.",
+    "*O seu orçamento, não.*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:inferior-0.1",
+   "t1": "B:inferior+0.2",
+   "k": "c_title",
+   "kicker": "abaixo da linha · 3",
+   "lines": [
+    "Inferiorizam suas",
+    "*competências.*"
+   ],
+   "size": 96
+  },
+  {
+   "t0": "b:complexo-0.1",
+   "t1": "B:complexo+0.2",
+   "k": "c_title",
+   "kicker": "“se ele não conseguiu…”",
+   "lines": [
+    "Complexo",
+    "*de inferioridade.*"
+   ],
+   "size": 100
+  },
+  {
+   "t0": "b:termo-0.1",
+   "t1": "B:termo+0.2",
+   "k": "c_flow",
+   "title": "o termômetro",
+   "steps": [
+    [
+     "b:termo",
+     "mede o ambiente"
+    ],
+    [
+     "f:calor.@termo",
+     "“está calor”"
+    ],
+    [
+     "f:ruim.@termo",
+     "“está ruim”"
+    ],
+    [
+     "f:crise,@termo",
+     "“estamos em crise”"
+    ]
+   ]
+  },
+  {
+   "t0": "b:informa-0.1",
+   "t1": "B:informa+0.2",
+   "k": "f_word",
+   "lines": [
+    "O termômetro",
+    "*só informa.*"
+   ],
+   "size": 140
+  },
+  {
+   "t0": "b:lider-0.1",
+   "t1": "B:lider+0.2",
+   "k": "c_list",
+   "title": "liderado por quem vive abaixo",
+   "numbered": false,
+   "items": [
+    [
+     "f:professor@lider",
+     "o professor chato"
+    ],
+    [
+     "f:Chefe@lider",
+     "o chefe que segura"
+    ],
+    [
+     "f:âncora,@lider",
+     "âncora, muro"
+    ],
+    [
+     "f:líderes@lider",
+     "e se for você?"
+    ]
+   ]
+  },
+  {
+   "t0": "b:resp-0.1",
+   "t1": "B:resp+0.2",
+   "k": "c_title",
+   "kicker": "acima da linha · 1",
+   "lines": [
+    "Assumem a",
+    "*responsabilidade.*"
+   ],
+   "size": 100
+  },
+  {
+   "t0": "b:auto-0.1",
+   "t1": "B:auto+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "Se a minha vida está ruim,",
+     "f:Se@auto"
+    ],
+    [
+     "*eu deixei ficar ruim.*",
+     "f:deixei@auto"
+    ],
+    [
+     "Se está boa,",
+     "f:boa@auto+2.5"
+    ],
+    [
+     "*eu trabalhei para isso.*",
+     "f:trabalhei@auto"
+    ]
+   ],
+   "size": 64
+  },
+  {
+   "t0": "b:rico-0.1",
+   "t1": "B:rico+0.2",
+   "k": "c_versus",
+   "left": [
+    "nasceu rico",
+    "pode|morrer pobre",
+    "f:rico.@rico"
+   ],
+   "right": [
+    "nasceu pobre",
+    "pode|terminar rico",
+    "f:pobre@rico"
+   ]
+  },
+  {
+   "t0": "b:ladobom-0.1",
+   "t1": "B:ladobom+0.2",
+   "k": "f_word",
+   "lines": [
+    "Só depende de mim",
+    "*a minha vida melhorar.*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:facil-0.1",
+   "t1": "B:facil+0.2",
+   "k": "c_title",
+   "kicker": "não é fácil",
+   "lines": [
+    "Fácil é ficar",
+    "*abaixo da linha.*"
+   ],
+   "size": 96
+  },
+  {
+   "t0": "b:contas-0.1",
+   "t1": "B:contas+0.2",
+   "k": "c_title",
+   "kicker": "acima da linha · 2",
+   "lines": [
+    "Prestam",
+    "*contas.*"
+   ],
+   "size": 130
+  },
+  {
+   "t0": "b:idonea-0.1",
+   "t1": "B:idonea+0.2",
+   "k": "c_list",
+   "title": "prestar contas para alguém",
+   "numbered": false,
+   "items": [
+    [
+     "f:idônea@idonea",
+     "idôneo"
+    ],
+    [
+     "f:responsável@idonea",
+     "responsável"
+    ],
+    [
+     "f:séria@idonea",
+     "sério"
+    ],
+    [
+     "f:exemplos@idonea",
+     "com bons exemplos"
+    ]
+   ]
+  },
+  {
+   "t0": "b:sentar-0.1",
+   "t1": "B:sentar+0.2",
+   "k": "c_title",
+   "kicker": "prestar contas",
+   "lines": [
+    "Tem alguém com quem",
+    "*você possa sentar e conversar?*"
+   ],
+   "size": 78
+  },
+  {
+   "t0": "b:marreta-0.1",
+   "t1": "B:marreta+0.2",
+   "k": "c_title",
+   "kicker": "se for preciso",
+   "lines": [
+    "A gente mete uma marreta",
+    "*no computador.*"
+   ],
+   "size": 84
+  },
+  {
+   "t0": "b:orelha-0.1",
+   "t1": "B:orelha+0.2",
+   "k": "f_word",
+   "lines": [
+    "Todo mundo precisa de",
+    "*uma puxada de orelha.*"
+   ],
+   "size": 104
+  },
+  {
+   "t0": "b:mentira-0.1",
+   "t1": "B:mentira+0.2",
+   "k": "c_title",
+   "kicker": "comenta aqui embaixo",
+   "lines": [
+    "Qual é a mentira que",
+    "*você vem contando?*"
+   ],
+   "size": 80
+  },
+  {
+   "t0": "b:termostato-0.1",
+   "t1": "B:termostato+0.2",
+   "k": "c_versus",
+   "left": [
+    "termômetro",
+    "mede|e informa",
+    "b:termostato"
+   ],
+   "right": [
+    "termostato",
+    "regula|a temperatura",
+    "f:termostato.@termostato"
+   ]
+  },
+  {
+   "t0": "b:graus-0.1",
+   "t1": "B:graus+0.2",
+   "k": "c_counter",
+   "rows": [
+    [
+     "f:47@graus",
+     "47°",
+     "lá fora"
+    ],
+    [
+     "f:18@graus",
+     "18°",
+     "aqui dentro"
+    ]
+   ]
+  },
+  {
+   "t0": "b:fogo-0.1",
+   "t1": "B:fogo+0.2",
+   "k": "f_word",
+   "lines": [
+    "Lá fora está pegando fogo.",
+    "*Aqui dentro, 18 graus.*"
+   ],
+   "size": 104
+  },
+  {
+   "t0": "b:familia-0.1",
+   "t1": "B:familia+0.2",
+   "k": "c_statement",
+   "lines": [
+    [
+     "Lá fora: crise.",
+     "b:familia"
+    ],
+    [
+     "Famílias quebrando.",
+     "f:famílias@familia"
+    ],
+    [
+     "*Aqui dentro: 18 graus.*",
+     "f:dentro,@familia"
+    ]
+   ],
+   "size": 70
+  },
+  {
+   "t0": "b:regula-0.1",
+   "t1": "B:regula+0.2",
+   "k": "f_word",
+   "lines": [
+    "O termostato controla",
+    "*o ambiente onde ele está.*"
+   ],
+   "size": 100
+  },
+  {
+   "t0": "b:interno-0.1",
+   "t1": "B:interno+0.2",
+   "k": "c_title",
+   "kicker": "onde você estiver",
+   "lines": [
+    "O termostato",
+    "*é você.*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:batman-0.1",
+   "t1": "B:batman+0.2",
+   "k": "c_title",
+   "kicker": "o professor Batman",
+   "lines": [
+    "Não precisa gritar.",
+    "*Ele controla o ambiente.*"
+   ],
+   "size": 84
+  },
+  {
+   "t0": "b:mindset-0.1",
+   "t1": "B:mindset+0.2",
+   "k": "c_title",
+   "kicker": "mindset",
+   "lines": [
+    "Modelo",
+    "*mental.*"
+   ],
+   "size": 140
+  },
+  {
+   "t0": "b:acoes-0.1",
+   "t1": "B:acoes+0.2",
+   "k": "c_flow",
+   "title": "reconfigurar",
+   "steps": [
+    [
+     "b:acoes",
+     "modelo mental"
+    ],
+    [
+     "f:ações@acoes",
+     "ações"
+    ],
+    [
+     "f:resultados@acoes",
+     "resultados"
+    ]
+   ]
+  },
+  {
+   "t0": "b:ligacoes-0.1",
+   "t1": "B:ligacoes+0.2",
+   "k": "c_counter",
+   "rows": [
+    [
+     "f:20@ligacoes",
+     "20",
+     "ligações = 1 venda"
+    ],
+    [
+     "f:60@ligacoes",
+     "60",
+     "ligações"
+    ],
+    [
+     "f:três.@ligacoes",
+     "3×",
+     "os ganhos"
+    ]
+   ]
+  },
+  {
+   "t0": "b:dentro-0.1",
+   "t1": "B:dentro+0.2",
+   "k": "f_word",
+   "lines": [
+    "Mesmo emprego, mesmo chefe.",
+    "*Mudei aqui dentro.*"
+   ],
+   "size": 104
+  },
+  {
+   "t0": "b:trabalho-0.1",
+   "t1": "B:trabalho+0.2",
+   "k": "c_title",
+   "kicker": "não é fácil",
+   "lines": [
+    "Viver acima da linha",
+    "*dá trabalho.*"
+   ],
+   "size": 96
+  },
+  {
+   "t0": "b:novela-0.1",
+   "t1": "B:novela+0.2",
+   "k": "c_title",
+   "kicker": "dentro da cabine",
+   "lines": [
+    "Perde a festa da família",
+    "*para não perder a novela.*"
+   ],
+   "size": 80
+  },
+  {
+   "t0": "b:padaria-0.1",
+   "t1": "B:padaria+0.2",
+   "k": "c_title",
+   "kicker": "na fila da padaria",
+   "lines": [
+    "Não deixe esse cara",
+    "*te puxar para baixo.*"
+   ],
+   "size": 84
+  },
+  {
+   "t0": "b:mundo-0.1",
+   "t1": "B:mundo+0.2",
+   "k": "c_title",
+   "kicker": "o navio é o mundo",
+   "lines": [
+    "Está tudo incluso.",
+    "*Por que ficar na cabine?*"
+   ],
+   "size": 84
+  },
+  {
+   "t0": "b:24h-0.1",
+   "t1": "B:24h+0.2",
+   "k": "c_counter",
+   "rows": [
+    [
+     "f:24@24h",
+     "24h",
+     "por dia, para todo mundo"
+    ]
+   ]
+  },
+  {
+   "t0": "b:porta-0.1",
+   "t1": "B:porta+0.2",
+   "k": "f_word",
+   "lines": [
+    "Eu quero chutar",
+    "*a porta dessa cabine.*"
+   ],
+   "size": 120
+  },
+  {
+   "t0": "b:escolhas-0.1",
+   "t1": "B:escolhas+0.2",
+   "k": "c_versus",
+   "left": [
+    "a escolha boa",
+    "exige|esforço",
+    "b:escolhas"
+   ],
+   "right": [
+    "a escolha ruim",
+    "é|automática",
+    "f:automática.@escolhas"
+   ]
+  },
+  {
+   "t0": "b:pratos-0.1",
+   "t1": "B:pratos+0.2",
+   "k": "f_word",
+   "lines": [
+    "Parou de girar,",
+    "*o prato cai.*"
+   ],
+   "size": 150
+  },
+  {
+   "t0": "b:boiada-0.1",
+   "t1": "B:boiada+0.2",
+   "k": "c_list",
+   "title": "acompanhar a boiada",
+   "numbered": false,
+   "items": [
+    [
+     "f:Cresça,@boiada",
+     "cresça"
+    ],
+    [
+     "f:faculdade,@boiada",
+     "qualquer faculdade"
+    ],
+    [
+     "f:emprego,@boiada",
+     "qualquer emprego"
+    ],
+    [
+     "f:aposentadoria@boiada",
+     "qualquer aposentadoria"
+    ],
+    [
+     "f:morra.@boiada",
+     "pague as contas e morra"
+    ]
+   ]
+  },
+  {
+   "t0": "b:velorio-0.1",
+   "t1": "B:velorio+0.2",
+   "k": "f_word",
+   "lines": [
+    "O que vão falar de mim",
+    "*no meu velório?*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:legado-0.1",
+   "t1": "B:legado+0.2",
+   "k": "c_title",
+   "kicker": "deixar legado",
+   "lines": [
+    "O que eu vivo de bom,",
+    "*eu quero passar adiante.*"
+   ],
+   "size": 80
+  },
+  {
+   "t0": "b:boi-0.1",
+   "t1": "B:boi+0.2",
+   "k": "f_word",
+   "lines": [
+    "Você não precisa ser",
+    "*mais um boi na boiada.*"
+   ],
+   "size": 110
+  },
+  {
+   "t0": "b:musica-0.1",
+   "t1": "B:musica+0.2",
+   "k": "c_title",
+   "kicker": "um caminho",
+   "lines": [
+    "Mexa no seu",
+    "*termostato interno.*"
+   ],
+   "size": 96
+  },
+  {
+   "t0": "b:ciclo-0.1",
+   "t1": "B:ciclo+0.2",
+   "k": "c_flow",
+   "title": "o caminho",
+   "steps": [
+    [
+     "b:ciclo",
+     "modelo mental"
+    ],
+    [
+     "f:ações.@ciclo",
+     "ações diferentes"
+    ],
+    [
+     "f:resultados@ciclo",
+     "resultados diferentes"
+    ]
+   ]
+  },
+  {
+   "t0": "b:junto-0.1",
+   "t1": "B:junto+0.2",
+   "k": "f_word",
+   "lines": [
+    "Quem quer chegar longe",
+    "*vai junto.*"
+   ],
+   "size": 130
+  },
+  {
+   "k": "f_story",
+   "t0": "b:cz1",
+   "t1": "B:cz1",
+   "img": "/home/user/editar_videos/brutos/dmais_1222/edit/cruzeiro/c1.png",
+   "kicker": "uma história",
+   "lines": [
+    "Um homem juntou cada centavo",
+    "para um *cruzeiro pelo Mediterrâneo.*"
+   ],
+   "size": 60
+  },
+  {
+   "k": "f_story",
+   "t0": "b:cz2",
+   "t1": "B:cz2",
+   "img": "/home/user/editar_videos/brutos/dmais_1222/edit/cruzeiro/c2.png",
+   "kicker": "para economizar",
+   "lines": [
+    "Levou latas de feijão",
+    "e bolachas.",
+    "*Comia isso todo dia, na cabine.*"
+   ],
+   "size": 60
+  },
+  {
+   "k": "f_story",
+   "t0": "b:cz3",
+   "t1": "B:cz3",
+   "img": "/home/user/editar_videos/brutos/dmais_1222/edit/cruzeiro/c3.png",
+   "kicker": "enquanto isso",
+   "lines": [
+    "Lá fora: shows, jantares,",
+    "festa no convés.",
+    "*Ele só olhava da porta.*"
+   ],
+   "size": 60
+  },
+  {
+   "k": "f_story",
+   "t0": "b:cz4",
+   "t1": "B:cz4",
+   "img": "/home/user/editar_videos/brutos/dmais_1222/edit/cruzeiro/c4.png",
+   "kicker": "no último dia",
+   "lines": [
+    "Descobriu que a comida,",
+    "as festas, tudo…",
+    "*já estava incluído na passagem.*"
+   ],
+   "size": 60
+  },
+  {
+   "k": "f_word",
+   "t0": "b:cz5",
+   "t1": "B:cz5",
+   "lines": [
+    "Ele viveu abaixo",
+    "*dos seus privilégios.*"
+   ],
+   "size": 120
+  },
+  {
+   "k": "endcard",
+   "t0": "b:fim",
+   "t1": "B:fim",
+   "kicker": "a linha da vida",
+   "lines": [
+    "Pare de ser",
+    "termômetro.",
+    "*Vire termostato.*"
+   ],
+   "sub": "Comenta: qual é a mentira que você vem contando? E inscreva-se no canal."
+  }
+ ],
+ "music": {
+  "cards_only": true,
+  "prog": "Am F C G",
+  "bpm": 72
+ }
+}

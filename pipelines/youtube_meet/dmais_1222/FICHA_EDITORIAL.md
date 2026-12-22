@@ -77,10 +77,17 @@ Pesquisa no vidIQ (22/12/2026, Brasil):
 - [x] Título com termo de busca medido (vidIQ, 22/12)
 - [x] Nenhuma fala inventada; a história do cruzeiro é recontada em cards (resumo, sem citar autor)
 - [x] Um CTA principal + CTA de comentário cedo
-- [ ] Aprovação do Manoel: áudio/resolução, versão, cruzeiro e músicas
+- [x] Aprovação do Manoel (22/12): usar o material, versão enxuta, cruzeiro em cards, só o longo agora
 - [ ] Render, conferência, ≤ 380 MiB
 
 ## 6. Hipótese e revisão
 - **Hipótese:** o hook com a pergunta da mentira + "pague suas contas e morra" segura ≥ 60% aos 0:30; os gráficos limpos sobre o palco compensam a imagem em 480p.
 - **D+7:** CTR A × B × C; retenção aos 0:30, 1:00 e na entrada do cap. 4 (cruzeiro).
 - **D+28:** comentários respondendo à pergunta, mensagens com TERMOSTATO no WhatsApp.
+
+## 7. Como ficou no render (22/12)
+- **Duração final: 33:58** (mais curta que a estimativa de 37 min: o trecho de 52:40 a 60:05 tinha música alta por baixo da fala, medida nas pausas, e saiu inteiro).
+- **Hook: 0:00–0:37** (~37 s em 1,15x): a pergunta da mentira → "quando quer, dá um jeito; quando não quer, dá desculpa" → "a desculpa não vai lavar a louça" → "lá fora está pegando fogo… aqui dentro, 18 graus" (H2 entrou para dar contraste) → "acompanhar a boiada é fácil… pague suas contas e morra" → "o que vão falar de mim no meu velório" → suspense "o lado bom é que, se eu sou o responsável por ter deixado a minha vida assim—". A resposta ("só depende de mim") aparece em 14:24.
+- **Saiu também:** "seja um especialista em começar de novo" e a história do Senna (Tema da Vitória por baixo: Content ID), o "pensamento positivo" (desvio), a geladeira (repetia o ar-condicionado), "Só depende de você, querido" junto do "sim ou não".
+- **Cruzeiro:** capítulo 7 em card + 4 desenhos (SVG em código, `pipelines/animacao/cruzeiro/cenas.js`) + "Ele viveu abaixo dos seus privilégios", com trilha sintetizada só nos cards (título, história e card final).
+- **Identidade D+:** `theme: "dmais"` (ênfase em itálico amarelo #FFD34D, títulos em Inter Display Bold, brilho azul #2B6BFB).

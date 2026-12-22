@@ -26,6 +26,7 @@ FIX = PLAN.get("fix", {})
 WSRC = {int(k): json.load(open(f"{E}/transcripts/" + PLAN.get("tfile", {}).get(k, f"seg{k}.json")))["words"] for k in PLAN["segs"]}
 AUDIO_ONLY = PLAN.get("audio_only", False)
 if AUDIO_ONLY: st.set_audio_only()
+if PLAN.get("theme"): st.set_theme(PLAN["theme"])
 OFF = {int(k): float(v) for k, v in PLAN["segs"].items()}
 FT = json.load(open(f"{E}/faces_tile.json")) if os.path.exists(f"{E}/faces_tile.json") else []
 ranges = []
@@ -393,7 +394,9 @@ if STAGE:
         k = rng_at(t); r = ranges[k]
         if r.get("card"):
             if k == 0: return ranges[1]["s"] + 0.5
-            return ranges[k - 1]["e"] - 0.2
+            j = k - 1
+            while j > 0 and ranges[j].get("card"): j -= 1   # cards em sequência: congela no último trecho falado
+            return ranges[j]["e"] - 0.2 if not ranges[j].get("card") else ranges[k + 1]["s"] + 0.5
         return r["s"] + (t - r["o"])
     def person(ts):
         if TRK is None: return 960.0, 300.0
@@ -604,6 +607,7 @@ if MODE == "audio":
         for a, b in CARDS: card_boost[int(a * SR_):int(b * SR_)] = 1
         card_boost = np.convolve(card_boost, np.ones(SR_ // 2) / (SR_ // 2), "same")
         gm = 10 ** (-17 / 20) * (1 - 0.55 * duck) * (1 + 1.2 * card_boost)
+        if M.get("cards_only"): gm = 10 ** (-15 / 20) * np.clip(card_boost * 1.6, 0, 1)   # trilha só nos cards (título, história, card final)
         mus = music * gm
     else:
         v, _ = sf.read(f"{WK}/voice.wav", dtype="float32"); v = v[:N]; mus = 0.0
@@ -621,6 +625,7 @@ if MODE == "audio":
         k = e["k"]
         if k in ("chapter", "intro"): put(sfx, whoosh(0.7), e["t0"] - 0.3, 0.25); put(sfx, bell(523, 2.2), e["t0"] + 0.2, 0.16)
         elif k in ("f_word", "f_verse"): put(sfx, whoosh(0.5), e["t0"] - 0.2, 0.18); put(sfx, bell(784 if k == "f_word" else 660, 1.6), e["t0"] + 0.15, 0.10)
+        elif k == "f_story": put(sfx, whoosh(0.6), e["t0"] - 0.25, 0.20); put(sfx, bell(659, 1.8), e["t0"] + 0.35, 0.08)
         elif k.startswith("c_"): put(sfx, whoosh(0.4), e["t0"] - 0.15, 0.10)
         if k == "c_list":
             for it in e["items"]: put(sfx, tick(), it[0], 0.08)
