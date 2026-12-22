@@ -26,14 +26,16 @@ Por que H1: abre com uma pergunta que incomoda e passa pelo humor (a louça). De
 ## 2. Três combinações título + thumb (texto da thumb ≠ título)
 Pesquisa no vidIQ (22/12/2026, Brasil):
 - "como mudar de vida": ~110 mil buscas/mês, +38,5%;
-- "como mudar de vida em 2027": ~15 mil;
+- ~~"como mudar de vida em 2027"~~ (descartado pelo Manoel em 22/12: a palestra é de 2018);
+- "palestra motivacional": ~13,8 mil, +84,6% (vidIQ, 22/12);
+- "pare de dar desculpas": ~3,5 mil;
 - "hábitos para mudar de vida": ~13,8 mil;
 - "autorresponsabilidade": < 750.
 
 | | Título | Texto da thumb (amarelo) | Conceito |
 |---|---|---|---|
 | **A (principal)** | Como mudar de vida: pare de ser termômetro e vire termostato | MINHA VIDA NÃO **MUDA** | Ele no palco com a mão aberta, sobrancelha erguida; termômetro × termostato de um lado |
-| B | Como mudar de vida em 2027 (comece por aqui) | CHEGA DE **DESCULPA** | Dedo apontado para a câmera, expressão séria |
+| B | Palestra motivacional: pare de dar desculpas e assuma a sua vida | SEMPRE TEM UMA **DESCULPA** | Dedo apontado para a câmera, expressão séria |
 | C | Hábitos para mudar de vida: de que lado da linha você vive? | VOCÊ VIVE **ABAIXO** DA LINHA? | Linha amarela atravessando a imagem; ele acima, apontando para baixo |
 
 ## 3. Mapa de edição (blocos da fonte; tempos finais estimados na versão enxuta, 1,15x)

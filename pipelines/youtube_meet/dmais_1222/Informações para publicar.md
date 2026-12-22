@@ -22,12 +22,12 @@ Data sugerida: **segunda-feira, 28/12/2026, às 19h** (o mesmo dia e horário do
 
 O YouTube consegue mostrar versões diferentes do vídeo para pessoas diferentes e, depois de alguns dias, fica com a que segurou mais gente assistindo. Vamos testar **3 combinações de título + thumbnail**.
 
-**A lógica:** o **título** é o que a pessoa digita na busca ("como mudar de vida" tem cerca de 110 mil buscas por mês no Brasil, e está subindo). A **thumbnail** mostra o que a pessoa está **sentindo**, com palavras diferentes do título.
+**A lógica:** o **título** é o que a pessoa digita na busca ("como mudar de vida" tem cerca de 110 mil buscas por mês no Brasil; "palestra motivacional", cerca de 14 mil, e está crescendo 85%). A **thumbnail** mostra o que a pessoa está **sentindo**, com palavras diferentes do título.
 
 | Versão | Título | Thumbnail |
 |---|---|---|
 | **A** (principal) | Como mudar de vida: pare de ser termômetro e vire termostato | "MINHA VIDA NÃO MUDA" |
-| **B** | Como mudar de vida em 2027 (comece por aqui) | "CHEGA DE DESCULPA" |
+| **B** | Palestra motivacional: pare de dar desculpas e assuma a sua vida | "SEMPRE TEM UMA DESCULPA" |
 | **C** | Hábitos para mudar de vida: de que lado da linha você vive? | "VOCÊ VIVE ABAIXO DA LINHA?" |
 
 **Títulos para copiar:**
@@ -38,7 +38,7 @@ Como mudar de vida: pare de ser termômetro e vire termostato
 ```
 Título B:
 ```
-Como mudar de vida em 2027 (comece por aqui)
+Palestra motivacional: pare de dar desculpas e assuma a sua vida
 ```
 Título C:
 ```
@@ -64,7 +64,7 @@ Crie uma thumbnail de YouTube 16:9 (1920x1080) usando a pessoa da foto anexada, 
 
 Thumb B, com um print de 20:22 (apontando o dedo) da gravação original (o arquivo bruto do Drive):
 ```
-Crie uma thumbnail de YouTube 16:9 (1920x1080) usando a pessoa da foto anexada, refazendo a imagem com nitidez alta e mantendo o rosto e a camisa social azul-clara listrada fiéis à foto. Ele no lado direito, do peito para cima, num palco escuro, apontando o dedo indicador direto para a câmera, expressão séria e firme, olhando para quem vê. Fundo escuro com um leve brilho azul (#2B6BFB) atrás dele e um degradê escuro do lado esquerdo. Texto enorme empilhado à esquerda, em fonte sans-serif extra-bold: "CHEGA DE" em branco e "DESCULPA" em preto dentro de uma caixa amarela (#FFD34D) com cantos arredondados. Contraste alto, visual limpo, sem setas nem emojis.
+Crie uma thumbnail de YouTube 16:9 (1920x1080) usando a pessoa da foto anexada, refazendo a imagem com nitidez alta e mantendo o rosto e a camisa social azul-clara listrada fiéis à foto. Ele no lado direito, do peito para cima, num palco escuro, apontando o dedo indicador direto para a câmera, expressão séria e firme, de quem já ouviu essa desculpa mil vezes, olhando para quem vê. Fundo escuro com um leve brilho azul (#2B6BFB) atrás dele e um degradê escuro do lado esquerdo. Texto enorme empilhado à esquerda, em fonte sans-serif extra-bold: "SEMPRE TEM" e "UMA" em branco e "DESCULPA" em preto dentro de uma caixa amarela (#FFD34D) com cantos arredondados. Contraste alto, visual limpo, sem setas nem emojis.
 ```
 
 Thumb C, com um print de 34:04 (close de frente, boca fechada) da gravação original (o arquivo bruto do Drive):
@@ -126,7 +126,7 @@ Os "Capítulos" no fim da descrição viram marcadores na barra do vídeo. Não 
 No Studio, clique em **"Mostrar mais"** e cole no campo **Tags**:
 
 ```
-como mudar de vida, como mudar de vida em 2027, hábitos para mudar de vida, mudar de vida, autorresponsabilidade, mindset, modelo mental, termômetro e termostato, linha da vida, parar de dar desculpas, sair da zona de conforto, desenvolvimento pessoal, palestra motivacional, prestar contas, Desenvolve Mais, Manoel Gonçalves
+como mudar de vida, palestra motivacional, pare de dar desculpas, hábitos para mudar de vida, mudar de vida, autorresponsabilidade, mindset, modelo mental, termômetro e termostato, linha da vida, parar de dar desculpas, sair da zona de conforto, desenvolvimento pessoal, palestra motivacional, prestar contas, Desenvolve Mais, Manoel Gonçalves
 ```
 
 ---
