@@ -1,0 +1,11 @@
+# Curto animado Desenvolve Mais (ele na tela + animação em tela cheia)
+
+Teste de formato (22/12/2026): "Deus guia quem anda", 48 s, 9:16. Voz original, legendas, cenas animadas (caminho, carro visto de cima, semáforo), efeitos sonoros sintetizados.
+
+- Fonte: `VIdeo Bruto.mp4` no Drive (ID `1IsggdiJnZgyn4FAQhC3F6KatPQVsbjfS`). Áudio: clipagem leve (tratada com `adeclip`); o usuário aprovou editar.
+- Depende de `pipelines/efeitos/` (`motion.py`, `fx.py`, fontes), que está no branch `claude/gracious-hamilton-jc8i9z`.
+- `build.py <fonte.mp4> <checkout_do_acervo> <saida.mp4> [x t1,t2,...]` (com a lista de tempos, gera só a folha de quadros).
+- `capa.py <quadro_em_131.6s.png> <selfie_multiclass.tflite> <pasta>`: capas com e sem rosto (precisa de `libegl1 libgles2`).
+- Depois do render: capa A sobreposta nos 12 primeiros quadros e volume −2 dB:
+  `ffmpeg -i saida.mp4 -loop 1 -i capa_A_com_rosto.jpg -filter_complex "[0:v][1:v]overlay=enable='lt(n\,12)':shortest=1,format=yuv420p[v]" -map "[v]" -map 0:a -af volume=-2dB -c:a aac -b:a 192k final.mp4`
+- Pedido do usuário sobre capas: o 1º quadro tem que chamar a atenção (com ou sem rosto).
