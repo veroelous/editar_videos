@@ -7,10 +7,10 @@ São **5 desenhos** verticais (Zorobabel e Videira), com a voz do Manoel. É só
 | Data e hora (São Paulo) | Arquivo | Short normal do mesmo trecho |
 |---|---|---|
 | seg 18/01, 12:00 | `10_comecou_no_pique_e_parou.mp4` | `11_nao_por_forca` |
-| ter 09/02, 12:00 | `19_vamos_trancar_deus_na_igreja.mp4` | `05_deus_nao_mora_em_predios` |
+| sáb 30/01, 12:00 | `19_vamos_trancar_deus_na_igreja.mp4` | `05_deus_nao_mora_em_predios` |
 | qui 11/02, 12:00 | `20_jejum_nao_e_dieta.mp4` | `07_jejum_nao_e_dieta` |
-| qui 18/02, 12:00 | `23_a_biblia_nao_e_self_service.mp4` | `04_biblia_nao_e_autoajuda` |
-| sáb 20/02, 12:00 | `24_dez_anos_zoado.mp4` | `08_jesus_te_ama_mesmo_assim` |
+| ter 09/02, 12:00 | `23_a_biblia_nao_e_self_service.mp4` | `04_biblia_nao_e_autoajuda` |
+| sáb 13/02, 12:00 | `24_dez_anos_zoado.mp4` | `08_jesus_te_ama_mesmo_assim` |
 
 **Regra:** o desenho sai pelo menos **3 dias depois** do Short normal do mesmo trecho.
 
@@ -55,7 +55,7 @@ Pare de tentar resolver tudo no braço. Marca quem já largou a lista!
 
 ## 2. Vamos trancar Deus na igreja?
 
-Arquivo: `19_vamos_trancar_deus_na_igreja.mp4` · Postar: **ter 09/02, 12:00**
+Arquivo: `19_vamos_trancar_deus_na_igreja.mp4` · Postar: **sáb 30/01, 12:00**
 
 **YouTube: título**
 ```
@@ -131,7 +131,7 @@ Marca quem está "jejuando" para caber na roupa.
 
 ## 4. A Bíblia não é self-service
 
-Arquivo: `23_a_biblia_nao_e_self_service.mp4` · Postar: **qui 18/02, 12:00**
+Arquivo: `23_a_biblia_nao_e_self_service.mp4` · Postar: **ter 09/02, 12:00**
 
 **YouTube: título**
 ```
@@ -174,7 +174,7 @@ Qual cuba você anda pulando?
 
 ## 5. Dez anos na igreja e zoado?
 
-Arquivo: `24_dez_anos_zoado.mp4` · Postar: **sáb 20/02, 12:00**
+Arquivo: `24_dez_anos_zoado.mp4` · Postar: **sáb 13/02, 12:00**
 
 **YouTube: título**
 ```

@@ -6,16 +6,16 @@ São **4 desenhos** verticais (Retrospectiva), com a voz do Manoel. É só copia
 
 | Data e hora (São Paulo) | Arquivo | Short normal do mesmo trecho |
 |---|---|---|
-| sáb 16/01, 12:00 | `09_sete_voltas_no_quarteirao.mp4` | `retrospectiva-reel-03-fe-nao-e-controle` |
-| sáb 23/01, 12:00 | `12_100_gramas_de_mortadela.mp4` | `retrospectiva-reel-10-deus-esta-onde-voce-esta` |
-| qui 28/01, 12:00 | `14_o_parente_no_dia_errado.mp4` | `retrospectiva-reel-09-deus-nao-e-agenda` |
-| ter 02/02, 12:00 | `16_seu_nome_escrito_a_lapis.mp4` | `retrospectiva-reel-06-quem-decide-quem-pertence` |
+| sáb 09/01, 12:00 | `09_sete_voltas_no_quarteirao.mp4` | `retrospectiva-reel-03-fe-nao-e-controle` |
+| qui 14/01, 12:00 | `12_100_gramas_de_mortadela.mp4` | `retrospectiva-reel-10-deus-esta-onde-voce-esta` |
+| qui 21/01, 12:00 | `14_o_parente_no_dia_errado.mp4` | `retrospectiva-reel-09-deus-nao-e-agenda` |
+| ter 26/01, 12:00 | `16_seu_nome_escrito_a_lapis.mp4` | `retrospectiva-reel-06-quem-decide-quem-pertence` |
 
 **Regra:** o desenho sai pelo menos **3 dias depois** do Short normal do mesmo trecho.
 
 ## 1. Sete voltas no quarteirão para convencer Deus
 
-Arquivo: `09_sete_voltas_no_quarteirao.mp4` · Postar: **sáb 16/01, 12:00**
+Arquivo: `09_sete_voltas_no_quarteirao.mp4` · Postar: **sáb 09/01, 12:00**
 
 **YouTube: título**
 ```
@@ -52,7 +52,7 @@ Marca aquele amigo que já está na sexta volta!
 
 ## 2. 100 gramas de mortadela e uma oração
 
-Arquivo: `12_100_gramas_de_mortadela.mp4` · Postar: **sáb 23/01, 12:00**
+Arquivo: `12_100_gramas_de_mortadela.mp4` · Postar: **qui 14/01, 12:00**
 
 **YouTube: título**
 ```
@@ -90,7 +90,7 @@ Qual das duas é você? A presença não fica presa no prédio: ela te acompanha
 
 ## 3. O parente veio no dia errado
 
-Arquivo: `14_o_parente_no_dia_errado.mp4` · Postar: **qui 28/01, 12:00**
+Arquivo: `14_o_parente_no_dia_errado.mp4` · Postar: **qui 21/01, 12:00**
 
 **YouTube: título**
 ```
@@ -127,7 +127,7 @@ Aonde eu for, eu levo Deus comigo. Manda para aquele parente que você está dev
 
 ## 4. Seu nome escrito a lápis?
 
-Arquivo: `16_seu_nome_escrito_a_lapis.mp4` · Postar: **ter 02/02, 12:00**
+Arquivo: `16_seu_nome_escrito_a_lapis.mp4` · Postar: **ter 26/01, 12:00**
 
 **YouTube: título**
 ```

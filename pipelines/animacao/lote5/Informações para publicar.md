@@ -6,16 +6,16 @@ São **4 desenhos** verticais (Lucas 11), com a voz do Manoel. É só copiar o q
 
 | Data e hora (São Paulo) | Arquivo | Short normal do mesmo trecho |
 |---|---|---|
-| qui 21/01, 12:00 | `11_voce_vai_ter_que_me_engolir.mp4` | `05_voce_vai_ter_que_me_engolir` |
-| sáb 30/01, 12:00 | `15_a_greve_do_intestino.mp4` | `06_a_parte_menos_honrosa` |
-| qui 04/02, 12:00 | `17_isso_e_igreja_ou_e_clube.mp4` | `02_isso_nao_esta_na_biblia` |
-| ter 16/02, 12:00 | `22_a_novela_mexicana_da_ceia.mp4` | `01_fui_ensinado_errado_sobre_a_ceia` |
+| ter 12/01, 12:00 | `11_voce_vai_ter_que_me_engolir.mp4` | `05_voce_vai_ter_que_me_engolir` |
+| sáb 23/01, 12:00 | `15_a_greve_do_intestino.mp4` | `06_a_parte_menos_honrosa` |
+| qui 28/01, 12:00 | `17_isso_e_igreja_ou_e_clube.mp4` | `02_isso_nao_esta_na_biblia` |
+| qui 04/02, 12:00 | `22_a_novela_mexicana_da_ceia.mp4` | `01_fui_ensinado_errado_sobre_a_ceia` |
 
 **Regra:** o desenho sai pelo menos **3 dias depois** do Short normal do mesmo trecho.
 
 ## 1. Você vai ter que me engolir
 
-Arquivo: `11_voce_vai_ter_que_me_engolir.mp4` · Postar: **qui 21/01, 12:00**
+Arquivo: `11_voce_vai_ter_que_me_engolir.mp4` · Postar: **ter 12/01, 12:00**
 
 **YouTube: título**
 ```
@@ -52,7 +52,7 @@ Marca, com amor, alguém que precisa te engolir na igreja. 👀
 
 ## 2. A greve do intestino
 
-Arquivo: `15_a_greve_do_intestino.mp4` · Postar: **sáb 30/01, 12:00**
+Arquivo: `15_a_greve_do_intestino.mp4` · Postar: **sáb 23/01, 12:00**
 
 **YouTube: título**
 ```
@@ -91,7 +91,7 @@ Marca alguém que serve sem aparecer. Hoje a honra é dessa pessoa! 👑
 
 ## 3. Isso é igreja ou é clube?
 
-Arquivo: `17_isso_e_igreja_ou_e_clube.mp4` · Postar: **qui 04/02, 12:00**
+Arquivo: `17_isso_e_igreja_ou_e_clube.mp4` · Postar: **qui 28/01, 12:00**
 
 **YouTube: título**
 ```
@@ -130,7 +130,7 @@ Qual frase você jurava que era versículo?
 
 ## 4. A novela mexicana da ceia
 
-Arquivo: `22_a_novela_mexicana_da_ceia.mp4` · Postar: **ter 16/02, 12:00**
+Arquivo: `22_a_novela_mexicana_da_ceia.mp4` · Postar: **qui 04/02, 12:00**
 
 **YouTube: título**
 ```

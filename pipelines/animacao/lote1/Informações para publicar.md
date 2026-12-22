@@ -6,12 +6,12 @@ São **6 desenhos** verticais, com a voz do Manoel. Cada um tem o seu texto aqui
 
 | Data e hora (São Paulo) | Arquivo | Short normal do mesmo trecho |
 |---|---|---|
-| ter 29/12, 12:00 | `1_o_galho_pega_wifi_desenho.mp4` | `02_o_galho_pega_wifi` |
-| qui 31/12, 12:00 | `2_voce_quer_ser_curado_desenho.mp4` | `LARGADA_CORTE_01` |
-| sáb 02/01, 12:00 | `3_deus_te_tirando_do_sistema_desenho.mp4` | `LARGADA_CORTE_09` |
-| qui 07/01, 12:00 | `4_pede_pra_deus_filha_desenho.mp4` | `06_pede_pra_deus_filho` |
-| qui 14/01, 12:00 | `5_quanto_tempo_sem_orar_desenho.mp4` | `05_quanto_tempo_sem_orar` |
-| sáb 13/02, 12:00 | `6_deus_vai_dando_corda_desenho.mp4` | `08_a_poda_doi` |
+| ter 22/12, 12:00 | `1_o_galho_pega_wifi_desenho.mp4` | `02_o_galho_pega_wifi` |
+| qui 24/12, 12:00 | `2_voce_quer_ser_curado_desenho.mp4` | `LARGADA_CORTE_01` |
+| sáb 26/12, 12:00 | `3_deus_te_tirando_do_sistema_desenho.mp4` | `LARGADA_CORTE_09` |
+| ter 29/12, 12:00 | `4_pede_pra_deus_filha_desenho.mp4` | `06_pede_pra_deus_filho` |
+| qui 07/01, 12:00 | `5_quanto_tempo_sem_orar_desenho.mp4` | `05_quanto_tempo_sem_orar` |
+| ter 02/02, 12:00 | `6_deus_vai_dando_corda_desenho.mp4` | `08_a_poda_doi` |
 
 **Regra:** o desenho sai pelo menos **3 dias depois** do Short normal. Se o Short normal ainda não saiu, poste ele primeiro.
 
@@ -32,7 +32,7 @@ São **6 desenhos** verticais, com a voz do Manoel. Cada um tem o seu texto aqui
 
 ## 1. O galho pega Wi-Fi?
 
-Arquivo: `1_o_galho_pega_wifi_desenho.mp4` · Postar: **ter 29/12, 12:00**
+Arquivo: `1_o_galho_pega_wifi_desenho.mp4` · Postar: **ter 22/12, 12:00**
 
 **YouTube: título**
 ```
@@ -67,7 +67,7 @@ Jesus é a videira. Você é o galho. E a seiva é a Palavra. 🍇
 
 ## 2. Você quer ser curado?
 
-Arquivo: `2_voce_quer_ser_curado_desenho.mp4` · Postar: **qui 31/12, 12:00**
+Arquivo: `2_voce_quer_ser_curado_desenho.mp4` · Postar: **qui 24/12, 12:00**
 
 **YouTube: título**
 ```
@@ -102,7 +102,7 @@ O ano está acabando. O que você já se acostumou a carregar e não precisava?
 
 ## 3. Deus pode estar te tirando do sistema
 
-Arquivo: `3_deus_te_tirando_do_sistema_desenho.mp4` · Postar: **sáb 02/01, 12:00**
+Arquivo: `3_deus_te_tirando_do_sistema_desenho.mp4` · Postar: **sáb 26/12, 12:00**
 
 **YouTube: título**
 ```
@@ -139,7 +139,7 @@ Você quer explicar para Deus como Ele vai fazer o milagre? 😅
 
 ## 4. Pede pra Deus, filha!
 
-Arquivo: `4_pede_pra_deus_filha_desenho.mp4` · Postar: **qui 07/01, 12:00**
+Arquivo: `4_pede_pra_deus_filha_desenho.mp4` · Postar: **ter 29/12, 12:00**
 
 **YouTube: título**
 ```
@@ -176,7 +176,7 @@ Marca aquela pessoa que precisa ouvir: pede pra Deus!
 
 ## 5. Quanto tempo você fica sem orar?
 
-Arquivo: `5_quanto_tempo_sem_orar_desenho.mp4` · Postar: **qui 14/01, 12:00**
+Arquivo: `5_quanto_tempo_sem_orar_desenho.mp4` · Postar: **qui 07/01, 12:00**
 
 **YouTube: título**
 ```
@@ -211,7 +211,7 @@ Oração é igual à respiração. Você respira dormindo, respira quando o chei
 
 ## 6. Deus vai dando corda
 
-Arquivo: `6_deus_vai_dando_corda_desenho.mp4` · Postar: **sáb 13/02, 12:00**
+Arquivo: `6_deus_vai_dando_corda_desenho.mp4` · Postar: **ter 02/02, 12:00**
 
 **YouTube: título**
 ```

@@ -9,9 +9,9 @@ As datas não são seguidas: os dias vagos no meio são de desenhos dos outros l
 | Data e hora (São Paulo) | Arquivo | Short normal do mesmo trecho |
 |---|---|---|
 | ter 05/01, 12:00 | `1_e_os_boletos_desenho.mp4` | `05_e_os_boletos` |
-| sáb 09/01, 12:00 | `2_ser_uber_nao_e_adorar_desenho.mp4` | `03_nao_e_a_toa_que_voce_esta_ai` |
-| ter 12/01, 12:00 | `3_o_arcanjo_na_minha_sala_desenho.mp4` | `04_o_meu_maior_sonho` |
-| ter 26/01, 12:00 | `4_eu_ja_venho_carregado_desenho.mp4` | `06_eu_ja_venho_carregado` |
+| qui 31/12, 12:00 | `2_ser_uber_nao_e_adorar_desenho.mp4` | `03_nao_e_a_toa_que_voce_esta_ai` |
+| sáb 02/01, 12:00 | `3_o_arcanjo_na_minha_sala_desenho.mp4` | `04_o_meu_maior_sonho` |
+| sáb 16/01, 12:00 | `4_eu_ja_venho_carregado_desenho.mp4` | `06_eu_ja_venho_carregado` |
 | sáb 06/02, 12:00 | `5_evangelizar_no_carnaval_desenho.mp4` | `08_evangelizar_no_carnaval` |
 
 **Regra:** o desenho sai pelo menos **3 dias depois** do Short normal do mesmo trecho.
@@ -70,7 +70,7 @@ Marca aquele amigo que também está fugindo do IPVA! 🏃
 
 ## 2. Ser Uber não é adorar?
 
-Arquivo: `2_ser_uber_nao_e_adorar_desenho.mp4` · Postar: **sáb 09/01, 12:00**
+Arquivo: `2_ser_uber_nao_e_adorar_desenho.mp4` · Postar: **qui 31/12, 12:00**
 
 **YouTube: título**
 ```
@@ -107,7 +107,7 @@ Marca um motorista de aplicativo que precisa ver isso!
 
 ## 3. O arcanjo na minha sala
 
-Arquivo: `3_o_arcanjo_na_minha_sala_desenho.mp4` · Postar: **ter 12/01, 12:00**
+Arquivo: `3_o_arcanjo_na_minha_sala_desenho.mp4` · Postar: **sáb 02/01, 12:00**
 
 **YouTube: título**
 ```
@@ -142,7 +142,7 @@ Ministério integral não é largar tudo. É servir em casa, no trabalho, na igr
 
 ## 4. Eu já venho carregado!
 
-Arquivo: `4_eu_ja_venho_carregado_desenho.mp4` · Postar: **ter 26/01, 12:00**
+Arquivo: `4_eu_ja_venho_carregado_desenho.mp4` · Postar: **sáb 16/01, 12:00**
 
 **YouTube: título**
 ```
