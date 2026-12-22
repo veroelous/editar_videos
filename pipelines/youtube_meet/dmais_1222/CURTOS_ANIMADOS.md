@@ -15,6 +15,7 @@ Material para fazer os curtos no formato do teste **"Deus guia quem anda"**:
 | **Canal** | **Desenvolve Mais** (paleta azul #2B6BFB + amarelo #FFD34D, Inter + Instrument Serif) |
 | **Vídeo BRUTO (sem legendas nem gráficos)** | https://drive.google.com/open?id=1ijgEXc0O4EaEk2F9CKY2-BKfEVH9C3bu (`A LINHA DA VIDA.mp4`, 62:02, 854×480, palestra de 2018 com plateia) |
 | **Transcrição palavra a palavra do bruto** | `brutos/dmais_1222/edit/transcripts/fonte_words.json` (fora do git). Os trechos abaixo estão em `CURTOS_ANIMADOS_palavras.json`, nesta pasta |
+| **Data da gravação** | Início de 2018 (fim de janeiro ou fevereiro), em São José dos Campos (SP). Na fala ele diz "agora já foi janeiro, já está quase indo fevereiro"; o arquivo tem data de 20/02/2018. Toda legenda cita a época, para mostrar o tempo de experiência |
 | **Vídeo completo publicado?** | **Ainda não.** Está agendado para **segunda, 28/12/2026, às 19h** (São Paulo), com o título principal **"Como mudar de vida: pare de ser termômetro e vire termostato"**. Tem teste A/B com mais 2 títulos: "Como mudar de vida em 2027 (comece por aqui)" e "Hábitos para mudar de vida: de que lado da linha você vive?". Postar os curtos a partir de 28/12 e marcar o vídeo completo como "Vídeo relacionado" |
 
 ### Laudo do áudio e tratamento
@@ -72,6 +73,7 @@ Material para fazer os curtos no formato do teste **"Deus guia quem anda"**:
 
   Qual desculpa você mais usa? Conta aqui 👇
 
+  🎤 Trecho da palestra "A linha da vida", gravada no início de 2018.
   ▶ Vídeo completo no @CanalDesenvolveMais
   💬 Me chama no WhatsApp e escreve DESCULPA:
   https://wa.me/5512991337474?text=DESCULPA
@@ -114,6 +116,7 @@ Material para fazer os curtos no formato do teste **"Deus guia quem anda"**:
 
   E você, está indo com a boiada ou contra ela? 👇
 
+  🎤 Trecho da palestra "A linha da vida", gravada no início de 2018.
   ▶ Vídeo completo no @CanalDesenvolveMais
   💬 Me chama no WhatsApp e escreve BOIADA:
   https://wa.me/5512991337474?text=BOIADA
@@ -156,6 +159,7 @@ Material para fazer os curtos no formato do teste **"Deus guia quem anda"**:
 
   E você, é termômetro ou termostato? Responde com uma palavra 👇
 
+  🎤 Trecho da palestra "A linha da vida", gravada no início de 2018.
   ▶ Vídeo completo no @CanalDesenvolveMais
   💬 Me chama no WhatsApp e escreve TERMOSTATO:
   https://wa.me/5512991337474?text=TERMOSTATO
@@ -197,6 +201,7 @@ Material para fazer os curtos no formato do teste **"Deus guia quem anda"**:
 
   Marca aqui aquele amigo que precisa ver isso 👇
 
+  🎤 Trecho da palestra "A linha da vida", gravada no início de 2018.
   ▶ Vídeo completo no @CanalDesenvolveMais
   💬 Me chama no WhatsApp e escreve NEGAÇÃO:
   https://wa.me/5512991337474?text=NEGA%C3%87%C3%83O
@@ -237,6 +242,7 @@ Material para fazer os curtos no formato do teste **"Deus guia quem anda"**:
 
   Marca aqui quem é o pessimista da sua fila 👇
 
+  🎤 Trecho da palestra "A linha da vida", gravada no início de 2018.
   ▶ Vídeo completo no @CanalDesenvolveMais
   💬 Me chama no WhatsApp e escreve ACIMA:
   https://wa.me/5512991337474?text=ACIMA
@@ -279,6 +285,7 @@ O trecho 2 começa em "que até um marginal"; dá para cortar o "Ao contrário,"
 
   Escreve aqui embaixo, sem medo 👇
 
+  🎤 Trecho da palestra "A linha da vida", gravada no início de 2018.
   ▶ Vídeo completo no @CanalDesenvolveMais
   💬 Me chama no WhatsApp e escreve MENTIRA:
   https://wa.me/5512991337474?text=MENTIRA
@@ -321,6 +328,7 @@ O trecho 2 começa em "que até um marginal"; dá para cortar o "Ao contrário,"
 
   Qual é o seu "ladrão de tempo" hoje? 👇
 
+  🎤 Trecho da palestra "A linha da vida", gravada no início de 2018.
   ▶ Vídeo completo no @CanalDesenvolveMais
   💬 Me chama no WhatsApp e escreve MINDSET:
   https://wa.me/5512991337474?text=MINDSET
@@ -358,6 +366,7 @@ O trecho 2 começa em "que até um marginal"; dá para cortar o "Ao contrário,"
 
   Qual prato você deixou parar de girar? 👇
 
+  🎤 Trecho da palestra "A linha da vida", gravada no início de 2018.
   ▶ Vídeo completo no @CanalDesenvolveMais
   💬 Me chama no WhatsApp e escreve PRATOS:
   https://wa.me/5512991337474?text=PRATOS

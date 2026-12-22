@@ -2,7 +2,7 @@
 
 Este arquivo tem tudo o que é preciso para publicar o vídeo longo. Cada texto que vai para o YouTube está dentro de uma **caixa cinza**: é só copiar e colar, sem mudar nada.
 
-É a palestra "A linha da vida", gravada pelo Manoel. A edição tirou tudo o que atrapalhava: o teste de filmagem do começo, os momentos de "fala comigo", os ajustes de luz e de slide, as músicas (por causa de direitos autorais), o vídeo de outra pessoa que passou no telão (a história virou desenhos feitos para o canal) e o anúncio do final.
+É a palestra "A linha da vida", que o Manoel deu no início de 2018, em São José dos Campos. A descrição já conta isso, para mostrar o tempo de estrada dele: não tire essa linha. A edição tirou tudo o que atrapalhava: o teste de filmagem do começo, os momentos de "fala comigo", os ajustes de luz e de slide, as músicas (por causa de direitos autorais), o vídeo de outra pessoa que passou no telão (a história virou desenhos feitos para o canal) e o anúncio do final.
 
 Data sugerida: **segunda-feira, 28/12/2026, às 19h** (o mesmo dia e horário do último vídeo).
 
@@ -80,6 +80,8 @@ A descrição é uma só. Copie tudo o que está dentro da caixa:
 
 ```
 Qual é a mentira que você vem contando para justificar a vida que você tem?
+
+🎤 Palestra gravada no início de 2018, em São José dos Campos (SP). Quase 9 anos depois, a mensagem continua atual: eu já falava de autorresponsabilidade e de mudança de mentalidade lá em 2018, e sigo ensinando a mesma coisa hoje.
 
 Imagine uma linha que divide o mundo em duas partes. Abaixo dela vive quem dá desculpas, vive em negação e acha que não é capaz. Acima dela vive quem assume a responsabilidade e presta contas. Nesta palestra eu mostro a diferença entre ser um termômetro, que só informa o que está acontecendo lá fora, e ser um termostato, que controla a temperatura aqui dentro, para você mudar de vida sem precisar trocar de emprego, de chefe ou de cidade.
 
