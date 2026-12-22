@@ -83,7 +83,11 @@ abóbora com espinafre, receita de abóbora, abóbora refogada, espinafre refoga
 
 ---
 
-# Os 5 vídeos curtos (Shorts e Reels, 1080x1920, todos com menos de 59 s)
+# Os 5 vídeos curtos (SUBSTITUÍDOS)
+
+> **Atenção:** estes 5 cortes foram descartados e trocados por **um reel único de 1:20**. Os textos certos do curto estão em `REEL_ABOBORA_PUBLICACAO.md`. A seção abaixo fica só como histórico.
+
+## (histórico) Shorts e Reels, 1080x1920, todos com menos de 59 s
 
 Todos terminam com um cartão de ~4 s: **"O VÍDEO COMPLETO está no canal da Ester no YouTube"** + "INSCREVA-SE NO CANAL" (texto na tela e efeito sonoro; a Ester não grava essa fala, então a chamada é só escrita).
 Cena completa onde ela aparece inteira; mesa só onde a cabeça some, com a etiqueta "VOZ DA ESTER" quando ela fala.
