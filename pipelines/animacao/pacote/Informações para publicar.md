@@ -87,7 +87,7 @@ Jesus é a videira. Você é o galho. E a seiva é a Palavra. 🍇
 💬 De onde vem a sua seiva? Comenta PALAVRA.
 ▶ Vídeo completo no YouTube, no canal Seu Missias.
 
-#joão15 #videira #jesus #palavradedeus #vidacristã #humorcristão #animação #reels
+#joão15 #videira #jesus #palavradedeus #animação
 ```
 
 ### 02 · Você quer ser curado?
@@ -122,7 +122,7 @@ O ano está acabando. O que você já se acostumou a carregar e não precisava?
 💬 O que você quer que Jesus faça? Comenta QUERO.
 ▶ Vídeo completo no YouTube, no canal Seu Missias.
 
-#joão5 #betesda #jesus #cura #anonovo #vidacristã #humorcristão #animação #reels
+#joão5 #betesda #jesus #cura #animação
 ```
 
 ### 03 · Deus pode estar te tirando do sistema
@@ -159,7 +159,7 @@ Você quer explicar para Deus como Ele vai fazer o milagre? 😅
 💬 Deus já te tirou de algum sistema? Comenta LIVRE.
 ▶ Vídeo completo no YouTube, no canal Seu Missias.
 
-#joão5 #betesda #fé #jesus #milagre #vidacristã #humorcristão #animação #reels
+#joão5 #betesda #fé #jesus #animação
 ```
 
 ### 04 · E os boletos, mano?
@@ -196,7 +196,7 @@ Marca aquele amigo que também está fugindo do IPVA! 🏃
 💬 Onde está o seu tesouro? Comenta TESOURO.
 ▶ Pregação completa no YouTube, no canal Seu Missias.
 
-#boletos #ipva #iptu #tesouronocéu #vidacristã #humorcristão #animação #reels
+#boletos #ipva #iptu #tesouronocéu #animação
 ```
 
 ### 05 · Pede pra Deus, filha!
@@ -233,7 +233,7 @@ Marca aquela pessoa que precisa ouvir: pede pra Deus!
 💬 O que você pede pra todo mundo, menos pra Deus? Comenta PEDE.
 ▶ Vídeo completo no YouTube, no canal Seu Missias.
 
-#oração #fé #casamento #casalcristão #vidacristã #humorcristão #animação #reels
+#oração #fé #casamento #casalcristão #animação
 ```
 
 ### 06 · Ser Uber não é adorar?
@@ -270,7 +270,7 @@ Marca um motorista de aplicativo que precisa ver isso!
 💬 Onde Deus te colocou? Comenta AQUI.
 ▶ Pregação completa no YouTube, no canal Seu Missias.
 
-#uber #motoristadeaplicativo #adoração #propósito #vidacristã #humorcristão #animação #reels
+#uber #motoristadeaplicativo #adoração #propósito #animação
 ```
 
 ### 07 · O arcanjo na minha sala
@@ -305,7 +305,7 @@ Ministério integral não é largar tudo. É servir em casa, no trabalho, na igr
 💬 Você já está servindo? Comenta SIRVO.
 ▶ Pregação completa no YouTube, no canal Seu Missias.
 
-#ministério #chamado #servir #propósito #vidacristã #humorcristão #animação #reels
+#ministério #chamado #servir #propósito #animação
 ```
 
 ### 08 · Quanto tempo você fica sem orar?
@@ -340,7 +340,7 @@ Oração é igual à respiração. Você respira dormindo, respira quando o chei
 💬 E você, quanto tempo fica sem orar? Comenta ORAÇÃO.
 ▶ Vídeo completo no YouTube, no canal Seu Missias.
 
-#oração #fé #jesus #vidadeoração #vidacristã #humorcristão #animação #reels
+#oração #fé #jesus #vidadeoração #animação
 ```
 
 ### 09 · Sete voltas no quarteirão para convencer Deus
@@ -377,7 +377,7 @@ Marca aquele amigo que já está na sexta volta!
 💬 Você ora para mandar ou para entender? Comenta INTIMIDADE.
 ▶ Vídeo completo no YouTube, no canal Seu Missias.
 
-#oração #fé #intimidadecomdeus #jejum #vidacristã #humorcristão #animação #reels
+#oração #fé #intimidadecomdeus #jejum #animação
 ```
 
 ### 10 · Começou o ano no pique e já parou tudo?
@@ -416,7 +416,7 @@ Pare de tentar resolver tudo no braço. Marca quem já largou a lista!
 💬 O que você já parou este ano? Comenta PELO ESPÍRITO.
 ▶ Pregação completa no YouTube, no canal Seu Missias.
 
-#anonovo #janeiro #metas #zacarias #vidacristã #humorcristão #animação #reels
+#anonovo #janeiro #metas #zacarias #animação
 ```
 
 ### 11 · Você vai ter que me engolir
@@ -453,7 +453,7 @@ Marca, com amor, alguém que precisa te engolir na igreja. 👀
 💬 Quem você precisa engolir na igreja? Comenta CORPO.
 ▶ Pregação completa no YouTube, no canal Seu Missias.
 
-#corpodecristo #igreja #unidade #irmãos #vidacristã #humorcristão #animação #reels
+#corpodecristo #igreja #unidade #irmãos #animação
 ```
 
 ### 12 · 100 gramas de mortadela e uma oração
@@ -491,7 +491,7 @@ Qual das duas é você? A presença não fica presa no prédio: ela te acompanha
 💬 Onde você já orou por alguém? Comenta AQUI PODE.
 ▶ Vídeo completo no YouTube, no canal Seu Missias.
 
-#oração #igreja #presençadedeus #evangelismo #vidacristã #humorcristão #animação #reels
+#oração #igreja #presençadedeus #evangelismo #animação
 ```
 
 ### 13 · Eu já venho carregado!
@@ -528,7 +528,7 @@ Carrega segunda, terça, quarta… Ele está com você. O tesouro você encontra
 💬 Do que você está carregado? Comenta JESUS.
 ▶ Pregação completa no YouTube, no canal Seu Missias.
 
-#espíritosanto #jesus #culto #igreja #vidacristã #humorcristão #animação #reels
+#espíritosanto #jesus #culto #igreja #animação
 ```
 
 ### 14 · O parente veio no dia errado
@@ -565,7 +565,7 @@ Aonde eu for, eu levo Deus comigo. Manda para aquele parente que você está dev
 💬 O que ocupa o primeiro lugar: Deus ou a agenda? Comenta AGENDA.
 ▶ Vídeo completo no YouTube, no canal Seu Missias.
 
-#família #igreja #prioridades #parente #vidacristã #humorcristão #animação #reels
+#família #igreja #prioridades #parente #animação
 ```
 
 ### 15 · A greve do intestino
@@ -604,7 +604,7 @@ Marca alguém que serve sem aparecer. Hoje a honra é dessa pessoa! 👑
 💬 Qual ministério ninguém vê na sua igreja? Comenta HONRA.
 ▶ Pregação completa no YouTube, no canal Seu Missias.
 
-#igreja #servir #ministério #honra #vidacristã #humorcristão #animação #reels
+#igreja #servir #ministério #honra #animação
 ```
 
 ### 16 · Seu nome escrito a lápis?
@@ -641,7 +641,7 @@ Marca um Joãozinho que precisa ouvir isso.
 💬 Quem decide quem pertence? Comenta PERTENÇO.
 ▶ Vídeo completo no YouTube, no canal Seu Missias.
 
-#livrodavida #graça #pertencer #igreja #vidacristã #humorcristão #animação #reels
+#livrodavida #graça #pertencer #igreja #animação
 ```
 
 ### 17 · Isso é igreja ou é clube?
@@ -680,7 +680,7 @@ Qual frase você jurava que era versículo?
 💬 Qual frase você achava que era versículo? Comenta TRIPÉ.
 ▶ Pregação completa no YouTube, no canal Seu Missias.
 
-#bíblia #igreja #oração #comunhão #vidacristã #humorcristão #animação #reels
+#bíblia #igreja #oração #comunhão #animação
 ```
 
 ### 18 · Por que eu não fui evangelizar no Carnaval
@@ -717,7 +717,7 @@ Se você não está bem, se proteja e se fortaleça. Só não esquece: tem algu�
 💬 Você está forte para ir? Comenta FORTE.
 ▶ Pregação completa no YouTube, no canal Seu Missias.
 
-#carnaval #evangelismo #evangelizar #jesus #vidacristã #humorcristão #animação #reels
+#carnaval #evangelismo #evangelizar #jesus #animação
 ```
 
 ### 19 · Vamos trancar Deus na igreja?
@@ -754,7 +754,7 @@ Manda para quem deixa Deus na igreja e só busca no domingo!
 💬 Onde Deus mora? Comenta HABITA EM MIM.
 ▶ Pregação completa no YouTube, no canal Seu Missias.
 
-#espíritosanto #igreja #presençadedeus #domingo #vidacristã #humorcristão #animação #reels
+#espíritosanto #igreja #presençadedeus #domingo #animação
 ```
 
 ### 20 · Jejum não é dieta
@@ -793,7 +793,7 @@ Marca quem está "jejuando" para caber na roupa.
 💬 Do que você precisa jejuar? Comenta JEJUM.
 ▶ Pregação completa no YouTube, no canal Seu Missias.
 
-#jejum #dieta #quaresma #oração #vidacristã #humorcristão #animação #reels
+#jejum #dieta #quaresma #oração #animação
 ```
 
 ### 21 · Deus vai dando corda
@@ -829,7 +829,7 @@ A poda dói. Dói! Mas é cuidado: para podar, Deus precisa chegar pertinho de v
 💬 O que Deus está podando em você? Comenta PODA.
 ▶ Vídeo completo no YouTube, no canal Seu Missias.
 
-#joão15 #videira #poda #deus #vidacristã #humorcristão #animação #reels
+#joão15 #videira #poda #deus #animação
 ```
 
 ### 22 · A novela mexicana da ceia
@@ -868,7 +868,7 @@ Na sua igreja também tinha essa novela? Conta aqui.
 💬 Como te ensinaram sobre a ceia? Comenta CEIA.
 ▶ Pregação completa no YouTube, no canal Seu Missias.
 
-#ceia #santaceia #igreja #comunhão #vidacristã #humorcristão #animação #reels
+#ceia #santaceia #igreja #comunhão #animação
 ```
 
 ### 23 · A Bíblia não é self-service
@@ -911,7 +911,7 @@ Qual cuba você anda pulando?
 💬 Você lê ou só escolhe o versículo do dia? Comenta É SOBRE ELE.
 ▶ Pregação completa no YouTube, no canal Seu Missias.
 
-#bíblia #versículododia #jesus #palavradedeus #vidacristã #humorcristão #animação #reels
+#bíblia #versículododia #jesus #palavradedeus #animação
 ```
 
 ### 24 · Dez anos na igreja e zoado?
@@ -948,7 +948,7 @@ Ele te ama assim. E, por amar, não te deixa assim. Conta aqui: o que ele já mu
 💬 O que Deus já mudou em você? Comenta AMÉM.
 ▶ Pregação completa no YouTube, no canal Seu Missias.
 
-#jesus #transformação #graça #igreja #vidacristã #humorcristão #animação #reels
+#jesus #transformação #graça #igreja #animação
 ```
 
 ## 4. Conferência final

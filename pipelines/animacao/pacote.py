@@ -9,6 +9,7 @@ for p in sorted(glob.glob(A + "/lote[1-5]/Informações para publicar.md")):
     s = open(p).read(); normal = dict(re.findall(r"^\| \w{3} (\d\d/\d\d), 12:00 \| `.+?` \| `(.+?)` \|", s, re.M))
     for bl in re.split(r"^## \d+\. ", s, flags=re.M)[1:]:
         dt = re.search(r"Postar: \*\*\w{3} (\d\d/\d\d)", bl).group(1); c = re.findall(r"```\n(.*?)\n```", bl, re.S); assert len(c) == 3
+        L = c[2].split("\n"); L[-1] = " ".join(L[-1].split()[:4] + ["#animação"] if L[-1].count("#") > 5 else [L[-1]]); c[2] = "\n".join(L)  # Instagram: no máximo 5 hashtags
         tx[dt] = (bl.split("\n")[0], *c, normal[dt])
 vid = {os.path.basename(f)[:2]: os.path.basename(f) for f in glob.glob(B + "/*.mp4")}
 ano = lambda d: d + ("/2026" if d.endswith("/12") else "/2027")

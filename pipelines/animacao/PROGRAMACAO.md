@@ -6,7 +6,7 @@ Elaborada em 21/12/2026. São **24 desenhos em 8 semanas**, de 29/12/2026 a 20/0
 - **Redes:** YouTube Shorts e Instagram Reels, o mesmo vídeo no mesmo dia e horário.
 - **Condição:** cada desenho sai pelo menos 3 dias depois do Short normal do mesmo trecho.
 - **Produção:** os 24 desenhos estão prontos (22/12/2026), numerados em `pacote/Informações para publicar.md`.
-- **Situação:** nada está agendado ainda. Na consulta de 21/12, a mLabs não tinha nenhum post de Instagram, Shorts ou TikTok marcado depois de 19/12 (só LinkedIn).
+- **Situação (22/12/2026):** agendados na mLabs os 24 desenhos no Instagram Reels, TikTok e Instagram Stories, às 12:00. Stories com mais de 60 s vão em 2 partes (12:00 e 12:05, `lib/stories.py`). O YouTube Shorts quem posta é o Manoel.
 
 ## 1. Calendário de postagem
 
