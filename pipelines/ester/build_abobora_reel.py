@@ -66,7 +66,7 @@ SCENES = [
          cam=[(0, 1.0, .5, .5), (3.1, 1.1, .5, .5)],
          panel=dict(kind="done", t=1333.3)),
     dict(id="final", theme="A", win=WIDE, step=4, fade=0,
-         segs=[(1908.0, 1919.5, SPEECH, "speech")], live=(1908.7, 1915.5),
+         segs=[(1908.0, 1919.5, SPEECH, "speech")], live=(1908.7, 1913.9),
          cam=[(0, 1.0, .5, .5), (10.5, 1.1, .5, .5)],
          panel=dict(kind="end", t_almoco=1908.1, t_beijo=1917.7)),
 ]
