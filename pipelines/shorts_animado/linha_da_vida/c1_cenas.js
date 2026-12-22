@@ -96,5 +96,5 @@ const SCENES=[
 cue(0,'hit',-4);cue(wt(8)+.08,'chime');cue(wt(18)-.05,'thud');[wt(24),wt(25)+.05,wt(27)].forEach(q=>cue(q,'slap'));cue(wt(36)+.35,'magic');cue(wt(46)+.5,'magic');
 cue(wt(59)+.1,'crash');cue(wt(66)+.05,'magic');cue(wt(68),'fail');cue(wt(68),'thud');cue(wt(83)-.2,'pop');cue(wt(90),'tick');cue(wt(96),'tick');cue(wt(102)-.1,'thud');cue(wt(103),'pop');
 cue(wt(112)+.05,'magic');cue(wt(115),'fail');cue(wt(115),'thud');cue(wt(122)-.05,'thud');cue(wt(123),'hit');cue(wt(126)-.12,'hit');for(let i=0;i<15;i++)cue(F+i*.14,'pop',-5);
-for(let i=0;i<7;i++)cue(G+.1+i*.14,'tick');cue(wt(132),'thud');cue(wt(136),'magic');cue(wt(137)+.05,'boing');cue(wt(137)+.1,'thud');
+for(let i=0;i<7;i++)cue(G+.1+i*.14,'tick');cue(wt(132),'thud');cue(wt(136),'magic');cue(wt(139)+.1,'boing',-5);
 cue(wt(147)-.15,'pop');cue(wt(147)+.25,'thud');cue(V+.35,'pop');cue(wt(159)-.05,'pop');cue(wt(161)-.05,'pop');cue(wt(168)-.05,'thud');for(let i=0;i<10;i++)cue(wt(174)+.1+i*.1,'coin',-4);cue(wt(188)-.15,'fail');cue(D.dur+.55,'pop');cue(D.dur+1.85,'click');cue(D.dur+1.9,'chime');

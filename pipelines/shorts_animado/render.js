@@ -15,4 +15,4 @@ async function page(b){const p=await b.newPage({viewport:{width:1080,height:1920
  await Promise.all([...Array(K).keys()].map(async w=>{const p=await page(b),ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-c:v','mjpeg','-r','30','-i','-','-vf','scale=in_range=pc:out_range=tv,format=yuv420p','-c:v','libx264','-threads','2','-preset','fast','-crf','18',`${OUT}.${w}.mp4`],{stdio:['pipe','inherit','inherit']});
   for(let i=w*step;i<Math.min(N,(w+1)*step);i++){await p.evaluate(t=>draw(t),i/30);if(!ff.stdin.write(await p.screenshot({type:'jpeg',quality:95})))await new Promise(r=>ff.stdin.once('drain',r))}
   ff.stdin.end();await new Promise(r=>ff.on('close',r))}));
- fs.writeFileSync(OUT+'.txt',[...Array(K).keys()].map(w=>`file '${OUT}.${w}.mp4'`).join('\n'));await b.close()})();
+ fs.writeFileSync(OUT+'.txt',[...Array(K).keys()].map(w=>`file '${require('path').basename(OUT)}.${w}.mp4'`).join('\n'));await b.close()})();
