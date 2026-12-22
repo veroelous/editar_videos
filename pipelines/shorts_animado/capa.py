@@ -93,9 +93,9 @@ c.rounded_rectangle([185, 390, 335, 460], radius=10, fill=WHITE + (255,)); c.tex
 b.alpha_composite(car, (280, 915))
 # balão de GPS
 d = ImageDraw.Draw(b)
-d.rounded_rectangle([600, 830, 1030, 985], radius=40, fill=WHITE + (255,)); d.polygon([(640, 975), (720, 975), (620, 1050)], fill=WHITE + (255,))
-d.text((815, 882), "Deus, pra onde?", font=F("Inter-Bold", 44), fill=DARK + (255,), anchor="mm")
-d.text((815, 940), "há 5 anos...", font=F("Inter-SemiBold", 36), fill=(110, 116, 134, 255), anchor="mm")
+d.rounded_rectangle([600, 900, 1030, 1055], radius=40, fill=WHITE + (255,)); d.polygon([(640, 1045), (720, 1045), (620, 1120)], fill=WHITE + (255,))
+d.text((815, 952), "Deus, pra onde?", font=F("Inter-Bold", 44), fill=DARK + (255,), anchor="mm")
+d.text((815, 1010), "há 5 anos...", font=F("Inter-SemiBold", 36), fill=(110, 116, 134, 255), anchor="mm")
 big(b, 360, "PEDINDO", 190, DARK, shadow=0)
 big(b, 535, "DIREÇÃO", 210, DARK, shadow=0)
 slab(b, 772, "PARADO?", 200, RED, WHITE)
