@@ -531,6 +531,29 @@ function balloonText(x, y, w, h, lines, k, size = 54) { return G(`translate(${x}
 const mulher = (t, o) => person(Object.assign({ shirt: "#c9587a", hair: "bun", glasses: false, skin: "#d9a57e", pants: "#4a3f5c", blink: blinkAt(t, .7) }, o));
 const mix = (a, b, k) => { const h = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)); const A = h(a), B = h(b); return "#" + A.map((v, i) => Math.round(lerp(v, B[i], clamp(k, 0, 1))).toString(16).padStart(2, "0")).join(""); };
 
+// ------------------------------------------------------------ Lote 2: objetos
+const eu = (t, o) => manoel(t, Object.assign({ mic: false, m: 0 }, o));
+const setaR = (x, y, s, a, col = GOLD) => G(`translate(${x} ${y}) rotate(${a}) scale(${s})`, P("M-90 0 L80 0 M30 -50 L84 0 L30 50", "none", 38) + P("M-90 0 L80 0 M30 -50 L84 0 L30 50", "none", 22, `stroke="${col}"`));
+function boleto(x, y, s, t, nome, o = {}) {   // boleto com perna e cara de bravo
+  const w = o.anda ? Math.sin(t * 13) * 16 : 0;
+  let c = P(`M-45 120 L${-45 + w} 190 l-26 0 M45 120 L${45 - w} 190 l26 0`, "none", 13) + (o.braco ? P("M-105 10 L-160 -50 M105 10 L160 -50", "none", 13) : "") + R(-110, -130, 220, 255, "#fffdf4", 8, 8) + R(-110, -130, 220, 62, o.cor || "#2b6bfb", 8, 7) + txt(0, -84, nome, "blk", 48, "#fff");
+  c += C(-38, -18, 24, "#fff", 6) + C(38, -18, 24, "#fff", 6) + C(-34 + (o.lx || 0), -14, 9, INK, 0) + C(34 + (o.lx || 0), -14, 9, INK, 0) + P("M-68 -56 L-16 -38 M68 -56 L16 -38", "none", 11) + (o.boca ? E(0, 34, 24, 15, "#5b1d1d", 6) : P("M-24 38 Q0 22 24 38", "none", 7));
+  for (let i = 0; i < 17; i++) c += R(-88 + i * 10.5, 66, i % 3 ? 3 : 6, 44, INK, 0, 0);
+  return G(`translate(${x} ${y}) rotate(${o.rot || 0}) scale(${s})`, c);
+}
+function bau(x, y, s, ab = 1, o = {}) { let c = ""; if (ab) c += `<circle cx="0" cy="-70" r="${230 * ab}" fill="url(#glow)" opacity="${o.luz ?? 1}"/>` + P("M-140 -80 Q-140 -230 0 -230 Q140 -230 140 -80 Z", "#8a5a2a", 8) + P("M-120 -80 Q-60 -150 0 -110 Q60 -160 120 -80 Z", GOLD, 7) + [-70, -20, 30, 75].map((k, i) => C(k, -92 - (i % 2) * 18, 20, "#ffd76a", 5)).join(""); else c += P("M-140 -80 Q-140 -170 0 -170 Q140 -170 140 -80 Z", "#8a5a2a", 8); return G(`translate(${x} ${y}) scale(${s})`, c + R(-150, -80, 300, 160, "#a8703c", 8, 8) + R(-24, -90, 48, 60, GOLD, 6, 6) + P("M-100 -80 L-100 80 M100 -80 L100 80", "none", 8, `stroke="#d9b36a"`)); }
+function carro(x, y, s, t, o = {}) {   // carro de aplicativo, sem marca
+  const j = o.anda ? Math.sin(t * 26) * 2 : 0; let c = P("M-330 -50 L-330 -150 Q-325 -178 -290 -182 L-200 -190 Q-140 -300 -40 -304 L110 -304 Q190 -296 250 -196 L320 -176 Q345 -166 345 -126 L345 -50 Z", "#f4f1ea", 9) + P("M-172 -196 Q-126 -280 -34 -282 L-34 -196 Z", "#a9cbe0", 6) + P("M-10 -282 L104 -282 Q168 -276 218 -196 L-10 -196 Z", "#a9cbe0", 6);
+  c += P("M-22 -196 L-22 -66", "none", 6) + R(-70, -350, 150, 48, GOLD, 10, 7) + txt(5, -314, "APP", "blk", 40, INK) + R(320, -150, 34, 26, "#f6e28a", 6, 5); const q = o.anda ? t * 500 : 0;
+  for (const wx of [-205, 212]) c += C(wx, -48, 62, "#222", 8) + G(`translate(${wx} -48) rotate(${q})`, C(0, 0, 28, "#cfd6dc", 6) + P("M-26 0 L26 0 M0 -26 L0 26", "none", 5));
+  return G(`translate(${x} ${y + j}) scale(${(o.flip ? -1 : 1) * s} ${s})`, o.flip ? c.replace(/<text[^>]*>APP<\/text>/, G("scale(-1 1)", txt(-5, -314, "APP", "blk", 40, INK))) : c);
+}
+function bateria(x, y, s, p, col) { const c = col || (p < .25 ? "#e0463a" : p < .6 ? "#f2b63a" : "#5aa05a"); return G(`translate(${x} ${y}) scale(${s})`, R(-34, -122, 68, 26, "#cfd6dc", 6, 7) + R(-80, -100, 160, 220, "#2b2829", 20, 9) + R(-62, 102 - 184 * Math.min(1, p), 124, 184 * Math.min(1, p), c, 10, 0) + txt(0, 24, Math.round(p * 100) + "%", "blk", p >= 1 ? 54 : 58, "#fff", `stroke="${INK}" stroke-width="9" paint-order="stroke"`)); }
+function violao(x, y, s, a) { return G(`translate(${x} ${y}) rotate(${a})`, guitar(0, 130 * s, s)); }
+const nota = (x, y, s, col = INK) => G(`translate(${x} ${y}) scale(${s})`, E(0, 0, 22, 16, col, 0) + P("M20 0 L20 -80 Q50 -66 52 -36", "none", 8, `stroke="${col}"`));
+function notas(t, x, y, n, col = GOLD) { let s = ""; for (let i = 0; i < n; i++) { const u = (t * .5 + i / n) % 1; s += `<g opacity="${1 - u}">` + nota(x + Math.sin(u * 7 + i * 2) * 120 + (i - n / 2) * 50, y - u * 420, .9, col) + `</g>`; } return s; }
+function confete(t, n = 40) { let s = ""; for (let i = 0; i < n; i++) { const y = ((t * (160 + rnd(i) * 200) + rnd(i * 3) * 2000) % 2000) - 60; s += G(`translate(${rnd(i * 7) * 1080} ${y}) rotate(${t * 200 + i * 40})`, R(-12, -7, 24, 14, ["#F2C766", "#2b6bfb", "#d23b2f", "#5aa05a", "#c94fc0"][i % 5], 3, 3)); } return s; }
+
 // ------------------------------------------------------------ fecho padrão: Comenta PALAVRA → canal + inscreva-se
 function ctaScene(t0, t1, word, q) {
   cue(t0 + .15, "pop", .7); for (let k = 0; k < word.length; k++) cue(t0 + .35 + k * .11, "click", .8);
@@ -598,7 +621,7 @@ function render(t) {
   const sc = SC.find(s => t >= s.t0 && t < s.t1) || SC[SC.length - 1];
   let art = sc.fn(t, t - sc.t0);
   for (const st of CFG.shakes) if (t >= st && t < st + .3) { const a = (1 - (t - st) / .3) * 22; art = G(`translate(${(rnd(t * 99) - .5) * a} ${(rnd(t * 57) - .5) * a})`, art); }
-  document.getElementById("art").innerHTML = art;
+  document.getElementById("art").innerHTML = G("translate(540 960) scale(1.016) translate(-540 -960)", art);   // folga: o tremido do traço não mostra a borda
   document.getElementById("turb").setAttribute("seed", String(1 + Math.floor(t * FPS) % 7));
   document.getElementById("ui").innerHTML = title(t) + captions(t);
 }
