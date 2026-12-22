@@ -419,7 +419,7 @@ def render_clip(job):
     n = c["n"]
     if c["kind"] == "cta":
         ctx["bg_cta"] = grab(a["src"], 1912.0, (int(540 * k), int(960 * k)))
-        for i in range(n): enc.stdin.write(BB.cta_frame(c, i / FPS, ctx).tobytes())
+        for i in range(n): enc.stdin.write((cta_short(c, i / FPS, ctx) if vert else BB.cta_frame(c, i / FPS, ctx)).tobytes())
     elif c["lay"] == "card":
         ctx["bg_title"] = grab(a["src"], 1912.0, (W, H)); ctx["bg_end"] = grab(a["src"], 1909.8, (W, H))
         for i in range(n): enc.stdin.write(card_frame(c, i / FPS, ctx).tobytes())
@@ -434,14 +434,14 @@ def render_clip(job):
 
 
 # ---------------------------------------------------------------- vídeos curtos (9:16)
-def compose_short(c, fr, tl, ctx):
+def compose_short_base(c, fr, tl, ctx):
     W, H, k = ctx["W"], ctx["H"], ctx["k"]
     th = theme(c["theme"])
     cv = blur_bg(fr, (W, H), th["bg"], 0.82)
     wx, wy, ww, wh = [int(v * k) for v in c["wr"]]
     prog = tl / max(c["n"] / FPS, 0.1)
-    punch = 1.0 + 0.05 * (1 - ease_out(tl / 0.22)) if tl < 0.22 else 1.0
     view = c["view"]; tsrc = ctx["tsrc"]
+    punch = 1.0   # regra da Ester: sem zoom/punch-in na imagem dela
     if view == "face":
         img = crop_to(fr, ww, wh, 1.0, foco(tsrc, 4.0, lo=0.0, hi=1.0), 0.5)
         if c.get("fade", 0) > 0: img = top_fade(img, th["bg"], c["fade"])
@@ -454,15 +454,38 @@ def compose_short(c, fr, tl, ctx):
     paste_round(cv, img, wx, wy, ww, wh, 22 * k, border=max(2, int(5 * k)), border_col=th["hd"], shadow=0.45)
     ts = cached(("st", W, c["title"], c["theme"]), lambda: title_sprite(c["title"], 46 * k, th["tx"], th["hi"], 640 * k))
     blit(cv, ts, (W - ts.shape[1]) / 2, 62 * k)
+    # fio terracota sob o título: se desenha do centro para fora no começo do corte (técnica mask_reveal; topo não se mexe)
+    lw = int(150 * k * (ease_out((ctx.get("tabs", tl) - 0.1) / 0.5) if ctx.get("tabs", tl) < 0.8 else 1.0))
+    if lw > 1:
+        ly = int(62 * k + ts.shape[0] - 4 * k)
+        cv2.rectangle(cv, (int(W / 2 - lw / 2), ly), (int(W / 2 + lw / 2), ly + max(2, int(3 * k))), th["hi"][::-1], -1)
     ch, act, a = active_caption(c["caps"], tl)
     if ch and a > 0:
         words = [w for w, _ in ch["words"]]
         sp_, w_, h_ = cached(("cs", W, tuple(words), act, c["theme"]), lambda: caption_sprite(words, act, 640 * k, 40 * k, th["tx"], th["hi"]))
-        blit(cv, sp_, (W - w_) / 2, wy + wh + 22 * k, a)
+        # entrada do bloco: zoom 92->100% + desfoque->foco (caption2 do Manoel, na regra da Ester)
+        e = ease_out((tl - ch["t0"]) / 0.24)
+        if e < 1.0:
+            sg = (1 - e) * 5 * k
+            sp_ = cv2.GaussianBlur(sp_, (0, 0), sg) if sg > 0.3 else sp_
+            sp_ = scaled(sp_, 0.92 + 0.08 * e)
+        blit(cv, sp_, (W - sp_.shape[1]) / 2, wy + wh + 22 * k + (h_ - sp_.shape[0]) / 2, a)
     if c.get("chip"):
-        s_ = cached(("chip", W, c["chip"]), lambda: to_bgra(pill_sprite(c["chip"], 24 * k, TER, CRE)))
-        sc = ease_back(tl / 0.4) if c["chip_new"] else 1.0
-        blit(cv, scaled(s_, max(sc, 0.05)), wx + 12 * k, wy + 12 * k, min(1.0, sc * 2) if c["chip_new"] else 1.0)
+        num, _, nome = c["chip"].partition(" · ")
+        if nome and num.isdigit():
+            # selo numerado (number_badge do Manoel, em Archivo e terracota) + nome da etapa
+            sq = int(46 * k)
+            bd = cached(("nb", W, num), lambda: to_bgra(pill_sprite(num, 26 * k, TER, CRE, pad_x=0.55, pad_y=0.35, radius=0.28)))
+            nm = cached(("nm", W, nome), lambda: to_bgra(pill_sprite(nome, 21 * k, CRE, CAF)))
+            sc = ease_back(tl / 0.4) if c["chip_new"] else 1.0
+            blit(cv, scaled(bd, max(sc, 0.05)), wx + 12 * k, wy + 12 * k, min(1.0, sc * 2) if c["chip_new"] else 1.0)
+            sc2 = ease_back((tl - 0.12) / 0.4) if c["chip_new"] else 1.0
+            blit(cv, scaled(nm, max(sc2, 0.05)), wx + 12 * k + bd.shape[1] + 8 * k, wy + 12 * k + (bd.shape[0] - nm.shape[0]) / 2,
+                 min(1.0, sc2 * 2) if c["chip_new"] else 1.0)
+        else:
+            s_ = cached(("chip", W, c["chip"]), lambda: to_bgra(pill_sprite(c["chip"], 24 * k, TER, CRE)))
+            sc = ease_back(tl / 0.4) if c["chip_new"] else 1.0
+            blit(cv, scaled(s_, max(sc, 0.05)), wx + 12 * k, wy + 12 * k, min(1.0, sc * 2) if c["chip_new"] else 1.0)
     if c.get("vo"):
         s_ = cached(("vo", W), lambda: to_bgra(pill_sprite("VOZ DA ESTER", 22 * k, CAF, CRE)))
         x = wx + ww - s_.shape[1] - 10 * k
@@ -477,6 +500,36 @@ def compose_short(c, fr, tl, ctx):
         sc = ease_back(tl / 0.4); x = wx + ww - s_.shape[1] - 10 * k
         blit(cv, scaled(s_, max(sc, 0.05)), x, wy + 12 * k, min(1.0, sc * 2))
         draw_bars(cv, int(x - 34 * k), int(wy + 16 * k), int(30 * k), tl, CLA)
+    return cv
+
+
+WIPE_D = 0.34
+
+
+def compose_short(c, fr, tl, ctx):
+    """Cortina (wipe do Manoel, fio terracota) na troca de tema A<->B. Só varre as cores do véu; a imagem dela não muda."""
+    ctx["tabs"] = tl + c.get("t_off", 0.0)
+    pt = c.get("prev_theme")
+    if pt and pt != c["theme"] and tl < WIPE_D:
+        a_ = compose_short_base(dict(c, theme=pt), fr, tl, ctx)
+        b_ = compose_short_base(c, fr, tl, ctx)
+        im = MO.wipe(Image.fromarray(a_[..., ::-1]), Image.fromarray(b_[..., ::-1]), tl / WIPE_D, angle=-14, soft=6,
+                     edge=(185, 110, 80), edge_w=max(4, int(8 * ctx["k"])), kind="io")
+        return np.ascontiguousarray(np.asarray(im)[..., ::-1])
+    return compose_short_base(c, fr, tl, ctx)
+
+
+def cta_short(c, tl, ctx):
+    """Fechamento: o card de sempre + pulso no "Inscreva-se" (clique)."""
+    cv = BB.cta_frame(c, tl, ctx); W, H, k = ctx["W"], ctx["H"], ctx["k"]
+    t = tl - 1.7
+    if 0 < t < 0.7:
+        e = ease_out(t / 0.7); cx, cy = int(W / 2), int(H * 0.70 + 28 * k)
+        ov = cv.copy()
+        for i, rr in enumerate((1.0, 1.35)):
+            ax, ay = int((205 + 70 * e * rr) * k), int((34 + 40 * e * rr) * k)
+            cv2.ellipse(ov, (cx, cy), (ax, ay), 0, 0, 360, (80, 110, 185), max(2, int(4 * k)))
+        cv = cv2.addWeighted(ov, 0.55 * (1 - e), cv, 1 - 0.55 * (1 - e), 0)
     return cv
 
 
@@ -531,6 +584,8 @@ def build_short_plan(a, key):
         c["wr"] = SHORT_V1
         c["i"] = i; c["n"] = max(2, int(round((t1 - t0) / sp * FPS))); c["out0"] = t_out; t_out += c["n"]
         c["chip"] = chip; c["chip_new"] = bool(chip and chip != last_chip); last_chip = chip
+        c["prev_theme"] = seq[-1]["theme"] if seq else None
+        c["t_off"] = (sum(x['n'] for x in seq) / FPS)
         c["p"] = c["p0"] = 1.0
         c["fade"] = 0.06 if (view == "face" and t0 < 60) else 0.07 if (view == "face" and 764 <= t0 < 790) else 0
         c["vo"] = au == "speech" and view != "face"
