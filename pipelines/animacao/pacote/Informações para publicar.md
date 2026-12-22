@@ -1,8 +1,6 @@
 # Informações para publicar: desenhos animados do Seu Missias
 
-Prontos até agora: **11 de 24 desenhos**, numerados na **ordem de postagem**. O número do arquivo é o mesmo número daqui. Dá para sentar uma vez e programar todos: YouTube Shorts e Instagram, sempre às **12:00** (horário de São Paulo).
-
-Os números que faltam na lista são desenhos ainda em produção. Eles entram neste mesmo documento.
+São **24 desenhos** prontos, numerados na **ordem de postagem**. O número do arquivo é o mesmo número daqui. Dá para sentar uma vez e programar todos: YouTube Shorts e Instagram, sempre às **12:00** (horário de São Paulo).
 
 ## 1. Calendário
 
@@ -16,9 +14,22 @@ Os números que faltam na lista são desenhos ainda em produção. Eles entram n
 | 06 | sáb 09/01/2027 | 12:00 | `06_ser_uber_nao_e_adorar.mp4` | `03_nao_e_a_toa_que_voce_esta_ai` |
 | 07 | ter 12/01/2027 | 12:00 | `07_o_arcanjo_na_minha_sala.mp4` | `04_o_meu_maior_sonho` |
 | 08 | qui 14/01/2027 | 12:00 | `08_quanto_tempo_sem_orar.mp4` | `05_quanto_tempo_sem_orar` |
+| 09 | sáb 16/01/2027 | 12:00 | `09_sete_voltas_no_quarteirao.mp4` | `retrospectiva-reel-03-fe-nao-e-controle` |
+| 10 | seg 18/01/2027 | 12:00 | `10_comecou_no_pique_e_parou.mp4` | `11_nao_por_forca` |
+| 11 | qui 21/01/2027 | 12:00 | `11_voce_vai_ter_que_me_engolir.mp4` | `05_voce_vai_ter_que_me_engolir` |
+| 12 | sáb 23/01/2027 | 12:00 | `12_100_gramas_de_mortadela.mp4` | `retrospectiva-reel-10-deus-esta-onde-voce-esta` |
 | 13 | ter 26/01/2027 | 12:00 | `13_eu_ja_venho_carregado.mp4` | `06_eu_ja_venho_carregado` |
+| 14 | qui 28/01/2027 | 12:00 | `14_o_parente_no_dia_errado.mp4` | `retrospectiva-reel-09-deus-nao-e-agenda` |
+| 15 | sáb 30/01/2027 | 12:00 | `15_a_greve_do_intestino.mp4` | `06_a_parte_menos_honrosa` |
+| 16 | ter 02/02/2027 | 12:00 | `16_seu_nome_escrito_a_lapis.mp4` | `retrospectiva-reel-06-quem-decide-quem-pertence` |
+| 17 | qui 04/02/2027 | 12:00 | `17_isso_e_igreja_ou_e_clube.mp4` | `02_isso_nao_esta_na_biblia` |
 | 18 | sáb 06/02/2027 | 12:00 | `18_evangelizar_no_carnaval.mp4` | `08_evangelizar_no_carnaval` |
+| 19 | ter 09/02/2027 | 12:00 | `19_vamos_trancar_deus_na_igreja.mp4` | `05_deus_nao_mora_em_predios` |
+| 20 | qui 11/02/2027 | 12:00 | `20_jejum_nao_e_dieta.mp4` | `07_jejum_nao_e_dieta` |
 | 21 | sáb 13/02/2027 | 12:00 | `21_deus_vai_dando_corda.mp4` | `08_a_poda_doi` |
+| 22 | ter 16/02/2027 | 12:00 | `22_a_novela_mexicana_da_ceia.mp4` | `01_fui_ensinado_errado_sobre_a_ceia` |
+| 23 | qui 18/02/2027 | 12:00 | `23_a_biblia_nao_e_self_service.mp4` | `04_biblia_nao_e_autoajuda` |
+| 24 | sáb 20/02/2027 | 12:00 | `24_dez_anos_zoado.mp4` | `08_jesus_te_ama_mesmo_assim` |
 
 **Regra:** o desenho sai pelo menos **3 dias depois** do Short normal do mesmo trecho. Se algum Short normal ainda não foi postado, programe ele para 3 dias antes (ou mais) da data do desenho.
 
@@ -332,6 +343,157 @@ Oração é igual à respiração. Você respira dormindo, respira quando o chei
 #oração #fé #jesus #vidadeoração #vidacristã #humorcristão #animação #reels
 ```
 
+### 09 · Sete voltas no quarteirão para convencer Deus
+
+Arquivo: `09_sete_voltas_no_quarteirao.mp4` · Programar para: **sáb 16/01/2027, 12:00**
+
+**YouTube: título**
+```
+Sete voltas no quarteirão para convencer Deus (versão desenho) | Seu Missias
+```
+
+**YouTube: descrição**
+```
+Vigília, jejum, sete voltas no quarteirão, subir o monte… tudo para Deus fazer o que eu estou mandando. Mas se sou eu que determino o que vai acontecer, quem é Deus nessa história?
+
+Eu posso orar pedindo a misericórdia dele. Mas preciso ter intimidade para entender o que está no coração dele.
+
+💬 Você ora para mandar ou para entender? Comenta INTIMIDADE.
+▶ Vídeo completo no canal Seu Missias.
+
+#oração #fé #intimidadecomdeus #animação #shorts
+```
+
+**Instagram: legenda**
+```
+1ª volta no quarteirão… 2ª… 7ª! 🏃💦
+
+E Deus: "Mas isso não está nos meus planos, Zé." 😅
+
+Vigília, jejum e monte não são controle remoto de Deus. Pode orar, pode pedir misericórdia. Mas fé também é ter intimidade para entender o que está no coração dele. ❤️
+
+Marca aquele amigo que já está na sexta volta!
+
+💬 Você ora para mandar ou para entender? Comenta INTIMIDADE.
+▶ Vídeo completo no YouTube, no canal Seu Missias.
+
+#oração #fé #intimidadecomdeus #jejum #vidacristã #humorcristão #animação #reels
+```
+
+### 10 · Começou o ano no pique e já parou tudo?
+
+Arquivo: `10_comecou_no_pique_e_parou.mp4` · Programar para: **seg 18/01/2027, 12:00**
+
+**YouTube: título**
+```
+Começou o ano no pique e já parou tudo? (versão desenho) | Seu Missias
+```
+
+**YouTube: descrição**
+```
+Lista de ano novo: emagrecer, fazer curso, ler a Bíblia toda. Hoje é 18 de janeiro e já parou tudo?
+
+Com o povo que reconstruía o templo aconteceu parecido: a obra parou por anos, por desânimo e por ataque. E a resposta veio em Zacarias 4:6: não por força nem por violência, mas pelo meu Espírito.
+
+💬 O que você já parou este ano? Comenta PELO ESPÍRITO.
+▶ Pregação completa no canal Seu Missias.
+
+#anonovo #janeiro #zacarias #animação #shorts
+```
+
+**Instagram: legenda**
+```
+1º de janeiro: emagrecer, fazer curso, ler a Bíblia TODA! 🎆💪
+
+18 de janeiro: 🛋️🍕
+
+Calma, não é só com você. A obra do templo também parou, e por anos. Desânimo e ataque existem. 🎯
+
+"Não por força nem por violência, mas pelo meu Espírito." (Zacarias 4:6)
+
+Pare de tentar resolver tudo no braço. Marca quem já largou a lista!
+
+💬 O que você já parou este ano? Comenta PELO ESPÍRITO.
+▶ Pregação completa no YouTube, no canal Seu Missias.
+
+#anonovo #janeiro #metas #zacarias #vidacristã #humorcristão #animação #reels
+```
+
+### 11 · Você vai ter que me engolir
+
+Arquivo: `11_voce_vai_ter_que_me_engolir.mp4` · Programar para: **qui 21/01/2027, 12:00**
+
+**YouTube: título**
+```
+Você vai ter que me engolir (versão desenho) | Seu Missias
+```
+
+**YouTube: descrição**
+```
+Existem muitas partes, mas um só corpo. Você pode até não querer que eu seja, mas eu sou do corpo. Então vai ter que me engolir! E eu ainda dou uma travada na passagem.
+
+O fulano não faz do seu jeito? Foi Deus que colocou ele ali daquele jeito.
+
+💬 Quem você precisa engolir na igreja? Comenta CORPO.
+▶ Pregação completa no canal Seu Missias.
+
+#corpodecristo #igreja #unidade #animação #shorts
+```
+
+**Instagram: legenda**
+```
+Um só corpo. Muitas partes. E você vai ter que me engolir! 😂
+
+(E eu ainda vou travar na garganta, só para dar trabalho. 😮‍💨)
+
+"Ah, mas o fulano não faz do meu jeito." Foi Deus que pôs ele ali, daquele jeito mesmo. 🧩
+
+Marca, com amor, alguém que precisa te engolir na igreja. 👀
+
+💬 Quem você precisa engolir na igreja? Comenta CORPO.
+▶ Pregação completa no YouTube, no canal Seu Missias.
+
+#corpodecristo #igreja #unidade #irmãos #vidacristã #humorcristão #animação #reels
+```
+
+### 12 · 100 gramas de mortadela e uma oração
+
+Arquivo: `12_100_gramas_de_mortadela.mp4` · Programar para: **sáb 23/01/2027, 12:00**
+
+**YouTube: título**
+```
+100 gramas de mortadela e uma oração (versão desenho) | Seu Missias
+```
+
+**YouTube: descrição**
+```
+Você está no balcão do mercado, pede 100 gramas de mortadela e a atendente está com o olho cheio de lágrima. O que você faz? Ora ali mesmo ou fala "domingo tem culto lá na igreja"?
+
+A presença de Deus não fica esperando no prédio. Ela te acompanha.
+
+💬 Onde você já orou por alguém? Comenta AQUI PODE.
+▶ Vídeo completo no canal Seu Missias.
+
+#oração #igreja #presençadedeus #animação #shorts
+```
+
+**Instagram: legenda**
+```
+"100 gramas de mortadela, por favor." 🥪
+
+E a atendente chorando atrás do balcão. 😢
+
+Versão 1: "Vou orar por você." Ali mesmo, no mercado. 🙏
+Versão 2: "Olha, domingo lá na igreja tem culto…" 🤦
+
+Qual das duas é você? A presença não fica presa no prédio: ela te acompanha.
+
+💬 Onde você já orou por alguém? Comenta AQUI PODE.
+▶ Vídeo completo no YouTube, no canal Seu Missias.
+
+#oração #igreja #presençadedeus #evangelismo #vidacristã #humorcristão #animação #reels
+```
+
 ### 13 · Eu já venho carregado!
 
 Arquivo: `13_eu_ja_venho_carregado.mp4` · Programar para: **ter 26/01/2027, 12:00**
@@ -367,6 +529,158 @@ Carrega segunda, terça, quarta… Ele está com você. O tesouro você encontra
 ▶ Pregação completa no YouTube, no canal Seu Missias.
 
 #espíritosanto #jesus #culto #igreja #vidacristã #humorcristão #animação #reels
+```
+
+### 14 · O parente veio no dia errado
+
+Arquivo: `14_o_parente_no_dia_errado.mp4` · Programar para: **qui 28/01/2027, 12:00**
+
+**YouTube: título**
+```
+O parente veio no dia errado (versão desenho) | Seu Missias
+```
+
+**YouTube: descrição**
+```
+O parente viajou 120 km para te visitar. Mas hoje é dia de fazer um negócio na igreja, e em primeiro lugar é Deus, né? Então tchau, tio!
+
+Será que é Deus que está em primeiro lugar, ou é uma agenda? Eu posso ir àquele aniversário, e Deus está lá comigo.
+
+💬 O que ocupa o primeiro lugar: Deus ou a agenda? Comenta AGENDA.
+▶ Vídeo completo no canal Seu Missias.
+
+#família #igreja #prioridades #animação #shorts
+```
+
+**Instagram: legenda**
+```
+O tio veio de Osasco. 120 km. Com mala e tudo. 🚗🧳
+
+"Tchau, tio, hoje tem coisa na igreja!" 👋
+
+Quantas festas de aniversário a gente já perdeu assim? 🎂 Às vezes quem está em primeiro lugar não é Deus. É a agenda.
+
+Aonde eu for, eu levo Deus comigo. Manda para aquele parente que você está devendo uma visita!
+
+💬 O que ocupa o primeiro lugar: Deus ou a agenda? Comenta AGENDA.
+▶ Vídeo completo no YouTube, no canal Seu Missias.
+
+#família #igreja #prioridades #parente #vidacristã #humorcristão #animação #reels
+```
+
+### 15 · A greve do intestino
+
+Arquivo: `15_a_greve_do_intestino.mp4` · Programar para: **sáb 30/01/2027, 12:00**
+
+**YouTube: título**
+```
+A greve do intestino (versão desenho) | Seu Missias
+```
+
+**YouTube: descrição**
+```
+Qual é a parte mais importante do corpo? O cérebro? O coração? Espera ter uma crise intestinal para você ver.
+
+Na igreja também tem ministério que ninguém está vendo. Mas quem tem que ver vai ver.
+
+💬 Qual ministério ninguém vê na sua igreja? Comenta HONRA.
+▶ Pregação completa no canal Seu Missias.
+
+#igreja #servir #ministério #animação #shorts
+```
+
+**Instagram: legenda**
+```
+Cérebro em 1º, coração em 2º, pulmão em 3º. 🧠❤️🫁
+
+Aí o intestino entrou em GREVE. ✊🚫🚽
+
+Agora me fala qual é o mais importante. 😂
+
+Tem gente que varre, arruma cadeira e lava louça, e ninguém está nem vendo. 🧹 Mas quem tem que ver vai ver.
+
+Marca alguém que serve sem aparecer. Hoje a honra é dessa pessoa! 👑
+
+💬 Qual ministério ninguém vê na sua igreja? Comenta HONRA.
+▶ Pregação completa no YouTube, no canal Seu Missias.
+
+#igreja #servir #ministério #honra #vidacristã #humorcristão #animação #reels
+```
+
+### 16 · Seu nome escrito a lápis?
+
+Arquivo: `16_seu_nome_escrito_a_lapis.mp4` · Programar para: **ter 02/02/2027, 12:00**
+
+**YouTube: título**
+```
+Seu nome escrito a lápis? (versão desenho) | Seu Missias
+```
+
+**YouTube: descrição**
+```
+"Se você não fizer tal coisa, Deus vai riscar o seu nome do livro da vida." Como se o nome do Joãozinho estivesse lá escrito a lápis e a gente andasse com a borracha na mão.
+
+Por que a gente quer tanto ter um poder que não é nosso?
+
+💬 Quem decide quem pertence? Comenta PERTENÇO.
+▶ Vídeo completo no canal Seu Missias.
+
+#livrodavida #graça #igreja #animação #shorts
+```
+
+**Instagram: legenda**
+```
+O nome do Joãozinho está no livro da vida ou não está? Quem decide? 📺
+
+Ligue agora e vote! ☎️😂
+
+Tem gente que anda com a borracha na mão: "se você não fizer isso assim, assim e assim, nós vamos riscar." ✏️ Só que esse poder não é nosso.
+
+Marca um Joãozinho que precisa ouvir isso.
+
+💬 Quem decide quem pertence? Comenta PERTENÇO.
+▶ Vídeo completo no YouTube, no canal Seu Missias.
+
+#livrodavida #graça #pertencer #igreja #vidacristã #humorcristão #animação #reels
+```
+
+### 17 · Isso é igreja ou é clube?
+
+Arquivo: `17_isso_e_igreja_ou_e_clube.mp4` · Programar para: **qui 04/02/2027, 12:00**
+
+**YouTube: título**
+```
+Isso é igreja ou é clube? (versão desenho) | Seu Missias
+```
+
+**YouTube: descrição**
+```
+"Faz a tua parte que eu te ajudarei." Todo mundo fala que é versículo. Mas não está na Bíblia!
+
+E gostar de churrasco e de gente, mas não ler a Bíblia e não orar, é o quê? É um clube. Igreja fica de pé com as três pernas: Bíblia, oração e pessoas.
+
+💬 Qual frase você achava que era versículo? Comenta TRIPÉ.
+▶ Pregação completa no canal Seu Missias.
+
+#bíblia #igreja #oração #animação #shorts
+```
+
+**Instagram: legenda**
+```
+"Deus ajuda quem cedo madruga." 🐓
+
+Qual é o livro, capítulo e versículo? Pode procurar. A gente espera… 📖⏳😂
+
+Tem churrasco? Tem. Tem piscina? Tem. Tem Bíblia e oração? Ih… 🥩🏊 Então é clube.
+
+Igreja é banquinho de três pernas: Bíblia, oração e pessoas. Tirou uma, cai.
+
+Qual frase você jurava que era versículo?
+
+💬 Qual frase você achava que era versículo? Comenta TRIPÉ.
+▶ Pregação completa no YouTube, no canal Seu Missias.
+
+#bíblia #igreja #oração #comunhão #vidacristã #humorcristão #animação #reels
 ```
 
 ### 18 · Por que eu não fui evangelizar no Carnaval
@@ -406,6 +720,82 @@ Se você não está bem, se proteja e se fortaleça. Só não esquece: tem algu�
 #carnaval #evangelismo #evangelizar #jesus #vidacristã #humorcristão #animação #reels
 ```
 
+### 19 · Vamos trancar Deus na igreja?
+
+Arquivo: `19_vamos_trancar_deus_na_igreja.mp4` · Programar para: **ter 09/02/2027, 12:00**
+
+**YouTube: título**
+```
+Vamos trancar Deus na igreja? (versão desenho) | Seu Missias
+```
+
+**YouTube: descrição**
+```
+No louvor a gente fala: "Deus está aqui". Aí o culto acaba, meio-dia todo mundo vai embora, e Deus? Vai ficar trancado no prédio até domingo?
+
+O Espírito Santo sai dali com você e vai para a sua casa. Ele não vem pelo prédio. Vem por sua causa.
+
+💬 Onde Deus mora? Comenta HABITA EM MIM.
+▶ Pregação completa no canal Seu Missias.
+
+#espíritosanto #igreja #presençadedeus #animação #shorts
+```
+
+**Instagram: legenda**
+```
+Acabou o culto. Meio-dia. Todo mundo correndo para o almoço. 🍗🏃
+
+E Deus, fica trancado aí até domingo? 🔒⛪
+
+Não! Ele sai com você e vai para a sua casa. 🏠 Não é o prédio. Ele vem por sua causa, porque te ama e quer habitar no seu coração. ❤️
+
+Manda para quem deixa Deus na igreja e só busca no domingo!
+
+💬 Onde Deus mora? Comenta HABITA EM MIM.
+▶ Pregação completa no YouTube, no canal Seu Missias.
+
+#espíritosanto #igreja #presençadedeus #domingo #vidacristã #humorcristão #animação #reels
+```
+
+### 20 · Jejum não é dieta
+
+Arquivo: `20_jejum_nao_e_dieta.mp4` · Programar para: **qui 11/02/2027, 12:00**
+
+**YouTube: título**
+```
+Jejum não é dieta (versão desenho) | Seu Missias
+```
+
+**YouTube: descrição**
+```
+"Vou fazer um jejum aqui para perder 5 quilos." Isso não é jejum. Seja sincero e fala: estou de dieta. Aí sim, é outra coisa.
+
+Jejum é espiritual. É respirar fundo e largar aquelas coisinhas que você sabe quais são. Não consegue 40 dias? Faz 10. Começa com 5. Mas começa!
+
+💬 Do que você precisa jejuar? Comenta JEJUM.
+▶ Pregação completa no canal Seu Missias.
+
+#jejum #dieta #quaresma #animação #shorts
+```
+
+**Instagram: legenda**
+```
+"Vou fazer um jejum para perder 5 quilos." ⚖️
+
+Meu filho, isso é DIETA. 🥗😂
+
+Jejum é quando você ia dar uma cacetada em alguém… respira fundo… e entrega uma flor. 🔨➡️🌼
+
+Não consegue 40 dias? Faz 10. Começa com 5. Mas começa! 💪
+
+Marca quem está "jejuando" para caber na roupa.
+
+💬 Do que você precisa jejuar? Comenta JEJUM.
+▶ Pregação completa no YouTube, no canal Seu Missias.
+
+#jejum #dieta #quaresma #oração #vidacristã #humorcristão #animação #reels
+```
+
 ### 21 · Deus vai dando corda
 
 Arquivo: `21_deus_vai_dando_corda.mp4` · Programar para: **sáb 13/02/2027, 12:00**
@@ -442,6 +832,125 @@ A poda dói. Dói! Mas é cuidado: para podar, Deus precisa chegar pertinho de v
 #joão15 #videira #poda #deus #vidacristã #humorcristão #animação #reels
 ```
 
+### 22 · A novela mexicana da ceia
+
+Arquivo: `22_a_novela_mexicana_da_ceia.mp4` · Programar para: **ter 16/02/2027, 12:00**
+
+**YouTube: título**
+```
+A novela mexicana da ceia (versão desenho) | Seu Missias
+```
+
+**YouTube: descrição**
+```
+Eu fui ensinado assim: se tiver algum pecado ou alguma falha, não tome a ceia. Aí era um tal de levanta pra cá, levanta pra lá, pedir perdão para todo mundo. E o cara da bateria não pedia perdão para ninguém! Uma novela mexicana.
+
+O pão representa. O vinho representa. E o corpo somos nós. (O começo é irônico: é como me ensinaram, não o jeito que é.)
+
+💬 Como te ensinaram sobre a ceia? Comenta CEIA.
+▶ Pregação completa no canal Seu Missias.
+
+#ceia #santaceia #igreja #animação #shorts
+```
+
+**Instagram: legenda**
+```
+Dia de ceia, e a igreja inteira de olho no baterista: "será que ele vai pedir perdão?" 🔭🥁
+
+NÃO PEDIU! 😱📺 (música de novela mexicana)
+
+Foi assim que me ensinaram. E era para ser uma alegria…
+
+O pão representa. O vinho representa. E o corpo somos nós. 🍞🍷❤️
+
+Na sua igreja também tinha essa novela? Conta aqui.
+
+💬 Como te ensinaram sobre a ceia? Comenta CEIA.
+▶ Pregação completa no YouTube, no canal Seu Missias.
+
+#ceia #santaceia #igreja #comunhão #vidacristã #humorcristão #animação #reels
+```
+
+### 23 · A Bíblia não é self-service
+
+Arquivo: `23_a_biblia_nao_e_self_service.mp4` · Programar para: **qui 18/02/2027, 12:00**
+
+**YouTube: título**
+```
+A Bíblia não é self-service (versão desenho) | Seu Missias
+```
+
+**YouTube: descrição**
+```
+"Vamos ver que versículo vai ter hoje aqui…" Um pouquinho de promessa, um salmo 23 e pula o que incomoda. Só que a Bíblia não é um catálogo de promessas para massagear o nosso ego.
+
+A história não é sobre mim, nem sobre você. É tudo sobre ele.
+
+💬 Você lê ou só escolhe o versículo do dia? Comenta É SOBRE ELE.
+▶ Pregação completa no canal Seu Missias.
+
+#bíblia #versículododia #jesus #animação #shorts
+```
+
+**Instagram: legenda**
+```
+Self-service de versículo: 🍽️
+
+✅ Promessa
+✅ Salmo 23
+✅ Bênção
+🕸️ Arrepender
+🕸️ Perdoar
+
+Essas duas cubas do canto estão cheias de teia de aranha… 👀😂
+
+A Bíblia não é catálogo, não é coach e não é autoajuda. A história é sobre ele.
+
+Qual cuba você anda pulando?
+
+💬 Você lê ou só escolhe o versículo do dia? Comenta É SOBRE ELE.
+▶ Pregação completa no YouTube, no canal Seu Missias.
+
+#bíblia #versículododia #jesus #palavradedeus #vidacristã #humorcristão #animação #reels
+```
+
+### 24 · Dez anos na igreja e zoado?
+
+Arquivo: `24_dez_anos_zoado.mp4` · Programar para: **sáb 20/02/2027, 12:00**
+
+**YouTube: título**
+```
+Dez anos na igreja e zoado? (versão desenho) | Seu Missias
+```
+
+**YouTube: descrição**
+```
+Eu posso chegar na igreja de qualquer jeito? Pode! A porta está aberta. Eu posso continuar 10 anos do mesmo jeito? Aí não.
+
+Jesus te ama mesmo você sendo errado. Ele não concorda com o seu erro, mas te ama. E ele é forte o bastante para mudar você. (Contém ironia!)
+
+💬 O que Deus já mudou em você? Comenta AMÉM.
+▶ Pregação completa no canal Seu Missias.
+
+#jesus #transformação #igreja #animação #shorts
+```
+
+**Instagram: legenda**
+```
+Pode chegar na igreja de qualquer jeito? PODE! De boia e skate, se precisar. 🛹🛟
+
+Pode ficar 10 anos do mesmo jeito? NÃO. 🕸️
+
+"Ah, mas Deus não consegue me mudar." Nossa, então você é mais forte que Deus? 💪☀️😅
+
+Ele te ama assim. E, por amar, não te deixa assim. Conta aqui: o que ele já mudou em você?
+
+💬 O que Deus já mudou em você? Comenta AMÉM.
+▶ Pregação completa no YouTube, no canal Seu Missias.
+
+#jesus #transformação #graça #igreja #vidacristã #humorcristão #animação #reels
+```
+
 ## 4. Conferência final
 
 | Nº | Data | YouTube | Instagram |
@@ -454,8 +963,21 @@ A poda dói. Dói! Mas é cuidado: para podar, Deus precisa chegar pertinho de v
 | 06 | sáb 09/01 | ☐ | ☐ |
 | 07 | ter 12/01 | ☐ | ☐ |
 | 08 | qui 14/01 | ☐ | ☐ |
+| 09 | sáb 16/01 | ☐ | ☐ |
+| 10 | seg 18/01 | ☐ | ☐ |
+| 11 | qui 21/01 | ☐ | ☐ |
+| 12 | sáb 23/01 | ☐ | ☐ |
 | 13 | ter 26/01 | ☐ | ☐ |
+| 14 | qui 28/01 | ☐ | ☐ |
+| 15 | sáb 30/01 | ☐ | ☐ |
+| 16 | ter 02/02 | ☐ | ☐ |
+| 17 | qui 04/02 | ☐ | ☐ |
 | 18 | sáb 06/02 | ☐ | ☐ |
+| 19 | ter 09/02 | ☐ | ☐ |
+| 20 | qui 11/02 | ☐ | ☐ |
 | 21 | sáb 13/02 | ☐ | ☐ |
+| 22 | ter 16/02 | ☐ | ☐ |
+| 23 | qui 18/02 | ☐ | ☐ |
+| 24 | sáb 20/02 | ☐ | ☐ |
 
 Nos primeiros dias depois de cada post, responda quem comentar a palavra pedida no vídeo.

@@ -5,6 +5,7 @@ Elaborada em 21/12/2026. São **24 desenhos em 8 semanas**, de 29/12/2026 a 20/0
 - **Ritmo:** 3 por semana, terça, quinta e sábado, às **12:00** (São Paulo). Exceção: 18/01, uma segunda.
 - **Redes:** YouTube Shorts e Instagram Reels, o mesmo vídeo no mesmo dia e horário.
 - **Condição:** cada desenho sai pelo menos 3 dias depois do Short normal do mesmo trecho.
+- **Produção:** os 24 desenhos estão prontos (22/12/2026), numerados em `pacote/Informações para publicar.md`.
 - **Situação:** nada está agendado ainda. Na consulta de 21/12, a mLabs não tinha nenhum post de Instagram, Shorts ou TikTok marcado depois de 19/12 (só LinkedIn).
 
 ## 1. Calendário de postagem
@@ -67,7 +68,8 @@ Cada lote junta desenhos do mesmo assunto, para reaproveitar personagens e cená
 
 - **Com música atrás da voz:** nº 1 a 8, 20 e 21 (Lucas 11 e Adoração). Não dá para usar o áudio do Short; a voz sai do culto ou do vídeo longo.
 - **Sem música detectada:** Videira, Zorobabel, Retrospectiva e Largada.
-- **`culto_2104_longo.mp4` ainda não foi conferido.** Pelo padrão ele não tem trilha, mas tem efeitos sonoros. Se algum cair em cima da fala, será preciso o culto original de 21/04/2024, que não apareceu na busca do Drive.
+- **`culto_2104_longo.mp4`** foi a fonte do Lote 5; o laudo dos quatro trechos deu BOM.
+- **Som abafado (laudo ATENÇÃO):** nº 26 e nº 25 já vêm assim do Short normal.
 - **Velocidade:** os Shorts de Videira e Zorobabel seguem o padrão de 1,15x. Conferir antes de acelerar, para não acelerar duas vezes.
 
 ## 4. Reserva e fora da programação

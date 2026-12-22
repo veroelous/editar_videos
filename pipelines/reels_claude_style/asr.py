@@ -2,7 +2,7 @@ import sys, json, soundfile as sf, numpy as np, sherpa_onnx
 d=sys.argv[1]; wav=sys.argv[2]; out=sys.argv[3]
 rec=sherpa_onnx.OfflineRecognizer.from_transducer(
     encoder=f"{d}/encoder.int8.onnx", decoder=f"{d}/decoder.int8.onnx", joiner=f"{d}/joiner.int8.onnx",
-    tokens=f"{d}/tokens.txt", model_type="nemo_transducer", num_threads=4)
+    tokens=f"{d}/tokens.txt", model_type="nemo_transducer", num_threads=int(__import__("os").environ.get("ASR_TH", "4")))
 x,sr=sf.read(wav,dtype="float32")
 # chunk on silences roughly every <=20s to stay in model limits
 import subprocess
