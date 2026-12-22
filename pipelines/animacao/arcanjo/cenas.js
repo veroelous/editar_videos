@@ -39,7 +39,7 @@ scene(wt(51), wt(66), (t, lt) => {
   let s = `<rect width="1080" height="1920" fill="url(#sunset)"/>` + R(-20, 1360, 1120, 600, "#8a7a6a", 0, 9) + R(-20, 1340, 1120, 34, "#f2c14e", 0, 7) + P("M60 1360 L60 420 L1020 420", "none", 22) + P("M20 430 L1100 330 L1100 430 Z", "#6b3f2a", 9);
   s += G(`translate(${tx} 1350)`, R(-330, -520, 900, 470, "#a5473a", 40, 10) + R(-290, -450, 190, 170, "#ffe9a8", 16, 8) + R(-60, -450, 190, 170, "#ffe9a8", 16, 8) + R(170, -450, 190, 170, "#ffe9a8", 16, 8) + R(-330, -220, 900, 40, GOLD, 0, 6) + C(-190, -40, 54, "#2b2829", 9) + C(80, -40, 54, "#2b2829", 9));
   s += eu(t, { x: 300, y: 1660, s: .95, shirt: "#c9785a", look: k ? [8, 0] : [0, 8], brow: .6, armPts: POSE.chest, hold: "bible" }) + R(400, 1530, 170, 130, "#8a5a3a", 12, 8) + P("M450 1530 q35 -46 70 0", "none", 10);
-  return s + G("translate(540 560)", R(-330, -75, 660, 150, "#1f4fc0", 16, 10) + txt(0, 34, t >= wt(63) - .1 ? "ESTAÇÃO" : "ANTIGAMENTE", "blk", 92, "#fff"));
+  return s + G("translate(540 560)", R(-330, -75, 660, 150, "#1f4fc0", 16, 10) + txt(0, 34, t >= wt(63) - .1 ? "ESTAÇÃO" : "ANTES", "blk", 92, "#fff"));
 });
 cue(wt(55), "scratch", .3); cue(wt(60), "rocket", .35); cue(wt(63) - .1, "flip", .8);
 // 5 — "eu tinha que achar a pérola e largar todo mundo lá e vir para o ministério"
