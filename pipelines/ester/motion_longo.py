@@ -108,6 +108,107 @@ def scaled(sp, s):
     return cv2.resize(sp, (max(2, int(w * s)), max(2, int(h * s))), interpolation=cv2.INTER_LINEAR)
 
 
+
+# ----------------------------------------------------------------------------- cartão de título (identidade da Ester)
+ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets")
+SERIF = os.path.join(B.FONTS_DIR, "SourceSerif4-Semibold.ttf")
+
+
+def spaced_sprite(text, size, color, spacing):
+    f = font(True, size)
+    ws = [f.getlength(ch) for ch in text]
+    w = int(sum(ws) + spacing * (len(text) - 1)) + 8
+    h = int(size * 1.5)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = 4
+    for ch, cw in zip(text, ws):
+        d.text((x, 2), ch, font=f, fill=color + (255,)); x += cw + spacing
+    return im
+
+
+class TitleCard:
+    """Cartão de abertura: creme, mãozinha da marca acenando, título em Source Serif 4 palavra a palavra, pincelada oliva."""
+    def __init__(self, cfg, W, H):
+        self.W, self.H, self.cfg = W, H, cfg
+        k = H / 1080.0; self.k = k
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        r = np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H * 0.45) / (H * 0.8)) ** 2)
+        base = np.array(CRE[::-1], np.float32); lite = np.array((0xFB, 0xF5, 0xEC)[::-1], np.float32)
+        t = np.clip(r, 0, 1)[..., None]
+        self.bg = (lite * (1 - t) + base * t).astype(np.float32)
+        # faixa terracota inferior (onda suave) + oliva fina
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        for col, y0, amp, ph in (((0xB9, 0x6E, 0x50), 0.90, 0.03, 0.0), ((0x73, 0x7B, 0x4C), 0.945, 0.02, 1.7)):
+            pts = [(x, H * y0 + math.sin(x / W * 6.28 * 1.1 + ph) * H * amp) for x in range(0, W + 8, 8)]
+            d.polygon(pts + [(W, H), (0, H)], fill=col + (255,))
+        a = np.array(im); m = a[..., 3:4].astype(np.float32) / 255
+        self.band = (a[..., 2::-1].astype(np.float32), m)
+        # mão
+        hand = Image.open(os.path.join(ASSETS, "marca", "mao.png")).convert("RGBA")
+        hand = hand.crop(hand.getbbox())
+        hh = int(0.37 * H); hw = int(hand.width * hh / hand.height)
+        self.hand = hand.resize((hw, hh), Image.LANCZOS)
+        # texto
+        self.kick = to_bgra(spaced_sprite(cfg.get("kicker", "ESTER NUNES · SIMPLES ASSIM"), 0.030 * H, TER, 0.010 * H))
+        words = cfg["title"].split()
+        hi = {re.sub(r"[^\wÀ-ÿ]", "", x).lower() for x in cfg.get("hi", ["escondia", "apresentavam"])}
+        size = 0.078 * H
+        f = ImageFont.truetype(SERIF, int(size))
+        lines, cur = [], []
+        for wd_ in words:
+            test = " ".join(cur + [wd_])
+            if f.getlength(test) > 0.80 * W and cur:
+                lines.append(cur); cur = []
+            cur.append(wd_)
+        lines.append(cur)
+        self.words = []   # (sprite, x, y)
+        lh = size * 1.22; y0 = 0.585 * H
+        for li, ln in enumerate(lines):
+            tw = f.getlength(" ".join(ln)); x = (W - tw) / 2
+            for wd_ in ln:
+                col = TER if re.sub(r"[^\wÀ-ÿ]", "", wd_).lower() in hi else CAF
+                l_, t_, r_, b_ = f.getbbox(wd_)
+                sp = Image.new("RGBA", (int(f.getlength(wd_)) + 12, int(size * 1.5)), (0, 0, 0, 0))
+                ImageDraw.Draw(sp).text((6, 4), wd_, font=f, fill=col + (255,))
+                self.words.append((to_bgra(sp), x - 6, y0 + li * lh))
+                x += f.getlength(wd_ + " ")
+        self.under_y = y0 + len(lines) * lh + 0.016 * H
+        self.under_w = max(f.getlength(" ".join(ln)) for ln in lines) * 0.46
+
+    def frame(self, kf):
+        W, H, k = self.W, self.H, self.k
+        t = kf / FPS
+        img = self.bg.copy()
+        bm = self.band[1] * (0.5 + 0.5 * ease_out(t / 0.5)); img = img * (1 - bm) + self.band[0] * bm
+        img = np.clip(img, 0, 255).astype(np.uint8)
+        # mão: pop + aceno (gira em torno do pulso, canto inferior esquerdo)
+        sc = 0.45 + 0.55 * ease_back((t - 0.10) / 0.55) if t > 0.10 else 0.0
+        if sc > 0.02:
+            ang = 11 * math.sin((t - 0.55) * 2 * math.pi * 1.5) * max(0.0, 1 - max(0.0, t - 0.55) / 2.2) if t > 0.55 else 0.0
+            hs = np.array(self.hand); hs = scaled(to_bgra(self.hand), sc)
+            h_, w_ = hs.shape[:2]
+            M = cv2.getRotationMatrix2D((w_ * 0.2, h_ * 0.9), ang, 1.0)
+            pad = int(0.18 * max(h_, w_)); hs2 = cv2.copyMakeBorder(hs, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0))
+            M[:, 2] += pad
+            hr = cv2.warpAffine(hs2, M, (w_ + 2 * pad, h_ + 2 * pad), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+            blit(img, hr, W / 2 - hr.shape[1] / 2, 0.045 * H - pad * 0.3, min(1.0, t / 0.2))
+        # kicker
+        ka = ease_out((t - 0.45) / 0.4)
+        if ka > 0:
+            blit(img, self.kick, W / 2 - self.kick.shape[1] / 2, 0.505 * H + (1 - ka) * 14 * k, ka)
+        # título palavra a palavra
+        for i, (sp, x, y) in enumerate(self.words):
+            d = t - (0.85 + 0.085 * i)
+            a = ease_out(d / 0.35)
+            if a > 0:
+                blit(img, sp, x, y + (1 - a) * 26 * k, a)
+        # pincelada oliva
+        u = ease_io((t - (0.85 + 0.085 * len(self.words) + 0.25)) / 0.6)
+        if u > 0:
+            x0 = W / 2 - self.under_w / 2; y = self.under_y
+            cv2.line(img, (int(x0), int(y)), (int(x0 + self.under_w * u), int(y - 3 * k)), (0x4C, 0x7B, 0x73), max(3, int(8 * k)), cv2.LINE_AA)
+        return img
+
+
 # ----------------------------------------------------------------------------- planejamento
 def src2out_factory(segs):
     def f(t):
@@ -145,14 +246,25 @@ def build_plan(a):
             wd[i]["w"] = fx["w"] if fx["w"] else "__drop__"
     cfg["drop_words"].append("__drop__")
     audio = B.Audio(os.path.join(a.work, "audio16k.wav"))
-    segs = B.resolve(dict(ranges=cfg["ranges"]), wd, audio, cfg)
+    segs, buf = [], []
+    for r in cfg["ranges"]:
+        if r.get("card"):                              # cartão de título (sem vídeo-fonte)
+            if buf:
+                segs += B.resolve(dict(ranges=buf), wd, audio, cfg); buf = []
+            k_ = len(segs)
+            segs.append(dict(card=r, start=-1000.0 - 10 * k_, end=-1000.0 - 10 * k_ + r.get("dur", 3.6), words=[], speed=None,
+                             edge_db=(-60, -60)))
+        else:
+            buf.append(r)
+    if buf:
+        segs += B.resolve(dict(ranges=buf), wd, audio, cfg)
     f0 = 0
     for s in segs:
         s["n"] = max(2, int(round((s["end"] - s["start"]) * FPS)))
         s["end"] = s["start"] + s["n"] / FPS
         s["f0"] = f0
-        s["intro"] = not s["words"] and any(r.get("nowords") for r in cfg["ranges"]
-                                            if abs(r.get("s", -1) - s["start"]) < 0.05)
+        s["intro"] = bool(s.get("card")) or (not s["words"] and any(r.get("nowords") for r in cfg["ranges"]
+                                            if abs(r.get("s", -1) - s["start"]) < 0.05))
         f0 += s["n"]
     total_f = f0
     s2o = src2out_factory(segs)
@@ -191,6 +303,11 @@ def build_plan(a):
         trans[j] = dict(kind=k, dir=(-1 if (ci // 2) % 2 == 0 else 1))
         ev.append(dict(kind="banner", f0=segs[j]["f0"] + 4, f1=segs[j]["f0"] + 4 + 2.2 * FPS, text=c["title"], n=ci + 1, of=len(cfg["chapters"])))
         chap_out.append((segs[j]["f0"] / FPS, c["title"]))
+    for j, sg in enumerate(segs):
+        if sg.get("card"):
+            trans[j] = dict(kind="dip", dir=1)
+            if j + 1 < len(segs):
+                trans[j + 1] = dict(kind="dip", dir=1)
     # banner de capítulo não pode sobrepor palavra gigante: se coincidir, o banner entra logo depois
     for b in [e for e in ev if e["kind"] == "banner"]:
         for g in [e for e in ev if e["kind"] == "behind"]:
@@ -240,7 +357,12 @@ def build_plan(a):
     # sfx
     sfx = []
     for j, tr in trans.items():
+        if segs[j].get("card") or segs[j - 1].get("card"):
+            continue
         sfx.append((segs[j]["f0"] / FPS - 0.18, "whoosh"))
+    for sg in segs:
+        if sg.get("card"):
+            sfx.append((sg["f0"] / FPS + 0.10, "whoosh")); sfx.append((sg["f0"] / FPS + 1.45, "ding"))
     for e in ev:
         if e["kind"] == "behind":
             sfx.append((e["f0"] / FPS - 0.05, "whoosh"))
@@ -323,6 +445,18 @@ def render_chunk(job):
     sx0 = a["intro_sx"]
     for j in job["seg_ids"]:
         sg = segs[j]
+        if sg.get("card"):
+            tc = TitleCard(sg["card"], W, H)
+            tr_i, tr_o = trans.get(j), trans.get(j + 1)
+            for kf in range(sg["n"]):
+                img = tc.frame(kf)
+                dip = 0.0
+                if tr_i and kf < 7: dip = ease_in(1 - (kf + 1) / 7)
+                if tr_o and kf >= sg["n"] - 7: dip = max(dip, ease_in((kf - (sg["n"] - 7) + 1) / 7))
+                if dip > 0.01:
+                    img = (img.astype(np.float32) * (1 - dip) + np.array(CRE[::-1], np.float32) * dip).astype(np.uint8)
+                wr.stdin.write(img.tobytes())
+            continue
         gen = frames_of(a["src"], sg["start"], sg["n"], W, H)
         if matte:
             matte.reset()
@@ -496,10 +630,15 @@ def build_audio(plan, a, tmp):
     lines, labels = [], []
     for i, s in enumerate(segs):
         d = s["n"] / FPS
-        lines.append(f"[0:a]atrim=start={s['start']:.4f}:end={s['start'] + d:.4f},asetpts=PTS-STARTPTS,"
-                     f"afade=t=in:st=0:d=0.02,afade=t=out:st={max(d - 0.02, 0):.4f}:d=0.02[a{i}]")
+        if s.get("card"):
+            lines.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{d:.4f},asetpts=PTS-STARTPTS[a{i}]")
+        else:
+            lines.append(f"[0:a]atrim=start={s['start']:.4f}:end={s['start'] + d:.4f},asetpts=PTS-STARTPTS,"
+                         f"afade=t=in:st=0:d=0.02,afade=t=out:st={max(d - 0.02, 0):.4f}:d=0.02[a{i}]")
         labels.append(f"[a{i}]")
-    lines.append("".join(labels) + f"concat=n={len(segs)}:v=0:a=1,highpass=f=80[o]")
+    veq = ("adeclip,highpass=f=90,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=0.9:g=4,equalizer=f=5200:t=q:w=0.9:g=3,"
+           "aexciter=level_in=1:level_out=1:amount=1.6:drive=8:blend=0:freq=5500:ceil=10000") if plan["cfg"].get("voice_eq") else "highpass=f=80"
+    lines.append("".join(labels) + f"concat=n={len(segs)}:v=0:a=1,{veq}[o]")
     script = os.path.join(tmp, "audio_graph.txt")
     open(script, "w").write(";\n".join(lines))
     base = os.path.join(tmp, "voz.wav")
