@@ -621,7 +621,7 @@ if MODE == "audio":
         n = int(0.05 * SR_); t_ = tt(n); return np.sin(2 * np.pi * f * t_) * np.exp(-t_ * 90)
     def bell(f=880, d=1.6):
         n = int(d * SR_); t_ = tt(n); return sum(a * np.sin(2 * np.pi * f * h * t_) * np.exp(-t_ * (2 + h)) for h, a in ((1, 1), (2.76, .35), (5.4, .12)))
-    for e in EV:
+    for e in (EV if PLAN.get("sfx", True) else []):
         k = e["k"]
         if k in ("chapter", "intro"): put(sfx, whoosh(0.7), e["t0"] - 0.3, 0.25); put(sfx, bell(523, 2.2), e["t0"] + 0.2, 0.16)
         elif k in ("f_word", "f_verse"): put(sfx, whoosh(0.5), e["t0"] - 0.2, 0.18); put(sfx, bell(784 if k == "f_word" else 660, 1.6), e["t0"] + 0.15, 0.10)
@@ -634,6 +634,18 @@ if MODE == "audio":
         if k == "c_counter":
             for ti, *_ in e["rows"]: put(sfx, tick(1300), ti, 0.10)
     mix = v[:N] + ((mus + sfx)[:, None])[: len(v[:N])].astype(np.float32); mix = mix[: int(TOTAL * SR_)]
+    if PLAN.get("roomtone"):   # som ambiente da própria gravação sob os cards (sem música: evita silêncio morto)
+        r0, r1 = PLAN["roomtone"]
+        rt = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(r0), "-t", str(r1 - r0), "-i", SRC, "-af", "highpass=f=90,afftdn=nf=-28:nr=10",
+                             "-ac", "1", "-ar", str(SR_), "-f", "f32le", "-"], capture_output=True).stdout
+        rt = np.frombuffer(rt, np.float32).copy() * 10 ** (PLAN.get("roomtone_db", 6) / 20); xf = int(0.3 * SR_)
+        def loop(n):
+            out = np.zeros(n, np.float32); i = 0; ramp = np.linspace(0, 1, xf)
+            while i < n:
+                seg = rt.copy(); seg[:xf] *= ramp; seg[-xf:] *= ramp[::-1]; j = min(n, i + len(seg)); out[i:j] += seg[: j - i]; i += len(seg) - xf
+            return out
+        for c0, c1 in CARDS:
+            i0, i1 = int(c0 * SR_), min(len(mix), int(c1 * SR_)); mix[i0:i1] += loop(i1 - i0)[:, None]
     sf.write(f"{WK}/mix_raw.wav", mix.astype(np.float32), SR_)
     m = subprocess.run(["ffmpeg", "-hide_banner", "-i", f"{WK}/mix_raw.wav", "-af", "loudnorm=I=-14:TP=-1:LRA=9:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
     js = json.loads(m[m.rfind("{"):m.rfind("}") + 1])

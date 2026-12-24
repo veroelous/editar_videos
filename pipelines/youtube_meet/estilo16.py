@@ -335,7 +335,142 @@ def lower3(L, t, e):
     im, pad, b = sprite(e["name"], font("serif", sz), INK); L.alpha_composite(with_alpha(im, k), (int(x - pad + 20 * (1 - k)), int(y - pad)))
     kicker(L, e["role"], x, y + sz * 1.27, k, col=GOLD, size=20)
 
+
+# ------------------------------------------------------------------ gráficos didáticos (D+ 28/12: linha da vida, termômetro, barras)
+from PIL import ImageFont as _IF
+_fb = {}
+def fblack(size, kind="InterDisplay-Black.otf"):
+    k = (kind, int(size))
+    if k not in _fb: _fb[k] = _IF.truetype("/usr/share/fonts/opentype/inter/" + kind, int(size))
+    return _fb[k]
+AMBER = (255, 150, 64); BLUE2 = (96, 150, 255)
+def _ctext(L, txt, f, col, cx, y, k=1.0, anchor="c"):
+    im, pad, b = sprite(txt, f, col); w = b[2] - b[0]
+    x = cx - w / 2 if anchor == "c" else (cx if anchor == "l" else cx - w)
+    L.alpha_composite(with_alpha(im, k), (int(x - pad), int(y - pad)))
+    return w
+def _wrap(txt, f, maxw):
+    out, cur = [], ""
+    for wd in txt.split():
+        t2 = (cur + " " + wd).strip()
+        if tw(t2, f) <= maxw or not cur: cur = t2
+        else: out.append(cur); cur = wd
+    return out + ([cur] if cur else [])
+
+def f_linha(L, t, e):
+    """A linha da vida: linha que atravessa a tela, 'acima' × 'abaixo', 3 espaços que se revelam um a um;
+    opcional: seta que sobe (up) com um texto de ação (up_text)."""
+    a = env(t, e["t0"], e["t1"], 0.5, 0.45)
+    if a <= 0: return
+    d = ImageDraw.Draw(L); cx = FX; y0 = e.get("y", 430); half = 640
+    kl = eo(pr(t, e["t0"], 0.9)) * a
+    d.line([(cx - half, y0), (cx - half + 2 * half * kl, y0)], fill=GOLD + (int(235 * a),), width=4)
+    kicker(L, "acima da linha", cx - half, y0 - 58, eo(pr(t, e["t0"] + 0.4, 0.5)) * a, col=BLUE2)
+    kicker(L, "abaixo da linha", cx - half, y0 + 30, eo(pr(t, e["t0"] + 0.5, 0.5)) * a, col=AMBER)
+    n = e.get("slots", 3); bw, bh, g = 390, 190, 35; x0 = cx - (n * bw + (n - 1) * g) / 2; yb = y0 + 110
+    fnum = font("serif_i", 40); ft = fblack(34, "InterDisplay-Bold.otf"); fq = font("serif_i", 70)
+    items = e.get("items", [])
+    for j in range(n):
+        x = x0 + j * (bw + g); ks = eo(pr(t, e["t0"] + 0.6 + 0.12 * j, 0.5)) * a
+        if ks <= 0: continue
+        ti = items[j][0] if j < len(items) else None
+        kr = eo(pr(t, ti - 0.05, 0.55)) * a if ti is not None else 0
+        if kr < 1:   # espaço ainda vazio: contorno tracejado
+            al = int(90 * ks * (1 - kr))
+            for xx in range(int(x), int(x + bw), 22): d.line([(xx, yb), (min(xx + 11, x + bw), yb)], fill=MUTED + (al,), width=2); d.line([(xx, yb + bh), (min(xx + 11, x + bw), yb + bh)], fill=MUTED + (al,), width=2)
+            for yy in range(int(yb), int(yb + bh), 22): d.line([(x, yy), (x, min(yy + 11, yb + bh))], fill=MUTED + (al,), width=2); d.line([(x + bw, yy), (x + bw, min(yy + 11, yb + bh))], fill=MUTED + (al,), width=2)
+            _ctext(L, "?", fq, MUTED, x + bw / 2, yb + bh / 2 - 46, ks * (1 - kr) * 0.6)
+        if kr > 0:
+            d.rounded_rectangle([x, yb + 14 * (1 - kr), x + bw, yb + bh + 14 * (1 - kr)], radius=18, fill=(AMBER[0] // 5, AMBER[1] // 6, AMBER[2] // 8, int(220 * kr)), outline=AMBER + (int(230 * kr),), width=2)
+            _ctext(L, f"{j + 1:02d}", fnum, GOLD, x + 26, yb + 14, kr, anchor="l")
+            ls = _wrap(items[j][1], ft, bw - 48); yy = yb + 62 + (bh - 62 - len(ls) * 42) / 2 - 8
+            for ln in ls: _ctext(L, ln, ft, INK, x + bw / 2, yy + 14 * (1 - kr), kr); yy += 42
+    if e.get("up") is not None:
+        ku = eo(pr(t, e["up"], 0.8)) * a
+        if ku > 0:
+            ax = cx; ya, yt = y0 + 70, y0 - 130
+            yc = ya + (yt - ya) * ku
+            d.line([(ax, ya), (ax, yc)], fill=BLUE2 + (int(255 * ku),), width=8)
+            d.polygon([(ax - 26, yc + 30), (ax + 26, yc + 30), (ax, yc - 8)], fill=BLUE2 + (int(255 * ku),))
+            if e.get("up_text"): _ctext(L, e["up_text"], fblack(64, "InterDisplay-Bold.otf"), INK, ax, y0 - 250, eo(pr(t, e["up"] + 0.5, 0.5)) * a)
+
+def f_termo(L, t, e):
+    """Termômetro em tela cheia: a coluna sobe/desce acompanhando os valores falados (vals: [t, graus, rótulo]);
+    no payoff, 'MEDIR ≠ MUDAR'."""
+    a = env(t, e["t0"], e["t1"], 0.5, 0.45)
+    if a <= 0: return
+    d = ImageDraw.Draw(L); tx = FX - 330; top, bot = 210, 740; tw2 = 64; rb = 74
+    vals = e["vals"]; cur = vals[0][1]; prev = cur; lab = vals[0][2]; tlast = e["t0"]
+    for ti, v, lb in vals:
+        if t >= ti: prev, cur, lab, tlast = cur, v, lb, ti
+    kv = eio(pr(t, tlast, 0.7)); v = prev + (cur - prev) * kv
+    def col(v):
+        z = max(0, min(1, v / 47))
+        c0, c1, c2 = (80, 150, 255), (255, 190, 70), (240, 70, 60)
+        if z < 0.55: c, q = (c0, c1), z / 0.55
+        else: c, q = (c1, c2), (z - 0.55) / 0.45
+        return tuple(int(c[0][i] + (c[1][i] - c[0][i]) * q) for i in range(3))
+    cc = col(v)
+    glow = Image.new("RGBA", (900, 900), (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([150, 150, 750, 750], fill=cc + (int(70 * a),))
+    glow = glow.filter(ImageFilter.GaussianBlur(120)); L.alpha_composite(glow, (int(tx - 450), int((top + bot) / 2 - 450)))
+    d.rounded_rectangle([tx - tw2 / 2 - 8, top - 8, tx + tw2 / 2 + 8, bot + 30], radius=40, fill=(255, 255, 255, int(30 * a)), outline=INK + (int(200 * a),), width=3)
+    d.ellipse([tx - rb - 8, bot - 10, tx + rb + 8, bot + 2 * rb + 6], fill=(255, 255, 255, int(30 * a)), outline=INK + (int(200 * a),), width=3)
+    lv = bot - (bot - top - 20) * max(0, min(1, v / 50))
+    d.rounded_rectangle([tx - tw2 / 2 + 6, lv, tx + tw2 / 2 - 6, bot + 20], radius=24, fill=cc + (int(255 * a),))
+    d.ellipse([tx - rb + 4, bot + 2, tx + rb - 4, bot + 2 * rb - 6], fill=cc + (int(255 * a),))
+    for k in range(0, 51, 10):
+        yy = bot - (bot - top - 20) * k / 50; d.line([(tx + tw2 / 2 + 14, yy), (tx + tw2 / 2 + 34, yy)], fill=MUTED + (int(200 * a),), width=2)
+    kicker(L, e.get("kicker", "o termômetro"), tx + 200, 250, a)
+    po = e.get("payoff"); kp = eo(pr(t, po, 0.6)) if po is not None else 0
+    kn = a * (1 - kp)
+    if kn > 0:
+        _ctext(L, f"{round(v)}°", fblack(210), INK, tx + 200, 330, kn, anchor="l")
+        if lab: _ctext(L, lab, font("serif_i", 76), GOLD, tx + 210, 600, kn * eo(pr(t, tlast, 0.5)), anchor="l")
+    if kp > 0:
+        f = fblack(118); x = tx + 200; y = 400
+        w1 = _ctext(L, "MEDIR", f, INK, x, y, kp * a, anchor="l"); w2 = _ctext(L, "≠", f, GOLD, x + w1 + 36, y, kp * a, anchor="l")
+        _ctext(L, "MUDAR", f, INK, x + w1 + w2 + 72, y, kp * a, anchor="l")
+        if e.get("payoff_sub"): _ctext(L, e["payoff_sub"], font("serif_i", 72), GOLD, x + 4, y + 200, eo(pr(t, po + 0.4, 0.6)) * a, anchor="l")
+
+def f_barras(L, t, e):
+    """Orçamento (exemplo hipotético): renda × despesas, a parcela entra, o déficit aparece."""
+    a = env(t, e["t0"], e["t1"], 0.5, 0.45)
+    if a <= 0: return
+    d = ImageDraw.Draw(L); x0 = FX - 560; maxw = 1080; sc = maxw / 2600; y = 290
+    kicker(L, "exemplo hipotético", x0, y - 150, a, col=MUTED)
+    fl = font("sans", 40); fv = fblack(56, "InterDisplay-Bold.otf")
+    def bar(yy, k, segs, label, val, vcol):
+        if k <= 0: return
+        _ctext(L, label, fl, MUTED, x0, yy - 52, k * a, anchor="l"); xx = x0
+        for w_, c in segs:
+            ww = w_ * sc * eio(k); d.rounded_rectangle([xx, yy, xx + max(ww, 1), yy + 74], radius=12, fill=c + (int(235 * a * k),)); xx += ww
+        _ctext(L, val, fv, vcol, xx + 26, yy + 2, k * a, anchor="l")
+    kr = eo(pr(t, e["t_renda"], 0.6)); kd = eo(pr(t, e["t_desp"], 0.6)); kp = eo(pr(t, e["t_parc"], 0.6)); kf = eo(pr(t, e["t_def"], 0.6))
+    bar(y, kr, [(1500, BLUE2)], "ganha por mês", "R$ 1.500", INK)
+    segs = [(1900, AMBER)] + ([(599 * kp, (240, 70, 60))] if kp > 0 else [])
+    bar(y + 190, kd, segs, "gasta por mês" + ("  + parcela do carro" if kp > 0.5 else ""), "R$ 2.499" if kp > 0.5 else "R$ 1.900", INK)
+    if kf > 0:
+        xr = x0 + 1500 * sc; xd = x0 + 2499 * sc; yy = y + 190 + 110
+        d.line([(xr, y + 80), (xr, yy + 20)], fill=INK + (int(120 * kf * a),), width=2)
+        d.line([(xr, yy + 20), (xd, yy + 20)], fill=(240, 70, 60, int(255 * kf * a)), width=4)
+        _ctext(L, "faltam R$ 999 por mês", fblack(64, "InterDisplay-Bold.otf"), (255, 110, 95), x0, yy + 60, kf * a, anchor="l")
+        if e.get("nota"): _ctext(L, e["nota"], font("serif_i", 50), GOLD, x0, yy + 150, eo(pr(t, e["t_def"] + 0.5, 0.5)) * a, anchor="l")
+
+def f_perguntas(L, t, e):
+    """Cartela de ação: até 3 perguntas numeradas, uma de cada vez (texto editorial, sem voz)."""
+    a = env(t, e["t0"], e["t1"], 0.5, 0.45)
+    if a <= 0: return
+    x0 = FX - 620; y = 540 - (len(e["items"]) * 150 + 90) / 2 + 10
+    if e.get("kicker"): kicker(L, e["kicker"], x0, y, a); y += 80
+    fq = fblack(52, "InterDisplay-Bold.otf"); fn = font("serif_i", 70)
+    for j, (ti, txt) in enumerate(e["items"]):
+        k = eo(pr(t, ti, 0.55)) * a
+        if k > 0:
+            _ctext(L, f"{j + 1}", fn, GOLD, x0, y - 10 + 16 * (1 - k), k, anchor="l"); yy = y
+            for ln in _wrap(txt, fq, 1150): _ctext(L, ln, fq, INK, x0 + 80, yy + 16 * (1 - k), k, anchor="l"); yy += 62
+        y += len(_wrap(txt, fq, 1150)) * 62 + 56
+
 BLOCKS = dict(c_title=c_title, c_verse=c_verse, c_statement=c_statement, c_list=c_list, c_versus=c_versus, c_counter=c_counter,
               c_flow=c_flow, c_dots=c_dots, c_timeline=c_timeline, c_lanes=c_lanes, f_word=f_word, f_verse=f_verse,
-              chapter=chapter, intro=intro, endcard=endcard, lower3=lower3, f_story=f_story)
-STATE = {"f_story": "card", "f_word": "full", "f_verse": "full", "chapter": "card", "intro": "card", "endcard": "card"}
+              chapter=chapter, intro=intro, endcard=endcard, lower3=lower3, f_story=f_story, f_linha=f_linha, f_termo=f_termo, f_barras=f_barras, f_perguntas=f_perguntas)
+STATE = {"f_perguntas": "full", "f_linha": "full", "f_termo": "full", "f_barras": "full", "f_story": "card", "f_word": "full", "f_verse": "full", "chapter": "card", "intro": "card", "endcard": "card"}

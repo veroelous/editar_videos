@@ -4,7 +4,7 @@ Este arquivo tem tudo o que é preciso para publicar o vídeo longo. Cada texto 
 
 É a palestra "A linha da vida", que o Manoel deu no início de 2018, em São José dos Campos. A descrição já conta isso, para mostrar o tempo de estrada dele: não tire essa linha. A edição tirou tudo o que atrapalhava: o teste de filmagem do começo, os momentos de "fala comigo", os ajustes de luz e de slide, as músicas (por causa de direitos autorais), o vídeo de outra pessoa que passou no telão (a história virou desenhos feitos para o canal) e o anúncio do final.
 
-Data sugerida: **segunda-feira, 28/12/2026, às 19h** (o mesmo dia e horário do último vídeo).
+Data: **quinta-feira, 24/12/2026, às 19h** (pedido do Manoel em 23/12: a palestra completa sai antes, e na segunda, 28/12, sai o vídeo "3 comportamentos que impedem você de mudar de vida", feito a partir dela).
 
 ---
 
@@ -156,9 +156,9 @@ No Studio, abra o vídeo → menu **Legendas** → **Adicionar idioma** (Portugu
 
 ---
 
-## 8. Agendar para segunda, 28/12, às 19h
+## 8. Agendar para quinta, 24/12, às 19h
 
-Na última etapa do envio (**Visibilidade**), escolha **Programar** → data **28/12/2026**, horário **19:00**.
+Na última etapa do envio (**Visibilidade**), escolha **Programar** → data **24/12/2026**, horário **19:00**.
 
 ---
 
@@ -170,7 +170,7 @@ Na última etapa do envio (**Visibilidade**), escolha **Programar** → data **2
 - [ ] Tags coladas
 - [ ] Tela final com vídeo + botão Inscrever-se do lado direito
 - [ ] Legendas enviadas
-- [ ] Programado para 28/12/2026 às 19:00
+- [ ] Programado para 24/12/2026 às 19:00
 - [ ] Depois de publicar: comentário fixado
 
 ---

@@ -16,7 +16,7 @@ Material para fazer os curtos no formato do teste **"Deus guia quem anda"**:
 | **Vídeo BRUTO (sem legendas nem gráficos)** | https://drive.google.com/open?id=1ijgEXc0O4EaEk2F9CKY2-BKfEVH9C3bu (`A LINHA DA VIDA.mp4`, 62:02, 854×480, palestra de 2018 com plateia) |
 | **Transcrição palavra a palavra do bruto** | `brutos/dmais_1222/edit/transcripts/fonte_words.json` (fora do git). Os trechos abaixo estão em `CURTOS_ANIMADOS_palavras.json`, nesta pasta |
 | **Data da gravação** | Início de 2018 (fim de janeiro ou fevereiro), em São José dos Campos (SP). Na fala ele diz "agora já foi janeiro, já está quase indo fevereiro"; o arquivo tem data de 20/02/2018. Toda legenda cita a época, para mostrar o tempo de experiência |
-| **Vídeo completo publicado?** | **Ainda não.** Está agendado para **segunda, 28/12/2026, às 19h** (São Paulo), com o título principal **"Como mudar de vida: pare de ser termômetro e vire termostato"**. Tem teste A/B com mais 2 títulos: "Palestra motivacional: pare de dar desculpas e assuma a sua vida" e "Hábitos para mudar de vida: de que lado da linha você vive?". Postar os curtos a partir de 28/12 e marcar o vídeo completo como "Vídeo relacionado" |
+| **Vídeo completo publicado?** | **Ainda não.** Está agendado para **quinta, 24/12/2026, às 19h** (São Paulo), com o título principal **"Como mudar de vida: pare de ser termômetro e vire termostato"**. Tem teste A/B com mais 2 títulos: "Palestra motivacional: pare de dar desculpas e assuma a sua vida" e "Hábitos para mudar de vida: de que lado da linha você vive?". Postar os curtos a partir de 28/12 e marcar o vídeo completo como "Vídeo relacionado" |
 
 ### Laudo do áudio e tratamento
 - **Laudo: ATENÇÃO** (não é BOM). O Manoel aprovou o uso em 22/12.
@@ -383,7 +383,7 @@ O trecho 2 começa em "que até um marginal"; dá para cortar o "Ao contrário,"
 - **Os trechos com música** (52:40–60:05): Content ID, e o áudio está saturado.
 - **O doce/negação** (1422–1445): a ideia é boa, mas curta demais e já coberta pelo curto 4.
 
-## Ordem sugerida de postagem (a partir de 28/12, um por dia)
+## Ordem sugerida de postagem (a partir de 24/12, um por dia)
 1. Termômetro ou termostato? (curto 3, o mesmo tema do título do longo)
 2. A desculpa não lava a louça (1)
 3. O carro de R$ 599 (4)
