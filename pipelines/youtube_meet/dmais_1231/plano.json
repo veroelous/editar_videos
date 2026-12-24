@@ -1,0 +1,570 @@
+{
+ "id": "dmais1231",
+ "proj": "/home/user/editar_videos/brutos/dmais_1222",
+ "src": "/home/user/editar_videos/brutos/dmais_1222/fonte/fonte.mp4",
+ "theme": "dmais",
+ "audio_only": false,
+ "segs": {
+  "1": 0.0
+ },
+ "layout": "stage",
+ "max_dur": {
+  "c_": 12.0,
+  "c_flow": 18.0,
+  "c_list": 20.0,
+  "c_versus": 14.0,
+  "c_statement": 14.0,
+  "f_word": 6.0,
+  "f_story": 8.0,
+  "f_split": 14.0,
+  "f_mede_regula": 22.0,
+  "f_pontos": 40.0,
+  "f_pratos": 26.0,
+  "f_fluxo": 16.0,
+  "f_perguntas": 9.0
+ },
+ "fps": 26.08695652173913,
+ "speed": 1.15,
+ "gap": 999.0,
+ "fade_in": 1.0,
+ "fade_out": 2.5,
+ "part_crf": 21,
+ "tfile": {
+  "1": "fonte_fix.json"
+ },
+ "tag": "Desenvolve Mais · assumir o controle",
+ "cold_title": "47° lá fora, 18° aqui dentro",
+ "src_w": 1920,
+ "src_h": 1080,
+ "stage_ymax": 1.0,
+ "hook_maxword": 0.7,
+ "hook_gap": 0.45,
+ "stage_zooms": [
+  1.0,
+  1.14,
+  1.04,
+  1.22
+ ],
+ "src_vf": "hqdn3d=2.5:2:6:6,scale=1920:1080:flags=lanczos,cas=0.6,eq=contrast=1.05:saturation=1.06:gamma=0.98",
+ "grain": 0,
+ "light_leak": false,
+ "pull_open": 1.0,
+ "voice_pre": "highpass=f=80,afftdn=nf=-30:nr=8",
+ "fix": {
+  "Manuel,": "Manoel,",
+  "Hanzinza,": "ranzinza,",
+  "Ranzinza": "ranzinza",
+  "remote": "remoto",
+  "Matadoro.": "matadouro.",
+  "tempestade.": "",
+  "tenguem": "tenha alguém",
+  "J": "Jordão",
+  "apagar": "pagar"
+ },
+ "punch": [],
+ "music": {
+  "off": true
+ },
+ "sfx": false,
+ "roomtone": [
+  1018.69,
+  1020.97
+ ],
+ "roomtone_db": 6,
+ "spans": [
+  [
+   1,
+   3662,
+   3691,
+   "g01",
+   "stage"
+  ],
+  [
+   1,
+   3702,
+   3706,
+   "g02",
+   "stage"
+  ],
+  [
+   1,
+   3726,
+   3751,
+   "g03",
+   "stage"
+  ],
+  [
+   1,
+   3499,
+   3574,
+   "g04",
+   "stage"
+  ],
+  [
+   1,
+   3752,
+   3837,
+   "g05",
+   "stage"
+  ],
+  [
+   1,
+   3844,
+   3852,
+   "g05",
+   "stage"
+  ],
+  [
+   1,
+   4032,
+   4041,
+   "g05",
+   "stage"
+  ],
+  [
+   1,
+   4045,
+   4059,
+   "g05",
+   "stage"
+  ],
+  [
+   1,
+   4068,
+   4113,
+   "g05",
+   "stage"
+  ],
+  [
+   1,
+   4275,
+   4332,
+   "g06",
+   "stage"
+  ],
+  [
+   1,
+   4345,
+   4397,
+   "g07",
+   "stage"
+  ],
+  [
+   1,
+   4402,
+   4440,
+   "g07",
+   "stage"
+  ],
+  [
+   1,
+   4441,
+   4660,
+   "g08",
+   "stage"
+  ],
+  [
+   1,
+   4838,
+   5047,
+   "g09",
+   "stage"
+  ],
+  [
+   1,
+   5345,
+   5436,
+   "g10",
+   "stage"
+  ],
+  [
+   1,
+   5495,
+   5566,
+   "g11",
+   "stage"
+  ],
+  [
+   1,
+   5660,
+   5693,
+   "g12",
+   "stage"
+  ],
+  [
+   1,
+   5897,
+   5910,
+   "g13",
+   "stage"
+  ],
+  [
+   1,
+   5971,
+   6152,
+   "g13",
+   "stage"
+  ],
+  [
+   1,
+   6257,
+   6301,
+   "g14",
+   "stage"
+  ],
+  [
+   1,
+   6350,
+   6532,
+   "g15",
+   "stage"
+  ],
+  [
+   1,
+   7849,
+   7882,
+   "g16",
+   "stage"
+  ],
+  [
+   1,
+   8030,
+   8058,
+   "g16",
+   "stage"
+  ],
+  [
+   "card",
+   8.5,
+   "acao"
+  ],
+  [
+   "card",
+   12.0,
+   "fim"
+  ]
+ ],
+ "events": [
+  {
+   "k": "f_split",
+   "t0": "f:47@g01-0.3",
+   "t1": "B:g02+0.2"
+  },
+  {
+   "k": "f_split",
+   "t0": "b:g03-0.1",
+   "t1": "f:Vamos@g03-0.1",
+   "focus": "b:g03",
+   "t_text": "b:g03+0.8",
+   "text": "O QUE VOCÊ PODE REGULAR?"
+  },
+  {
+   "k": "f_mede_regula",
+   "t0": "f:termômetro.@g04-0.4",
+   "t1": "f:termostato.@g04+4.2",
+   "t_regula": "f:termostato.@g04"
+  },
+  {
+   "k": "c_versus",
+   "t0": "f:famílias@g05-0.2",
+   "t1": "f:famílias@g05+11",
+   "left": [
+    "circunstâncias externas",
+    "a família,|a crise,|a empresa",
+    "f:famílias@g05"
+   ],
+   "right": [
+    "respostas possíveis",
+    "o meu|ambiente interno",
+    "f:minha@g05"
+   ]
+  },
+  {
+   "k": "c_title",
+   "t0": "f:interno,@g05-1.6",
+   "t1": "f:interno,@g05+3.4",
+   "kicker": "o termostato",
+   "lines": [
+    "O seu",
+    "*ambiente interno.*"
+   ],
+   "size": 104
+  },
+  {
+   "k": "c_list",
+   "t0": "f:empresa@g05-0.3",
+   "t1": "B:g05+0.3",
+   "title": "onde você estiver",
+   "numbered": false,
+   "items": [
+    [
+     "f:empresa@g05",
+     "outra empresa"
+    ],
+    [
+     "f:bem.@g05",
+     "tudo bem: 18°"
+    ],
+    [
+     "f:ruim.@g05",
+     "tudo ruim: 18°"
+    ]
+   ]
+  },
+  {
+   "k": "c_title",
+   "t0": "f:Não@g06-0.2",
+   "t1": "f:Não@g06+4.6",
+   "kicker": "limite",
+   "lines": [
+    "Aqui, *não.*"
+   ],
+   "size": 130
+  },
+  {
+   "k": "c_title",
+   "t0": "f:mindset?@g07-0.3",
+   "t1": "f:mindset?@g07+4.2",
+   "kicker": "mindset",
+   "lines": [
+    "Modelo",
+    "*mental.*"
+   ],
+   "size": 120
+  },
+  {
+   "k": "c_flow",
+   "t0": "f:configuro.@g07-1.4",
+   "t1": "B:g07+0.4",
+   "title": "o controle remoto",
+   "steps": [
+    [
+     "f:configuro.@g07-1.2",
+     "pensamento"
+    ],
+    [
+     "f:configurar@g07",
+     "decisão"
+    ],
+    [
+     "f:temperatura@g07",
+     "ação"
+    ]
+   ]
+  },
+  {
+   "k": "f_pontos",
+   "t0": "f:20@g08-0.4",
+   "t1": "f:Agora@g08-0.2",
+   "t20": "f:20@g08",
+   "t60": "f:20@g08+999",
+   "t3": "f:20@g08+999",
+   "nota": "Hipótese: mesma taxa de conversão (5%)"
+  },
+  {
+   "k": "f_pontos",
+   "t0": "f:teoricamente@g08-0.3",
+   "t1": "f:triplicar@g08-0.4",
+   "t20": "f:teoricamente@g08-0.3",
+   "t60": "f:teoricamente@g08+2.2",
+   "t3": "f:três.@g08",
+   "nota": "Hipótese: mesma taxa de conversão (5%)"
+  },
+  {
+   "k": "c_title",
+   "t0": "f:emprego,@g08-1.6",
+   "t1": "B:g08+0.3",
+   "lines": [
+    "Mudar ações",
+    "*pode mudar resultados.*"
+   ],
+   "size": 88
+  },
+  {
+   "k": "c_title",
+   "t0": "f:fácil.@g09-0.3",
+   "t1": "f:fácil.@g09+3.4",
+   "lines": [
+    "Não é",
+    "*fácil.*"
+   ],
+   "size": 130
+  },
+  {
+   "k": "c_list",
+   "t0": "f:fila@g09-0.3",
+   "t1": "f:Pelo@g09+0.6",
+   "title": "na fila da padaria",
+   "numbered": false,
+   "items": [
+    [
+     "f:chover@g09",
+     "“vai chover…”"
+    ],
+    [
+     "f:Árvore,@g09",
+     "“cai árvore…”"
+    ],
+    [
+     "f:amassado@g09",
+     "“seu carro já era…”"
+    ]
+   ]
+  },
+  {
+   "k": "c_title",
+   "t0": "f:impossível.@g09-2.4",
+   "t1": "B:g09+0.3",
+   "lines": [
+    "Mas não é",
+    "*impossível.*"
+   ],
+   "size": 110
+  },
+  {
+   "k": "f_story",
+   "t0": "b:g10+0.1",
+   "t1": "f:passageiros.@g10+0.6",
+   "img": "/home/user/editar_videos/brutos/dmais_1222/edit/cruzeiro/c1.png",
+   "kicker": "a vida como um navio",
+   "lines": [
+    "Esse navio",
+    "*é o mundo.*"
+   ],
+   "size": 72
+  },
+  {
+   "k": "f_story",
+   "t0": "f:Tem@g10-0.2",
+   "t1": "f:Tem@g10+5.6",
+   "img": "/home/user/editar_videos/brutos/dmais_1222/edit/cruzeiro/c3.png",
+   "kicker": "enquanto isso",
+   "lines": [
+    "Tem gente",
+    "*que fica na cabine.*"
+   ],
+   "size": 66
+  },
+  {
+   "k": "c_list",
+   "t0": "f:Perder@g11-0.3",
+   "t1": "B:g11+0.4",
+   "title": "o que fica para depois",
+   "numbered": false,
+   "items": [
+    [
+     "f:aniversário,@g11",
+     "a festa de aniversário"
+    ],
+    [
+     "f:noivado,@g11",
+     "o noivado"
+    ],
+    [
+     "f:amigos@g11",
+     "os amigos e a família"
+    ]
+   ]
+  },
+  {
+   "k": "c_title",
+   "t0": "f:chutar@g12-0.4",
+   "t1": "B:g12+0.5",
+   "kicker": "o cruzeiro que é a vida",
+   "lines": [
+    "Abrir a porta",
+    "*da cabine.*"
+   ],
+   "size": 100
+  },
+  {
+   "k": "c_versus",
+   "t0": "f:esforço.@g13-1.0",
+   "t1": "f:automática.@g13+3.0",
+   "left": [
+    "escolher",
+    "exige|esforço",
+    "f:esforço.@g13"
+   ],
+   "right": [
+    "não escolher",
+    "vem|sozinho",
+    "f:automática.@g13"
+   ]
+  },
+  {
+   "k": "f_pratos",
+   "t0": "f:malabarista@g13-0.4",
+   "t1": "f:Gente,@g13+0.6",
+   "t_para": "f:parar@g13",
+   "t_cai": "f:cai@g13",
+   "t_txt": "f:cai@g13+1.4"
+  },
+  {
+   "k": "f_pratos",
+   "t0": "f:Parei.@g13-0.2",
+   "t1": "B:g13+0.2",
+   "t_para": "f:Parei.@g13-0.2",
+   "t_cai": "f:Cai.@g13",
+   "t_txt": "f:Cai.@g13+0.6",
+   "fall": 1
+  },
+  {
+   "k": "f_fluxo",
+   "t0": "b:g14-0.1",
+   "t1": "B:g14+0.3",
+   "t_vira": "f:virar@g14"
+  },
+  {
+   "k": "c_flow",
+   "t0": "b:g16-0.1",
+   "t1": "f:Quem@g16-0.2",
+   "title": "o ciclo",
+   "steps": [
+    [
+     "b:g16",
+     "modelo mental"
+    ],
+    [
+     "f:ações.@g16",
+     "ação"
+    ],
+    [
+     "f:resultados@g16",
+     "resultado"
+    ]
+   ]
+  },
+  {
+   "k": "f_perguntas",
+   "t0": "b:acao",
+   "t1": "B:acao",
+   "kicker": "para começar",
+   "items": [
+    [
+     "b:acao+0.3",
+     "O que não depende de mim?"
+    ],
+    [
+     "b:acao+2.3",
+     "O que está ao meu alcance?"
+    ],
+    [
+     "b:acao+4.3",
+     "Que ação vou iniciar nos próximos dias?"
+    ]
+   ]
+  },
+  {
+   "k": "endcard",
+   "t0": "b:fim",
+   "t1": "B:fim",
+   "kicker": "a linha da vida",
+   "lines": [
+    "A mudança começa",
+    "*na próxima escolha.*"
+   ],
+   "sub": "Assista também: 3 comportamentos que impedem você de mudar de vida."
+  }
+ ]
+}

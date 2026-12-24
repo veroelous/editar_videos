@@ -470,7 +470,136 @@ def f_perguntas(L, t, e):
             for ln in _wrap(txt, fq, 1150): _ctext(L, ln, fq, INK, x0 + 80, yy + 16 * (1 - k), k, anchor="l"); yy += 62
         y += len(_wrap(txt, fq, 1150)) * 62 + 56
 
+# ------------------------------------------------------------------ gráficos D+ 31/12 (assumir o controle)
+COOL = (60, 120, 255); HOT = (235, 80, 50)
+def _thermo(L, d, tx, top, bot, v, cc, a, tw2=56, rb=64):
+    d.rounded_rectangle([tx - tw2 / 2 - 8, top - 8, tx + tw2 / 2 + 8, bot + 30], radius=36, fill=(255, 255, 255, int(30 * a)), outline=INK + (int(200 * a),), width=3)
+    d.ellipse([tx - rb - 8, bot - 10, tx + rb + 8, bot + 2 * rb + 6], fill=(255, 255, 255, int(30 * a)), outline=INK + (int(200 * a),), width=3)
+    lv = bot - (bot - top - 20) * max(0, min(1, v / 50))
+    d.rounded_rectangle([tx - tw2 / 2 + 6, lv, tx + tw2 / 2 - 6, bot + 20], radius=22, fill=cc + (int(255 * a),))
+    d.ellipse([tx - rb + 4, bot + 2, tx + rb - 4, bot + 2 * rb - 6], fill=cc + (int(255 * a),))
+
+def f_split(L, t, e):
+    """Tela dividida: lá fora 47° (quente) × aqui dentro 18° (estável). focus: o lado de dentro ganha destaque; text: pergunta."""
+    a = env(t, e["t0"], e["t1"], 0.45, 0.4)
+    if a <= 0: return
+    d = ImageDraw.Draw(L); kf = eio(pr(t, e["focus"], 0.7)) if e.get("focus") is not None else 0
+    ks = eo(pr(t, e["t0"], 0.6))
+    lw = int(W / 2 * ks)
+    for x in range(0, lw, 8):   # lado de fora: degradê quente com ondas de calor
+        q = x / (W / 2); c = (int(120 + 110 * (1 - q)), int(40 + 50 * q), 30)
+        d.rectangle([x, 0, x + 8, H], fill=c + (int(225 * a * (1 - 0.55 * kf)),))
+    for j in range(7):
+        y0 = 260 + j * 90; pts = [(x, y0 + 14 * math.sin(x / 70 + t * 3 + j)) for x in range(40, max(41, lw - 40), 12)]
+        if len(pts) > 1: d.line(pts, fill=(255, 190, 120, int(60 * a * (1 - 0.6 * kf))), width=3)
+    rx = W - int(W / 2 * ks)
+    d.rectangle([rx, 0, W, H], fill=(14, 30, 78, int(235 * a)))
+    gl = Image.new("RGBA", (800, 800), (0, 0, 0, 0)); ImageDraw.Draw(gl).ellipse([100, 100, 700, 700], fill=COOL + (int((60 + 70 * kf) * a),))
+    L.alpha_composite(gl.filter(ImageFilter.GaussianBlur(110)), (int(W * 0.75 - 400), 140))
+    d.line([(W / 2, 0), (W / 2, H)], fill=INK + (int(120 * a),), width=2)
+    al = a * (1 - 0.45 * kf); ar = a
+    kicker(L, "lá fora", W * 0.25, 300, al, "center", col=(255, 220, 190))
+    _ctext(L, "47°", fblack(230), INK, W * 0.25, 340, al)
+    kicker(L, "aqui dentro", W * 0.75, 300, ar, "center", col=BLUE2)
+    _ctext(L, "18°", fblack(230), INK, W * 0.75, 340, ar)
+    ki = eo(pr(t, e["t0"] + 0.5, 0.6)) * a   # indicador estável
+    d.rounded_rectangle([W * 0.75 - 130, 640, W * 0.75 + 130, 652], radius=6, fill=(255, 255, 255, int(40 * ki)))
+    d.rounded_rectangle([W * 0.75 - 130, 640, W * 0.75 - 130 + 260 * 0.36, 652], radius=6, fill=BLUE2 + (int(255 * ki),))
+    if e.get("text") and e.get("t_text") is not None:
+        kt = eo(pr(t, e["t_text"], 0.6)) * a
+        if kt > 0:
+            d.rounded_rectangle([W / 2 - 560, 800, W / 2 + 560, 910], radius=20, fill=(7, 9, 18, int(210 * kt)))
+            _ctext(L, e["text"], fblack(62, "InterDisplay-Bold.otf"), GOLD, W / 2, 820, kt)
+
+def f_mede_regula(L, t, e):
+    """Termômetro (MEDE) que se transforma em termostato (REGULA)."""
+    a = env(t, e["t0"], e["t1"], 0.5, 0.45)
+    if a <= 0: return
+    d = ImageDraw.Draw(L); cx = FX - 300; kr = eio(pr(t, e["t_regula"], 0.8)); k1 = a * (1 - kr); k2 = a * kr
+    if k1 > 0:
+        dx = -60 * (1 - eo(pr(t, e["t0"], 0.7)))
+        _thermo(L, d, cx + dx, 260, 700, 34, (255, 170, 70), k1)
+        _ctext(L, "MEDE", fblack(170), INK, cx + 220, 340, k1, anchor="l")
+        _ctext(L, "informa como está lá fora", font("serif_i", 62), GOLD, cx + 228, 540, k1 * eo(pr(t, e["t0"] + 0.4, 0.5)), anchor="l")
+    if k2 > 0:
+        r = 190; cy = 520; s = 0.85 + 0.15 * kr
+        d.ellipse([cx - r * s, cy - r * s, cx + r * s, cy + r * s], outline=INK + (int(220 * k2),), width=4, fill=(255, 255, 255, int(18 * k2)))
+        d.arc([cx - (r - 26) * s, cy - (r - 26) * s, cx + (r - 26) * s, cy + (r - 26) * s], 135, 135 + 270 * 0.36 * kr, fill=BLUE2 + (int(255 * k2),), width=14)
+        ang = math.radians(135 + 270 * 0.36 * kr); kx, ky = cx + (r - 26) * s * math.cos(ang), cy + (r - 26) * s * math.sin(ang)
+        d.ellipse([kx - 16, ky - 16, kx + 16, ky + 16], fill=INK + (int(255 * k2),))
+        _ctext(L, "18°", fblack(110), INK, cx, cy - 70, k2)
+        _ctext(L, "REGULA", fblack(170), INK, cx + 260, 340, k2, anchor="l")
+        _ctext(L, "controla o ambiente onde está", font("serif_i", 62), GOLD, cx + 268, 540, k2 * eo(pr(t, e["t_regula"] + 0.4, 0.5)), anchor="l")
+
+def f_pontos(L, t, e):
+    """20 contatos → 1 venda; 60 → 3 (mesma taxa). nota: hipótese."""
+    a = env(t, e["t0"], e["t1"], 0.5, 0.45)
+    if a <= 0: return
+    d = ImageDraw.Draw(L); k6 = eio(pr(t, e["t60"], 0.9)); k3 = eo(pr(t, e["t3"], 0.6))
+    sp = 34; gw = 4 * sp; gh = 5 * sp
+    xs = [FX - gw / 2] if k6 <= 0 else [FX - gw / 2 + (i - 1) * (gw + 120) * k6 for i in range(3)]
+    for gi, gx in enumerate(xs if k6 > 0 else xs):
+        kg = a * (1 if gi == 1 or k6 <= 0 else k6)
+        if k6 > 0 and gi != 1: gx = FX - gw / 2 + (gi - 1) * (gw + 120) * k6
+        for j in range(20):
+            x = gx + (j % 4) * sp; y = 380 + (j // 4) * sp; hit = j == 13
+            kj = eo(pr(t, e["t20"] + 0.02 * j, 0.3)) * kg
+            show_hit = hit and (k6 <= 0 or gi == 1 or k3 > 0) and t >= e["t20"] + 0.8
+            col = GOLD if show_hit else INK; rr = 11 if show_hit else 8
+            d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=col + (int((255 if show_hit else 150) * kj),))
+    head = "60 contatos" if k6 > 0.5 else "20 contatos"; res = "3 vendas" if k3 > 0.5 else "1 venda"
+    _ctext(L, head, fblack(72, "InterDisplay-Bold.otf"), INK, FX, 250, a)
+    _ctext(L, res, fblack(96), GOLD, FX, 600, a * eo(pr(t, e["t20"] + 0.8, 0.5)))
+    if e.get("nota"): _ctext(L, e["nota"], font("serif_i", 50), MUTED, FX, 760, a)
+
+def f_pratos(L, t, e):
+    """Pratos girando em hastes (pequenas ações mantêm o equilíbrio); um oscila e cai quando o movimento para."""
+    a = env(t, e["t0"], e["t1"], 0.5, 0.45)
+    if a <= 0: return
+    d = ImageDraw.Draw(L); labs = e.get("labels", ["ESTUDO", "FAMÍLIA", "SAÚDE", "TRABALHO"]); n = len(labs); sp = 300
+    x0 = FX - sp * (n - 1) / 2; base = 760; tipy = 400; fall = e.get("fall", 2)
+    kst = eo(pr(t, e["t_para"], 1.2)) if e.get("t_para") is not None else 0
+    tf = e.get("t_cai")
+    for i, lb in enumerate(labs):
+        x = x0 + i * sp; ki = eo(pr(t, e["t0"] + 0.1 * i, 0.5)) * a
+        d.line([(x, base), (x, tipy)], fill=MUTED + (int(220 * ki),), width=4)
+        _ctext(L, lb, fblack(34, "InterDisplay-Bold.otf"), MUTED, x, base + 24, ki)
+        wob = (6 + 26 * kst) * math.sin(t * 6 + i) if i == fall else 4 * math.sin(t * 5 + i)
+        px, py = x + wob, tipy - 14; dy = 0; al = ki
+        if i == fall and tf is not None and t >= tf:
+            q = t - tf; dy = 0.5 * 2600 * q * q; px += 120 * q; al = ki * max(0, 1 - q / 0.9)
+        if al <= 0: continue
+        d.ellipse([px - 90, py - 22 + dy, px + 90, py + 22 + dy], fill=(255, 255, 255, int(230 * al)), outline=GOLD + (int(255 * al),), width=3)
+        hx = px + 70 * math.cos(t * 9 + i)
+        d.ellipse([hx - 10, py - 6 + dy, hx + 10, py + 6 + dy], fill=GOLD + (int(255 * al),))
+    if e.get("t_txt") is not None:
+        kt = eo(pr(t, e["t_txt"], 0.6)) * a
+        if kt > 0: _ctext(L, e.get("text", "CONSISTÊNCIA, NÃO PERFEIÇÃO"), fblack(70, "InterDisplay-Bold.otf"), INK, FX, 190, kt)
+
+def _person(d, x, y, col, al, s=1.0):
+    d.ellipse([x - 11 * s, y - 52 * s, x + 11 * s, y - 30 * s], fill=col + (int(255 * al),))
+    d.rounded_rectangle([x - 15 * s, y - 26 * s, x + 15 * s, y + 18 * s], radius=int(12 * s), fill=col + (int(255 * al),))
+
+def f_fluxo(L, t, e):
+    """Figuras indo juntas para a direita; uma vira e segue o outro caminho."""
+    a = env(t, e["t0"], e["t1"], 0.5, 0.45)
+    if a <= 0: return
+    d = ImageDraw.Draw(L); n = 14; gap = 140; y = 600; v = 90; tv = e["t_vira"]; ox = (t - e["t0"]) * v
+    for i in range(n):
+        x = (FX - 900 + i * gap + ox) % (n * gap) + FX - 900 - gap
+        if i == 7: continue
+        _person(d, x, y, MUTED, a * 0.8, 1.6)
+    xs = FX - 900 + 7 * gap + (min(t, tv) - e["t0"]) * v
+    xs = (xs - (FX - 900 - gap)) % (n * gap) + FX - 900 - gap
+    if t > tv: xs -= (t - tv) * 55
+    _person(d, xs, y, GOLD, a, 1.85)
+    if t > tv:
+        ka = eo(pr(t, tv, 0.5)) * a
+        d.line([(xs - 40, y - 130), (xs - 140, y - 130)], fill=GOLD + (int(255 * ka),), width=5)
+        d.polygon([(xs - 160, y - 130), (xs - 136, y - 144), (xs - 136, y - 116)], fill=GOLD + (int(255 * ka),))
+    d.line([(FX - 960, y + 32), (FX + 960, y + 32)], fill=LINE + (int(40 * a),), width=2)
+
 BLOCKS = dict(c_title=c_title, c_verse=c_verse, c_statement=c_statement, c_list=c_list, c_versus=c_versus, c_counter=c_counter,
               c_flow=c_flow, c_dots=c_dots, c_timeline=c_timeline, c_lanes=c_lanes, f_word=f_word, f_verse=f_verse,
-              chapter=chapter, intro=intro, endcard=endcard, lower3=lower3, f_story=f_story, f_linha=f_linha, f_termo=f_termo, f_barras=f_barras, f_perguntas=f_perguntas)
-STATE = {"f_perguntas": "full", "f_linha": "full", "f_termo": "full", "f_barras": "full", "f_story": "card", "f_word": "full", "f_verse": "full", "chapter": "card", "intro": "card", "endcard": "card"}
+              chapter=chapter, intro=intro, endcard=endcard, lower3=lower3, f_story=f_story, f_linha=f_linha, f_termo=f_termo, f_barras=f_barras, f_perguntas=f_perguntas, f_split=f_split, f_mede_regula=f_mede_regula, f_pontos=f_pontos, f_pratos=f_pratos, f_fluxo=f_fluxo)
+STATE = {"f_split": "full", "f_mede_regula": "full", "f_pontos": "full", "f_pratos": "full", "f_fluxo": "full", "f_perguntas": "full", "f_linha": "full", "f_termo": "full", "f_barras": "full", "f_story": "card", "f_word": "full", "f_verse": "full", "chapter": "card", "intro": "card", "endcard": "card"}
