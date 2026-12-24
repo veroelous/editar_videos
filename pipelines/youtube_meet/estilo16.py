@@ -483,28 +483,36 @@ def f_split(L, t, e):
     """Tela dividida: lá fora 47° (quente) × aqui dentro 18° (estável). focus: o lado de dentro ganha destaque; text: pergunta."""
     a = env(t, e["t0"], e["t1"], 0.45, 0.4)
     if a <= 0: return
+    MIS = e.get("pal") == "missias"
     d = ImageDraw.Draw(L); kf = eio(pr(t, e["focus"], 0.7)) if e.get("focus") is not None else 0
     ks = eo(pr(t, e["t0"], 0.6))
     lw = int(W / 2 * ks)
     for x in range(0, lw, 8):   # lado de fora: degradê quente com ondas de calor
-        q = x / (W / 2); c = (int(120 + 110 * (1 - q)), int(40 + 50 * q), 30)
+        q = x / (W / 2); c = (int(120 + 110 * (1 - q)), int(40 + 50 * q), 30) if not MIS else (int(44 + 30 * (1 - q)), int(38 + 10 * (1 - q)), int(36 + 4 * q))
         d.rectangle([x, 0, x + 8, H], fill=c + (int(225 * a * (1 - 0.55 * kf)),))
     for j in range(7):
         y0 = 260 + j * 90; pts = [(x, y0 + 14 * math.sin(x / 70 + t * 3 + j)) for x in range(40, max(41, lw - 40), 12)]
-        if len(pts) > 1: d.line(pts, fill=(255, 190, 120, int(60 * a * (1 - 0.6 * kf))), width=3)
+        if len(pts) > 1: d.line(pts, fill=((168, 107, 69) if MIS else (255, 190, 120)) + (int((90 if MIS else 60) * a * (1 - 0.6 * kf)),), width=3)
     rx = W - int(W / 2 * ks)
-    d.rectangle([rx, 0, W, H], fill=(14, 30, 78, int(235 * a)))
-    gl = Image.new("RGBA", (800, 800), (0, 0, 0, 0)); ImageDraw.Draw(gl).ellipse([100, 100, 700, 700], fill=COOL + (int((60 + 70 * kf) * a),))
+    d.rectangle([rx, 0, W, H], fill=((23, 63, 66) if MIS else (14, 30, 78)) + (int(235 * a),))
+    gl = Image.new("RGBA", (800, 800), (0, 0, 0, 0)); ImageDraw.Draw(gl).ellipse([100, 100, 700, 700], fill=(GOLD if MIS else COOL) + (int((60 + 70 * kf) * a),))
     L.alpha_composite(gl.filter(ImageFilter.GaussianBlur(110)), (int(W * 0.75 - 400), 140))
     d.line([(W / 2, 0), (W / 2, H)], fill=INK + (int(120 * a),), width=2)
     al = a * (1 - 0.45 * kf); ar = a
-    kicker(L, "lá fora", W * 0.25, 300, al, "center", col=(255, 220, 190))
-    _ctext(L, "47°", fblack(230), INK, W * 0.25, 340, al)
-    kicker(L, "aqui dentro", W * 0.75, 300, ar, "center", col=BLUE2)
-    _ctext(L, "18°", fblack(230), INK, W * 0.75, 340, ar)
-    ki = eo(pr(t, e["t0"] + 0.5, 0.6)) * a   # indicador estável
-    d.rounded_rectangle([W * 0.75 - 130, 640, W * 0.75 + 130, 652], radius=6, fill=(255, 255, 255, int(40 * ki)))
-    d.rounded_rectangle([W * 0.75 - 130, 640, W * 0.75 - 130 + 260 * 0.36, 652], radius=6, fill=BLUE2 + (int(255 * ki),))
+    lk, lv, rk, rv = e.get("lk", "lá fora"), e.get("lv", "47°"), e.get("rk", "aqui dentro"), e.get("rv", "18°")
+    fs = e.get("vsize", 230)
+    kicker(L, lk, W * 0.25, 300, al, "center", col=MUTED if MIS else (255, 220, 190))
+    for j, ln in enumerate(lv.split("|")): _ctext(L, ln, fblack(fs), INK, W * 0.25, 340 + j * fs * 1.02, al)
+    kicker(L, rk, W * 0.75, 300, ar, "center", col=GOLD if MIS else BLUE2)
+    for j, ln in enumerate(rv.split("|")): _ctext(L, ln, fblack(fs), INK, W * 0.75, 340 + j * fs * 1.02, ar)
+    for side, key, x, aa in (("l", "lsub", W * 0.25, al), ("r", "rsub", W * 0.75, ar)):
+        if e.get(key) and e.get(key + "_t") is not None:
+            ks_ = eo(pr(t, e[key + "_t"], 0.5)) * aa
+            if ks_ > 0: _ctext(L, e[key], font("serif_i", 64), GOLD, x, 640, ks_)
+    ki = eo(pr(t, e["t0"] + 0.5, 0.6)) * a * (1 if e.get("bar", True) else 0)
+    if ki > 0:
+        d.rounded_rectangle([W * 0.75 - 130, 640, W * 0.75 + 130, 652], radius=6, fill=(255, 255, 255, int(40 * ki)))
+        d.rounded_rectangle([W * 0.75 - 130, 640, W * 0.75 - 130 + 260 * 0.36, 652], radius=6, fill=BLUE2 + (int(255 * ki),))
     if e.get("text") and e.get("t_text") is not None:
         kt = eo(pr(t, e["t_text"], 0.6)) * a
         if kt > 0:
@@ -599,7 +607,63 @@ def f_fluxo(L, t, e):
         d.polygon([(xs - 160, y - 130), (xs - 136, y - 144), (xs - 136, y - 116)], fill=GOLD + (int(255 * ka),))
     d.line([(FX - 960, y + 32), (FX + 960, y + 32)], fill=LINE + (int(40 * a),), width=2)
 
+# ------------------------------------------------------------------ gráficos dos derivados do culto 19/01 (Seu Missias)
+def f_rota(L, t, e):
+    """Do ponto A ao ponto B: o carro anda pela rota e deixa uma sementinha no caminho."""
+    a = env(t, e["t0"], e["t1"], 0.5, 0.45)
+    if a <= 0: return
+    d = ImageDraw.Draw(L); xa, xb, y = FX - 560, FX + 560, 560
+    pts = [(xa + (xb - xa) * q, y - 120 * math.sin(math.pi * q)) for q in [i / 60 for i in range(61)]]
+    kd = eo(pr(t, e["t0"], 1.0))
+    n = int(60 * kd)
+    for i in range(0, n, 2): d.line([pts[i], pts[i + 1]], fill=MUTED + (int(200 * a),), width=6)
+    for (x, yy), lab in ((pts[0], "A"), (pts[-1], "B")):
+        d.ellipse([x - 34, yy - 34, x + 34, yy + 34], fill=GOLD + (int(255 * a),)); _ctext(L, lab, fblack(44), (20, 20, 22), x, yy - 26, a)
+    q = max(0, min(1, (t - e["t_car"]) / e.get("dur", 6))) if t >= e["t_car"] else 0
+    cx, cy = pts[int(q * 60)]
+    d.rounded_rectangle([cx - 46, cy - 26, cx + 46, cy + 26], radius=14, fill=INK + (int(255 * a),))
+    ks = eo(pr(t, e["t_seed"], 0.6)) * a if e.get("t_seed") is not None else 0
+    if ks > 0:
+        sx, sy = pts[30]; r = 22 * ks
+        d.ellipse([sx - r, sy + 70 - r, sx + r, sy + 70 + r], fill=(110, 200, 120, int(255 * ks)))
+        d.line([(sx, sy + 70 - r), (sx, sy + 70 - r - 30 * ks)], fill=(110, 200, 120, int(255 * ks)), width=5)
+        _ctext(L, e.get("seed_label", "uma sementinha"), font("serif_i", 60), GOLD, sx, sy + 120, ks)
+    if e.get("kicker"): kicker(L, e["kicker"], FX, 250, a, "center")
+
+def f_tribos(L, t, e):
+    """12 tribos: 11 trabalham em vários ramos, Levi cuida do templo; no Novo Testamento, todos sacerdotes."""
+    a = env(t, e["t0"], e["t1"], 0.5, 0.45)
+    if a <= 0: return
+    d = ImageDraw.Draw(L); cols, rows, sp = 6, 2, 170; x0 = FX - sp * (cols - 1) / 2; y0 = 420
+    kl = eo(pr(t, e["t_levi"], 0.6)) if e.get("t_levi") is not None else 0
+    kt = eo(pr(t, e["t_todos"], 0.9)) if e.get("t_todos") is not None else 0
+    for j in range(12):
+        x = x0 + (j % cols) * sp; y = y0 + (j // cols) * sp; kj = eo(pr(t, e["t0"] + 0.06 * j, 0.4)) * a
+        levi = j == 5; on = max(kl if levi else 0, kt)
+        col = tuple(int(MUTED[i] + (GOLD[i] - MUTED[i]) * on) for i in range(3)); r = 52 + 10 * on
+        d.ellipse([x - r, y - r, x + r, y + r], fill=col + (int(255 * kj),))
+        if levi and kl > 0.3 and kt < 0.5: _ctext(L, "Levi", font("serif_i", 44), GOLD, x, y + r + 6, kj * kl)
+    cap = e.get("cap_todos", "todos sacerdotes") if kt > 0.5 else (e.get("cap_levi", "1 tribo no templo, 11 no trabalho") if kl > 0.5 else e.get("cap", "as doze tribos"))
+    _ctext(L, cap, fblack(64, "InterDisplay-Bold.otf"), INK, FX, 230, a)
+
+def f_chips(L, t, e):
+    """Palavra no centro e situações do dia a dia aparecendo em volta (uma por vez)."""
+    a = env(t, e["t0"], e["t1"], 0.5, 0.45)
+    if a <= 0: return
+    d = ImageDraw.Draw(L); cx, cy = FX, 520
+    _ctext(L, e["center"], fblack(110), GOLD, cx, cy - 66, eo(pr(t, e["t0"], 0.6)) * a)
+    items = e["items"]; n = len(items); f = fblack(40, "InterDisplay-Bold.otf")
+    for j, (ti, lab) in enumerate(items):
+        k = eo(pr(t, ti, 0.45)) * a
+        if k <= 0: continue
+        ang = -math.pi / 2 + 2 * math.pi * j / n; rx, ry = 560, 300
+        x = cx + rx * math.cos(ang) * (0.8 + 0.2 * k); y = cy + ry * math.sin(ang) * (0.8 + 0.2 * k)
+        w = tw(lab, f) + 60
+        d.line([(cx + (x - cx) * 0.55, cy + (y - cy) * 0.55), (x, y)], fill=GOLD + (int(90 * k),), width=2)
+        d.rounded_rectangle([x - w / 2, y - 38, x + w / 2, y + 38], radius=38, fill=(30, 30, 34, int(235 * k)), outline=GOLD + (int(200 * k),), width=2)
+        _ctext(L, lab, f, INK, x, y - 26, k)
+
 BLOCKS = dict(c_title=c_title, c_verse=c_verse, c_statement=c_statement, c_list=c_list, c_versus=c_versus, c_counter=c_counter,
               c_flow=c_flow, c_dots=c_dots, c_timeline=c_timeline, c_lanes=c_lanes, f_word=f_word, f_verse=f_verse,
-              chapter=chapter, intro=intro, endcard=endcard, lower3=lower3, f_story=f_story, f_linha=f_linha, f_termo=f_termo, f_barras=f_barras, f_perguntas=f_perguntas, f_split=f_split, f_mede_regula=f_mede_regula, f_pontos=f_pontos, f_pratos=f_pratos, f_fluxo=f_fluxo)
-STATE = {"f_split": "full", "f_mede_regula": "full", "f_pontos": "full", "f_pratos": "full", "f_fluxo": "full", "f_perguntas": "full", "f_linha": "full", "f_termo": "full", "f_barras": "full", "f_story": "card", "f_word": "full", "f_verse": "full", "chapter": "card", "intro": "card", "endcard": "card"}
+              chapter=chapter, intro=intro, endcard=endcard, lower3=lower3, f_story=f_story, f_linha=f_linha, f_termo=f_termo, f_barras=f_barras, f_perguntas=f_perguntas, f_split=f_split, f_mede_regula=f_mede_regula, f_pontos=f_pontos, f_pratos=f_pratos, f_fluxo=f_fluxo, f_rota=f_rota, f_tribos=f_tribos, f_chips=f_chips)
+STATE = {"f_rota": "full", "f_tribos": "full", "f_chips": "full", "f_split": "full", "f_mede_regula": "full", "f_pontos": "full", "f_pratos": "full", "f_fluxo": "full", "f_perguntas": "full", "f_linha": "full", "f_termo": "full", "f_barras": "full", "f_story": "card", "f_word": "full", "f_verse": "full", "chapter": "card", "intro": "card", "endcard": "card"}

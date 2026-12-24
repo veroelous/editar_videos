@@ -1,0 +1,565 @@
+{
+ "id": "culto1901v2",
+ "proj": "/home/user/editar_videos/brutos/culto_1901",
+ "src": "/home/user/editar_videos/brutos/culto_1901/dl/culto.mp4",
+ "audio_only": false,
+ "segs": {
+  "1": 0.0
+ },
+ "layout": "stage",
+ "max_dur": {
+  "c_": 13.0,
+  "c_flow": 22.0,
+  "c_list": 22.0,
+  "c_versus": 16.0,
+  "c_verse": 16.0,
+  "c_statement": 14.0,
+  "f_word": 6.5,
+  "f_verse": 9.0,
+  "f_perguntas": 9.0,
+  "f_split": 14.0,
+  "f_rota": 16.0,
+  "f_tribos": 18.0,
+  "f_chips": 24.0
+ },
+ "fps": 26.08695652173913,
+ "speed": 1.15,
+ "gap": 999.0,
+ "fade_in": 1.0,
+ "fade_out": 2.5,
+ "part_crf": 21,
+ "tfile": {
+  "1": "culto.json"
+ },
+ "tag": "Seu Missias · adoração não é só música",
+ "cold_title": "Abertura",
+ "fix": {
+  "Manuel,": "Manoel,",
+  "Manuel?": "Manoel?",
+  "Manuel.": "Manoel.",
+  "Manuel": "Manoel",
+  "levites.": "levitas.",
+  "levit": "levitas",
+  "virtud": "virtudes",
+  "eres": "éreis",
+  "gló": "glória",
+  "filme": "firme",
+  "panguando,": "boiando,",
+  "evangelizá": "evangelizar",
+  "cumprida.": "comprida.",
+  "divinho,": "divino,",
+  "habitaraii": "habitarei",
+  "piso,": "Pix,",
+  "postes.": "impostos.",
+  "Jar?": "jarra?",
+  "Pacero.": "prazer."
+ },
+ "punch": [
+  "mentira.",
+  "sacerdotes.",
+  "churrasco.",
+  "fraco.",
+  "tudo.",
+  "fazer.",
+  "adoramos."
+ ],
+ "music": {
+  "off": true
+ },
+ "sfx": false,
+ "light_leak": false,
+ "roomtone": [
+  2508.55,
+  2510.96
+ ],
+ "roomtone_db": 10,
+ "spans": [
+  [
+   1,
+   5662,
+   5671,
+   "h1",
+   "stage"
+  ],
+  [
+   1,
+   7068,
+   7095,
+   "h2",
+   "stage"
+  ],
+  [
+   1,
+   5419,
+   5430,
+   "a1",
+   "stage"
+  ],
+  [
+   1,
+   5462,
+   5520,
+   "a2",
+   "stage"
+  ],
+  [
+   1,
+   5603,
+   5671,
+   "b1",
+   "stage"
+  ],
+  [
+   1,
+   5672,
+   5702,
+   "b2",
+   "stage"
+  ],
+  [
+   1,
+   5723,
+   5729,
+   "b3",
+   "stage"
+  ],
+  [
+   1,
+   5742,
+   5823,
+   "b4",
+   "stage"
+  ],
+  [
+   1,
+   5824,
+   5894,
+   "c1",
+   "stage"
+  ],
+  [
+   1,
+   5964,
+   6053,
+   "c2",
+   "stage"
+  ],
+  [
+   1,
+   6055,
+   6063,
+   "c3",
+   "stage"
+  ],
+  [
+   1,
+   6104,
+   6192,
+   "c4",
+   "stage"
+  ],
+  [
+   1,
+   6213,
+   6298,
+   "c5",
+   "stage"
+  ],
+  [
+   1,
+   6304,
+   6423,
+   "d1",
+   "stage"
+  ],
+  [
+   1,
+   6467,
+   6473,
+   "d2",
+   "stage"
+  ],
+  [
+   1,
+   6631,
+   6730,
+   "d3",
+   "stage"
+  ],
+  [
+   1,
+   7053,
+   7067,
+   "e1",
+   "stage"
+  ],
+  [
+   1,
+   7068,
+   7290,
+   "e2",
+   "stage"
+  ],
+  [
+   1,
+   8062,
+   8171,
+   "f1",
+   "stage"
+  ],
+  [
+   1,
+   8348,
+   8362,
+   "f2",
+   "stage"
+  ],
+  [
+   "card",
+   8.5,
+   "acao"
+  ],
+  [
+   "card",
+   12.0,
+   "fim"
+  ]
+ ],
+ "events": [
+  {
+   "k": "f_word",
+   "t0": "b:h1-0.1",
+   "t1": "B:h1+0.2",
+   "lines": [
+    "Adoração é igual a música?",
+    "*É mentira.*"
+   ],
+   "size": 110
+  },
+  {
+   "k": "c_list",
+   "t0": "b:h2-0.1",
+   "t1": "B:h2+0.4",
+   "title": "você adora a Deus",
+   "numbered": false,
+   "items": [
+    [
+     "f:comprando@h2",
+     "comprando e vendendo uma casa"
+    ],
+    [
+     "f:negociando@h2",
+     "negociando uma joia"
+    ],
+    [
+     "f:passando@h2",
+     "passando um pano de chão"
+    ]
+   ],
+   "size": 42
+  },
+  {
+   "k": "c_verse",
+   "t0": "b:a2",
+   "t1": "B:a2+0.3",
+   "ref": "João 4:23-24",
+   "text": "Mas vem a hora e já chegou, em que os verdadeiros adoradores adorarão o Pai em espírito e em verdade; porque são estes que o Pai procura para seus adoradores. Deus é espírito; e importa que os seus adoradores o adorem em espírito e em verdade."
+  },
+  {
+   "k": "c_title",
+   "t0": "f:começou@b1-0.3",
+   "t1": "f:começou@b1+4.4",
+   "kicker": "em algum momento da história",
+   "lines": [
+    "Quem começou",
+    "*essa conversa?*"
+   ],
+   "size": 100
+  },
+  {
+   "k": "c_title",
+   "t0": "f:levitas@b2-0.5",
+   "t1": "b:b4-0.2",
+   "lines": [
+    "Os levitas são",
+    "*o grupo de louvor?*"
+   ],
+   "size": 96
+  },
+  {
+   "k": "c_list",
+   "t0": "f:erradas.@b4-1.0",
+   "t1": "f:erradas.@b4+9",
+   "title": "as duas coisas estão erradas",
+   "strike": "f:erradas.@b4+5.5",
+   "items": [
+    [
+     "f:Adoração@b4",
+     "adoração = música"
+    ],
+    [
+     "f:levit@b4",
+     "levitas = grupo de louvor"
+    ]
+   ],
+   "size": 44
+  },
+  {
+   "k": "f_tribos",
+   "t0": "f:doze@c1-0.3",
+   "t1": "B:c1+0.3",
+   "t_levi": "f:Levi,@c1"
+  },
+  {
+   "k": "c_title",
+   "t0": "f:milhões@c2-0.4",
+   "t1": "f:milhões@c2+4.4",
+   "kicker": "uma igreja de",
+   "lines": [
+    "2 milhões",
+    "*de pessoas.*"
+   ],
+   "size": 120
+  },
+  {
+   "k": "f_word",
+   "t0": "b:c3-0.1",
+   "t1": "B:c3+0.5",
+   "lines": [
+    "Veio o",
+    "*Novo Testamento.*"
+   ],
+   "size": 130
+  },
+  {
+   "k": "f_tribos",
+   "t0": "f:sacerdotes.@c4-2.2",
+   "t1": "f:sacerdotes.@c4+5.0",
+   "t_levi": "f:sacerdotes.@c4-2.2",
+   "t_todos": "f:sacerdotes.@c4-0.2",
+   "cap_levi": "antes: só uma tribo"
+  },
+  {
+   "k": "c_verse",
+   "t0": "b:c4+3.6",
+   "t1": "B:c4+0.3",
+   "ref": "Apocalipse 1:5-6",
+   "text": "Àquele que nos ama, e, pelo seu sangue, nos libertou dos nossos pecados, e nos constituiu reino, sacerdotes para o seu Deus e Pai, a ele a glória e o domínio pelos séculos dos séculos. Amém."
+  },
+  {
+   "k": "c_verse",
+   "t0": "b:c5+3.6",
+   "t1": "B:c5+0.3",
+   "ref": "1 Pedro 2:9-10",
+   "text": "Vós, porém, sois raça eleita, sacerdócio real, nação santa, povo de propriedade exclusiva de Deus, a fim de proclamardes as virtudes daquele que vos chamou das trevas para a sua maravilhosa luz; vós, sim, que, antes, não éreis povo, mas, agora, sois povo de Deus."
+  },
+  {
+   "k": "c_title",
+   "t0": "b:d1-0.1",
+   "t1": "b:d1+4.6",
+   "kicker": "ser sacerdote",
+   "lines": [
+    "Envolve todas",
+    "*as áreas da sua vida.*"
+   ],
+   "size": 88
+  },
+  {
+   "k": "f_word",
+   "t0": "f:puder@d1-0.6",
+   "t1": "f:puder@d1+5.4",
+   "lines": [
+    "Se não pode ser quem você é ali,",
+    "*não deveria estar ali.*"
+   ],
+   "size": 92
+  },
+  {
+   "k": "c_title",
+   "t0": "b:d2-0.2",
+   "t1": "B:d2+1.6",
+   "lines": [
+    "Seja quem",
+    "*você é.*"
+   ],
+   "size": 130
+  },
+  {
+   "k": "c_title",
+   "t0": "b:d3+1.4",
+   "t1": "b:d3+5.6",
+   "lines": [
+    "Lugares, pessoas,",
+    "*situações.*"
+   ],
+   "size": 104
+  },
+  {
+   "k": "c_title",
+   "t0": "f:fraco.@d3-0.6",
+   "t1": "f:fraco.@d3+4.0",
+   "kicker": "uma vez me chamaram",
+   "lines": [
+    "Eu estava",
+    "*fraco.*"
+   ],
+   "size": 130
+  },
+  {
+   "k": "f_word",
+   "t0": "f:Pai@e1-0.3",
+   "t1": "B:e1+0.3",
+   "lines": [
+    "O Pai procura",
+    "*por adoradores.*"
+   ],
+   "size": 120
+  },
+  {
+   "k": "f_chips",
+   "t0": "b:e2-0.1",
+   "t1": "f:respira@e2-1.8",
+   "center": "ADORAÇÃO",
+   "items": [
+    [
+     "f:comprando@e2",
+     "vender uma casa"
+    ],
+    [
+     "f:negociando@e2",
+     "negociar uma joia"
+    ],
+    [
+     "f:passando@e2",
+     "passar pano no chão"
+    ],
+    [
+     "f:churrasco,@e2",
+     "fazer um churrasco"
+    ],
+    [
+     "f:família@e2",
+     "almoçar com a família"
+    ],
+    [
+     "f:mecânico,@e2",
+     "levar o carro ao mecânico"
+    ]
+   ]
+  },
+  {
+   "k": "f_verse",
+   "t0": "f:respira@e2-1.6",
+   "t1": "f:respira@e2+5.0",
+   "ref": "Salmo 150:6",
+   "text": "Todo ser que respira louve ao Senhor."
+  },
+  {
+   "k": "f_verse",
+   "t0": "f:honra@e2-1.4",
+   "t1": "f:honra@e2+6.0",
+   "ref": "1 Coríntios 10:31",
+   "text": "Portanto, quer comais, quer bebais ou façais outra coisa qualquer, fazei tudo para a glória de Deus."
+  },
+  {
+   "k": "c_title",
+   "t0": "f:panela@e2-0.4",
+   "t1": "f:panela@e2+4.4",
+   "lines": [
+    "Até uma panela de arroz",
+    "*para a glória de Deus.*"
+   ],
+   "size": 84
+  },
+  {
+   "k": "f_word",
+   "t0": "f:certo@e2-1.8",
+   "t1": "f:certo@e2+2.2",
+   "lines": [
+    "Eu quero",
+    "*tudo.*"
+   ],
+   "size": 170
+  },
+  {
+   "k": "c_list",
+   "t0": "f:sabe@f1-0.3",
+   "t1": "f:açúcar.@f1+0.8",
+   "title": "a gente sabe que tem que…",
+   "numbered": false,
+   "items": [
+    [
+     "f:água@f1",
+     "beber água"
+    ],
+    [
+     "f:exercício.@f1",
+     "fazer exercício"
+    ],
+    [
+     "f:açúcar.@f1",
+     "cortar o açúcar"
+    ]
+   ],
+   "size": 44
+  },
+  {
+   "k": "f_word",
+   "t0": "f:açúcar.@f1+0.9",
+   "t1": "f:açúcar.@f1+4.9",
+   "lines": [
+    "O difícil",
+    "*é fazer.*"
+   ],
+   "size": 150
+  },
+  {
+   "k": "f_verse",
+   "t0": "f:querer@f1-1.8",
+   "t1": "f:querer@f1+5.4",
+   "ref": "Filipenses 2:13",
+   "text": "Porque Deus é quem efetua em vós tanto o querer como o realizar, segundo a sua boa vontade."
+  },
+  {
+   "k": "c_title",
+   "t0": "b:f2-0.1",
+   "t1": "B:f2+0.8",
+   "lines": [
+    "Com a nossa vida,",
+    "*nós te adoramos.*"
+   ],
+   "size": 100
+  },
+  {
+   "k": "f_perguntas",
+   "t0": "b:acao",
+   "t1": "B:acao",
+   "kicker": "para pensar",
+   "items": [
+    [
+     "b:acao+0.3",
+     "Onde você adora a Deus durante a semana?"
+    ],
+    [
+     "b:acao+2.3",
+     "Em que lugar você não consegue ser quem você é?"
+    ],
+    [
+     "b:acao+4.3",
+     "O que você sabe que precisa fazer e ainda não faz?"
+    ]
+   ]
+  },
+  {
+   "k": "endcard",
+   "t0": "b:fim",
+   "t1": "B:fim",
+   "kicker": "seu missias",
+   "lines": [
+    "Adoração",
+    "*é a vida inteira.*"
+   ],
+   "sub": "Assista à pregação completa “Adoração além da música” no canal Seu Missias."
+  }
+ ]
+}
