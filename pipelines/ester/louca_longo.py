@@ -39,7 +39,7 @@ CHAPTERS = [
 OPEN_CLIPS = [(8, 3.0), (153, 3.0), (225, 3.0), (279, 3.0), (465, 3.0)]   # cold open, 1x
 TITLE = dict(title="Como eu lavo louça com uma mão só", kicker="ESTER NUNES · SIMPLES ASSIM", hi=["mão", "só"], dur=4.2)
 ENDCARD = dict(title="Uma mão. Muitas possibilidades.", kicker="ESTER NUNES · SIMPLES ASSIM", hi=["possibilidades"], dur=6.5)
-FRAME = dict(z=1.46, fx=0.51, fy=0.68)
+FRAME = dict(z=1.0, fx=0.50, fy=0.0)   # quadro inteiro como gravado (âncora no topo: nunca corta a cabeça além do que o bruto já corta)
 
 
 def build_plan():
@@ -142,7 +142,7 @@ def render_seg(job):
     ctx = dict(W=W, H=H, com_at=a.get("com_at"))
     path = os.path.join(a["tmp"], f"s{sg['i']:03d}.mp4")
     enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", path], stdin=subprocess.PIPE)
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23" if a["preview"] else "19", "-maxrate", "7000k" if a["preview"] else "11000k", "-bufsize", "14000k", "-pix_fmt", "yuv420p", path], stdin=subprocess.PIPE)
     if sg["kind"] == "clip":
         for i, fr in enumerate(src_iter(a["src"], sg["s"], sg["src_d"] + 0.1, sg["speed"], (1920, 1080), sg["n"])):
             enc.stdin.write(compose_clip(fr, sg, i / FPS, ctx).tobytes())
