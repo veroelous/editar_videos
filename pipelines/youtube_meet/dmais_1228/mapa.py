@@ -1,5 +1,5 @@
 # Gera MAPA_DE_CORTES.md (rodar de pipelines/youtube_meet com o python do render).
-import sys, json; sys.argv = ["x", "dmais_1228/plano.json", "none"]
+import sys, json; sys.path.insert(0, "."); sys.argv = ["x", "dmais_1228/plano.json", "none"]
 src = open("longo_meet.py").read().split("# ------------------------------------------------------------------ PREP")[0]
 exec(compile(src, "lm", "exec"))
 sys.path.insert(0, "dmais_1228"); from segs import G
