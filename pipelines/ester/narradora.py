@@ -306,7 +306,76 @@ def b_steps(reg, k, th, tl, bt):
             put(reg, ics(it["ic"], 56 * k, th), W_ - 54 * k, cy, a * xa, max(e, 0.05))
 
 
-BEATS = dict(kin=b_kin, icons=b_icons, number=b_number, bubble=b_bubble, hand=b_hand, steps=b_steps)
+def rrect(reg, cx, cy, w, h, r, fill, a):
+    ov = reg.copy(); x0, y0, x1, y1 = cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2
+    cv2.rectangle(ov, (int(x0 + r), int(y0)), (int(x1 - r), int(y1)), fill[::-1], -1)
+    cv2.rectangle(ov, (int(x0), int(y0 + r)), (int(x1), int(y1 - r)), fill[::-1], -1)
+    for qx, qy in ((x0 + r, y0 + r), (x1 - r, y0 + r), (x0 + r, y1 - r), (x1 - r, y1 - r)):
+        cv2.circle(ov, (int(qx), int(qy)), int(r), fill[::-1], -1, cv2.LINE_AA)
+    cv2.addWeighted(ov, a, reg, 1 - a, 0, reg)
+
+
+def b_word(reg, k, th, tl, bt):
+    """UM ícone/desenho (ou até 3 com sinal entre eles) + UMA palavra de destaque. Nada de frase repetindo a fala."""
+    H_, W_ = reg.shape[:2]; xa = exit_fade(tl, bt)
+    t0 = tl + bt.get("shift", 0) - bt["o"]
+    if t0 < 0: return
+    ics_ = bt["ic"] if isinstance(bt["ic"], list) else [bt["ic"]]
+    n = len(ics_); isz = (150 if n == 1 else 112) * k
+    cy = H_ * 0.40; e = ease_back(t0 / 0.55)
+    join = bt.get("join", "+")
+    xs = [W_ / 2 + (i - (n - 1) / 2) * (isz + 46 * k) for i in range(n)]
+    disc(reg, W_ / 2, cy, (isz * 0.78 + (n - 1) * (isz + 46 * k) * 0.5) * min(e, 1) if n == 1 else 0, th["hi"], 0.14 * xa)
+    for i, nm in enumerate(ics_):
+        ei = ease_back((t0 - 0.12 * i) / 0.55)
+        if n > 1: disc(reg, xs[i], cy, isz * 0.66 * min(ei, 1), th["hi"], 0.14 * xa)
+        put(reg, ics(nm, isz, th), xs[i], cy + (1 - min(ei, 1)) * 18 * k, min(1, ei * 2) * xa, max(ei, 0.05) * (1 + 0.025 * math.sin(t0 * 4)))
+        if i > 0:
+            put(reg, tsp(join, 52 * k, th["hi"], "bold"), (xs[i] + xs[i - 1]) / 2, cy, min(1, ei * 2) * xa)
+    # confete leve no pop
+    pr = ease_out(t0 / 0.9)
+    for j in range(10):
+        ang = j * math.tau / 10 + 0.4; rr = (isz * 0.75 + 70 * k * pr)
+        disc(reg, W_ / 2 + math.cos(ang) * rr * 1.25, cy + math.sin(ang) * rr * 0.82, (5 - 3 * pr) * k, TER if j % 2 else (OLI if th["bg"] == CRE else BEG), 0.8 * (1 - pr) * xa)
+    wa = ease_out((t0 - 0.2) / 0.4)
+    sp_ = tsp(bt["word"], bt.get("sz", 66) * k, th["hi"], "serif"); fit = min(1.0, (W_ - 30 * k) / sp_.shape[1])
+    put(reg, sp_, W_ / 2, H_ * 0.80 + (1 - wa) * 16 * k, wa * xa, fit, (1 - wa) * 6 * k)
+    if bt.get("sub"):
+        put(reg, tsp(bt["sub"], 30 * k, th["tx"], "bold"), W_ / 2, H_ * 0.92, ease_out((t0 - 0.5) / 0.4) * xa)
+
+
+def b_talk(reg, k, th, tl, bt):
+    """Personagem fala: avatar + balão com ÍCONE (e até 2 palavras), sem transcrever a fala."""
+    H_, W_ = reg.shape[:2]; msgs = bt["msgs"]; xa = exit_fade(tl, bt)
+    n = len(msgs); rh = min(150 * k, (H_ - 20 * k) / n); y0 = (H_ - rh * n) / 2
+    for i, m in enumerate(msgs):
+        t0 = tl + bt.get("shift", 0) - m["o"]
+        if t0 < 0: continue
+        e = ease_back(t0 / 0.45); left = m.get("side", "L") == "L"; cy = y0 + rh * (i + 0.5)
+        av = 80 * k; ax = 20 * k + av / 2 if left else W_ - 20 * k - av / 2
+        disc(reg, ax, cy, av / 2 * min(e, 1.05), TER if th["bg"] == CRE else CLA, min(1, e * 2) * xa)
+        put(reg, tsp(m["who"][0].upper(), 42 * k, CRE if th["bg"] == CRE else CAF, "bold"), ax, cy - 1 * k, min(1, e * 2) * xa, max(e, 0.05))
+        put(reg, tsp(m["who"], 22 * k, th["tx"], "bold"), ax, cy + av / 2 + 16 * k, min(1, e * 2) * xa)
+        isz = 84 * k; lab = m.get("lab")
+        lw = tsp(lab, 40 * k, th["tx"], "serif").shape[1] if lab else 0
+        bw = isz + (lw * 0.85 if lab else 0) + 56 * k; bh = max(isz + 40 * k, 100 * k)
+        bw = min(bw, W_ - av - 70 * k)
+        bx = (ax + av / 2 + 18 * k + bw / 2) if left else (ax - av / 2 - 18 * k - bw / 2)
+        fill = (255, 252, 247) if th["bg"] == CRE else (0x7A, 0x56, 0x47)
+        sc_ = 0.8 + 0.2 * min(e, 1.1)
+        rrect(reg, bx, cy, bw * sc_, bh * sc_, 26 * k, fill, min(1, e * 1.6) * xa)
+        tx_ = bx - bw / 2 if left else bx + bw / 2; d = 1 if left else -1
+        tri = np.array([[tx_ + d * 8 * k, cy - 14 * k], [tx_ + d * 8 * k, cy + 14 * k], [tx_ - d * 12 * k, cy]], np.int32)
+        ov = reg.copy(); cv2.fillConvexPoly(ov, tri, fill[::-1], cv2.LINE_AA); cv2.addWeighted(ov, min(1, e * 1.6) * xa, reg, 1 - min(1, e * 1.6) * xa, 0, reg)
+        ix = bx - bw / 2 + 28 * k + isz / 2 if lab else bx
+        put(reg, ics(m["ic"], isz, th), ix, cy, min(1, e * 2) * xa, max(e, 0.05))
+        if lab:
+            la = ease_out((t0 - 0.2) / 0.35); sp_ = tsp(lab, 40 * k, CAF if th["bg"] == CRE else CRE, "serif")
+            fit = min(0.85, (bw - isz - 70 * k) / sp_.shape[1])
+            put(reg, sp_, ix + isz / 2 + 14 * k + sp_.shape[1] * fit / 2, cy + (1 - la) * 8 * k, la * xa, fit)
+
+
+BEATS = dict(kin=b_kin, icons=b_icons, number=b_number, bubble=b_bubble, hand=b_hand, steps=b_steps, word=b_word, talk=b_talk)
 
 
 # ------------------------------------------------------------------ composição
@@ -506,7 +575,7 @@ def build_scenes(spec, raw, clean):
         beats = []
         for bi, bd in enumerate(sd["beats"]):
             bt = dict(bd); bt["o0"] = 0.0 if bd.get("at") is None else s2o(sc, bd["at"])
-            if bt["kind"] in ("kin", "icons", "steps", "bubble"):
+            if bt["kind"] in ("kin", "icons", "steps", "bubble", "talk"):
                 key = "lines" if bt["kind"] == "kin" else ("items" if bt["kind"] in ("icons", "steps") else "msgs")
                 bt[key] = [dict(x, o=s2o(sc, x["at"]) if x.get("at") is not None else bt["o0"]) for x in bt[key]]
                 bt["pops"] = [x["o"] for x in bt[key] if x.get("pop", bt["kind"] != "kin" or x.get("hi"))]
@@ -518,7 +587,7 @@ def build_scenes(spec, raw, clean):
             bt["last"] = bi + 1 == len(beats)
         if beats and i == 0:
             beats[0]["shift"] = 0.45; beats[0]["o0"] = 0.0
-            key = {"kin": "lines", "icons": "items", "steps": "items", "bubble": "msgs"}.get(beats[0]["kind"])
+            key = {"kin": "lines", "icons": "items", "steps": "items", "bubble": "msgs", "talk": "msgs"}.get(beats[0]["kind"])
             if key: beats[0][key][0]["o"] = 0.0
         sc["beats"] = beats
         scenes.append(sc)
