@@ -14,7 +14,7 @@ def seg_words():
     for k, a, b, endw in G:
         A, B = t(a) * 1.15, t(b) * 1.15
         ws = [w for w in WL if w["start"] >= A - 0.15 and w["start"] <= B + 2.5 * 1.15]
-        ends = [j for j, w in enumerate(ws) if n(w["text"]) == n(endw) and w["start"] <= B + 2.5 * 1.15 and w["end"] >= B - 4]
+        ends = [j for j, w in enumerate(ws) if w["text"].lower() == endw.lower() and w["start"] <= B + 2.5 * 1.15 and w["end"] >= B - 4]
         assert ends, (k, endw)
         out[k] = ws[: ends[-1] + 1]
     return out

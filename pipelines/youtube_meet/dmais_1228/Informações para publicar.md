@@ -16,7 +16,7 @@ Data: **segunda-feira, 28/12/2026, às 19h** (São Paulo).
 
 | Arquivo | O que é |
 |---|---|
-| `3_comportamentos_mudar_de_vida_youtube.mp4` | O vídeo (10:13, já com a tela final de 20 s) |
+| `3_comportamentos_mudar_de_vida_youtube.mp4` | O vídeo (10:12, já com a tela final de 20 s) |
 | `3_comportamentos_mudar_de_vida_legendas.srt` | Arquivo de legendas |
 | As thumbnails | O Manoel faz no GPT. Os 3 prompts estão no fim da seção 2 |
 
@@ -113,7 +113,7 @@ Capítulos:
 6:50 E se for eu?
 7:32 Como sair daqui
 8:04 Assumir a responsabilidade
-8:32 Prestar contas
+8:31 Prestar contas
 9:54 Para aplicar hoje
 
 #comomudardevida #autorresponsabilidade #mindset #DesenvolveMais
