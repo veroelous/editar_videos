@@ -627,23 +627,34 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 def build_audio(plan, a, tmp):
     segs = plan["segs"]
-    lines, labels = [], []
-    for i, s in enumerate(segs):
-        d = s["n"] / FPS
-        if s.get("card"):
-            lines.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{d:.4f},asetpts=PTS-STARTPTS[a{i}]")
-        else:
-            lines.append(f"[0:a]atrim=start={s['start']:.4f}:end={s['start'] + d:.4f},asetpts=PTS-STARTPTS,"
-                         f"afade=t=in:st=0:d=0.02,afade=t=out:st={max(d - 0.02, 0):.4f}:d=0.02[a{i}]")
-        labels.append(f"[a{i}]")
+    # memória baixa: extrai o áudio uma vez para WAV e monta em lotes de 20 recortes (um grafo único com centenas de atrim estoura a RAM)
+    wav_src = os.path.join(tmp, "src_audio.wav")
+    if not os.path.exists(wav_src) or os.path.getsize(wav_src) < 1000000:
+        B.sh(["ffmpeg", "-v", "error", "-y", "-i", a.src, "-vn", "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", wav_src])
     veq = ("adeclip,highpass=f=90,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=0.9:g=4,equalizer=f=5200:t=q:w=0.9:g=3,"
            "aexciter=level_in=1:level_out=1:amount=1.6:drive=8:blend=0:freq=5500:ceil=10000") if plan["cfg"].get("voice_eq") else "highpass=f=80"
-    lines.append("".join(labels) + f"concat=n={len(segs)}:v=0:a=1,{veq}[o]")
-    script = os.path.join(tmp, "audio_graph.txt")
-    open(script, "w").write(";\n".join(lines))
+    parts, BATCH = [], 20
+    for b0 in range(0, len(segs), BATCH):
+        lines, labels = [], []
+        for i in range(b0, min(b0 + BATCH, len(segs))):
+            s = segs[i]; d = s["n"] / FPS
+            if s.get("card"):
+                lines.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{d:.4f},asetpts=PTS-STARTPTS[a{i}]")
+            else:
+                lines.append(f"[0:a]atrim=start={s['start']:.4f}:end={s['start'] + d:.4f},asetpts=PTS-STARTPTS,"
+                             f"afade=t=in:st=0:d=0.02,afade=t=out:st={max(d - 0.02, 0):.4f}:d=0.02[a{i}]")
+            labels.append(f"[a{i}]")
+        lines.append("".join(labels) + f"concat=n={len(labels)}:v=0:a=1[o]")
+        script = os.path.join(tmp, f"audio_graph_{b0:04d}.txt"); open(script, "w").write(";\n".join(lines))
+        part = os.path.join(tmp, f"voz_part_{b0:04d}.wav")
+        B.sh(["ffmpeg", "-v", "error", "-y", "-i", wav_src, "-filter_complex_script", script, "-map", "[o]", "-ac", "2", "-ar", "48000",
+              "-c:a", "pcm_s16le", part])
+        parts.append(part)
+    lst = os.path.join(tmp, "voz_parts.txt"); open(lst, "w").write("".join(f"file '{x}'\n" for x in parts))
+    cat = os.path.join(tmp, "voz_cat.wav")
+    B.sh(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", cat])
     base = os.path.join(tmp, "voz.wav")
-    B.sh(["ffmpeg", "-v", "error", "-y", "-i", a.src, "-filter_complex_script", script, "-map", "[o]", "-ac", "2", "-ar", "48000",
-          "-c:a", "pcm_s16le", base])
+    B.sh(["ffmpeg", "-v", "error", "-y", "-i", cat, "-af", veq, "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", base])
     comp = "acompressor=threshold=-22dB:ratio=2:attack=20:release=250:makeup=1"
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", base, "-af", f"{comp},volumedetect", "-f", "null", "-"],
                        capture_output=True, text=True)
